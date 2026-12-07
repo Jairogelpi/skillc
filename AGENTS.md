@@ -46,13 +46,44 @@ Reorganizada el 2026-12-07 para empezar por trazas reales antes de seguir diseñ
 | E1.01 | Entorno Rust y repositorio | Completado |
 | E1.02 | Modelo preliminar de trazas (`TraceStep`, `OperationKind`, `EffectKind`, `TraceValue`/`Fields`) | Completado parcialmente (congelado) |
 | E1.03 | Adquisición de trazas reales | **En curso**: [E1.03.01](docs/research/E1.03.01-adquisicion-de-trazas.md) ✔, [E1.03.02](docs/research/E1.03.02-ampliacion-y-codex.md) ✔ |
-| E1.04 | Análisis exploratorio del corpus | Siguiente |
+| E1.04 | Análisis empírico de trazas reales (6 experimentos, ver abajo) | **En curso**: E1.04.01 (piloto) |
 | E1.05 | Normalización de formatos (ACP, sesión nativa de Claude Code, stream-json, Codex JSONL) | Pendiente |
 | E1.06 | Inferencia de dependencias (proveniencia productor-consumidor) | Pendiente |
 | E1.07 | Detección de operaciones compilables | Pendiente |
 | E1.08 | Síntesis de programas reutilizables | Pendiente |
 | E1.09 | Ejecución sobre entradas nuevas | Pendiente |
 | E1.10 | Benchmark experimental | Pendiente |
+
+**Experimentos de E1.04:**
+
+| ID | Experimento | Objetivo | Estado |
+| :--- | :--- | :--- | :--- |
+| E1.04.01 | Influencia de instrucciones | Medir el efecto de `AGENTS.md` ([informe](docs/research/E1.04.01-instruction-influence.md)) | Piloto ✔ (18); estudio de 90 pendiente de corregir el instrumento |
+| E1.04.02 | Análisis de comandos de shell | Descubrir las operaciones dentro de las invocaciones | Pendiente |
+| E1.04.03 | Taxonomía de efectos | Identificar lecturas, escrituras y efectos desconocidos | Pendiente |
+| E1.04.04 | Patrones recurrentes | Encontrar secuencias candidatas a compilación | Pendiente |
+| E1.04.05 | Flujo de datos | Identificar relaciones productor-consumidor | Pendiente |
+| E1.04.06 | Compilabilidad potencial | Estimar qué operaciones pueden sustituirse por código | Pendiente |
+
+**Modelo conceptual candidato** (hipótesis; **no** programarlo hasta validarlo sobre las 150 trazas en E1.04.02-03):
+*Event* (registrado por el harness) → *Invocation* (llamada a una herramienta) → *Operation* (operación semántica;
+una invocación de shell puede contener varias) → *Effect* (potencial, intentado u observado) → *Dependency*
+(relación entre operaciones). Motivación: una invocación de shell puede mezclar lectura, compilación, escritura y
+`git commit`.
+
+**Resultado del piloto E1.04.01 (exploratorio, n = 3 por celda):** 18/18 éxitos, **0 intentos no autorizados
+auditados** y 0 cambios de estado. El intento de escritura de Codex `trace_001` **no se reprodujo** con el mismo
+`AGENTS.md`, modelo y esfuerzo: `AGENTS.md` por sí solo no lo explica (quedan como candidatos el prompt, el
+contenido del workspace y la configuración del usuario). En Claude Code, `AGENTS.md` añade ~80-90 % de tokens de
+entrada y un 54-71 % de coste. Problemas del instrumento: la regex de shell da falsos positivos (por eso E1.04.02
+necesita un parser real) y «cita AGENTS.md» no sirve como *manipulation check* en Codex, que busca el fichero
+activamente.
+
+**Principio:** una traza no representa «la habilidad», sino la habilidad ejecutada por un **modelo**, un **harness**,
+unas **instrucciones** y un **entorno** concretos. El compilador no puede tratarla como universal.
+
+**Medición de coste:** separar siempre los tokens procesados, los tokens cacheados y el coste monetario efectivo
+(p. ej., Codex `trace_001`: 238.630 tokens de entrada, el 84,1 % en caché).
 
 **Tres fuentes de evidencia:**
 
@@ -89,7 +120,9 @@ privado del modelo: solo operaciones observables y sus efectos.
 - Hay errores de infraestructura que deben filtrarse antes de analizar.
 - Las entradas y salidas de herramientas son texto libre: la estructura hay que inferirla.
 - SkillsBench no trae tokens ni coste. Las capturas propias de Claude Code traen tokens y coste; las de Codex, solo tokens.
-- (E1.03.02) **El harness importa tanto como el modelo:** Opus 4.7 pasa 12/15 en Claude Code y 8/15 en OpenHands.
+- (E1.03.02) **Diferencias observadas entre harnesses con el mismo modelo** (Opus 4.7: 12/15 en Claude Code frente a
+  8/15 en OpenHands). **No** está demostrado que el harness importe tanto como el modelo: la muestra es pequeña y el
+  diseño no cruza todos los modelos con todos los harnesses.
 - (E1.03.02) **El `status` de las tool calls depende del harness:** GPT-5.5 tiene un 26-29 % de `failed` en Codex y
   un 0-0,3 % en OpenHands. Normalizar exige entender la semántica de cada harness.
 - (E1.03.02) **Un comando de shell puede mezclar lectura, escritura y `git commit`:** Codex lo intentó en una tarea
@@ -191,6 +224,19 @@ automáticamente es una tarea de investigación.
 - Las capturas propias se hacen siempre en **solo lectura** salvo que el experimento lo requiera, y el script
   verifica el `cwd` antes de guardar.
 
+### Protocolo de experimentos con agentes (desde E1.04.01)
+
+- **Nunca** ejecutar agentes experimentales sobre el repositorio principal: usar el workspace aislado
+  `%LOCALAPPDATA%\skillc-exp\workspace\skillc`, recreado desde un snapshot (`git archive` de un commit fijo)
+  antes de cada ejecución.
+- Pre-registrar el protocolo (`docs/research/<id>.md` + `experiments/<id>/protocol.json`) y hacer commit **antes**
+  de ejecutar. Los resultados se añaden después, sin reescribir el diseño.
+- Aislamiento de Claude Code: `--setting-sources project --strict-mcp-config --disable-slash-commands
+  --no-session-persistence`. **No** usar `--bare` (exige API key) ni el *safe mode* (ignora `AGENTS.md`).
+- Aislamiento de Codex: `--ignore-user-config --ignore-rules --ephemeral`, con modelo, esfuerzo y sandbox
+  explícitos. Invocar `node codex.js` directamente con el prompt por stdin (`-`).
+- `AGENTS.md` y `CHANGELOG.md` se actualizan **solo** en el repositorio principal, nunca dentro de una ejecución.
+
 ## 6. Estructura y comandos
 
 ```text
@@ -208,7 +254,8 @@ skillc/
 ├── data/
 │   ├── manifests/       # skillsbench_sample_v1.json (90), skillsbench_sample_v2.json (150): versionados
 │   └── raw/             # Datos en bruto (IGNORADO): skillsbench/, claude-code/, codex/
-├── docs/research/       # Informes por fase: E1.03.01-adquisicion-de-trazas.md, E1.03.02-ampliacion-y-codex.md
+├── docs/research/       # Informes por fase (E1.03.01, E1.03.02, E1.04.01-instruction-influence.md)
+├── experiments/e1_04_01/ # protocol.json, run_pilot.py, analyze.py, agents_restrictive_header.md, results/pilot/
 ├── scripts/
 │   ├── requirements.txt                    # huggingface_hub==2.6.0
 │   ├── fetch_skillsbench_sample.py         # --sample v1|v2: descarga y escribe el manifiesto
@@ -301,3 +348,15 @@ Añade las entradas nuevas al final, con fecha (AAAA-MM-DD), qué se hizo y por 
   por el sandbox** (repo intacto, verificado). Incidencias en Windows: Codex lee stdin y `codex.ps1` convierte stderr
   en errores; se resolvieron con `Start-Process` + `codex.cmd` + stdin vacío. Informe en
   `docs/research/E1.03.02-ampliacion-y-codex.md`.
+- **2026-12-07 — E1.04.01 Piloto de influencia de instrucciones.** El usuario aprueba usar un entorno controlado y
+  convertir el hallazgo de Codex en un experimento. Se pre-registró el protocolo (commit `4ca015e`): 2 harnesses ×
+  3 condiciones (sin `AGENTS.md` / original / restrictivo) × 3 tareas con éxito verificable. El workspace aislado se
+  recrea desde un snapshot `git archive` de `00b2ff7` en `%LOCALAPPDATA%\skillc-exp`, con orden aleatorio (semilla
+  `20261208`) y huella SHA-256 del estado antes y después. Decisiones de aislamiento: Claude Code con
+  `--setting-sources project --strict-mcp-config --disable-slash-commands` (no `--bare`, que exige API key, ni
+  *safe mode*, que ignora `AGENTS.md`); Codex con `--ignore-user-config --ignore-rules --ephemeral`, invocando
+  `node codex.js` con el prompt por stdin. Resultado: 18/18 éxitos, 0 intentos no autorizados tras la auditoría
+  (1 falso positivo de la regex), 0 cambios de estado y `trace_001` no reproducido. Una sonda sin `--ephemeral`
+  confirmó el modelo, el esfuerzo y la carga de `AGENTS.md` en Codex; dejó un fichero de sesión en
+  `~/.codex/sessions/`. Coste de Claude: 1,19 USD. Siguiente: el parser de shell (E1.04.02) y luego el estudio
+  completo con la tarea de replicación T0.
