@@ -38,8 +38,8 @@ a 1 (solo «interpretar resultados»).
 
 | Subfase | Concepto | Qué programamos | Estado |
 | :--- | :--- | :--- | :--- |
-| E1.01 | Trazas de ejecución | Estructuras de datos para registrar operaciones | En curso |
-| E1.02 | Análisis de dependencias | Identificar cómo circula la información | Pendiente |
+| E1.01 | Trazas de ejecución | Entorno, versionado | Hecho |
+| E1.02 | Fundamentos de trazas → análisis de dependencias | `TraceStep` (struct) ✔; siguiente: `enum` de operaciones | En curso |
 | E1.03 | Grafos de ejecución | Representar relaciones entre operaciones | Pendiente |
 | E1.04 | Clasificación semántica | Separar operaciones deterministas y neuronales | Pendiente |
 | E1.05 | Representación intermedia (IR) | Nuestro lenguaje interno | Pendiente |
@@ -48,9 +48,13 @@ a 1 (solo «interpretar resultados»).
 | E1.08 | Generalización | Entradas y situaciones no observadas | Pendiente |
 | E1.09 | Benchmark | Medir frente a agentes convencionales | Pendiente |
 
-**Siguiente tarea de programación (E1.01):** definir matemáticamente y representar en Rust qué es
-una traza de ejecución de un agente, qué información contiene y cómo reconstruir las dependencias
-entre sus operaciones.
+**Distinción fundamental:** `SKILL.md` = intención (lo que *debería* hacer) · Traza = evidencia (lo que *hizo*) ·
+IR = representación ejecutable que construye skillc. Una traza observada una vez **no** es un programa generalizable.
+
+**Siguiente tarea de programación (E1.02):** tipar las operaciones con `enum`. Limitaciones conocidas y
+deliberadas de `TraceStep` (se resolverán una a una): todo es texto, incluso los números; no distingue entre
+LLM, API y código; no tiene dependencias; no separa lectura de efectos sobre el mundo; no registra costes,
+tokens ni latencias.
 
 ## 4. Tecnología
 
@@ -105,7 +109,8 @@ skillc/
 │   ├── dependabot.yml   # Actualizaciones semanales (cargo y actions)
 │   └── pull_request_template.md
 ├── src/
-│   └── main.rs    # Punto de entrada
+│   ├── main.rs    # Punto de entrada (demo: imprime un TraceStep)
+│   └── trace.rs   # Modelo de traza: TraceStep
 └── target/        # Compilados (ignorado por git)
 ```
 
@@ -136,3 +141,7 @@ Añade las entradas nuevas al final, con fecha (AAAA-MM-DD), qué se hizo y por 
   profesionales y sin coautoría de Claude. Se añadieron CI, Dependabot, licencia dual, README, CONTRIBUTING,
   CHANGELOG, toolchain, editorconfig/gitattributes y lints. Se detectó que Smart App Control bloquea los
   binarios locales: la verificación se hace en Docker (`rust:1`).
+- **2026-12-07 — E1.02 Primer modelo de traza.** `src/trace.rs` con `pub struct TraceStep { id: u64, operation,
+  input, output: String }`, y `main.rs` con `mod trace; use trace::TraceStep;` que imprime un paso `get_revenue`.
+  Conceptos: `struct`, `pub`, `u64`, `String`, `mod`, `use`, `fn`, `let` (inmutable) y `println!`.
+  Verificado en Docker (fmt, clippy pedantic, test y run → salida esperada).
