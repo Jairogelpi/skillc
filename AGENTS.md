@@ -46,7 +46,7 @@ Reorganizada el 2026-12-07 para empezar por trazas reales antes de seguir diseñ
 | E1.01 | Entorno Rust y repositorio | Completado |
 | E1.02 | Modelo preliminar de trazas (`TraceStep`, `OperationKind`, `EffectKind`, `TraceValue`/`Fields`) | Completado parcialmente (congelado) |
 | E1.03 | Adquisición de trazas reales | **En curso**: [E1.03.01](docs/research/E1.03.01-adquisicion-de-trazas.md) ✔, [E1.03.02](docs/research/E1.03.02-ampliacion-y-codex.md) ✔ |
-| E1.04 | Análisis empírico de trazas reales (6 experimentos, ver abajo) | **En curso**: E1.04.01 (piloto), E1.04.02.01 ✔, E1.04.02.02 ✔ |
+| E1.04 | Análisis empírico de trazas reales (6 experimentos, ver abajo) | **En curso**: E1.04.01 (piloto), E1.04.02.01 ✔, E1.04.02.02 ✔, E1.04.02.03.01 ✔ |
 | E1.05 | Normalización de formatos (ACP, sesión nativa de Claude Code, stream-json, Codex JSONL) | Pendiente |
 | E1.06 | Inferencia de dependencias (proveniencia productor-consumidor) | Pendiente |
 | E1.07 | Detección de operaciones compilables | Pendiente |
@@ -59,7 +59,7 @@ Reorganizada el 2026-12-07 para empezar por trazas reales antes de seguir diseñ
 | ID | Experimento | Objetivo | Estado |
 | :--- | :--- | :--- | :--- |
 | E1.04.01 | Influencia de instrucciones | Medir el efecto de `AGENTS.md` ([informe](docs/research/E1.04.01-instruction-influence.md)) | Piloto ✔ (18); estudio de 90 pendiente de corregir el instrumento |
-| E1.04.02 | Descomposición sintáctica y semántica de invocaciones | Descubrir las operaciones dentro de las invocaciones ([informe](docs/research/E1.04.02-command-decomposition.md)) | .01 caracterización ✔; .02 parsers ✔; .03 IR sintáctica (siguiente), .04 clasificador semántico, .05 gold standard (200), .06 reevaluar el piloto |
+| E1.04.02 | Descomposición sintáctica y semántica de invocaciones | Descubrir las operaciones dentro de las invocaciones ([informe](docs/research/E1.04.02-command-decomposition.md)) | .01 caracterización ✔; .02 parsers ✔; .03 IR sintáctica ([informe](docs/research/E1.04.02.03-syntactic-ir.md): .03.01 tipos ✔, .03.02 normalización estructural siguiente), .04 clasificador semántico, .05 gold standard (200), .06 reevaluar el piloto |
 | E1.04.03 | Taxonomía de efectos | Identificar lecturas, escrituras y efectos desconocidos | Pendiente |
 | E1.04.04 | Patrones recurrentes | Encontrar secuencias candidatas a compilación | Pendiente |
 | E1.04.05 | Flujo de datos | Identificar relaciones productor-consumidor | Pendiente |
@@ -107,6 +107,33 @@ ausente) debe acompañar a cada invocación. Límite: solo 5 tareas de análisis
 - **Pendientes:** tree-sitter exige un compilador de C en Windows GNU (pendiente de decisión), y la revisión
   manual (56 casos) espera la validación del investigador.
 
+**Decisiones del investigador tras E1.04.02.02** (GO para .03):
+- MinGW-w64 portable (WinLibs MSVCRT) para tree-sitter nativo; Docker sigue como referencia reproducible.
+- Parsers:
+  - tree-sitter-bash con normalizaciones;
+  - `ParseInput` como referencia de PowerShell;
+  - tree-sitter-powershell como candidato portátil, **no** validador;
+  - ruff como frontend experimental en una crate aparte (Rust ≥ 1.98). La **MSRV del núcleo se mantiene en
+    1.85**.
+- rustpython se descarta.
+- La revisión manual **no** se marca como validada sin una comprobación independiente.
+- Cinco afirmaciones de .02 se matizarán en .03.06: cobertura ≠ corrección; 67/67 son nombres de comando, no
+  árboles; `shlex` es compatibilidad, no origen; Python coincide en aceptación y rasgos medidos; H8 solo es
+  viable sintácticamente.
+- **Exigencia:** no invertir más de lo necesario en perfeccionar parsers. Una IR fiable y conservadora basta
+  para pasar a patrones y reutilización (H7).
+
+**Resultado de E1.04.02.03.01 (diseño de la IR sintáctica):** módulo `skillc::syntax`, independiente del parser.
+
+- **Estructura:** `Invocation` → `InvocationInput` (`Script` en capas / `Terminal` / `Unavailable`) → `Layer`
+  (dialecto, texto, procedencia, diagnósticos) → árbol `Node { span, kind }`. Los nodos son `Command`,
+  `Pipeline`, `AndOr` binario con `Box`, `Sequence`, `Compound`, `Expression` y `Unsupported`, con `Word`,
+  `Redirection` y `Payload` (`Available { layer }` / `Absent`).
+- **Tres ejes independientes:** procedencia, calidad sintáctica (calculada) y dinamismo.
+- **Base empírica:** el inventario asigna los 42 tipos de nodo de bash y los 60 de PowerShell observados. `&`,
+  `!` y `|&` nunca aparecen y van a `Unsupported`.
+- tree-sitter nativo en Windows (MinGW) produce lo mismo que en Docker Linux: 2 222/2 222 y 82/82.
+
 **Principio:** una traza no representa «la habilidad», sino la habilidad ejecutada por un **modelo**, un **harness**,
 unas **instrucciones** y un **entorno** concretos. El compilador no puede tratarla como universal.
 
@@ -132,8 +159,10 @@ unas **instrucciones** y un **entorno** concretos. El compilador no puede tratar
 | H4 | ¿Podemos transformar secuencias recurrentes en código parametrizado? |
 | H5 | ¿Qué porcentaje de las operaciones compiladas generaliza a entradas nuevas? |
 | H6 | ¿Podemos hacer todo lo anterior sin introducir efectos incorrectos? |
-| H7 | ¿Los programas que el agente genera durante la tarea (p. ej. `cat > solve.py` + `python3 solve.py`) se reutilizan y pueden convertirse en artefactos compilados reutilizables? (añadida en E1.04.02.02) |
-| H8 | ¿Se pueden determinar los efectos de una invocación componiendo análisis por capas de lenguaje (citado POSIX → PowerShell → patrón; shell → Python), conservando la procedencia de cada capa? (añadida en E1.04.02.02) |
+| H7 | ¿Los programas que el agente genera durante la tarea (p. ej. `cat > solve.py` + `python3 solve.py`) se reutilizan y pueden convertirse en artefactos compilados reutilizables? (añadida en E1.04.02.02). **Estado:** evidencia preliminar (35 de 284 scripts ejecutados ≥ 2 veces en el mismo trial) |
+| H8 | ¿Se pueden determinar los efectos de una invocación componiendo análisis por capas de lenguaje (citado POSIX → PowerShell → patrón; shell → Python), conservando la procedencia de cada capa? (añadida en E1.04.02.02). **Estado:** viabilidad sintáctica demostrada en la muestra; validación semántica pendiente |
+
+H1-H6: pendientes.
 
 **Qué capturar de cada ejecución:** peticiones y respuestas del modelo; llamadas a herramientas con sus argumentos
 y resultados; tokens de entrada, salida y caché; errores, reintentos y cambios de estrategia; dependencias
@@ -208,8 +237,11 @@ automáticamente es una tarea de investigación.
 | **Python** | Adquisición y análisis exploratorio de trazas (`scripts/`, venv en `.venv/`); más adelante, modelos neuronales |
 | **JSON** | Intercambio de trazas y de representaciones intermedias |
 | **Git** | Control de versiones y reproducibilidad |
+| **serde** | Serialización de la IR (`skillc::syntax`), única dependencia del núcleo (MSRV 1.56) |
+| **Docker** (`rust:1`) | Entorno Linux reproducible de referencia para los experimentos (`parser_eval`); no lo usa el núcleo |
+| **MinGW-w64** (portable) | Compilador de C para las gramáticas tree-sitter con Rust GNU en Windows |
 
-**No** usamos todavía GPU, modelos entrenados, Docker ni servidores MCP. No añadirlos sin que el usuario lo pida.
+**No** usamos todavía GPU, modelos entrenados ni servidores MCP. No añadirlos sin que el usuario lo pida.
 
 ## 5. Entorno (Windows 11)
 
@@ -230,6 +262,11 @@ automáticamente es una tarea de investigación.
   ```
 
   No intentar saltarse la política: desactivarla o no es decisión del usuario.
+- **Compilador de C (para tree-sitter con Rust GNU):** WinLibs GCC 16.2.0 + MinGW-w64 14.0.0, **MSVCRT**
+  (Rust GNU enlaza con `libmsvcrt.a`, no con UCRT), portable en
+  `%LOCALAPPDATA%\skillc-exp\toolchains\winlibs-16.2.0-msvcrt-r3\mingw64\bin`. SHA-256 verificado contra la
+  release. **No** está en el `PATH` del sistema: se antepone solo en el proceso que compila
+  (`run_parsers.ps1 -WindowsNative` lo hace automáticamente).
 - Git: 2.56.1. Identidad local del repo: `jairogelpi` / `179478040+Jairogelpi@users.noreply.github.com`.
   **No** añadir `Co-Authored-By: Claude` ni atribución a Claude en commits o PR.
 - CI: desde el 2026-12-07 (commits `4ca015e` y `f12451c`) los *push* dejaron de lanzar el workflow, aunque Actions
@@ -296,7 +333,8 @@ skillc/
 │   ├── parser_eval/           # Crate Rust independiente: tree-sitter-bash/powershell, shlex, rustpython, ruff
 │   ├── fixtures/              # bash.json (B01-B17), powershell.json (P01-P08), dialect_probes.json
 │   ├── review/manual_review.json  # Revisión manual estratificada (56; pendiente de validar)
-│   └── results/parsers/       # summary.md, stats.json
+│   ├── ir_inventory.py        # E1.04.02.03.01: construcciones observadas -> conceptos de la IR; Windows vs Linux
+│   └── results/parsers/, results/ir/   # summary.md, stats.json; inventory.md, inventory.json
 ├── scripts/
 │   ├── requirements.txt                    # huggingface_hub==2.6.0
 │   ├── fetch_skillsbench_sample.py         # --sample v1|v2: descarga y escribe el manifiesto
@@ -308,7 +346,9 @@ skillc/
 │   ├── dependabot.yml   # Actualizaciones semanales (cargo y actions)
 │   └── pull_request_template.md
 ├── src/
-│   ├── lib.rs     # Biblioteca `skillc` (modelo y análisis del compilador): `pub mod trace;`
+│   ├── lib.rs     # Biblioteca `skillc` (modelo y análisis del compilador): `pub mod syntax; pub mod trace;`
+│   ├── syntax.rs  # IR sintáctica común (E1.04.02.03): reexporta los tipos de syntax/
+│   ├── syntax/    # span, language, provenance, diagnostic, node (árbol recursivo), invocation (capas), tests
 │   ├── main.rs    # Demo: profitability_trace(), print_summary(), print_revenue_lookup()
 │   ├── trace.rs   # Modelo de traza: OperationKind, EffectKind, TraceStep (+ tests)
 │   └── value.rs   # TraceValue (ADT) y Fields = BTreeMap<String, TraceValue> (+ tests)
@@ -447,3 +487,29 @@ Añade las entradas nuevas al final, con fecha (AAAA-MM-DD), qué se hizo y por 
   **H7 y H8** se añaden a la tabla de hipótesis.
 
   Siguiente: E1.04.02.03 (IR sintáctica), tras la revisión del usuario.
+- **2026-12-07 — E1.04.02.03.01 Diseño de tipos de la IR sintáctica.** El investigador aprueba .02 (GO) con
+  decisiones: MinGW portable, Docker como referencia, ruff aparte sin subir la MSRV, rustpython descartado y la
+  revisión manual sin validar. Pide matizar cinco afirmaciones de .02 en .03.06 y empezar solo por .03.01.
+
+  **Hecho:**
+  - **MinGW-w64.** WinLibs portable MSVCRT (la última release solo traía UCRT, así que se buscó la variante
+    MSVCRT), con el SHA-256 verificado. El `tar` de Git Bash no abre zip; se usó el `tar.exe` de Windows.
+    tree-sitter compila de forma nativa (84 s) y su salida es idéntica a la de Docker Linux. Una primera
+    comparación dio 54/2 222 por un campo de latencia (`analysis_us`) no excluido; se corrigió antes de concluir.
+  - **Inventario.** `ir_inventory.py`; `tree.rs` cuenta ahora los tokens anónimos y la profundidad máxima.
+  - **Módulo `skillc::syntax`** con 11 pruebas sobre fixtures reales, y `serde` como primera dependencia del
+    núcleo (MSRV 1.56).
+
+  **Decisiones:**
+  - `AndOr` binario con `Box` (asociatividad por la izquierda).
+  - Redirecciones solo en `Command`/`Compound`, así el defecto de tree-sitter no se puede representar.
+  - «Ausente» como ausencia de texto, no como nivel de procedencia.
+  - Estado sintáctico y gravedad calculados.
+  - Arena con índices para las capas y árbol propietario para los nodos.
+  - Envoltorios (`timeout`) fuera de la sintaxis.
+
+  **Errores:**
+  - `serde` rechazó `tag = "key"` en un enum con un campo `key` (renombrado a `type`).
+  - El parser oficial de PowerShell detectó `"$MinGW:"` en `run_parsers.ps1` (corregido con `${MinGW}`).
+
+  Siguiente: .03.02 (normalización estructural), tras la revisión del investigador.

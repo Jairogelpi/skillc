@@ -12,9 +12,11 @@
     Requisitos: Docker con la imagen rust:1; .venv con Python 3.14; data/raw/e1_04_02/commands.jsonl (E1.04.02.01).
 #>
 param(
-    # Además compila y ejecuta los frontends de Python (Rust puro) de forma nativa en Windows GNU (~12 min la
-    # primera vez). tree-sitter no se incluye: en Windows GNU necesita un compilador de C que no está instalado.
-    [switch] $WindowsNative
+    # Además compila y ejecuta los parsers de forma nativa en Windows GNU. Los frontends de Python son Rust puro.
+    # tree-sitter necesita un compilador de C: se incluye si existe MinGW-w64 en -MinGW (WinLibs MSVCRT portable,
+    # E1.04.02.03.01). Docker Linux sigue siendo la referencia reproducible.
+    [switch] $WindowsNative,
+    [string] $MinGW = (Join-Path $env:LOCALAPPDATA 'skillc-exp\toolchains\winlibs-16.2.0-msvcrt-r3\mingw64\bin')
 )
 $ErrorActionPreference = 'Stop'
 $exp = $PSScriptRoot
@@ -56,17 +58,30 @@ Invoke-Step 'PowerShell oficial (5.1)' {
         -File (Join-Path $exp 'parse_powershell.ps1') (Join-Path $work 'pwsh_in.jsonl') (Join-Path $work 'pwsh_official.jsonl')
 }
 if ($WindowsNative) {
-    Invoke-Step 'python (Windows GNU nativo)' {
+    Invoke-Step 'parsers (Windows GNU nativo)' {
         $env:CARGO_TARGET_DIR = Join-Path $env:LOCALAPPDATA 'skillc-exp\parser_eval_target'
         $manifest = Join-Path $exp 'parser_eval\Cargo.toml'
         # rustup instala cargo en ~/.cargo/bin, que no siempre está en el PATH de PowerShell.
         $cargo = (Get-Command cargo -ErrorAction SilentlyContinue).Source
         if (-not $cargo) { $cargo = Join-Path $env:USERPROFILE '.cargo\bin\cargo.exe' }
         if (-not (Test-Path $cargo)) { throw "no se encuentra cargo ($cargo)" }
-        & $cargo build --release --locked -q --manifest-path $manifest --no-default-features --features rustpython,ruff
+        $withC = Test-Path (Join-Path $MinGW 'gcc.exe')
+        if ($withC) {
+            # Solo para este proceso: el compilador de C no se instala en el sistema.
+            $env:PATH = "$MinGW;$env:PATH"
+            & $cargo build --release --locked -q --manifest-path $manifest
+        } else {
+            Write-Host "sin MinGW en ${MinGW}: solo los frontends de Python"
+            & $cargo build --release --locked -q --manifest-path $manifest --no-default-features --features rustpython,ruff
+        }
         if ($LASTEXITCODE -ne 0) { throw "falló cargo build (código $LASTEXITCODE)" }
         $exe = Join-Path $env:CARGO_TARGET_DIR 'release\parser_eval.exe'
         & $exe python (Join-Path $work 'python_in.jsonl') (Join-Path $work 'python_out_windows.jsonl')
+        if ($withC) {
+            & $exe bash (Join-Path $work 'bash_in.jsonl') (Join-Path $work 'bash_out_windows.jsonl')
+            & $exe pwsh-ts (Join-Path $work 'pwsh_in.jsonl') (Join-Path $work 'pwsh_ts_out_windows.jsonl')
+        }
     }
 }
 Invoke-Step 'report' { & $python -I $evaluate report }
+Invoke-Step 'inventario IR' { & $python -I (Join-Path $exp 'ir_inventory.py') }

@@ -45,6 +45,12 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
     `experiments/e1_04_02/results/parsers/`;
   - hipótesis H7 (reutilización de programas generados) y H8 (análisis composicional multilenguaje) en
     `AGENTS.md`.
+- E1.04.02.03.01, diseño de la IR sintáctica común: módulo `skillc::syntax` (`SourceSpan`, `Dialect`,
+  `Provenance`, `Diagnostic`, `Node`/`NodeKind` recursivo, `Word`, `Redirection`, `Payload`, `Invocation` con capas,
+  `TerminalInput`, `Invocation::validate` y `provenance_level`), con pruebas sobre fixtures reales; inventario de
+  construcciones observadas (`experiments/e1_04_02/ir_inventory.py`, `results/ir/`) e informe
+  `docs/research/E1.04.02.03-syntactic-ir.md`.
+- Dependencias del núcleo: `serde` (con `derive`) y `serde_json` (solo para pruebas).
 
 ### Changed
 
@@ -58,3 +64,5 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 - `fetch_skillsbench_sample.py` y `characterize_skillsbench_sample.py` aceptan `--sample v1|v2`.
 - El informe E1.03.02 matiza la afirmación «el harness importa tanto como el modelo» (no demostrada).
 - `characterize_corpus.py` conserva la salida de cada invocación (para contrastar el parseo con la ejecución real).
+- `parser_eval` cuenta los tokens anónimos y la profundidad máxima del árbol; `run_parsers.ps1 -WindowsNative`
+  compila tree-sitter con MinGW-w64 portable si existe y ejecuta el inventario de la IR.

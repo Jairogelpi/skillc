@@ -17,6 +17,11 @@ pub struct TreeHealth {
     pub uncovered_samples: Vec<String>,
     /// Número de nodos con nombre por tipo (para medir qué construcciones aparecen).
     pub kinds: BTreeMap<String, usize>,
+    /// Número de tokens anónimos por tipo: operadores (`&&`, `|`, `;`, `&`) y palabras clave (`do`, `fi`).
+    /// Distinguen variantes que los nodos con nombre no separan (p. ej. `&&` frente a `||` en una `list`).
+    pub tokens: BTreeMap<String, usize>,
+    /// Profundidad máxima de nodos con nombre (raíz = 0): cota para diseñar tipos recursivos.
+    pub max_depth: usize,
 }
 
 /// Recorre el árbol y calcula `TreeHealth`. `textual` son tipos de nodo cuyo rango completo es texto
@@ -27,8 +32,8 @@ pub fn health(root: Node, src: &str, textual: &[&str]) -> TreeHealth {
         ..TreeHealth::default()
     };
     let mut covered = vec![false; src.len()];
-    let mut stack = vec![root];
-    while let Some(node) = stack.pop() {
+    let mut stack = vec![(root, 0usize)];
+    while let Some((node, depth)) = stack.pop() {
         if node.is_error() {
             h.error_nodes += 1;
         }
@@ -37,6 +42,9 @@ pub fn health(root: Node, src: &str, textual: &[&str]) -> TreeHealth {
         }
         if node.is_named() {
             *h.kinds.entry(node.kind().to_string()).or_default() += 1;
+            h.max_depth = h.max_depth.max(depth);
+        } else if !node.is_missing() {
+            *h.tokens.entry(node.kind().to_string()).or_default() += 1;
         }
         if node.child_count() == 0 || textual.contains(&node.kind()) || node.is_error() {
             for c in &mut covered[node.byte_range()] {
@@ -44,7 +52,8 @@ pub fn health(root: Node, src: &str, textual: &[&str]) -> TreeHealth {
             }
         }
         let mut cursor = node.walk();
-        stack.extend(node.children(&mut cursor));
+        let child_depth = depth + usize::from(node.is_named());
+        stack.extend(node.children(&mut cursor).map(|c| (c, child_depth)));
     }
     // Bytes sin cubrir que no sean blancos ni continuaciones de línea (`\` + salto).
     let bytes = src.as_bytes();

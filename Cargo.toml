@@ -12,6 +12,11 @@ keywords = ["compiler", "agents", "llm", "traces", "ir"]
 categories = ["compilers", "development-tools"]
 
 [dependencies]
+# Serialización de la IR (JSON para fixtures y resultados). Derivada, sin código a mano. MSRV de serde: 1.56.
+serde = { version = "1.0.229", features = ["derive"] }
+
+[dev-dependencies]
+serde_json = "1.0.157"
 
 [lints.rust]
 unsafe_code = "forbid"
