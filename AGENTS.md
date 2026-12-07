@@ -202,6 +202,9 @@ automáticamente es una tarea de investigación.
   No intentar saltarse la política: desactivarla o no es decisión del usuario.
 - Git: 2.56.1. Identidad local del repo: `jairogelpi` / `179478040+Jairogelpi@users.noreply.github.com`.
   **No** añadir `Co-Authored-By: Claude` ni atribución a Claude en commits o PR.
+- CI: desde el 2026-12-07 (commits `4ca015e` y `f12451c`) los *push* dejaron de lanzar el workflow, aunque Actions
+  está activo. Se añadió `workflow_dispatch`: después de cada push, comprobar `gh run list` y, si no hay ejecución
+  para el commit, lanzarla con `gh workflow run ci.yml -R Jairogelpi/skillc --ref main`.
 - GitHub: repo público `Jairogelpi/skillc`, rama `main`. `gh` tiene dos cuentas y la activa es otra:
   usar `$env:GH_TOKEN = (gh auth token --user Jairogelpi)` en la misma orden, sin cambiar la cuenta activa.
 - Si `cargo` no aparece en una terminal recién abierta, reiniciar la terminal o anteponer
