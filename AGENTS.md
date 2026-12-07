@@ -1,0 +1,109 @@
+# AGENTS.md — skillc
+
+Instrucciones para agentes de IA que trabajen en este proyecto (`C:\Users\User\Desktop\skillc`).
+
+> **Regla de mantenimiento:** este archivo se actualiza **cada vez** que hacemos algo en el proyecto
+> (código nuevo, decisión de diseño, cambio de entorno, experimento). Añade una entrada en la
+> sección 7 («Bitácora») y ajusta las secciones afectadas antes de dar la tarea por terminada.
+
+---
+
+## 1. Qué es skillc
+
+`skillc` es un **compilador de habilidades de agentes a partir de trazas de ejecución**: un proyecto
+de investigación y aprendizaje.
+
+Hoy, un agente recibe una habilidad (`SKILL.md`) y un LLM la interpreta en **cada** ejecución,
+paso a paso. skillc busca observar trazas de esas ejecuciones y **compilar** la habilidad para que:
+
+- los pasos **deterministas** (consultas a APIs, cálculos) se ejecuten como código (Rust),
+- solo los pasos **neuronales** de verdad (interpretar resultados, decidir con ambigüedad) sigan usando un LLM.
+
+**Pregunta científica:** ¿cómo identificar y realizar esas transformaciones **automáticamente**,
+sin que un programador diseñe a mano cada habilidad?
+
+Ejemplo de referencia (análisis de rentabilidad): pasar de 6 intervenciones del LLM por ejecución
+a 1 (solo «interpretar resultados»).
+
+## 2. Cómo trabajamos (pedagogía)
+
+- El usuario quiere **aprender construyendo**: compiladores, grafos, IR, runtime. No se trata solo de conectar APIs de IA.
+- Avanzamos **paso a paso**, explicando cada concepto, cada decisión arquitectónica y cada línea de código.
+- **No** generar el repositorio entero de golpe. Cada paso es pequeño, se compila, se prueba y se entiende antes de seguir.
+- Empezamos con casos controlados (sintéticos) para depurar los algoritmos y después usamos trazas reales de agentes.
+  Los casos sintéticos **no** demuestran superioridad frente a otros compiladores; no presentarlos así.
+- Idioma de trabajo: **español**.
+
+## 3. Hoja de ruta — Fase E1: compilación de habilidades a partir de trazas
+
+| Subfase | Concepto | Qué programamos | Estado |
+| :--- | :--- | :--- | :--- |
+| E1.01 | Trazas de ejecución | Estructuras de datos para registrar operaciones | En curso |
+| E1.02 | Análisis de dependencias | Identificar cómo circula la información | Pendiente |
+| E1.03 | Grafos de ejecución | Representar relaciones entre operaciones | Pendiente |
+| E1.04 | Clasificación semántica | Separar operaciones deterministas y neuronales | Pendiente |
+| E1.05 | Representación intermedia (IR) | Nuestro lenguaje interno | Pendiente |
+| E1.06 | Compilación | Transformar operaciones en programas | Pendiente |
+| E1.07 | Runtime | Ejecutar los programas compilados | Pendiente |
+| E1.08 | Generalización | Entradas y situaciones no observadas | Pendiente |
+| E1.09 | Benchmark | Medir frente a agentes convencionales | Pendiente |
+
+**Siguiente tarea de programación (E1.01):** definir matemáticamente y representar en Rust qué es
+una traza de ejecución de un agente, qué información contiene y cómo reconstruir las dependencias
+entre sus operaciones.
+
+## 4. Tecnología
+
+| Herramienta | Uso |
+| :--- | :--- |
+| **Rust** | Compilador, runtime y análisis de grafos (lenguaje principal) |
+| **Python** | Experimentación científica y modelos neuronales (más adelante) |
+| **JSON** | Intercambio de trazas y de representaciones intermedias |
+| **Git** | Control de versiones y reproducibilidad |
+
+**No** usamos todavía GPU, modelos entrenados, Docker ni servidores MCP. No añadirlos sin que el usuario lo pida.
+
+## 5. Entorno (Windows 11)
+
+- Ruta del proyecto: `C:\Users\User\Desktop\skillc`
+- Shell: PowerShell 5.1 (separar comandos con `;`, no `&&`).
+- Rust instalado con `rustup` (vía `winget install Rustlang.Rustup`), binarios en `%USERPROFILE%\.cargo\bin`.
+- **Toolchain: `stable-x86_64-pc-windows-gnu`** (predeterminada). Usamos GNU porque **no** están instalados
+  los Visual C++ Build Tools (necesarios para la toolchain MSVC). Si algún crate exige MSVC, consultarlo con el usuario antes de instalar Visual Studio.
+- Git: 2.56.1.
+- Si `cargo` no aparece en una terminal recién abierta, reiniciar la terminal o anteponer
+  `$env:Path = "$env:USERPROFILE\.cargo\bin;$env:Path"`.
+
+## 6. Estructura y comandos
+
+```text
+skillc/
+├── AGENTS.md      # Este archivo
+├── .gitignore     # Excluye /target
+├── Cargo.toml     # Configuración del paquete
+├── Cargo.lock     # Dependencias fijadas
+├── src/
+│   └── main.rs    # Punto de entrada
+└── target/        # Compilados (ignorado por git)
+```
+
+```powershell
+cargo build        # compilar
+cargo run          # compilar y ejecutar
+cargo test         # pruebas
+cargo fmt          # formatear
+cargo clippy       # lints
+```
+
+Antes de dar por terminado un paso: `cargo fmt`, `cargo clippy` sin avisos nuevos, `cargo test` en verde.
+
+## 7. Bitácora
+
+Añade las entradas nuevas al final, con fecha (AAAA-MM-DD), qué se hizo y por qué.
+
+- **2026-12-07 — E1.01.01 Preparar el entorno.** Git ya estaba instalado; Rust no. Se instaló rustup con winget
+  y se eligió la toolchain GNU (sin Visual C++ Build Tools). Se creó la carpeta del proyecto y este `AGENTS.md`.
+- **2026-12-07 — Proyecto Cargo creado.** rustc/cargo 1.100.1 (`stable-x86_64-pc-windows-gnu`). Como la carpeta ya
+  existía (por `AGENTS.md`) se usó `cargo init --name skillc` en lugar de `cargo new`; crea el mismo esqueleto
+  e inicializa el repositorio git (con `.gitignore` que excluye `target/`). `cargo run` → `Hello, world!` ✔.
+  Sin commits todavía. Siguiente: E1.01.02 — definir qué es una traza de ejecución.
