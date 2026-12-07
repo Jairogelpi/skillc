@@ -39,7 +39,7 @@ a 1 (solo «interpretar resultados»).
 | Subfase | Concepto | Qué programamos | Estado |
 | :--- | :--- | :--- | :--- |
 | E1.01 | Trazas de ejecución | Entorno, versionado | Hecho |
-| E1.02 | Fundamentos de trazas → análisis de dependencias | `TraceStep` ✔, `OperationKind` ✔, `EffectKind` ✔ | En curso |
+| E1.02 | Fundamentos de trazas → análisis de dependencias | `TraceStep` ✔, `OperationKind` ✔, `EffectKind` ✔, `TraceValue`/`Fields` ✔ | En curso |
 | E1.03 | Grafos de ejecución | Representar relaciones entre operaciones | Pendiente |
 | E1.04 | Clasificación semántica | Separar operaciones deterministas y neuronales | Pendiente |
 | E1.05 | Representación intermedia (IR) | Nuestro lenguaje interno | Pendiente |
@@ -50,16 +50,18 @@ a 1 (solo «interpretar resultados»).
 
 **Progreso detallado dentro de E1** (orden de trabajo actual):
 entorno ✔ → representación de trazas ✔ → clasificación de ejecutores ✔ → sistema de efectos ✔ →
-**entradas y salidas estructuradas** (siguiente) → proveniencia de datos → inferencia de dependencias →
-construcción del grafo → representación intermedia → compilación y ejecución → benchmark experimental.
+entradas y salidas estructuradas ✔ → **proveniencia de datos** (siguiente: E1.02.04, referencias
+productor-consumidor) → inferencia de dependencias → análisis de flujo de datos → grafos dirigidos →
+representación intermedia → compilación y runtime → generalización y benchmark.
 
 **Distinción fundamental:** `SKILL.md` = intención (lo que *debería* hacer) · Traza = evidencia (lo que *hizo*) ·
 IR = representación ejecutable que construye skillc. Una traza observada una vez **no** es un programa generalizable.
 
 **Limitaciones conocidas y deliberadas de `TraceStep`** (se resolverán una a una):
 - ~~no distingue entre LLM, API y código~~ → resuelto con `OperationKind`;
-- todo es texto, incluso los números;
-- no tiene dependencias entre pasos;
+- ~~todo es texto, incluso los números~~ → resuelto con `Fields` / `TraceValue`;
+- solo hay enteros, texto y booleanos: faltan decimales, objetos, listas, nulos y tipos por esquema;
+- no tiene dependencias entre pasos (las flechas productor→consumidor aún **no** se almacenan ni se infieren);
 - ~~no separa lectura de efectos sobre el mundo~~ → resuelto con `EffectKind` (solo efectos sobre el dominio);
 - no registra costes, tokens ni latencias;
 - el **determinismo** (la tercera dimensión) todavía no está modelado en código.
@@ -75,6 +77,15 @@ IR = representación ejecutable que construye skillc. Una traza observada una ve
 **Principio de análisis conservador:** ante la duda, asumir lo peor (`Unknown` ⇒ puede escribir). El compilador
 nunca confunde desconocimiento con seguridad. Es requisito para optimizaciones como CSE (Common Subexpression
 Elimination): eliminar una segunda llamada idéntica solo es válido si la operación es pura.
+
+**Valores y unidades:** sin `f64` por ahora (0.1 + 0.2 ≠ 0.3). Las magnitudes son enteros con la unidad en
+el nombre del campo: `_cents` (céntimos) y `_bps` (puntos básicos, 1 bp = 0,01 puntos porcentuales).
+Es una decisión provisional de laboratorio.
+
+**Proveniencia (problema abierto, próximo):** que dos valores coincidan **no** implica dependencia causal,
+ni siquiera con el mismo nombre. Clasificar cada dependencia como: verificada, inferida, ambigua (varios
+productores posibles), dato externo (usuario o entorno) o constante. skillc no debe inventar relaciones
+porque los valores coincidan.
 
 **Rigor científico:** «1 de 5 pasos usa LLM» describe nuestra clasificación manual de una traza, **no** demuestra
 una reducción del 80 % de llamadas al LLM. `requires_llm()` refleja el ejecutor **observado**; más adelante
@@ -138,8 +149,9 @@ skillc/
 │   └── pull_request_template.md
 ├── src/
 │   ├── lib.rs     # Biblioteca `skillc` (modelo y análisis del compilador): `pub mod trace;`
-│   ├── main.rs    # Binario de demo: tabla ejecutor/efecto de la traza de rentabilidad + resumen
-│   └── trace.rs   # Modelo de traza: OperationKind, EffectKind, TraceStep (+ tests unitarios)
+│   ├── main.rs    # Demo: profitability_trace(), print_summary(), print_revenue_lookup()
+│   ├── trace.rs   # Modelo de traza: OperationKind, EffectKind, TraceStep (+ tests)
+│   └── value.rs   # TraceValue (ADT) y Fields = BTreeMap<String, TraceValue> (+ tests)
 └── target/        # Compilados (ignorado por git)
 ```
 
@@ -190,3 +202,10 @@ Añade las entradas nuevas al final, con fecha (AAAA-MM-DD), qué se hizo y por 
   `#[allow]`, el crate pasa a ser **biblioteca + binario**: `src/lib.rs` expone `pub mod trace` como API y
   `main.rs` la consume (`use skillc::trace::...`). Los tipos del modelo son API pública, no código muerto.
   `requires_llm()` se documenta como ejecutor observado, no como necesidad demostrada.
+- **2026-12-07 — E1.02.03 Entradas y salidas estructuradas.** Nuevo `src/value.rs` con `TraceValue`
+  (tipo suma con datos) y `Fields` (alias de `BTreeMap`, por su orden estable). `TraceStep::input/output: Fields`.
+  La traza de rentabilidad se reescribe en céntimos y bps. Consulta tipada con `Option` y un `match` sobre
+  `Some(TraceValue::Integer(v))`, `Some(_)` y `None`. 5 tests en total. **Decisión:** clippy pedantic
+  (`too_many_lines`, 117/100) obligó a dividir `main` en `profitability_trace() -> [TraceStep; 5]`,
+  `print_summary(&[TraceStep])` y `print_revenue_lookup(&[TraceStep])`, en vez de silenciar el lint.
+  Las funciones reciben slices prestados (`&[T]`).

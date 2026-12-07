@@ -4,3 +4,4 @@
 //! (`src/main.rs`) es una demo que la consume.
 
 pub mod trace;
+pub mod value;

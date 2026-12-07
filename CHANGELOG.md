@@ -18,7 +18,13 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 - Sistema de efectos conservador: `EffectKind` (`NoExternalEffect`, `Read`, `Write`, `Unknown`),
   `EffectKind::may_modify_external_state()` (`Unknown` ⇒ `true`) y el campo `TraceStep::effect`.
   La demo imprime una tabla ejecutor/efecto con resumen de lecturas y posibles escrituras.
+- Módulo `value`: `TraceValue` (`Integer(i64)`, `Text(String)`, `Boolean(bool)`) y el alias
+  `Fields = BTreeMap<String, TraceValue>`, con tres tests unitarios.
 
 ### Changed
 
 - El crate se separa en biblioteca (`src/lib.rs`, `skillc::trace`) y binario de demo (`src/main.rs`).
+- `TraceStep::input` y `TraceStep::output` pasan de `String` a `Fields` (datos con nombre, tipo y valor).
+  Las magnitudes monetarias van en céntimos y el margen en puntos básicos.
+- La demo se divide en funciones (`profitability_trace`, `print_summary`, `print_revenue_lookup`) y añade
+  una consulta tipada de un argumento con `Option` + `match`.

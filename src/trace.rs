@@ -1,3 +1,5 @@
+use crate::value::Fields;
+
 /// Quién ejecutó una operación de la traza (ejecutor **observado**).
 ///
 /// Es una de tres dimensiones independientes de cada operación:
@@ -65,8 +67,10 @@ pub struct TraceStep {
     pub kind: OperationKind,
     pub effect: EffectKind,
     pub operation: String,
-    pub input: String,
-    pub output: String,
+    /// Argumentos estructurados.
+    pub input: Fields,
+    /// Resultados estructurados.
+    pub output: Fields,
 }
 
 #[cfg(test)]
