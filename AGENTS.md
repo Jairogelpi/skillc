@@ -76,9 +76,10 @@ tokens ni latencias.
   los Visual C++ Build Tools (necesarios para la toolchain MSVC). Si algún crate exige MSVC, consultarlo con el usuario antes de instalar Visual Studio.
 - `rustup set default-host x86_64-pc-windows-gnu`: necesario porque `rust-toolchain.toml` pide `stable`
   y rustup lo resuelve con el *host* por defecto (que venía como MSVC).
-- **Smart App Control de Windows está ACTIVADO** y bloquea los `.exe` recién compilados y sin firmar
-  (`os error 4551`: «Una directiva de Control de aplicaciones bloqueó este archivo»), además de `cargo-clippy.exe`.
-  Mientras siga activo, verificar en Linux con Docker (mismo entorno que el CI):
+- Smart App Control de Windows: **desactivado** por el usuario el 2026-12-07 (estado `0` en
+  `HKLM:\SYSTEM\CurrentControlSet\Control\CI\Policy\VerifiedAndReputablePolicyState`), así que `cargo` funciona
+  en local. Si vuelve a aparecer `os error 4551` («Una directiva de Control de aplicaciones bloqueó este archivo»),
+  significa que se ha reactivado. Alternativa equivalente al CI, en Linux con Docker:
   ```powershell
   docker run --rm -v "C:\Users\User\Desktop\skillc:/src" -w /src -e CARGO_TARGET_DIR=/tmp/target rust:1 sh -c "rustup component add clippy rustfmt >/dev/null 2>&1; cargo fmt --all --check && cargo clippy --all-targets --locked -- -D warnings && cargo test --locked && cargo run"
   ```
@@ -145,3 +146,6 @@ Añade las entradas nuevas al final, con fecha (AAAA-MM-DD), qué se hizo y por 
   input, output: String }`, y `main.rs` con `mod trace; use trace::TraceStep;` que imprime un paso `get_revenue`.
   Conceptos: `struct`, `pub`, `u64`, `String`, `mod`, `use`, `fn`, `let` (inmutable) y `println!`.
   Verificado en Docker (fmt, clippy pedantic, test y run → salida esperada).
+- **2026-12-07 — Entorno local operativo.** Repo publicado en https://github.com/Jairogelpi/skillc con el CI en verde
+  (rustfmt, clippy, tests Linux+Windows, MSRV). El usuario desactivó Smart App Control y `cargo run`, `clippy` y `test`
+  funcionan de forma nativa en Windows.
