@@ -80,9 +80,11 @@ tokens ni latencias.
   `HKLM:\SYSTEM\CurrentControlSet\Control\CI\Policy\VerifiedAndReputablePolicyState`), así que `cargo` funciona
   en local. Si vuelve a aparecer `os error 4551` («Una directiva de Control de aplicaciones bloqueó este archivo»),
   significa que se ha reactivado. Alternativa equivalente al CI, en Linux con Docker:
+
   ```powershell
   docker run --rm -v "C:\Users\User\Desktop\skillc:/src" -w /src -e CARGO_TARGET_DIR=/tmp/target rust:1 sh -c "rustup component add clippy rustfmt >/dev/null 2>&1; cargo fmt --all --check && cargo clippy --all-targets --locked -- -D warnings && cargo test --locked && cargo run"
   ```
+
   No intentar saltarse la política: desactivarla o no es decisión del usuario.
 - Git: 2.56.1. Identidad local del repo: `jairogelpi` / `179478040+Jairogelpi@users.noreply.github.com`.
   **No** añadir `Co-Authored-By: Claude` ni atribución a Claude en commits o PR.
