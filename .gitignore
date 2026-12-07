@@ -8,3 +8,6 @@ __pycache__/
 # Se versionan los manifiestos (data/manifests/) para poder reproducir la descarga.
 /data/raw/
 /.cache/
+
+# Crates de experimentación independientes (p. ej. experiments/e1_04_02/parser_eval)
+/experiments/**/target/

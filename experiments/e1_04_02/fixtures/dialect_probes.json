@@ -1,0 +1,24 @@
+{
+  "description": "Sondas SINTÉTICAS de dialecto (no proceden del corpus y no cuentan en sus métricas). Cada una usa una construcción que existe solo desde cierta versión del lenguaje. `valid_from` indica la primera versión que la acepta. Sirven para comprobar si un parser respeta la versión del intérprete original (Python 3.12 en SkillsBench; Windows PowerShell 5.1 en las capturas de Codex).",
+  "python": [
+    {"id": "py38-walrus", "valid_from": "3.8", "text": "if (n := 10) > 5:\n    print(n)\n"},
+    {"id": "py310-match", "valid_from": "3.10", "text": "match x:\n    case 1:\n        pass\n"},
+    {"id": "py311-except-star", "valid_from": "3.11", "text": "try:\n    pass\nexcept* ValueError:\n    pass\n"},
+    {"id": "py312-fstring-nested-quotes", "valid_from": "3.12", "text": "d = {'a': 1}\nprint(f\"{d[\"a\"]}\")\n"},
+    {"id": "py312-type-alias", "valid_from": "3.12", "text": "type Point = tuple[float, float]\n"},
+    {"id": "py312-generic-function", "valid_from": "3.12", "text": "def first[T](xs: list[T]) -> T:\n    return xs[0]\n"},
+    {"id": "py313-type-param-default", "valid_from": "3.13", "text": "def f[T = int]() -> None:\n    pass\n"},
+    {"id": "py314-except-no-parens", "valid_from": "3.14", "text": "try:\n    pass\nexcept ValueError, TypeError:\n    pass\n"},
+    {"id": "py314-template-string", "valid_from": "3.14", "text": "name = 'x'\ns = t\"hola {name}\"\n"},
+    {"id": "py2-print-statement", "valid_from": "never (Python 2)", "text": "print \"hola\"\n"}
+  ],
+  "powershell": [
+    {"id": "ps-cmdlet-pipeline", "valid_from": "5.1", "text": "Get-ChildItem | Where-Object { $_.Length -gt 0 }"},
+    {"id": "ps-dynamic-command-name", "valid_from": "5.1", "text": "& $exe --version"},
+    {"id": "ps-invoke-expression-parsed-only", "valid_from": "5.1", "text": "Invoke-Expression $code"},
+    {"id": "ps-static-dotnet-write", "valid_from": "5.1", "text": "[System.IO.File]::WriteAllText('x.txt', 'y')"},
+    {"id": "ps7-pipeline-chain", "valid_from": "7.0", "text": "git status && echo ok"},
+    {"id": "ps7-ternary", "valid_from": "7.0", "text": "$a = $true ? 1 : 2"},
+    {"id": "ps7-null-coalescing", "valid_from": "7.0", "text": "$b = $null ?? 'x'"}
+  ]
+}

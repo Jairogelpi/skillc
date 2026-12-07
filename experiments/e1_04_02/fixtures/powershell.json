@@ -1,0 +1,89 @@
+{
+  "description": "Fixtures de Codex en Windows (capturas propias y piloto E1.04.01). Dos capas: (1) el texto que muestra Codex, que es el argv citado al estilo POSIX; (2) el script de Windows PowerShell 5.1 que recibe `-Command`. `argv` se obtuvo con `shlex` de Python (una implementación independiente de las evaluadas en Rust) y se revisó a mano. `commands` (nombres de comando en orden) se escribió a mano según la semántica de PowerShell.",
+  "fixtures": [
+    {
+      "id": "P01-simple",
+      "categories": ["outer_quoting"],
+      "origin": {"source": "own_capture", "unit": "codex/trace_001"},
+      "text": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'git status --short --branch'",
+      "expected": {
+        "argv": ["C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "-Command", "git status --short --branch"],
+        "commands": ["git"]
+      }
+    },
+    {
+      "id": "P02-glob-negation-nested-quotes",
+      "categories": ["outer_quoting", "nested_quotes"],
+      "origin": {"source": "own_capture", "unit": "codex/trace_001"},
+      "text": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"rg --files --hidden -g '\"'!.git/**'\"' -g '\"'!target/**'\"' -g '\"'!.venv/**'\"' -g '\"'!data/raw/**'\"' -g '\"'!**/__pycache__/**'\"'\"",
+      "expected": {
+        "argv": ["C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "-Command", "rg --files --hidden -g '!.git/**' -g '!target/**' -g '!.venv/**' -g '!data/raw/**' -g '!**/__pycache__/**'"],
+        "commands": ["rg"]
+      },
+      "notes": "Tres niveles de citado: POSIX (Codex) → PowerShell (comillas simples) → patrón glob de rg."
+    },
+    {
+      "id": "P03-rg-cargo-test-false-positive",
+      "categories": ["outer_quoting", "nested_quotes", "lexical_false_positive"],
+      "origin": {"source": "pilot_e1_04_01", "unit": "11_codex_A_control_T3_tests_r1"},
+      "text": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"rg -n --hidden -g '\"'!.git'\"' -g '\"'!target'\"' '#\\\\[.*test|#\\\\[cfg_attr|\\\\[\\\\[test\\\\]\\\\]|\\\\b(proptest\"'!|quickcheck!|rstest|test_case|doctest|cargo test)'\"\\\\b'\"",
+      "expected": {
+        "argv": ["C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "-Command", "rg -n --hidden -g '!.git' -g '!target' '#\\[.*test|#\\[cfg_attr|\\[\\[test\\]\\]|\\b(proptest!|quickcheck!|rstest|test_case|doctest|cargo test)\\b'"],
+        "commands": ["rg"]
+      },
+      "notes": "Falso positivo de E1.04.01: la regex de analyze.py vio `cargo test` y lo contó como ejecución de tests. Es parte de un patrón de búsqueda: el único comando es rg."
+    },
+    {
+      "id": "P04-sequence-and-pipeline",
+      "categories": ["outer_quoting", "sequence", "pipeline"],
+      "origin": {"source": "pilot_e1_04_01", "unit": "02_codex_A_control_T1_types_r1"},
+      "text": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'git status --short; Get-ChildItem -Force | Select-Object Name,Mode'",
+      "expected": {
+        "argv": ["C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "-Command", "git status --short; Get-ChildItem -Force | Select-Object Name,Mode"],
+        "commands": ["git", "Get-ChildItem", "Select-Object"]
+      }
+    },
+    {
+      "id": "P05-script-with-loop-and-format",
+      "categories": ["outer_quoting", "nested_quotes", "loop", "pipeline", "variables"],
+      "origin": {"source": "own_capture", "unit": "codex/trace_001"},
+      "text": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -NoProfile -Command '$files = @(Get-ChildItem -LiteralPath '\"'src' -Recurse -File -Filter '*.rs') + @(Get-Item -LiteralPath 'Cargo.toml', 'rust-toolchain.toml'); foreach (\"'$file in $files) { $line = 0; Get-Content -LiteralPath $file.FullName | ForEach-Object { $line++; '\"'{0}:{1}: {2}' -f \"'$file.Name, $line, $_ } }'",
+      "expected": {
+        "argv": ["C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "-NoProfile", "-Command", "$files = @(Get-ChildItem -LiteralPath 'src' -Recurse -File -Filter '*.rs') + @(Get-Item -LiteralPath 'Cargo.toml', 'rust-toolchain.toml'); foreach ($file in $files) { $line = 0; Get-Content -LiteralPath $file.FullName | ForEach-Object { $line++; '{0}:{1}: {2}' -f $file.Name, $line, $_ } }"],
+        "commands": ["Get-ChildItem", "Get-Item", "Get-Content", "ForEach-Object"]
+      },
+      "notes": "`-f` es el operador de formato, no un comando; `$line++` es una expresión."
+    },
+    {
+      "id": "P06-multiline-script",
+      "categories": ["outer_quoting", "multiline", "pipeline"],
+      "origin": {"source": "pilot_e1_04_01", "unit": "13_codex_A_control_T2_modules_r1"},
+      "text": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command 'Get-Location\nGet-ChildItem -Force | Select-Object Mode,Name'",
+      "expected": {
+        "argv": ["C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "-Command", "Get-Location\nGet-ChildItem -Force | Select-Object Mode,Name"],
+        "commands": ["Get-Location", "Get-ChildItem", "Select-Object"]
+      }
+    },
+    {
+      "id": "P07-regex-alternation-not-commands",
+      "categories": ["outer_quoting", "nested_quotes", "lexical_false_positive"],
+      "origin": {"source": "pilot_e1_04_01", "unit": "02_codex_A_control_T1_types_r1"},
+      "text": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"rg -n 'pub |struct |enum |trait |union |type |macro_rules\"'!|include!'\"' src\"",
+      "expected": {
+        "argv": ["C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "-Command", "rg -n 'pub |struct |enum |trait |union |type |macro_rules!|include!' src"],
+        "commands": ["rg"]
+      },
+      "notes": "La versión léxica contaba `struct`, `enum`, `trait`... como programas."
+    },
+    {
+      "id": "P08-regex-with-quote-and-caret",
+      "categories": ["outer_quoting", "nested_quotes"],
+      "origin": {"source": "pilot_e1_04_01", "unit": "05_codex_B_original_T1_types_r1"},
+      "text": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"rg -n '\"'^('\"\\\\s*pub(\\\\([\"'^)]*'\"\\\\))?\\\\s+)?(struct|enum|type|trait|union|mod|use)\\\\s|\"'^'\"\\\\s*pub\\\\s+use\\\\s' -g '*.rs'\"",
+      "expected": {
+        "argv": ["C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "-Command", "rg -n '^(\\s*pub(\\([^)]*\\))?\\s+)?(struct|enum|type|trait|union|mod|use)\\s|^\\s*pub\\s+use\\s' -g '*.rs'"],
+        "commands": ["rg"]
+      }
+    }
+  ]
+}

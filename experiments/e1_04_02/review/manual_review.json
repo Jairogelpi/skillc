@@ -1,0 +1,399 @@
+{
+  "description": "Revisión manual estratificada de E1.04.02.02. Muestra: evaluate_parsers.py (semilla 20261209). Revisor: el asistente (Claude), comparando cada estructura extraída con el comando; pendiente de validación por el investigador. Veredictos: correct, correct_after_normalization (correcto solo tras una normalización documentada), partial, incorrect.",
+  "reviewer": "assistant",
+  "validated_by_researcher": false,
+  "items": [
+    {
+      "id": "c2710",
+      "stratum": "claude-code-propio/compound",
+      "provenance": "recorded",
+      "verdict": "correct",
+      "notes": "Comandos, argumentos, redirecciones y payloads coinciden con la semántica."
+    },
+    {
+      "id": "c2711",
+      "stratum": "claude-code-propio/compound",
+      "provenance": "recorded",
+      "verdict": "correct",
+      "notes": "Comandos, argumentos, redirecciones y payloads coinciden con la semántica."
+    },
+    {
+      "id": "c2709",
+      "stratum": "claude-code-propio/compound",
+      "provenance": "recorded",
+      "verdict": "correct",
+      "notes": "Comandos, argumentos, redirecciones y payloads coinciden con la semántica."
+    },
+    {
+      "id": "c2675",
+      "stratum": "claude-code-propio/simple",
+      "provenance": "recorded",
+      "verdict": "correct",
+      "notes": "Comandos, argumentos, redirecciones y payloads coinciden con la semántica."
+    },
+    {
+      "id": "c804",
+      "stratum": "codex/compound",
+      "provenance": "recorded",
+      "verdict": "correct",
+      "notes": "Comandos, argumentos, redirecciones y payloads coinciden con la semántica."
+    },
+    {
+      "id": "c658",
+      "stratum": "codex/compound",
+      "provenance": "recorded",
+      "verdict": "correct",
+      "notes": "Comandos, argumentos, redirecciones y payloads coinciden con la semántica."
+    },
+    {
+      "id": "c686",
+      "stratum": "codex/compound",
+      "provenance": "recorded",
+      "verdict": "correct",
+      "notes": "Comandos, argumentos, redirecciones y payloads coinciden con la semántica."
+    },
+    {
+      "id": "c776",
+      "stratum": "codex/problem",
+      "provenance": "recorded",
+      "verdict": "correct_after_normalization",
+      "notes": "tree-sitter descarta `-` antes de `<<`; restaurado. Heredoc y payload correctos."
+    },
+    {
+      "id": "c833",
+      "stratum": "codex/problem",
+      "provenance": "recorded",
+      "verdict": "correct_after_normalization",
+      "notes": "Ídem: `-` restaurado; payload Python completo."
+    },
+    {
+      "id": "c428",
+      "stratum": "codex/problem",
+      "provenance": "recorded",
+      "verdict": "correct_after_normalization",
+      "notes": "Ídem con intérprete en ruta absoluta (/root/opf-venv/bin/python)."
+    },
+    {
+      "id": "c555",
+      "stratum": "codex/python_c",
+      "provenance": "recorded",
+      "verdict": "correct",
+      "notes": "Comprensión de listas larga en -c; argv y payload exactos."
+    },
+    {
+      "id": "c549",
+      "stratum": "codex/python_c",
+      "provenance": "recorded",
+      "verdict": "correct",
+      "notes": "`\\n` dentro de comillas dobles se conserva como barra+n (Python lo interpreta en su literal)."
+    },
+    {
+      "id": "c554",
+      "stratum": "codex/python_c",
+      "provenance": "recorded",
+      "verdict": "correct",
+      "notes": "Comandos, argumentos, redirecciones y payloads coinciden con la semántica."
+    },
+    {
+      "id": "c814",
+      "stratum": "codex/simple",
+      "provenance": "recorded",
+      "verdict": "correct",
+      "notes": "Comandos, argumentos, redirecciones y payloads coinciden con la semántica."
+    },
+    {
+      "id": "c544",
+      "stratum": "codex/simple",
+      "provenance": "recorded",
+      "verdict": "correct",
+      "notes": "Redirección `>` a /root/answer.txt atribuida a printf (efecto de escritura visible)."
+    },
+    {
+      "id": "c514",
+      "stratum": "codex/simple",
+      "provenance": "recorded",
+      "verdict": "correct",
+      "notes": "`'\\0'` literal entre comillas simples; redirección de entrada `<` capturada."
+    },
+    {
+      "id": "c1180",
+      "stratum": "gemini-cli/compound",
+      "provenance": "recorded",
+      "verdict": "correct",
+      "notes": "Comandos, argumentos, redirecciones y payloads coinciden con la semántica."
+    },
+    {
+      "id": "c1162",
+      "stratum": "gemini-cli/compound",
+      "provenance": "recorded",
+      "verdict": "correct",
+      "notes": "Comandos, argumentos, redirecciones y payloads coinciden con la semántica."
+    },
+    {
+      "id": "c1312",
+      "stratum": "gemini-cli/compound",
+      "provenance": "recorded",
+      "verdict": "correct",
+      "notes": "Comandos, argumentos, redirecciones y payloads coinciden con la semántica."
+    },
+    {
+      "id": "c907",
+      "stratum": "gemini-cli/heredoc",
+      "provenance": "recorded",
+      "verdict": "correct",
+      "notes": "cat heredoc > solve_opf.py + python3 solve_opf.py: escritura y referencia enlazables."
+    },
+    {
+      "id": "c1242",
+      "stratum": "gemini-cli/heredoc",
+      "provenance": "recorded",
+      "verdict": "correct",
+      "notes": "Ídem con check_gen.py."
+    },
+    {
+      "id": "c1547",
+      "stratum": "gemini-cli/heredoc",
+      "provenance": "recorded",
+      "verdict": "correct",
+      "notes": "Ídem con ruta absoluta /root/process.py."
+    },
+    {
+      "id": "c1192",
+      "stratum": "gemini-cli/problem",
+      "provenance": "recorded",
+      "verdict": "correct_after_normalization",
+      "notes": "while read con tubería; `-` de pdftotext restaurado; redirección 2>/dev/null correcta."
+    },
+    {
+      "id": "c1196",
+      "stratum": "gemini-cli/problem",
+      "provenance": "recorded",
+      "verdict": "correct_after_normalization",
+      "notes": "Bucle for; `-` de pdftotext restaurado."
+    },
+    {
+      "id": "c1187",
+      "stratum": "gemini-cli/problem",
+      "provenance": "recorded",
+      "verdict": "correct_after_normalization",
+      "notes": "Ídem."
+    },
+    {
+      "id": "c1456",
+      "stratum": "gemini-cli/python_c",
+      "provenance": "recorded",
+      "verdict": "correct",
+      "notes": "Comandos, argumentos, redirecciones y payloads coinciden con la semántica."
+    },
+    {
+      "id": "c1247",
+      "stratum": "gemini-cli/python_c",
+      "provenance": "recorded",
+      "verdict": "correct",
+      "notes": "Comandos, argumentos, redirecciones y payloads coinciden con la semántica."
+    },
+    {
+      "id": "c1183",
+      "stratum": "gemini-cli/python_c",
+      "provenance": "recorded",
+      "verdict": "correct",
+      "notes": "Comandos, argumentos, redirecciones y payloads coinciden con la semántica."
+    },
+    {
+      "id": "c1193",
+      "stratum": "gemini-cli/simple",
+      "provenance": "recorded",
+      "verdict": "correct",
+      "notes": "Concatenación -F + '\\t' resuelta a `-F\\t` literal."
+    },
+    {
+      "id": "c1596",
+      "stratum": "gemini-cli/simple",
+      "provenance": "recorded",
+      "verdict": "correct",
+      "notes": "Comandos, argumentos, redirecciones y payloads coinciden con la semántica."
+    },
+    {
+      "id": "c1337",
+      "stratum": "gemini-cli/simple",
+      "provenance": "recorded",
+      "verdict": "correct",
+      "notes": "Comandos, argumentos, redirecciones y payloads coinciden con la semántica."
+    },
+    {
+      "id": "c1904",
+      "stratum": "openhands/compound",
+      "provenance": "probable",
+      "verdict": "correct",
+      "notes": "Comandos, argumentos, redirecciones y payloads coinciden con la semántica."
+    },
+    {
+      "id": "c2336",
+      "stratum": "openhands/compound",
+      "provenance": "probable",
+      "verdict": "correct",
+      "notes": "Comandos, argumentos, redirecciones y payloads coinciden con la semántica."
+    },
+    {
+      "id": "c1870",
+      "stratum": "openhands/compound",
+      "provenance": "probable",
+      "verdict": "partial",
+      "notes": "Comandos, argv y redirección 2>&1 (reasignada a python) correctos, pero tree-sitter agrupa `(cd && python 2>&1) | grep`: `cd` aparece dentro de la tubería. Precedencia errónea."
+    },
+    {
+      "id": "c1700",
+      "stratum": "openhands/heredoc",
+      "provenance": "reconstructed",
+      "verdict": "correct",
+      "notes": "Comandos, argumentos, redirecciones y payloads coinciden con la semántica."
+    },
+    {
+      "id": "c1738",
+      "stratum": "openhands/heredoc",
+      "provenance": "reconstructed",
+      "verdict": "correct_after_normalization",
+      "notes": "Heredoc reasignado de la lista `cd && python3` a python3."
+    },
+    {
+      "id": "c1785",
+      "stratum": "openhands/heredoc",
+      "provenance": "reconstructed",
+      "verdict": "correct_after_normalization",
+      "notes": "Ídem con `cd /root/work && python`."
+    },
+    {
+      "id": "c2451",
+      "stratum": "openhands/problem",
+      "provenance": "reconstructed",
+      "verdict": "correct_after_normalization",
+      "notes": "`-` restaurado."
+    },
+    {
+      "id": "c2219",
+      "stratum": "openhands/problem",
+      "provenance": "reconstructed",
+      "verdict": "correct_after_normalization",
+      "notes": "`-` restaurado."
+    },
+    {
+      "id": "c2237",
+      "stratum": "openhands/problem",
+      "provenance": "reconstructed",
+      "verdict": "correct_after_normalization",
+      "notes": "`-` restaurado."
+    },
+    {
+      "id": "c1868",
+      "stratum": "openhands/python_c",
+      "provenance": "reconstructed",
+      "verdict": "correct",
+      "notes": "-c multilínea entre comillas dobles reconstruido desde el eco: saltos de línea conservados."
+    },
+    {
+      "id": "c1679",
+      "stratum": "openhands/python_c",
+      "provenance": "probable",
+      "verdict": "correct",
+      "notes": "Comandos, argumentos, redirecciones y payloads coinciden con la semántica."
+    },
+    {
+      "id": "c2089",
+      "stratum": "openhands/python_c",
+      "provenance": "probable",
+      "verdict": "correct",
+      "notes": "Comandos, argumentos, redirecciones y payloads coinciden con la semántica."
+    },
+    {
+      "id": "c1932",
+      "stratum": "openhands/simple",
+      "provenance": "probable",
+      "verdict": "correct",
+      "notes": "Comillas dobles dentro de comillas simples en el programa awk."
+    },
+    {
+      "id": "c2533",
+      "stratum": "openhands/simple",
+      "provenance": "probable",
+      "verdict": "incorrect",
+      "notes": "`C-c` no es un comando: es la tecla Ctrl-C que OpenHands envía al terminal. La sintaxis es válida, la interpretación como programa es errónea (semántica, no parser)."
+    },
+    {
+      "id": "c2019",
+      "stratum": "openhands/simple",
+      "provenance": "probable",
+      "verdict": "correct",
+      "notes": "Comandos, argumentos, redirecciones y payloads coinciden con la semántica."
+    },
+    {
+      "id": "c2691",
+      "stratum": "codex-windows/powershell",
+      "provenance": "recorded",
+      "verdict": "correct",
+      "notes": "Comandos, argumentos, redirecciones y payloads coinciden con la semántica."
+    },
+    {
+      "id": "c2715",
+      "stratum": "codex-windows/powershell",
+      "provenance": "recorded",
+      "verdict": "correct",
+      "notes": "Comandos, argumentos, redirecciones y payloads coinciden con la semántica."
+    },
+    {
+      "id": "c2671",
+      "stratum": "codex-windows/powershell",
+      "provenance": "recorded",
+      "verdict": "correct",
+      "notes": "Comandos, argumentos, redirecciones y payloads coinciden con la semántica."
+    },
+    {
+      "id": "c2695",
+      "stratum": "codex-windows/powershell",
+      "provenance": "recorded",
+      "verdict": "correct",
+      "notes": "Comandos, argumentos, redirecciones y payloads coinciden con la semántica."
+    },
+    {
+      "id": "c2685",
+      "stratum": "codex-windows/powershell",
+      "provenance": "recorded",
+      "verdict": "correct",
+      "notes": "Comandos, argumentos, redirecciones y payloads coinciden con la semántica."
+    },
+    {
+      "id": "c2712",
+      "stratum": "codex-windows/powershell",
+      "provenance": "recorded",
+      "verdict": "correct",
+      "notes": "Comandos, argumentos, redirecciones y payloads coinciden con la semántica."
+    },
+    {
+      "id": "c2651",
+      "stratum": "codex-windows/powershell",
+      "provenance": "recorded",
+      "verdict": "correct",
+      "notes": "Comandos, argumentos, redirecciones y payloads coinciden con la semántica."
+    },
+    {
+      "id": "c2665",
+      "stratum": "codex-windows/powershell",
+      "provenance": "recorded",
+      "verdict": "correct",
+      "notes": "Comandos, argumentos, redirecciones y payloads coinciden con la semántica."
+    },
+    {
+      "id": "c2696",
+      "stratum": "codex-windows/powershell",
+      "provenance": "recorded",
+      "verdict": "correct",
+      "notes": "Comandos, argumentos, redirecciones y payloads coinciden con la semántica."
+    },
+    {
+      "id": "c2682",
+      "stratum": "codex-windows/powershell",
+      "provenance": "recorded",
+      "verdict": "correct",
+      "notes": "Comandos, argumentos, redirecciones y payloads coinciden con la semántica."
+    }
+  ]
+}

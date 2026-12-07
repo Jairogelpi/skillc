@@ -1,0 +1,898 @@
+{
+  "seed": 20261209,
+  "bash": {
+    "pilot_e1_04_01 · claude-code": {
+      "recoverable": 5,
+      "excluded_absent": 0,
+      "has_error": 0,
+      "silent_drop": 0,
+      "silent_dash_restored": 0,
+      "clean": 5,
+      "clean_after_normalization": 5,
+      "parse_us": {
+        "n": 5,
+        "p50": 130,
+        "p95": 134,
+        "max": 134
+      },
+      "analysis_us": {
+        "n": 5,
+        "p50": 122,
+        "p95": 478,
+        "max": 478
+      },
+      "by_provenance": {
+        "recorded": 5
+      }
+    },
+    "skillsbench_v2 · codex": {
+      "recoverable": 424,
+      "excluded_absent": 0,
+      "has_error": 0,
+      "silent_drop": 208,
+      "silent_dash_restored": 208,
+      "clean": 216,
+      "clean_after_normalization": 424,
+      "parse_us": {
+        "n": 424,
+        "p50": 73,
+        "p95": 380,
+        "max": 1392
+      },
+      "analysis_us": {
+        "n": 424,
+        "p50": 53,
+        "p95": 196,
+        "max": 2215
+      },
+      "by_provenance": {
+        "recorded": 424
+      }
+    },
+    "skillsbench_v2 · gemini-cli": {
+      "recoverable": 831,
+      "excluded_absent": 0,
+      "has_error": 0,
+      "silent_drop": 6,
+      "silent_dash_restored": 6,
+      "clean": 825,
+      "clean_after_normalization": 831,
+      "parse_us": {
+        "n": 831,
+        "p50": 77,
+        "p95": 311,
+        "max": 1337
+      },
+      "analysis_us": {
+        "n": 831,
+        "p50": 60,
+        "p95": 170,
+        "max": 1442
+      },
+      "by_provenance": {
+        "recorded": 831
+      }
+    },
+    "skillsbench_v2 · openhands": {
+      "recoverable": 881,
+      "excluded_absent": 64,
+      "has_error": 2,
+      "silent_drop": 276,
+      "silent_dash_restored": 276,
+      "clean": 603,
+      "clean_after_normalization": 879,
+      "parse_us": {
+        "n": 881,
+        "p50": 96,
+        "p95": 401,
+        "max": 1309
+      },
+      "analysis_us": {
+        "n": 881,
+        "p50": 72,
+        "p95": 242,
+        "max": 2519
+      },
+      "by_provenance": {
+        "probable": 386,
+        "reconstructed": 495
+      }
+    }
+  },
+  "bash_lossy_recheck": {
+    "lossy_d41c444": 65,
+    "reclassified_single_line": 1
+  },
+  "bash_constructs": {
+    "heredoc_redirect": {
+      "commands": 893,
+      "problematic": 0
+    },
+    "file_redirect": {
+      "commands": 509,
+      "problematic": 2
+    },
+    "herestring_redirect": {
+      "commands": 0,
+      "problematic": 0
+    },
+    "pipeline": {
+      "commands": 266,
+      "problematic": 1
+    },
+    "list": {
+      "commands": 463,
+      "problematic": 2
+    },
+    "command_substitution": {
+      "commands": 26,
+      "problematic": 0
+    },
+    "process_substitution": {
+      "commands": 0,
+      "problematic": 0
+    },
+    "subshell": {
+      "commands": 0,
+      "problematic": 0
+    },
+    "compound_statement": {
+      "commands": 1,
+      "problematic": 0
+    },
+    "for_statement": {
+      "commands": 46,
+      "problematic": 2
+    },
+    "while_statement": {
+      "commands": 4,
+      "problematic": 0
+    },
+    "if_statement": {
+      "commands": 8,
+      "problematic": 1
+    },
+    "case_statement": {
+      "commands": 3,
+      "problematic": 0
+    },
+    "function_definition": {
+      "commands": 0,
+      "problematic": 0
+    },
+    "variable_assignment": {
+      "commands": 12,
+      "problematic": 0
+    },
+    "test_command": {
+      "commands": 7,
+      "problematic": 0
+    },
+    "arithmetic_expansion": {
+      "commands": 0,
+      "problematic": 0
+    },
+    "ansi_c_string": {
+      "commands": 4,
+      "problematic": 0
+    },
+    "negated_command": {
+      "commands": 0,
+      "problematic": 0
+    },
+    "c_style_for_statement": {
+      "commands": 0,
+      "problematic": 0
+    }
+  },
+  "bash_simple_commands": {
+    "total": 4042,
+    "static_name": 4041,
+    "static_argv": 3920,
+    "redirect_reattached": 174,
+    "uncovered_tokens": [
+      [
+        "-",
+        491
+      ]
+    ],
+    "precedence_misgrouped": 60,
+    "keystrokes": 21,
+    "effective_programs": [
+      [
+        "python3",
+        1312
+      ],
+      [
+        "cat",
+        407
+      ],
+      [
+        "cd",
+        304
+      ],
+      [
+        "python",
+        285
+      ],
+      [
+        "echo",
+        242
+      ],
+      [
+        "ls",
+        222
+      ],
+      [
+        "head",
+        187
+      ],
+      [
+        "wc",
+        127
+      ],
+      [
+        "find",
+        86
+      ],
+      [
+        "printf",
+        83
+      ],
+      [
+        "tail",
+        75
+      ],
+      [
+        "grep",
+        67
+      ],
+      [
+        "which",
+        66
+      ],
+      [
+        "pip",
+        60
+      ],
+      [
+        "pdftotext",
+        59
+      ],
+      [
+        "sed",
+        46
+      ],
+      [
+        "sort",
+        44
+      ],
+      [
+        "pwd",
+        31
+      ],
+      [
+        "true",
+        31
+      ],
+      [
+        "rm",
+        27
+      ],
+      [
+        "tr",
+        26
+      ],
+      [
+        "awk",
+        24
+      ],
+      [
+        "source",
+        23
+      ],
+      [
+        "mv",
+        21
+      ],
+      [
+        "C-c",
+        21
+      ],
+      [
+        "cut",
+        15
+      ],
+      [
+        "mkdir",
+        14
+      ],
+      [
+        "file",
+        11
+      ],
+      [
+        "rmdir",
+        10
+      ],
+      [
+        "ps",
+        9
+      ]
+    ]
+  },
+  "payloads": {
+    "stdin_heredoc|python": {
+      "total": 574,
+      "recorded": 208,
+      "dynamic": 0,
+      "reconstructed": 366
+    },
+    "module_ref|python": {
+      "total": 45,
+      "absent": 45,
+      "dynamic": 0
+    },
+    "inline_c|python": {
+      "total": 550,
+      "recorded": 380,
+      "dynamic": 0,
+      "probable": 58,
+      "reconstructed": 107,
+      "absent": 5
+    },
+    "stdin_pipe|python": {
+      "total": 54,
+      "absent": 54,
+      "dynamic": 0
+    },
+    "file_write|python": {
+      "total": 318,
+      "recorded": 310,
+      "dynamic": 0,
+      "reconstructed": 8
+    },
+    "script_ref|python": {
+      "total": 429,
+      "probable": 331,
+      "dynamic": 0,
+      "absent": 98
+    },
+    "file_write|bash": {
+      "total": 2,
+      "recorded": 2,
+      "dynamic": 0
+    }
+  },
+  "python_script_refs": {
+    "total": 429,
+    "linked": 331
+  },
+  "h7_script_reuse": {
+    "scripts_written": 284,
+    "trials_with_scripts": 35,
+    "executed_at_least_once": 282,
+    "executed_2plus": 35,
+    "rewritten_2plus": 28,
+    "max_executions": 5
+  },
+  "python_frontends": {
+    "cpython_312": {
+      "ok": 1431,
+      "n": 1437,
+      "agree_cpython312": 1437,
+      "latency_us": {
+        "n": 1437,
+        "p50": 388.2,
+        "p95": 2892.3,
+        "max": 14818.8
+      },
+      "structure": "—"
+    },
+    "cpython_native": {
+      "ok": 1431,
+      "n": 1437,
+      "agree_cpython312": 1437,
+      "latency_us": {},
+      "structure": "—"
+    },
+    "rustpython": {
+      "ok": 1431,
+      "n": 1437,
+      "agree_cpython312": 1437,
+      "latency_us": {
+        "n": 1437,
+        "p50": 478,
+        "p95": 5900,
+        "max": 17899
+      },
+      "structure": "1431/1431"
+    },
+    "ruff": {
+      "ok": 1431,
+      "n": 1437,
+      "agree_cpython312": 1437,
+      "latency_us": {
+        "n": 1437,
+        "p50": 107,
+        "p95": 718,
+        "max": 11782
+      },
+      "structure": "1431/1431"
+    },
+    "ruff_py312": {
+      "ok": 1431,
+      "n": 1437,
+      "agree_cpython312": 1437,
+      "latency_us": {},
+      "structure": "—"
+    }
+  },
+  "python_windows_native": {
+    "n": 1437,
+    "same_results_as_linux": 1437,
+    "rustpython_us": {
+      "n": 1437,
+      "p50": 171,
+      "p95": 1333,
+      "max": 6921
+    },
+    "ruff_us": {
+      "n": 1437,
+      "p50": 37,
+      "p95": 312,
+      "max": 1817
+    }
+  },
+  "python_disagreements": [],
+  "python_runtime_crosscheck": {
+    "ast_ok=True|runtime_no_syntax_error=True": 729,
+    "ast_ok=False|runtime_no_syntax_error=True": 2,
+    "ast_ok=True|runtime_no_syntax_error=False": 1
+  },
+  "python_not_parsing": [
+    {
+      "id": "c548:p0",
+      "harness": "codex",
+      "provenance": "recorded",
+      "kind": "inline_c",
+      "status": "failed",
+      "output_syntax_error": null,
+      "error": "SyntaxError: unexpected character after line continuation character (<unknown>, line 1)"
+    },
+    {
+      "id": "c552:p0",
+      "harness": "codex",
+      "provenance": "recorded",
+      "kind": "inline_c",
+      "status": "failed",
+      "output_syntax_error": null,
+      "error": "SyntaxError: unexpected character after line continuation character (<unknown>, line 1)"
+    },
+    {
+      "id": "c556:p0",
+      "harness": "codex",
+      "provenance": "recorded",
+      "kind": "inline_c",
+      "status": "failed",
+      "output_syntax_error": null,
+      "error": "SyntaxError: unexpected character after line continuation character (<unknown>, line 1)"
+    },
+    {
+      "id": "c669:p0",
+      "harness": "codex",
+      "provenance": "recorded",
+      "kind": "inline_c",
+      "status": "failed",
+      "output_syntax_error": null,
+      "error": "SyntaxError: unexpected character after line continuation character (<unknown>, line 1)"
+    },
+    {
+      "id": "c2025:p0",
+      "harness": "openhands",
+      "provenance": "probable",
+      "kind": "inline_c",
+      "status": "completed",
+      "output_syntax_error": false,
+      "error": "IndentationError: unexpected indent (<unknown>, line 1)"
+    },
+    {
+      "id": "c2078:p0",
+      "harness": "openhands",
+      "provenance": "probable",
+      "kind": "inline_c",
+      "status": "completed",
+      "output_syntax_error": false,
+      "error": "IndentationError: unexpected indent (<unknown>, line 1)"
+    }
+  ],
+  "outer": {
+    "n": 67,
+    "powershell_command_shape": 67,
+    "roundtrip_shlex1": 67,
+    "roundtrip_shlex2": 67,
+    "split_agree_v1_v2": 67
+  },
+  "powershell": {
+    "n": 67,
+    "official_errors": 0,
+    "official_version": "5.1.26100.9818",
+    "ts_has_error": 0,
+    "ts_silent": 0,
+    "command_names_agree": 67,
+    "dynamic_command_names": 0,
+    "static_dotnet_calls": 4,
+    "official_us": {
+      "n": 67,
+      "p50": 203,
+      "p95": 410,
+      "max": 2797
+    },
+    "ts_us": {
+      "n": 67,
+      "p50": 49,
+      "p95": 162,
+      "max": 921
+    },
+    "commands": [
+      [
+        "rg",
+        45
+      ],
+      [
+        "Get-Content",
+        14
+      ],
+      [
+        "git",
+        13
+      ],
+      [
+        "Select-Object",
+        5
+      ],
+      [
+        "Get-ChildItem",
+        4
+      ],
+      [
+        "Get-Item",
+        3
+      ],
+      [
+        "cargo",
+        3
+      ],
+      [
+        "Resolve-Path",
+        2
+      ],
+      [
+        "Get-Location",
+        2
+      ],
+      [
+        "ForEach-Object",
+        1
+      ],
+      [
+        "Get-Command",
+        1
+      ]
+    ]
+  },
+  "powershell_disagreements": [],
+  "dialect_probes": {
+    "py38-walrus": {
+      "cpython312": true,
+      "cpython314": true,
+      "rustpython": true,
+      "ruff": true,
+      "ruff_py312": true
+    },
+    "py310-match": {
+      "cpython312": true,
+      "cpython314": true,
+      "rustpython": true,
+      "ruff": true,
+      "ruff_py312": true
+    },
+    "py311-except-star": {
+      "cpython312": true,
+      "cpython314": true,
+      "rustpython": true,
+      "ruff": true,
+      "ruff_py312": true
+    },
+    "py312-fstring-nested-quotes": {
+      "cpython312": true,
+      "cpython314": true,
+      "rustpython": false,
+      "ruff": true,
+      "ruff_py312": true
+    },
+    "py312-type-alias": {
+      "cpython312": true,
+      "cpython314": true,
+      "rustpython": true,
+      "ruff": true,
+      "ruff_py312": true
+    },
+    "py312-generic-function": {
+      "cpython312": true,
+      "cpython314": true,
+      "rustpython": true,
+      "ruff": true,
+      "ruff_py312": true
+    },
+    "py313-type-param-default": {
+      "cpython312": false,
+      "cpython314": true,
+      "rustpython": false,
+      "ruff": true,
+      "ruff_py312": false
+    },
+    "py314-except-no-parens": {
+      "cpython312": false,
+      "cpython314": true,
+      "rustpython": false,
+      "ruff": true,
+      "ruff_py312": false
+    },
+    "py314-template-string": {
+      "cpython312": false,
+      "cpython314": true,
+      "rustpython": false,
+      "ruff": true,
+      "ruff_py312": false
+    },
+    "py2-print-statement": {
+      "cpython312": false,
+      "cpython314": false,
+      "rustpython": false,
+      "ruff": false,
+      "ruff_py312": false
+    },
+    "ps-cmdlet-pipeline": {
+      "official_ok": true,
+      "ts_ok": true,
+      "commands": [
+        "Get-ChildItem",
+        "Where-Object"
+      ],
+      "dotnet": []
+    },
+    "ps-dynamic-command-name": {
+      "official_ok": true,
+      "ts_ok": true,
+      "commands": [
+        null
+      ],
+      "dotnet": []
+    },
+    "ps-invoke-expression-parsed-only": {
+      "official_ok": true,
+      "ts_ok": true,
+      "commands": [
+        "Invoke-Expression"
+      ],
+      "dotnet": []
+    },
+    "ps-static-dotnet-write": {
+      "official_ok": true,
+      "ts_ok": true,
+      "commands": [],
+      "dotnet": [
+        "[System.IO.File]::WriteAllText('x.txt', 'y')"
+      ]
+    },
+    "ps7-pipeline-chain": {
+      "official_ok": false,
+      "ts_ok": true,
+      "commands": [
+        "git",
+        "echo"
+      ],
+      "dotnet": []
+    },
+    "ps7-ternary": {
+      "official_ok": false,
+      "ts_ok": false,
+      "commands": [
+        "?"
+      ],
+      "dotnet": []
+    },
+    "ps7-null-coalescing": {
+      "official_ok": false,
+      "ts_ok": false,
+      "commands": [
+        "??"
+      ],
+      "dotnet": []
+    }
+  },
+  "fixtures": {
+    "B01-python-dash-heredoc": {
+      "commands": true,
+      "heredocs": true,
+      "payloads": true,
+      "pass": true
+    },
+    "B02-list-then-heredoc": {
+      "commands": true,
+      "heredocs": true,
+      "payloads": true,
+      "pass": true
+    },
+    "B03-write-then-run-script": {
+      "commands": true,
+      "heredocs": true,
+      "redirects": true,
+      "payloads": true,
+      "pass": true
+    },
+    "B04-python-c-single-quotes": {
+      "commands": true,
+      "payloads": true,
+      "pass": true
+    },
+    "B05-python-c-backslash-preserved": {
+      "commands": true,
+      "payloads": true,
+      "pass": true
+    },
+    "B06-loop-substitution-pipeline": {
+      "commands": true,
+      "payloads": true,
+      "pass": true
+    },
+    "B07-dynamic-program-name": {
+      "commands": true,
+      "redirects": true,
+      "payloads": true,
+      "pass": true
+    },
+    "B08-python-inside-substitution": {
+      "commands": true,
+      "payloads": true,
+      "pass": true
+    },
+    "B09-find-exec-nested-shell": {
+      "commands": true,
+      "payloads": false,
+      "pass": false
+    },
+    "B10-pipeline-merge-stderr": {
+      "commands": true,
+      "redirects": true,
+      "payloads": true,
+      "pass": true
+    },
+    "B11-substitution-pipeline-as-argument": {
+      "commands": true,
+      "payloads": true,
+      "pass": true
+    },
+    "B12-git-bash-loop": {
+      "commands": true,
+      "payloads": true,
+      "pass": true
+    },
+    "B13-regex-alternation-in-quotes": {
+      "commands": true,
+      "payloads": true,
+      "pass": true
+    },
+    "B14-lessthan-inside-quotes-single-line": {
+      "commands": true,
+      "heredocs": true,
+      "payloads": true,
+      "pass": true
+    },
+    "B16-python-c-multiline-double-quotes": {
+      "commands": true,
+      "payloads": true,
+      "pass": true
+    },
+    "B17-list-precedence-with-redirect": {
+      "commands": true,
+      "redirects": true,
+      "pipeline_members": false,
+      "payloads": true,
+      "pass": false
+    },
+    "B15-flattened-heredoc-unrecoverable": {
+      "parser_flags_it": true,
+      "pass": true
+    },
+    "P01-simple": {
+      "argv": true,
+      "roundtrip": true,
+      "official_commands": true,
+      "ts_commands": true,
+      "pass": true
+    },
+    "P02-glob-negation-nested-quotes": {
+      "argv": true,
+      "roundtrip": true,
+      "official_commands": true,
+      "ts_commands": true,
+      "pass": true
+    },
+    "P03-rg-cargo-test-false-positive": {
+      "argv": true,
+      "roundtrip": true,
+      "official_commands": true,
+      "ts_commands": true,
+      "pass": true
+    },
+    "P04-sequence-and-pipeline": {
+      "argv": true,
+      "roundtrip": true,
+      "official_commands": true,
+      "ts_commands": true,
+      "pass": true
+    },
+    "P05-script-with-loop-and-format": {
+      "argv": true,
+      "roundtrip": true,
+      "official_commands": true,
+      "ts_commands": true,
+      "pass": true
+    },
+    "P06-multiline-script": {
+      "argv": true,
+      "roundtrip": true,
+      "official_commands": true,
+      "ts_commands": true,
+      "pass": true
+    },
+    "P07-regex-alternation-not-commands": {
+      "argv": true,
+      "roundtrip": true,
+      "official_commands": true,
+      "ts_commands": true,
+      "pass": true
+    },
+    "P08-regex-with-quote-and-caret": {
+      "argv": true,
+      "roundtrip": true,
+      "official_commands": true,
+      "ts_commands": true,
+      "pass": true
+    }
+  },
+  "manual_review": {
+    "n": 56,
+    "verdicts": {
+      "correct": 43,
+      "correct_after_normalization": 11,
+      "partial": 1,
+      "incorrect": 1
+    },
+    "by_category": {
+      "compound": {
+        "correct": 11,
+        "partial": 1
+      },
+      "simple": {
+        "correct": 9,
+        "incorrect": 1
+      },
+      "problem": {
+        "correct_after_normalization": 9
+      },
+      "python_c": {
+        "correct": 9
+      },
+      "heredoc": {
+        "correct": 4,
+        "correct_after_normalization": 2
+      },
+      "powershell": {
+        "correct": 10
+      }
+    }
+  }
+}

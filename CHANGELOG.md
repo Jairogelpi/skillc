@@ -35,6 +35,16 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
   (2 718 invocaciones: cobertura y procedencia del comando por harness, reconstrucción del eco de OpenHands,
   construcciones sintácticas léxicas, lenguajes embebidos y programas frecuentes con `shlex`), resultados en
   `experiments/e1_04_02/results/corpus/` e informe `docs/research/E1.04.02-command-decomposition.md`.
+- E1.04.02.02, evaluación de parsers multilenguaje (sin ejecutar nada de las trazas):
+  - la crate independiente `experiments/e1_04_02/parser_eval`: tree-sitter-bash y tree-sitter-powershell con
+    comprobación de cobertura, la capa externa con `shlex`, y rustpython-parser y ruff_python_parser;
+  - `parse_powershell.ps1` (`Parser.ParseInput`, Windows PowerShell 5.1);
+  - `evaluate_parsers.py` (procedencia de comandos y payloads, contraste con la ejecución real, sondas de dialecto,
+    H7) y `run_parsers.ps1`;
+  - fixtures reales (`fixtures/`), una revisión manual estratificada (`review/`) y resultados en
+    `experiments/e1_04_02/results/parsers/`;
+  - hipótesis H7 (reutilización de programas generados) y H8 (análisis composicional multilenguaje) en
+    `AGENTS.md`.
 
 ### Changed
 
@@ -47,3 +57,4 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
   E1.02 queda congelado como modelo preliminar.
 - `fetch_skillsbench_sample.py` y `characterize_skillsbench_sample.py` aceptan `--sample v1|v2`.
 - El informe E1.03.02 matiza la afirmación «el harness importa tanto como el modelo» (no demostrada).
+- `characterize_corpus.py` conserva la salida de cada invocación (para contrastar el parseo con la ejecución real).

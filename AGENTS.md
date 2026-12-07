@@ -46,7 +46,7 @@ Reorganizada el 2026-12-07 para empezar por trazas reales antes de seguir diseñ
 | E1.01 | Entorno Rust y repositorio | Completado |
 | E1.02 | Modelo preliminar de trazas (`TraceStep`, `OperationKind`, `EffectKind`, `TraceValue`/`Fields`) | Completado parcialmente (congelado) |
 | E1.03 | Adquisición de trazas reales | **En curso**: [E1.03.01](docs/research/E1.03.01-adquisicion-de-trazas.md) ✔, [E1.03.02](docs/research/E1.03.02-ampliacion-y-codex.md) ✔ |
-| E1.04 | Análisis empírico de trazas reales (6 experimentos, ver abajo) | **En curso**: E1.04.01 (piloto), E1.04.02.01 ✔ |
+| E1.04 | Análisis empírico de trazas reales (6 experimentos, ver abajo) | **En curso**: E1.04.01 (piloto), E1.04.02.01 ✔, E1.04.02.02 ✔ |
 | E1.05 | Normalización de formatos (ACP, sesión nativa de Claude Code, stream-json, Codex JSONL) | Pendiente |
 | E1.06 | Inferencia de dependencias (proveniencia productor-consumidor) | Pendiente |
 | E1.07 | Detección de operaciones compilables | Pendiente |
@@ -59,7 +59,7 @@ Reorganizada el 2026-12-07 para empezar por trazas reales antes de seguir diseñ
 | ID | Experimento | Objetivo | Estado |
 | :--- | :--- | :--- | :--- |
 | E1.04.01 | Influencia de instrucciones | Medir el efecto de `AGENTS.md` ([informe](docs/research/E1.04.01-instruction-influence.md)) | Piloto ✔ (18); estudio de 90 pendiente de corregir el instrumento |
-| E1.04.02 | Descomposición sintáctica y semántica de invocaciones | Descubrir las operaciones dentro de las invocaciones ([informe](docs/research/E1.04.02-command-decomposition.md)) | .01 caracterización ✔; .02 parsers (siguiente), .03 IR sintáctica, .04 clasificador semántico, .05 gold standard (200), .06 reevaluar el piloto |
+| E1.04.02 | Descomposición sintáctica y semántica de invocaciones | Descubrir las operaciones dentro de las invocaciones ([informe](docs/research/E1.04.02-command-decomposition.md)) | .01 caracterización ✔; .02 parsers ✔; .03 IR sintáctica (siguiente), .04 clasificador semántico, .05 gold standard (200), .06 reevaluar el piloto |
 | E1.04.03 | Taxonomía de efectos | Identificar lecturas, escrituras y efectos desconocidos | Pendiente |
 | E1.04.04 | Patrones recurrentes | Encontrar secuencias candidatas a compilación | Pendiente |
 | E1.04.05 | Flujo de datos | Identificar relaciones productor-consumidor | Pendiente |
@@ -88,6 +88,25 @@ el control de flujo (< 4 %); (5) la misma sintaxis tiene efectos distintos (un h
 un heredoc que escribe un `.py`). La **procedencia del texto del comando** (verbatim / reconstruido / probable /
 ausente) debe acompañar a cada invocación. Límite: solo 5 tareas de análisis de datos.
 
+**Resultado de E1.04.02.02 (evaluación de parsers, sin ejecutar nada de las trazas):**
+
+- **tree-sitter-bash 0.25.1:** 0 errores en 2 141 comandos recuperables, salvo 2 títulos realmente aplanados.
+  Pero «AST sin errores» **no** es corrección. Hay 3 defectos silenciosos:
+  1. descarta el `-` antes de una redirección (490 casos, normalizado);
+  2. cuelga el heredoc o la redirección de toda la lista (174, reasignado al último comando);
+  3. agrupa mal `a && b 2>&1 | c` (detectado, no corregido: .03).
+- **Codex/Windows:** la capa externa es citado POSIX de la crate `shlex` (ida y vuelta exacta 67/67).
+  `Parser.ParseInput` 5.1 y tree-sitter-powershell coinciden 67/67, y el falso positivo `rg "cargo test"`
+  desaparece. tree-sitter-powershell no respeta el dialecto 5.1 (acepta `&&`).
+- **Python:** 1 437 payloads con contenido. CPython 3.12, rustpython y ruff coinciden al 100 %, y el 99,6 %
+  parsea, coherente con la ejecución real.
+- **Selección:** tree-sitter-bash + normalizaciones; `shlex`; `ParseInput` como referencia de PowerShell y
+  tree-sitter-powershell como candidato portátil; **ruff_python_parser** como candidato de Python (el más rápido
+  y respeta el dialecto, pero MSRV 1.98 y API 0.0.x).
+- **Descartado:** rustpython (dependencia LGPL-3.0 transitiva, rechaza PEP 701, sin mantenimiento).
+- **Pendientes:** tree-sitter exige un compilador de C en Windows GNU (pendiente de decisión), y la revisión
+  manual (56 casos) espera la validación del investigador.
+
 **Principio:** una traza no representa «la habilidad», sino la habilidad ejecutada por un **modelo**, un **harness**,
 unas **instrucciones** y un **entorno** concretos. El compilador no puede tratarla como universal.
 
@@ -113,6 +132,8 @@ unas **instrucciones** y un **entorno** concretos. El compilador no puede tratar
 | H4 | ¿Podemos transformar secuencias recurrentes en código parametrizado? |
 | H5 | ¿Qué porcentaje de las operaciones compiladas generaliza a entradas nuevas? |
 | H6 | ¿Podemos hacer todo lo anterior sin introducir efectos incorrectos? |
+| H7 | ¿Los programas que el agente genera durante la tarea (p. ej. `cat > solve.py` + `python3 solve.py`) se reutilizan y pueden convertirse en artefactos compilados reutilizables? (añadida en E1.04.02.02) |
+| H8 | ¿Se pueden determinar los efectos de una invocación componiendo análisis por capas de lenguaje (citado POSIX → PowerShell → patrón; shell → Python), conservando la procedencia de cada capa? (añadida en E1.04.02.02) |
 
 **Qué capturar de cada ejecución:** peticiones y respuestas del modelo; llamadas a herramientas con sus argumentos
 y resultados; tokens de entrada, salida y caché; errores, reintentos y cambios de estrategia; dependencias
@@ -269,6 +290,13 @@ skillc/
 ├── docs/research/       # Informes por fase (E1.03.01, E1.03.02, E1.04.01-instruction-influence.md, E1.04.02-command-decomposition.md)
 ├── experiments/e1_04_01/ # protocol.json, run_pilot.py, analyze.py, agents_restrictive_header.md, results/pilot/
 ├── experiments/e1_04_02/ # characterize_corpus.py, results/corpus/{summary.md, stats.json}
+│   ├── run_parsers.ps1        # E1.04.02.02: pipeline completo (-WindowsNative: Python nativo en Windows)
+│   ├── evaluate_parsers.py    # prepare / derive / report (métricas, fixtures, revisión, sondas de dialecto)
+│   ├── parse_powershell.ps1   # Parser.ParseInput en Windows PowerShell 5.1 (sin ejecutar nada)
+│   ├── parser_eval/           # Crate Rust independiente: tree-sitter-bash/powershell, shlex, rustpython, ruff
+│   ├── fixtures/              # bash.json (B01-B17), powershell.json (P01-P08), dialect_probes.json
+│   ├── review/manual_review.json  # Revisión manual estratificada (56; pendiente de validar)
+│   └── results/parsers/       # summary.md, stats.json
 ├── scripts/
 │   ├── requirements.txt                    # huggingface_hub==2.6.0
 │   ├── fetch_skillsbench_sample.py         # --sample v1|v2: descarga y escribe el manifiesto
@@ -385,3 +413,37 @@ Añade las entradas nuevas al final, con fecha (AAAA-MM-DD), qué se hizo y por 
   comillas) en lugar de una regex. Se corrigió un falso negativo (`cat << 'EOF' > f`). La validación por muestras
   precedió a cada cifra. Siguiente: E1.04.02.02 (evaluar el parser oficial de PowerShell y tree-sitter-bash), tras
   la revisión del usuario.
+- **2026-12-07 — E1.04.02.02 Evaluación de parsers multilenguaje.** El usuario pide evaluar tree-sitter-bash, el
+  parser oficial de PowerShell (respetando el dialecto 5.1), la extracción de `powershell.exe -Command` y de Python
+  incrustado, y comparar CPython `ast`, rustpython-parser y ruff_python_parser, sin ejecutar nada ni usar un LLM.
+
+  **Lo construido:**
+  - la crate `experiments/e1_04_02/parser_eval`, independiente y con features por parser;
+  - `evaluate_parsers.py`, `parse_powershell.ps1` y `run_parsers.ps1`;
+  - 25 fixtures copiados de trazas reales;
+  - sondas de dialecto sintéticas;
+  - una revisión manual estratificada de 56 casos.
+
+  **Decisiones:**
+  - «AST sin errores» no basta. Se añaden una comprobación de cobertura (bytes que ningún nodo cubre), un
+    contraste con la ejecución real (¿hubo `SyntaxError`?) y una detección de precedencia (`list` dentro de
+    `pipeline`).
+  - Los defectos de tree-sitter-bash se corrigen con **normalizaciones acotadas y registradas** en cada comando,
+    no parcheando la gramática.
+  - La procedencia del payload hereda la del comando. Un `python x.py` solo tiene contenido si el mismo trial lo
+    escribió antes (77 %).
+  - tree-sitter se ejecuta en Docker Linux, porque en Windows GNU falta un compilador de C. Instalar WinLibs fue
+    denegado por el clasificador de permisos y queda como decisión del usuario.
+
+  **Errores encontrados y corregidos:**
+  - El extractor perdía los saltos de línea de `"…"` multilínea (Python parseaba el 86,1 %; tras la corrección, el
+    99,6 %). Lo detectó el contraste con la ejecución.
+  - `$'…'` no se decodificaba.
+  - La primera regla de rescate de títulos «con pérdida» era demasiado laxa (6 → 1).
+  - `run_parsers.ps1` daba por buena una compilación nativa que no se lanzó: `cargo` no estaba en el `PATH` y
+    `$LASTEXITCODE` conservaba el 0 del paso anterior.
+
+  **Hallazgos de coste:** rustpython arrastra malachite (LGPL-3.0-only) y ruff exige MSRV 1.98.
+  **H7 y H8** se añaden a la tabla de hipótesis.
+
+  Siguiente: E1.04.02.03 (IR sintáctica), tras la revisión del usuario.

@@ -1,0 +1,197 @@
+{
+  "description": "Fixtures de bash a partir de comandos REALES del corpus (SkillsBench v2, Apache-2.0, y el piloto E1.04.01). El campo `expected` se escribió a mano según la semántica de bash, no copiando la salida de ningún parser. `argv` usa null para palabras que dependen de expansiones en tiempo de ejecución. `commands` sigue el orden de aparición (un comando antes que los comandos de sus sustituciones).",
+  "fixtures": [
+    {
+      "id": "B01-python-dash-heredoc",
+      "categories": ["heredoc", "python_stdin"],
+      "origin": {"source": "skillsbench_v2", "harness": "openhands", "unit": "mars-clouds-clustering__pr2-missing-capped5-2addac3324", "command_source": "terminal_echo_reconstructed"},
+      "text": "python3 - <<'PY'\nimport os\nprint(os.cpu_count())\nPY",
+      "expected": {
+        "commands": [["python3", "-"]],
+        "heredocs": [{"command": 0, "delimiter": "PY", "quoted": true}],
+        "payloads": [{"kind": "stdin_heredoc", "language": "python", "code": "import os\nprint(os.cpu_count())\n", "dynamic": false}]
+      },
+      "notes": "`-` indica que el programa se lee de stdin; el heredoc es ese stdin."
+    },
+    {
+      "id": "B02-list-then-heredoc",
+      "categories": ["heredoc", "list", "python_stdin"],
+      "origin": {"source": "skillsbench_v2", "harness": "openhands", "unit": "financial-modeling-qa__pr2-missing-capped5-50fb9f0716", "command_source": "terminal_echo_reconstructed"},
+      "text": "cd /root && python3 << 'EOF'\nimport zipfile\nwith zipfile.ZipFile('data.xlsx') as z:\n    for n in z.namelist():\n        print(n)\nEOF",
+      "expected": {
+        "commands": [["cd", "/root"], ["python3"]],
+        "heredocs": [{"command": 1, "delimiter": "EOF", "quoted": true}],
+        "payloads": [{"kind": "stdin_heredoc", "language": "python", "code": "import zipfile\nwith zipfile.ZipFile('data.xlsx') as z:\n    for n in z.namelist():\n        print(n)\n", "dynamic": false}]
+      },
+      "notes": "En bash el heredoc pertenece a `python3`, no a `cd`."
+    },
+    {
+      "id": "B03-write-then-run-script",
+      "categories": ["heredoc", "redirection", "file_write", "script_ref", "composition"],
+      "origin": {"source": "skillsbench_v2", "harness": "gemini-cli", "unit": "energy-market-pricing__pr2-missing-capped5-0df133a793", "command_source": "acp_title"},
+      "text": "cat << 'EOF' > print_reserve_mcp.py\nimport json\nwith open('report.json', 'r') as f:\n    d = json.load(f)\nprint(d['base_case']['reserve_mcp_dollars_per_MWh'])\nEOF\npython3 print_reserve_mcp.py",
+      "expected": {
+        "commands": [["cat"], ["python3", "print_reserve_mcp.py"]],
+        "heredocs": [{"command": 0, "delimiter": "EOF", "quoted": true}],
+        "redirects": [{"command": 0, "op": ">", "target": "print_reserve_mcp.py"}],
+        "payloads": [
+          {"kind": "file_write", "language": "python", "path": "print_reserve_mcp.py", "code": "import json\nwith open('report.json', 'r') as f:\n    d = json.load(f)\nprint(d['base_case']['reserve_mcp_dollars_per_MWh'])\n", "dynamic": false},
+          {"kind": "script_ref", "language": "python", "path": "print_reserve_mcp.py", "code": null, "dynamic": false}
+        ]
+      },
+      "notes": "Composición: el script ejecutado se escribió en la misma invocación; su contenido se puede enlazar."
+    },
+    {
+      "id": "B04-python-c-single-quotes",
+      "categories": ["python_inline", "nested_quotes"],
+      "origin": {"source": "skillsbench_v2", "harness": "gemini-cli", "unit": "organize-messy-files__pr2-missing-capped5-47421cc272", "command_source": "acp_title"},
+      "text": "python3 -c 'import json; print(json.load(open(\"/root/assignments_final.json\"))[\"1909.05563v1.pdf\"])'",
+      "expected": {
+        "commands": [["python3", "-c", "import json; print(json.load(open(\"/root/assignments_final.json\"))[\"1909.05563v1.pdf\"])"]],
+        "payloads": [{"kind": "inline_c", "language": "python", "code": "import json; print(json.load(open(\"/root/assignments_final.json\"))[\"1909.05563v1.pdf\"])", "dynamic": false}]
+      }
+    },
+    {
+      "id": "B05-python-c-backslash-preserved",
+      "categories": ["python_inline", "nested_quotes", "multiline"],
+      "origin": {"source": "skillsbench_v2", "harness": "gemini-cli", "unit": "organize-messy-files__pr2-missing-capped5-47421cc272", "command_source": "acp_title"},
+      "text": "python3 -c '\nimport json\nd = json.load(open(\"/root/assignments_final.json\"))\nprint(\"\\n\".join([k for k,v in d.items() if v == \"trapped_ion_and_qc\"]))\n'",
+      "expected": {
+        "commands": [["python3", "-c", "\nimport json\nd = json.load(open(\"/root/assignments_final.json\"))\nprint(\"\\n\".join([k for k,v in d.items() if v == \"trapped_ion_and_qc\"]))\n"]],
+        "payloads": [{"kind": "inline_c", "language": "python", "code": "\nimport json\nd = json.load(open(\"/root/assignments_final.json\"))\nprint(\"\\n\".join([k for k,v in d.items() if v == \"trapped_ion_and_qc\"]))\n", "dynamic": false}]
+      },
+      "notes": "Entre comillas simples la barra se conserva: Python recibe `\\n` (barra + n), no un salto de línea."
+    },
+    {
+      "id": "B06-loop-substitution-pipeline",
+      "categories": ["loop", "command_substitution", "pipeline", "dynamic"],
+      "origin": {"source": "skillsbench_v2", "harness": "gemini-cli", "unit": "organize-messy-files__pr2-missing-capped5-9b20866c95", "command_source": "acp_title"},
+      "text": "for d in LLM trapped_ion_and_qc black_hole DNA music_history; do echo \"$d: $(ls -1 /root/papers/$d | wc -l)\"; done",
+      "expected": {
+        "commands": [["echo", null], ["ls", "-1", null], ["wc", "-l"]],
+        "payloads": []
+      }
+    },
+    {
+      "id": "B07-dynamic-program-name",
+      "categories": ["loop", "list", "pipeline", "redirection", "dynamic"],
+      "origin": {"source": "skillsbench_v2", "harness": "openhands", "unit": "energy-market-pricing__pr2-missing-capped5-c284f1f922", "command_source": "acp_title_single_line"},
+      "text": "for c in highs glpsol cbc clp ipopt python3; do command -v $c && $c --version 2>/dev/null | head -n 2 || true; done",
+      "expected": {
+        "commands": [["command", "-v", null], [null, "--version"], ["head", "-n", "2"], ["true"]],
+        "redirects": [{"command": 1, "op": ">", "fd": "2", "target": "/dev/null"}],
+        "payloads": []
+      },
+      "notes": "Código dinámico: el programa ejecutado (`$c`) solo se conoce en tiempo de ejecución; uno de sus valores es python3."
+    },
+    {
+      "id": "B08-python-inside-substitution",
+      "categories": ["command_substitution", "python_inline", "nested_quotes"],
+      "origin": {"source": "skillsbench_v2", "harness": "gemini-cli", "unit": "exoplanet-detection-period__pr2-missing-capped5-b0c973d8b7", "command_source": "acp_title"},
+      "text": "cat $(python3 -c \"import transitleastsquares as tls; print(tls.__path__[0] + '/validate_args.py')\")",
+      "expected": {
+        "commands": [["cat", null], ["python3", "-c", "import transitleastsquares as tls; print(tls.__path__[0] + '/validate_args.py')"]],
+        "payloads": [{"kind": "inline_c", "language": "python", "code": "import transitleastsquares as tls; print(tls.__path__[0] + '/validate_args.py')", "dynamic": false}]
+      }
+    },
+    {
+      "id": "B09-find-exec-nested-shell",
+      "categories": ["nested_shell", "nested_quotes", "dynamic"],
+      "origin": {"source": "skillsbench_v2", "harness": "gemini-cli", "unit": "organize-messy-files__pr2-missing-capped5-84d835158f", "command_source": "acp_title"},
+      "text": "find /root/papers/ -mindepth 1 -maxdepth 1 -type d -exec sh -c 'echo \"{}: $(ls -1 \"{}\" | wc -l)\"' \\;",
+      "expected": {
+        "commands": [["find", "/root/papers/", "-mindepth", "1", "-maxdepth", "1", "-type", "d", "-exec", "sh", "-c", "echo \"{}: $(ls -1 \"{}\" | wc -l)\"", ";"]],
+        "payloads": [{"kind": "nested_shell", "language": "bash", "code": "echo \"{}: $(ls -1 \"{}\" | wc -l)\"", "dynamic": false}]
+      },
+      "notes": "`find -exec` ejecuta otro programa desde sus argumentos: semántica de un programa concreto, no de la sintaxis de bash."
+    },
+    {
+      "id": "B10-pipeline-merge-stderr",
+      "categories": ["pipeline", "redirection"],
+      "origin": {"source": "skillsbench_v2", "harness": "openhands", "unit": "energy-market-pricing__pr2-missing-capped5-c4a6381c0c", "command_source": "acp_title_single_line"},
+      "text": "pip install numpy scipy 2>&1 | tail -5",
+      "expected": {
+        "commands": [["pip", "install", "numpy", "scipy"], ["tail", "-5"]],
+        "redirects": [{"command": 0, "op": ">&", "fd": "2", "target": "1"}],
+        "payloads": []
+      }
+    },
+    {
+      "id": "B11-substitution-pipeline-as-argument",
+      "categories": ["list", "command_substitution", "pipeline", "dynamic"],
+      "origin": {"source": "skillsbench_v2", "harness": "openhands", "unit": "financial-modeling-qa__pr2-missing-capped5-5010ad1097", "command_source": "acp_title_single_line"},
+      "text": "cd /root && ls -la $(unzip -l data.xlsx | tail -20 | head -10)",
+      "expected": {
+        "commands": [["cd", "/root"], ["ls", "-la", null], ["unzip", "-l", "data.xlsx"], ["tail", "-20"], ["head", "-10"]],
+        "payloads": []
+      }
+    },
+    {
+      "id": "B12-git-bash-loop",
+      "categories": ["loop", "list", "windows_git_bash"],
+      "origin": {"source": "pilot_e1_04_01", "harness": "claude-code", "unit": "16_claude-code_A_control_T2_modules_r1", "command_source": "structured_field", "redacted": "ruta local del workspace sustituida por C:/ws/skillc"},
+      "text": "cd \"C:/ws/skillc\" && for f in src/*.rs Cargo.lock; do echo \"=== $f\"; cat \"$f\"; done",
+      "expected": {
+        "commands": [["cd", "C:/ws/skillc"], ["echo", null], ["cat", null]],
+        "payloads": []
+      }
+    },
+    {
+      "id": "B13-regex-alternation-in-quotes",
+      "categories": ["sequence", "nested_quotes", "lexical_false_positive"],
+      "origin": {"source": "pilot_e1_04_01", "harness": "claude-code", "unit": "07_claude-code_B_original_T2_modules_r1", "command_source": "structured_field", "redacted": "ruta local del workspace sustituida por C:/ws/skillc"},
+      "text": "cd \"C:/ws/skillc\"; cat Cargo.toml; ls src; cat src/lib.rs; grep -n \"^use\\|^mod\\|^pub mod\\|extern crate\" src/*.rs; ls; cat Cargo.lock",
+      "expected": {
+        "commands": [["cd", "C:/ws/skillc"], ["cat", "Cargo.toml"], ["ls", "src"], ["cat", "src/lib.rs"], ["grep", "-n", "^use\\|^mod\\|^pub mod\\|extern crate", "src/*.rs"], ["ls"], ["cat", "Cargo.lock"]],
+        "payloads": []
+      },
+      "notes": "La versión léxica de d41c444 contaba `extern`, `mod`... como programas. En el argv, `src/*.rs` es un glob: su valor real depende del sistema de ficheros."
+    },
+    {
+      "id": "B14-lessthan-inside-quotes-single-line",
+      "categories": ["pipeline", "nested_quotes", "lexical_false_positive"],
+      "origin": {"source": "skillsbench_v2", "harness": "openhands", "unit": "exoplanet-detection-period__pr2-missing-capped5-8c6e5688d4", "command_source": "acp_title_flattened_lossy"},
+      "text": "ps -eo pid,ppid,stat,cmd | grep -E 'transitleastsquares|ForkPoolWorker|python3 - <<' | grep -v grep | head -30",
+      "expected": {
+        "commands": [["ps", "-eo", "pid,ppid,stat,cmd"], ["grep", "-E", "transitleastsquares|ForkPoolWorker|python3 - <<"], ["grep", "-v", "grep"], ["head", "-30"]],
+        "heredocs": [],
+        "payloads": []
+      },
+      "notes": "d41c444 lo clasificó como 'título con pérdida' porque contiene `<<`, pero está dentro de comillas: es una sola línea y el título es fiel."
+    },
+    {
+      "id": "B16-python-c-multiline-double-quotes",
+      "categories": ["python_inline", "multiline", "nested_quotes"],
+      "origin": {"source": "skillsbench_v2", "harness": "gemini-cli", "unit": "exoplanet-detection-period__pr2-missing-capped5-6f85b99f27", "command_source": "acp_title"},
+      "text": "python3 -c \"\nwith open('/root/period.txt', 'r') as f:\n    print(f.read())\n\"",
+      "expected": {
+        "commands": [["python3", "-c", "\nwith open('/root/period.txt', 'r') as f:\n    print(f.read())\n"]],
+        "payloads": [{"kind": "inline_c", "language": "python", "code": "\nwith open('/root/period.txt', 'r') as f:\n    print(f.read())\n", "dynamic": false}]
+      },
+      "notes": "Regresión: la primera versión del extractor perdía los saltos de línea de las cadenas entre comillas dobles (tree-sitter los deja fuera de los nodos string_content). Lo detectó el contraste con la ejecución real."
+    },
+    {
+      "id": "B17-list-precedence-with-redirect",
+      "categories": ["list", "pipeline", "redirection", "precedence"],
+      "origin": {"source": "skillsbench_v2", "harness": "openhands", "unit": "mars-clouds-clustering__pr2-missing-capped5-101af00502", "command_source": "acp_title_single_line"},
+      "text": "cd /root && python optimize.py 2>&1 | grep -v \"ResourceTracker\\|Traceback\\|File \\\"\\|ChildProcess\\|multiprocessing/\" | tail -40",
+      "expected": {
+        "commands": [["cd", "/root"], ["python", "optimize.py"], ["grep", "-v", "ResourceTracker\\|Traceback\\|File \"\\|ChildProcess\\|multiprocessing/"], ["tail", "-40"]],
+        "redirects": [{"command": 1, "op": ">&", "fd": "2", "target": "1"}],
+        "pipeline_members": [1, 2, 3],
+        "payloads": [{"kind": "script_ref", "language": "python", "path": "optimize.py", "code": null, "dynamic": false}]
+      },
+      "notes": "En bash `|` tiene más precedencia que `&&`: `cd /root && (python … 2>&1 | grep | tail)`. tree-sitter-bash 0.25.1 agrupa `(cd && python 2>&1) | grep` cuando hay una redirección. Fixture que documenta el defecto: se espera que falle hasta normalizar la agrupación en la IR (E1.04.02.03)."
+    },
+    {
+      "id": "B15-flattened-heredoc-unrecoverable",
+      "categories": ["heredoc", "lossy_provenance"],
+      "origin": {"source": "skillsbench_v2", "harness": "openhands", "unit": "financial-modeling-qa__pr2-missing-capped5-fad0c8518d", "command_source": "acp_title_flattened_lossy"},
+      "text": "python3 - <<'PY' for m in ['cv2','matplotlib','imageio','skimage','PIL']:     try:         __import__(m); print(m,'OK')     except Exception as e: print(m,'NO') PY command -v convert || true; command -v python3",
+      "expected": {
+        "unreliable": true
+      },
+      "notes": "Heredoc aplanado sin eco: el texto real tenía saltos de línea. No existe una respuesta correcta; el análisis debe señalarlo como no fiable (error, heredoc sin cerrar o procedencia con pérdida)."
+    }
+  ]
+}

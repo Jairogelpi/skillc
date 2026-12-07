@@ -216,9 +216,20 @@ def from_skillsbench() -> list[dict]:
                 "command_source": command_source,
                 "description": description,
                 "has_output": len(content) > (1 if harness == "claude-code" else 0),
+                "output": "\n".join(
+                    c.get("content", {}).get("text") or "" for c in content[(1 if harness == "claude-code" else 0):]
+                    if isinstance(c, dict)
+                ) or None,
                 "platform": "linux",
             })  # fmt: skip
     return records
+
+
+def tool_result_text(content) -> str | None:
+    """El contenido de un `tool_result` es una cadena o una lista de bloques de texto."""
+    if isinstance(content, list):
+        return "\n".join(b.get("text", "") for b in content if isinstance(b, dict)) or None
+    return content
 
 
 def from_claude_stream(path: Path, source: str, unit: str) -> list[dict]:
@@ -242,6 +253,7 @@ def from_claude_stream(path: Path, source: str, unit: str) -> list[dict]:
                     "command": block["input"].get("command"), "command_source": "structured_field",
                     "description": block["input"].get("description"),
                     "has_output": bool(result), "platform": "windows-git-bash",
+                    "output": tool_result_text(result.get("content")),
                 })  # fmt: skip
     return records
 
@@ -260,6 +272,7 @@ def from_codex_exec(path: Path, source: str, unit: str) -> list[dict]:
                 "status": item.get("status"), "command": item.get("command"),
                 "command_source": "structured_field", "description": None,
                 "has_output": item.get("aggregated_output") is not None, "platform": "windows-powershell",
+                "output": item.get("aggregated_output"),
             })  # fmt: skip
     return records
 
