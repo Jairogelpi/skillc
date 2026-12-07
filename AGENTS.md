@@ -39,7 +39,7 @@ a 1 (solo «interpretar resultados»).
 | Subfase | Concepto | Qué programamos | Estado |
 | :--- | :--- | :--- | :--- |
 | E1.01 | Trazas de ejecución | Entorno, versionado | Hecho |
-| E1.02 | Fundamentos de trazas → análisis de dependencias | `TraceStep` (struct) ✔; siguiente: `enum` de operaciones | En curso |
+| E1.02 | Fundamentos de trazas → análisis de dependencias | `TraceStep` (struct) ✔, `OperationKind` (enum) ✔ | En curso |
 | E1.03 | Grafos de ejecución | Representar relaciones entre operaciones | Pendiente |
 | E1.04 | Clasificación semántica | Separar operaciones deterministas y neuronales | Pendiente |
 | E1.05 | Representación intermedia (IR) | Nuestro lenguaje interno | Pendiente |
@@ -51,10 +51,16 @@ a 1 (solo «interpretar resultados»).
 **Distinción fundamental:** `SKILL.md` = intención (lo que *debería* hacer) · Traza = evidencia (lo que *hizo*) ·
 IR = representación ejecutable que construye skillc. Una traza observada una vez **no** es un programa generalizable.
 
-**Siguiente tarea de programación (E1.02):** tipar las operaciones con `enum`. Limitaciones conocidas y
-deliberadas de `TraceStep` (se resolverán una a una): todo es texto, incluso los números; no distingue entre
-LLM, API y código; no tiene dependencias; no separa lectura de efectos sobre el mundo; no registra costes,
-tokens ni latencias.
+**Limitaciones conocidas y deliberadas de `TraceStep`** (se resolverán una a una):
+- ~~no distingue entre LLM, API y código~~ → resuelto con `OperationKind`;
+- todo es texto, incluso los números;
+- no tiene dependencias entre pasos;
+- no separa lectura de efectos sobre el mundo;
+- no registra costes, tokens ni latencias.
+
+**Pregunta abierta anotada:** `Tool` no es determinista en sentido estricto (la API puede devolver otro valor
+mañana), pero no necesita LLM. Hay que separar dos ejes que hoy se confunden: *quién* ejecuta (`OperationKind`)
+y *qué garantías* da (pureza, determinismo, efectos). Esto se retomará con el sistema de efectos.
 
 ## 4. Tecnología
 
@@ -112,8 +118,8 @@ skillc/
 │   ├── dependabot.yml   # Actualizaciones semanales (cargo y actions)
 │   └── pull_request_template.md
 ├── src/
-│   ├── main.rs    # Punto de entrada (demo: imprime un TraceStep)
-│   └── trace.rs   # Modelo de traza: TraceStep
+│   ├── main.rs    # Demo: traza de rentabilidad (5 pasos) y recuento de pasos que requieren LLM
+│   └── trace.rs   # Modelo de traza: OperationKind, TraceStep (+ tests unitarios)
 └── target/        # Compilados (ignorado por git)
 ```
 
@@ -151,3 +157,8 @@ Añade las entradas nuevas al final, con fecha (AAAA-MM-DD), qué se hizo y por 
 - **2026-12-07 — Entorno local operativo.** Repo publicado en https://github.com/Jairogelpi/skillc con el CI en verde
   (rustfmt, clippy, tests Linux+Windows, MSRV). El usuario desactivó Smart App Control y `cargo run`, `clippy` y `test`
   funcionan de forma nativa en Windows.
+- **2026-12-07 — E1.02 Tipado de operaciones con `enum`.** `OperationKind { Llm, Tool, Compute }` con
+  `#[derive(Debug, Clone, Copy, PartialEq, Eq)]`, el método `requires_llm()` (un `match` exhaustivo, `#[must_use]`
+  porque lo exige clippy pedantic) y un test unitario. `TraceStep` gana `kind` y `#[derive(Debug)]`. `main.rs`
+  recorre la traza completa de rentabilidad (array + `for` + `let mut`): 5 pasos, 1 requiere LLM.
+  Detalle: el `Debug` derivado ignora el ancho (`{:<8?}`), por eso se usa `format!("{:?}")` antes de alinear.
