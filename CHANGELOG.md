@@ -15,3 +15,10 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 - Módulo `trace` con `TraceStep` (`id`, `operation`, `input`, `output`): primer modelo de un paso de traza.
 - `OperationKind` (`Llm`, `Tool`, `Compute`) y el campo `TraceStep::kind`; `OperationKind::requires_llm()`.
   La demo imprime la traza de rentabilidad (5 pasos) y cuenta cuántos requieren LLM (1).
+- Sistema de efectos conservador: `EffectKind` (`NoExternalEffect`, `Read`, `Write`, `Unknown`),
+  `EffectKind::may_modify_external_state()` (`Unknown` ⇒ `true`) y el campo `TraceStep::effect`.
+  La demo imprime una tabla ejecutor/efecto con resumen de lecturas y posibles escrituras.
+
+### Changed
+
+- El crate se separa en biblioteca (`src/lib.rs`, `skillc::trace`) y binario de demo (`src/main.rs`).

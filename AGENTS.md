@@ -39,7 +39,7 @@ a 1 (solo «interpretar resultados»).
 | Subfase | Concepto | Qué programamos | Estado |
 | :--- | :--- | :--- | :--- |
 | E1.01 | Trazas de ejecución | Entorno, versionado | Hecho |
-| E1.02 | Fundamentos de trazas → análisis de dependencias | `TraceStep` (struct) ✔, `OperationKind` (enum) ✔ | En curso |
+| E1.02 | Fundamentos de trazas → análisis de dependencias | `TraceStep` ✔, `OperationKind` ✔, `EffectKind` ✔ | En curso |
 | E1.03 | Grafos de ejecución | Representar relaciones entre operaciones | Pendiente |
 | E1.04 | Clasificación semántica | Separar operaciones deterministas y neuronales | Pendiente |
 | E1.05 | Representación intermedia (IR) | Nuestro lenguaje interno | Pendiente |
@@ -48,6 +48,11 @@ a 1 (solo «interpretar resultados»).
 | E1.08 | Generalización | Entradas y situaciones no observadas | Pendiente |
 | E1.09 | Benchmark | Medir frente a agentes convencionales | Pendiente |
 
+**Progreso detallado dentro de E1** (orden de trabajo actual):
+entorno ✔ → representación de trazas ✔ → clasificación de ejecutores ✔ → sistema de efectos ✔ →
+**entradas y salidas estructuradas** (siguiente) → proveniencia de datos → inferencia de dependencias →
+construcción del grafo → representación intermedia → compilación y ejecución → benchmark experimental.
+
 **Distinción fundamental:** `SKILL.md` = intención (lo que *debería* hacer) · Traza = evidencia (lo que *hizo*) ·
 IR = representación ejecutable que construye skillc. Una traza observada una vez **no** es un programa generalizable.
 
@@ -55,12 +60,26 @@ IR = representación ejecutable que construye skillc. Una traza observada una ve
 - ~~no distingue entre LLM, API y código~~ → resuelto con `OperationKind`;
 - todo es texto, incluso los números;
 - no tiene dependencias entre pasos;
-- no separa lectura de efectos sobre el mundo;
-- no registra costes, tokens ni latencias.
+- ~~no separa lectura de efectos sobre el mundo~~ → resuelto con `EffectKind` (solo efectos sobre el dominio);
+- no registra costes, tokens ni latencias;
+- el **determinismo** (la tercera dimensión) todavía no está modelado en código.
 
-**Pregunta abierta anotada:** `Tool` no es determinista en sentido estricto (la API puede devolver otro valor
-mañana), pero no necesita LLM. Hay que separar dos ejes que hoy se confunden: *quién* ejecuta (`OperationKind`)
-y *qué garantías* da (pureza, determinismo, efectos). Esto se retomará con el sistema de efectos.
+**Tres dimensiones independientes de cada operación.** No se debe deducir una a partir de otra:
+
+| Dimensión | Pregunta | Tipo |
+| :--- | :--- | :--- |
+| Ejecutor | ¿Quién realiza la operación? | `OperationKind` |
+| Efecto | ¿Con qué estado externo interactúa? | `EffectKind` |
+| Determinismo | ¿Con las mismas entradas da siempre el mismo resultado? | (pendiente) |
+
+**Principio de análisis conservador:** ante la duda, asumir lo peor (`Unknown` ⇒ puede escribir). El compilador
+nunca confunde desconocimiento con seguridad. Es requisito para optimizaciones como CSE (Common Subexpression
+Elimination): eliminar una segunda llamada idéntica solo es válido si la operación es pura.
+
+**Rigor científico:** «1 de 5 pasos usa LLM» describe nuestra clasificación manual de una traza, **no** demuestra
+una reducción del 80 % de llamadas al LLM. `requires_llm()` refleja el ejecutor **observado**; más adelante
+hay que distinguirlo de los ejecutores alternativos posibles. Ejecutor y efecto se declaran a mano; inferirlos
+automáticamente es una tarea de investigación.
 
 ## 4. Tecnología
 
@@ -118,8 +137,9 @@ skillc/
 │   ├── dependabot.yml   # Actualizaciones semanales (cargo y actions)
 │   └── pull_request_template.md
 ├── src/
-│   ├── main.rs    # Demo: traza de rentabilidad (5 pasos) y recuento de pasos que requieren LLM
-│   └── trace.rs   # Modelo de traza: OperationKind, TraceStep (+ tests unitarios)
+│   ├── lib.rs     # Biblioteca `skillc` (modelo y análisis del compilador): `pub mod trace;`
+│   ├── main.rs    # Binario de demo: tabla ejecutor/efecto de la traza de rentabilidad + resumen
+│   └── trace.rs   # Modelo de traza: OperationKind, EffectKind, TraceStep (+ tests unitarios)
 └── target/        # Compilados (ignorado por git)
 ```
 
@@ -162,3 +182,11 @@ Añade las entradas nuevas al final, con fecha (AAAA-MM-DD), qué se hizo y por 
   porque lo exige clippy pedantic) y un test unitario. `TraceStep` gana `kind` y `#[derive(Debug)]`. `main.rs`
   recorre la traza completa de rentabilidad (array + `for` + `let mut`): 5 pasos, 1 requiere LLM.
   Detalle: el `Debug` derivado ignora el ancho (`{:<8?}`), por eso se usa `format!("{:?}")` antes de alinear.
+- **2026-12-07 — E1.02.02 Sistema de efectos.** `EffectKind { NoExternalEffect, Read, Write, Unknown }` con
+  `may_modify_external_state()` conservador (`Unknown` ⇒ `true`), el campo `TraceStep::effect`, el test
+  `effect_classification_is_conservative` y una tabla ID/EXECUTOR/EFFECT/OPERATION con resumen (5 pasos,
+  1 LLM, 2 lecturas, 0 posibles escrituras). **Decisión de arquitectura:** clippy fallaba por `dead_code`
+  (`Write`/`Unknown` no se construyen e `input`/`output` no se leen en `main`). En vez de silenciarlo con
+  `#[allow]`, el crate pasa a ser **biblioteca + binario**: `src/lib.rs` expone `pub mod trace` como API y
+  `main.rs` la consume (`use skillc::trace::...`). Los tipos del modelo son API pública, no código muerto.
+  `requires_llm()` se documenta como ejecutor observado, no como necesidad demostrada.

@@ -1,27 +1,59 @@
-/// Quién ejecutó una operación de la traza.
+/// Quién ejecutó una operación de la traza (ejecutor **observado**).
 ///
-/// Es la primera distinción que necesita el compilador: qué pasos dependen
-/// de un modelo de lenguaje y cuáles podrían ejecutarse sin él.
+/// Es una de tres dimensiones independientes de cada operación:
+/// ejecutor (`OperationKind`), efecto (`EffectKind`) y determinismo.
+/// No se debe deducir automáticamente una a partir de otra.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum OperationKind {
     /// Llamada a un modelo de lenguaje: interpretar, decidir, redactar.
     Llm,
     /// Llamada a una herramienta o API externa: consultar ingresos, gastos...
     Tool,
-    /// Cálculo puro en código: misma entrada, misma salida.
+    /// Cálculo en código, ejecutado localmente.
     Compute,
 }
 
 impl OperationKind {
-    /// ¿Necesita esta operación un LLM para ejecutarse?
+    /// ¿Fue un LLM quien ejecutó esta operación en la traza?
     ///
-    /// Solo las operaciones `Llm` lo necesitan: `Tool` y `Compute` son
-    /// candidatas a compilarse a código.
+    /// Refleja nuestra **clasificación del ejecutor observado**, no una
+    /// necesidad demostrada: que un LLM la ejecutara no prueba que no exista
+    /// un ejecutor alternativo (API, código) igual de válido.
     #[must_use]
     pub fn requires_llm(self) -> bool {
         match self {
-            OperationKind::Llm => true,
-            OperationKind::Tool | OperationKind::Compute => false,
+            Self::Llm => true,
+            Self::Tool | Self::Compute => false,
+        }
+    }
+}
+
+/// Con qué estado externo **del dominio analizado** interactúa una operación.
+///
+/// Primer modelo de efectos: más adelante se añadirán la transmisión de
+/// información, el consumo de recursos y las comunicaciones externas.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum EffectKind {
+    /// No interactúa con el estado externo del dominio.
+    NoExternalEffect,
+    /// Lee el estado externo.
+    Read,
+    /// Puede modificar el estado externo (aunque también lea).
+    Write,
+    /// No hay información suficiente sobre sus efectos.
+    Unknown,
+}
+
+impl EffectKind {
+    /// ¿Podría esta operación modificar el estado externo?
+    ///
+    /// Análisis **conservador**: `Unknown` devuelve `true` porque no podemos
+    /// descartar una escritura. El desconocimiento nunca se trata como seguridad.
+    #[must_use]
+    pub fn may_modify_external_state(self) -> bool {
+        match self {
+            Self::NoExternalEffect | Self::Read => false,
+            Self::Write | Self::Unknown => true,
         }
     }
 }
@@ -31,6 +63,7 @@ impl OperationKind {
 pub struct TraceStep {
     pub id: u64,
     pub kind: OperationKind,
+    pub effect: EffectKind,
     pub operation: String,
     pub input: String,
     pub output: String,
@@ -45,5 +78,13 @@ mod tests {
         assert!(OperationKind::Llm.requires_llm());
         assert!(!OperationKind::Tool.requires_llm());
         assert!(!OperationKind::Compute.requires_llm());
+    }
+
+    #[test]
+    fn effect_classification_is_conservative() {
+        assert!(!EffectKind::NoExternalEffect.may_modify_external_state());
+        assert!(!EffectKind::Read.may_modify_external_state());
+        assert!(EffectKind::Write.may_modify_external_state());
+        assert!(EffectKind::Unknown.may_modify_external_state());
     }
 }

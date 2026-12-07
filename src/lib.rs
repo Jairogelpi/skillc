@@ -1,0 +1,6 @@
+//! skillc: compilador de habilidades de agentes a partir de trazas de ejecución.
+//!
+//! La biblioteca contiene el modelo y los análisis del compilador; el binario
+//! (`src/main.rs`) es una demo que la consume.
+
+pub mod trace;
