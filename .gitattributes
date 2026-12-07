@@ -1,0 +1,5 @@
+# Normaliza finales de línea a LF en el repositorio (evita diffs CRLF/LF entre Windows y Linux).
+* text=auto eol=lf
+
+*.ps1 text eol=crlf
+*.bat text eol=crlf

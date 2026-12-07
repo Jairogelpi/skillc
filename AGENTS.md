@@ -70,7 +70,19 @@ entre sus operaciones.
 - Rust instalado con `rustup` (vía `winget install Rustlang.Rustup`), binarios en `%USERPROFILE%\.cargo\bin`.
 - **Toolchain: `stable-x86_64-pc-windows-gnu`** (predeterminada). Usamos GNU porque **no** están instalados
   los Visual C++ Build Tools (necesarios para la toolchain MSVC). Si algún crate exige MSVC, consultarlo con el usuario antes de instalar Visual Studio.
-- Git: 2.56.1.
+- `rustup set default-host x86_64-pc-windows-gnu`: necesario porque `rust-toolchain.toml` pide `stable`
+  y rustup lo resuelve con el *host* por defecto (que venía como MSVC).
+- **Smart App Control de Windows está ACTIVADO** y bloquea los `.exe` recién compilados y sin firmar
+  (`os error 4551`: «Una directiva de Control de aplicaciones bloqueó este archivo»), además de `cargo-clippy.exe`.
+  Mientras siga activo, verificar en Linux con Docker (mismo entorno que el CI):
+  ```powershell
+  docker run --rm -v "C:\Users\User\Desktop\skillc:/src" -w /src -e CARGO_TARGET_DIR=/tmp/target rust:1 sh -c "rustup component add clippy rustfmt >/dev/null 2>&1; cargo fmt --all --check && cargo clippy --all-targets --locked -- -D warnings && cargo test --locked && cargo run"
+  ```
+  No intentar saltarse la política: desactivarla o no es decisión del usuario.
+- Git: 2.56.1. Identidad local del repo: `jairogelpi` / `179478040+Jairogelpi@users.noreply.github.com`.
+  **No** añadir `Co-Authored-By: Claude` ni atribución a Claude en commits o PR.
+- GitHub: repo público `Jairogelpi/skillc`, rama `main`. `gh` tiene dos cuentas y la activa es otra:
+  usar `$env:GH_TOKEN = (gh auth token --user Jairogelpi)` en la misma orden, sin cambiar la cuenta activa.
 - Si `cargo` no aparece en una terminal recién abierta, reiniciar la terminal o anteponer
   `$env:Path = "$env:USERPROFILE\.cargo\bin;$env:Path"`.
 
@@ -78,10 +90,20 @@ entre sus operaciones.
 
 ```text
 skillc/
-├── AGENTS.md      # Este archivo
-├── .gitignore     # Excluye /target
-├── Cargo.toml     # Configuración del paquete
-├── Cargo.lock     # Dependencias fijadas
+├── AGENTS.md            # Este archivo (instrucciones + bitácora)
+├── README.md            # Presentación pública del proyecto
+├── CONTRIBUTING.md      # Flujo de trabajo y Conventional Commits
+├── CHANGELOG.md         # Keep a Changelog (sección Unreleased)
+├── LICENSE-MIT, LICENSE-APACHE   # Licencia dual MIT OR Apache-2.0
+├── Cargo.toml           # Paquete, metadatos, MSRV 1.85 y lints (clippy pedantic, unsafe prohibido)
+├── Cargo.lock           # Dependencias fijadas (versionado: es un binario)
+├── rust-toolchain.toml  # stable + rustfmt + clippy
+├── .editorconfig, .gitattributes  # Formato y finales de línea LF
+├── .gitignore           # Excluye /target
+├── .github/
+│   ├── workflows/ci.yml # fmt, clippy -D warnings, tests Linux+Windows, MSRV
+│   ├── dependabot.yml   # Actualizaciones semanales (cargo y actions)
+│   └── pull_request_template.md
 ├── src/
 │   └── main.rs    # Punto de entrada
 └── target/        # Compilados (ignorado por git)
@@ -95,7 +117,9 @@ cargo fmt          # formatear
 cargo clippy       # lints
 ```
 
-Antes de dar por terminado un paso: `cargo fmt`, `cargo clippy` sin avisos nuevos, `cargo test` en verde.
+Antes de dar por terminado un paso: `cargo fmt`, `cargo clippy` sin avisos nuevos, `cargo test` en verde,
+`CHANGELOG.md` y la bitácora actualizados, y un commit atómico con Conventional Commits (ver `CONTRIBUTING.md`).
+Cada avance validado tiene su propio commit.
 
 ## 7. Bitácora
 
@@ -107,3 +131,8 @@ Añade las entradas nuevas al final, con fecha (AAAA-MM-DD), qué se hizo y por 
   existía (por `AGENTS.md`) se usó `cargo init --name skillc` en lugar de `cargo new`; crea el mismo esqueleto
   e inicializa el repositorio git (con `.gitignore` que excluye `target/`). `cargo run` → `Hello, world!` ✔.
   Sin commits todavía. Siguiente: E1.01.02 — definir qué es una traza de ejecución.
+- **2026-12-07 — E1.01.02 Versionado inicial.** Rama renombrada `master` → `main`. Primer commit
+  `chore: initialize skillc project`. El usuario pidió repo público en GitHub (`Jairogelpi/skillc`) con prácticas
+  profesionales y sin coautoría de Claude. Se añadieron CI, Dependabot, licencia dual, README, CONTRIBUTING,
+  CHANGELOG, toolchain, editorconfig/gitattributes y lints. Se detectó que Smart App Control bloquea los
+  binarios locales: la verificación se hace en Docker (`rust:1`).
