@@ -1,0 +1,3791 @@
+{
+  "source": "https://huggingface.co/datasets/benchflow/skillsbench-leaderboard",
+  "license": "Apache-2.0",
+  "revision": "f104580363a9642563593c475620196ecd36687d",
+  "run": "2026-06-08__pr2-pr3-selected-3trial",
+  "configs": [
+    "claude-code-with-skills__anthropic-claude-opus-4-7",
+    "claude-code-no-skills__anthropic-claude-opus-4-7",
+    "codex-with-skills__openai-gpt-5.5",
+    "codex-no-skills__openai-gpt-5.5",
+    "gemini-cli-with-skills__google-gemini-3.1-pro",
+    "gemini-cli-no-skills__google-gemini-3.1-pro"
+  ],
+  "seed": 20261207,
+  "common_tasks": 71,
+  "tasks": [
+    "energy-market-pricing",
+    "exoplanet-detection-period",
+    "financial-modeling-qa",
+    "mars-clouds-clustering",
+    "organize-messy-files"
+  ],
+  "trial_count": 90,
+  "trials": [
+    {
+      "config": "claude-code-with-skills__anthropic-claude-opus-4-7",
+      "task": "energy-market-pricing",
+      "trial": "submissions/skillsbench/v1.1/claude-code-with-skills__anthropic-claude-opus-4-7/2026-06-08__pr2-pr3-selected-3trial/energy-market-pricing__pr2-c16x5-0aa12b42-0002",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 832,
+          "sha256": "345b89f196d91e0f10d83cb8f9979d35898833ba08e452c81910623640de9d97"
+        },
+        {
+          "path": "prompts.json",
+          "size": 3138,
+          "sha256": "ebba3f65e4678b1e72bb8e3ca6411c9103ec5fa349d81cc04d0380b9c9f5e6c1"
+        },
+        {
+          "path": "result.json",
+          "size": 626,
+          "sha256": "09b0e967231b7ae1b764c8d3c0f87e2b1571ae10bc989895c805fcee631f9002"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "6a15dd227ef42279bebc3bfa98ca28da21e0df2f9d7d73e58996a78da87519e3"
+        },
+        {
+          "path": "source.json",
+          "size": 985,
+          "sha256": "5ef0c65ca2e0cc4c32b15263278699691978f6d47b1e747a64e7ff514256ad0a"
+        },
+        {
+          "path": "timing.json",
+          "size": 119,
+          "sha256": "023677d67bbf693f91a5c096691a4d7d13bca9e20fa9606142281fde163b5bd2"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 28825,
+          "sha256": "bdd7c9431b81b46cc4ade0b172fe1fa320e6c20481f12481e1f10efd5dbb99e2"
+        }
+      ]
+    },
+    {
+      "config": "claude-code-with-skills__anthropic-claude-opus-4-7",
+      "task": "energy-market-pricing",
+      "trial": "submissions/skillsbench/v1.1/claude-code-with-skills__anthropic-claude-opus-4-7/2026-06-08__pr2-pr3-selected-3trial/energy-market-pricing__pr2-c16x5-b5860038-0003",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 832,
+          "sha256": "6c3b8aaff54522501852afd8874f979b4e2f0901febea3a3b3cff262c45a3b10"
+        },
+        {
+          "path": "prompts.json",
+          "size": 3138,
+          "sha256": "ebba3f65e4678b1e72bb8e3ca6411c9103ec5fa349d81cc04d0380b9c9f5e6c1"
+        },
+        {
+          "path": "result.json",
+          "size": 626,
+          "sha256": "46cff48a4c596656e686f22eb32e82cdfc386eed1e22810a80e6c55386a1b742"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "c5afe5bba473ed0d43b8d87a12426fd3d09ad5c28ebfaf9f7ff744652015c997"
+        },
+        {
+          "path": "source.json",
+          "size": 985,
+          "sha256": "aa8b258da6afe5b3cbaf87213136f0eeb1177724e47939eb87916489a50efa17"
+        },
+        {
+          "path": "timing.json",
+          "size": 119,
+          "sha256": "c965838f5d940a3bd283ef72cb9f223094c960003a9fe30334113850c790fae2"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 27406,
+          "sha256": "d36786a915fc44bcb2ef945c68e5b8705eee27a2c68746eaf55a0a26c9e6b07b"
+        }
+      ]
+    },
+    {
+      "config": "claude-code-with-skills__anthropic-claude-opus-4-7",
+      "task": "energy-market-pricing",
+      "trial": "submissions/skillsbench/v1.1/claude-code-with-skills__anthropic-claude-opus-4-7/2026-06-08__pr2-pr3-selected-3trial/energy-market-pricing__pr2-c16x5-d8c533ff-0001",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 832,
+          "sha256": "9d0978eee4a5f3aee95880b40ba18a7cbf04d0fde5a3f4aaf99f040552e092f5"
+        },
+        {
+          "path": "prompts.json",
+          "size": 3138,
+          "sha256": "ebba3f65e4678b1e72bb8e3ca6411c9103ec5fa349d81cc04d0380b9c9f5e6c1"
+        },
+        {
+          "path": "result.json",
+          "size": 625,
+          "sha256": "17bd3a20eff2f58701a743dcd6e81274db8f509b7430d8dfe644821288ea57b7"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "b2781f88b9c0605a88a8029997da95a5803e72ec800ee40babaa389ce35754de"
+        },
+        {
+          "path": "source.json",
+          "size": 985,
+          "sha256": "7ff75cd2fb0d0d97d4854c3d8b7520ef0cdf07eb77e1dcd9f57da0bb14e8de13"
+        },
+        {
+          "path": "timing.json",
+          "size": 118,
+          "sha256": "f1741577ae292962adba82d8c6c5d241f3df9aadbd7479f1766d2c9cd8331a15"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 25982,
+          "sha256": "a8b55162bb285c38a04b050943e66fd8ee2d4cc3018b1101a30905308c43484f"
+        }
+      ]
+    },
+    {
+      "config": "claude-code-with-skills__anthropic-claude-opus-4-7",
+      "task": "exoplanet-detection-period",
+      "trial": "submissions/skillsbench/v1.1/claude-code-with-skills__anthropic-claude-opus-4-7/2026-06-08__pr2-pr3-selected-3trial/exoplanet-detection-period__pr2-c16x5-8b01c7de-0002",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 842,
+          "sha256": "aee16f64d845d42b06037cf5ebe659003100440b78428074eeeccbdc4aba138a"
+        },
+        {
+          "path": "prompts.json",
+          "size": 868,
+          "sha256": "a150c094c70f2e5ebf2b929df7946c5624d54114d1ff38afcbe1e5da72efa9da"
+        },
+        {
+          "path": "result.json",
+          "size": 635,
+          "sha256": "b2edc1d2a0fef0d47ef6790c7350ab18916d5a86188251f2b47f768445806208"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "559c8e0e85130c4baa985c5393157fc9175979894dd84a2525b0f4c2eb8a30eb"
+        },
+        {
+          "path": "source.json",
+          "size": 1001,
+          "sha256": "e8ee06f4bd0d538a80b578f9e02e3b39824bec02e4c9d1d21b9b29dc411e7ed3"
+        },
+        {
+          "path": "timing.json",
+          "size": 118,
+          "sha256": "3552275903440bbc80b3465d870d57bc43e1ada41256feb4a1386d8d777d5745"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 178979,
+          "sha256": "28fe518a397b370f37fcfea432f782a791c39dccda816b404f46c7919eb7f131"
+        }
+      ]
+    },
+    {
+      "config": "claude-code-with-skills__anthropic-claude-opus-4-7",
+      "task": "exoplanet-detection-period",
+      "trial": "submissions/skillsbench/v1.1/claude-code-with-skills__anthropic-claude-opus-4-7/2026-06-08__pr2-pr3-selected-3trial/exoplanet-detection-period__pr2-c16x5-a8b83d9a-0001",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 842,
+          "sha256": "baa610cb37d3cc52d6ecdd3100a3e6bbf3f5d47a30a33c7490ed526d840980b9"
+        },
+        {
+          "path": "prompts.json",
+          "size": 868,
+          "sha256": "a150c094c70f2e5ebf2b929df7946c5624d54114d1ff38afcbe1e5da72efa9da"
+        },
+        {
+          "path": "result.json",
+          "size": 638,
+          "sha256": "ddd565eb7ac8726ae4ca944e6db1c86dc6cc70bda4c765ae6c99ed1ca02c9d7a"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "e8a1c9f9e668558b20d664633714bce286b4e9991acf141cd72d1a8a44a1e927"
+        },
+        {
+          "path": "source.json",
+          "size": 1000,
+          "sha256": "bb04ee51928e472aa00ea03041a68c0b508db28836e2c44a0e5cc3624c98f739"
+        },
+        {
+          "path": "timing.json",
+          "size": 121,
+          "sha256": "116d86e9e0ae88364042235f2c6e3934175be884dd5054d8d127191387c39acc"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 40233,
+          "sha256": "ddb2a4728ad329ac8e0e1fc109e725ae8638c4b59c36d8da0db07ae86b66bb77"
+        }
+      ]
+    },
+    {
+      "config": "claude-code-with-skills__anthropic-claude-opus-4-7",
+      "task": "exoplanet-detection-period",
+      "trial": "submissions/skillsbench/v1.1/claude-code-with-skills__anthropic-claude-opus-4-7/2026-06-08__pr2-pr3-selected-3trial/exoplanet-detection-period__pr2-c16x5-adaf59ad-0003",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 842,
+          "sha256": "5050486cccc8f0f8d1ef17ba0e0c6c6fff1d258f49c572f87fae84efcb13a473"
+        },
+        {
+          "path": "prompts.json",
+          "size": 868,
+          "sha256": "a150c094c70f2e5ebf2b929df7946c5624d54114d1ff38afcbe1e5da72efa9da"
+        },
+        {
+          "path": "result.json",
+          "size": 634,
+          "sha256": "9f1b0b5a886f12786c0ee7021c51e6db4c6332f0517fc9b7e9fc99a707b1f7bd"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "3de16cffdfc60b29a4a8fd0ac33e0f2defdb78f8081a976996353315a44d4edc"
+        },
+        {
+          "path": "source.json",
+          "size": 1001,
+          "sha256": "94ed6cf087e0c620a7e2086f848c14da5c9c50d9ba182db23234a7590135c6e4"
+        },
+        {
+          "path": "timing.json",
+          "size": 117,
+          "sha256": "6947a36b7fb4ef78bd26a831e02ed68d5c280ae912b00244787ee2b01289b49a"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 341363,
+          "sha256": "812a29fc7a7d75e3915345e3e5b6e76d800db32c8afa3d425199f955cb2fa441"
+        }
+      ]
+    },
+    {
+      "config": "claude-code-with-skills__anthropic-claude-opus-4-7",
+      "task": "financial-modeling-qa",
+      "trial": "submissions/skillsbench/v1.1/claude-code-with-skills__anthropic-claude-opus-4-7/2026-06-08__pr2-pr3-selected-3trial/financial-modeling-qa__pr2-c16x5-418221dd-0002",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 831,
+          "sha256": "96bcacb942bc778b946336e813ce8eaa89fe1db7fad9772419ed828237068f0f"
+        },
+        {
+          "path": "prompts.json",
+          "size": 648,
+          "sha256": "3df38e80326c30c0a057282330579044eb95884af2304f910acb1230d2e8ad63"
+        },
+        {
+          "path": "result.json",
+          "size": 625,
+          "sha256": "ba0d49b987aedcda203d0007d10d3116d0c143b0ce4dcc1d17beb65adc40ab6a"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "6273798037c9968b4d85199f87a438e0504a33d4aeaf2c628d61506aa47e4765"
+        },
+        {
+          "path": "source.json",
+          "size": 985,
+          "sha256": "492ba08d68065634ae99ee65bc0d83227dad84e64a06bd1be44939a576a23fdc"
+        },
+        {
+          "path": "timing.json",
+          "size": 118,
+          "sha256": "8a2f5f30cf4385182228cf1a4a114b7058f1aafbdb5e27cbb433160937c2104d"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 13595,
+          "sha256": "58e76abd6b94b2065c927e751d4032f64d69d992814343f5a1367df0ef96e853"
+        }
+      ]
+    },
+    {
+      "config": "claude-code-with-skills__anthropic-claude-opus-4-7",
+      "task": "financial-modeling-qa",
+      "trial": "submissions/skillsbench/v1.1/claude-code-with-skills__anthropic-claude-opus-4-7/2026-06-08__pr2-pr3-selected-3trial/financial-modeling-qa__pr2-c16x5-668b357a-0003",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 831,
+          "sha256": "101a5491461b822395b1701d7745825eb4b19acfac21922ac611e72c93b7168a"
+        },
+        {
+          "path": "prompts.json",
+          "size": 648,
+          "sha256": "3df38e80326c30c0a057282330579044eb95884af2304f910acb1230d2e8ad63"
+        },
+        {
+          "path": "result.json",
+          "size": 624,
+          "sha256": "76cec083ac248824f94ff3d37ed734ed0bf15afa27596b6978884a4afa56cbbc"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "bc87dabd4b4c8e0afad041dd07b59bc608180c358fe660561f6f3cc3b8ca197b"
+        },
+        {
+          "path": "source.json",
+          "size": 985,
+          "sha256": "02829763673a2047e731cea2b548329ff48eb53ac1d7b16ac3e88431d2ccb45a"
+        },
+        {
+          "path": "timing.json",
+          "size": 117,
+          "sha256": "d9ce3de6f9bd5d4d05245435dcd59d7c28542cb30314d8fd72d00536f3b2d293"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 16876,
+          "sha256": "489ba5b15f275f74da960adbd921c9103c9d663baa5f0631a3ea9dd9491f1bd9"
+        }
+      ]
+    },
+    {
+      "config": "claude-code-with-skills__anthropic-claude-opus-4-7",
+      "task": "financial-modeling-qa",
+      "trial": "submissions/skillsbench/v1.1/claude-code-with-skills__anthropic-claude-opus-4-7/2026-06-08__pr2-pr3-selected-3trial/financial-modeling-qa__pr2-c16x5-6d45ddbc-0001",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 831,
+          "sha256": "e835342eb95076d0b0c285cc7da9f9988ebddf6f96b174082992a7632e71402f"
+        },
+        {
+          "path": "prompts.json",
+          "size": 648,
+          "sha256": "3df38e80326c30c0a057282330579044eb95884af2304f910acb1230d2e8ad63"
+        },
+        {
+          "path": "result.json",
+          "size": 626,
+          "sha256": "8ac11fd6be8ff15457e2213802dba7f95712330bdc0e7a8ef201d0b1fcc3a9bb"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "543245d2b5a002b1ca68521ee9d232d13bce88285a1d0e6e2e61eb4bb3676ba9"
+        },
+        {
+          "path": "source.json",
+          "size": 985,
+          "sha256": "7d8733c3ea1eee7c079cbf242ab2e7ff3daefa115032ce475e7440714c92c48d"
+        },
+        {
+          "path": "timing.json",
+          "size": 119,
+          "sha256": "81240de99c309a387543704e2b30fe887e964d71046d6eeb8552b8f6a834ed38"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 12644,
+          "sha256": "4835f30d1a73b6850e29f16a79d7bdebf7a67c8d9f31d670aafc46b3c567da82"
+        }
+      ]
+    },
+    {
+      "config": "claude-code-with-skills__anthropic-claude-opus-4-7",
+      "task": "mars-clouds-clustering",
+      "trial": "submissions/skillsbench/v1.1/claude-code-with-skills__anthropic-claude-opus-4-7/2026-06-08__pr2-pr3-selected-3trial/mars-clouds-clustering__pr2-c16x5-24498add-0002",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 834,
+          "sha256": "a01d3a652f60dd2deb5afa4873632808f8c2369be6006534d6e5e2e783b5e6f5"
+        },
+        {
+          "path": "prompts.json",
+          "size": 2805,
+          "sha256": "2be2d2b9528f3cccbbb7c2b83db9c9346099a314aa89cfbeef997282eadbff03"
+        },
+        {
+          "path": "result.json",
+          "size": 627,
+          "sha256": "54f4cbe3a5651a9c1aa7f67b3b9ff6b2c1e030b766fff2eeaddd2002f692f088"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "a6e32b389a1f4e5dd484ff7a00f2b37d13923b9998c70bfd6d2d47e0ca3bf28b"
+        },
+        {
+          "path": "source.json",
+          "size": 988,
+          "sha256": "c68c0c02eb1f3ea1363ea981adb1f64214b51524dd8de79e340c886a55eee6ab"
+        },
+        {
+          "path": "timing.json",
+          "size": 118,
+          "sha256": "f336b008657cd617aa364929a746c877657a28f00079fe719f54fea0748748b2"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 48807,
+          "sha256": "78b4c9e77e426f83491f0cc1069cf3d157599578dd0e3e27242959af8bdde0c6"
+        }
+      ]
+    },
+    {
+      "config": "claude-code-with-skills__anthropic-claude-opus-4-7",
+      "task": "mars-clouds-clustering",
+      "trial": "submissions/skillsbench/v1.1/claude-code-with-skills__anthropic-claude-opus-4-7/2026-06-08__pr2-pr3-selected-3trial/mars-clouds-clustering__pr2-c16x5-46687b8c-0003",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 834,
+          "sha256": "def2e492045c790dadd00735976e503a06db442faab4acd54a45b3b13a6f2bf2"
+        },
+        {
+          "path": "prompts.json",
+          "size": 2805,
+          "sha256": "2be2d2b9528f3cccbbb7c2b83db9c9346099a314aa89cfbeef997282eadbff03"
+        },
+        {
+          "path": "result.json",
+          "size": 627,
+          "sha256": "d616c5c843011cdc47a88ec2b73e97dba01ecee802acab542bdfe1e490f8fb9e"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "8ddc34c5cf65bddd8565efebf24ae47455c66ad2c9275f6a8a9f8ae4360a81bf"
+        },
+        {
+          "path": "source.json",
+          "size": 988,
+          "sha256": "3da975f0b5a2b3d9d9f0e562084ddb599ac0b2d32f5dc48f971a72431d5f202b"
+        },
+        {
+          "path": "timing.json",
+          "size": 118,
+          "sha256": "c63ca69cc16b0eb7a25f3d042fbc864278ad2d1c95dbc45d0f41a26226e4da53"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 47676,
+          "sha256": "98a729a5567a520f9ba84a632d3a138caf5e3d4238ea8170f091362fbe75f644"
+        }
+      ]
+    },
+    {
+      "config": "claude-code-with-skills__anthropic-claude-opus-4-7",
+      "task": "mars-clouds-clustering",
+      "trial": "submissions/skillsbench/v1.1/claude-code-with-skills__anthropic-claude-opus-4-7/2026-06-08__pr2-pr3-selected-3trial/mars-clouds-clustering__pr2-c16x5-4d3052c7-0001",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 834,
+          "sha256": "22c62dcb54b217a08da5dc3025720a45784a01ed73b70503118eb2c6be8112db"
+        },
+        {
+          "path": "prompts.json",
+          "size": 2805,
+          "sha256": "2be2d2b9528f3cccbbb7c2b83db9c9346099a314aa89cfbeef997282eadbff03"
+        },
+        {
+          "path": "result.json",
+          "size": 627,
+          "sha256": "13e0a705fabf9f17210161977cf9598bfc7178b4d80ff37dec30cd17ae8f18b0"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "09fab0f0c85fec5332e53a14bddcf7ed8cd51d7d3a009d22401e8ee908f917d2"
+        },
+        {
+          "path": "source.json",
+          "size": 988,
+          "sha256": "c27f188efbc080f74ca7bc5a736875f33e897cd78b6b2986e8be79186162da04"
+        },
+        {
+          "path": "timing.json",
+          "size": 118,
+          "sha256": "ce43256e915e5c019bbf6b1a7b321438415ac3b91c2ed3f8593870e4f217dc53"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 53320,
+          "sha256": "336567b84fadb85f9fad29c55fbf140438da3bb54a938323285daec124d07cc3"
+        }
+      ]
+    },
+    {
+      "config": "claude-code-with-skills__anthropic-claude-opus-4-7",
+      "task": "organize-messy-files",
+      "trial": "submissions/skillsbench/v1.1/claude-code-with-skills__anthropic-claude-opus-4-7/2026-06-08__pr2-pr3-selected-3trial/organize-messy-files__pr2-c16x5-1775d69c-0001",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 829,
+          "sha256": "0e6928a66870195ee65f2ae1559cb369e967266de7d1d50b3b6417aeda430f86"
+        },
+        {
+          "path": "prompts.json",
+          "size": 774,
+          "sha256": "ad6d860d415a934431e06c5b9423e4aa670fdbd909d88bf8bcca4fa7d4b9c791"
+        },
+        {
+          "path": "result.json",
+          "size": 625,
+          "sha256": "38f9587cb82aa4480286538186527a122fe4d9638e9f390a3ed782c9d6ac8965"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "bf49c5bc9022a575df7c52258d11f63cccfff00e655715b0d034ae48ca0861e6"
+        },
+        {
+          "path": "source.json",
+          "size": 982,
+          "sha256": "94016b474617bc083ceb8909aca587f44fff2550ed2cff4f6961ec0b1482404f"
+        },
+        {
+          "path": "timing.json",
+          "size": 120,
+          "sha256": "96def6d6439ca2ec9b1910c5ed1b358b16ee66c5863f9122f6e90c6661d4fcc1"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 51246,
+          "sha256": "240802f9f0c5e780576d5fac37cd5070135da077a6ac107a31e74b02de7a4e5e"
+        }
+      ]
+    },
+    {
+      "config": "claude-code-with-skills__anthropic-claude-opus-4-7",
+      "task": "organize-messy-files",
+      "trial": "submissions/skillsbench/v1.1/claude-code-with-skills__anthropic-claude-opus-4-7/2026-06-08__pr2-pr3-selected-3trial/organize-messy-files__pr2-c16x5-5c51c86b-0002",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 829,
+          "sha256": "a087005284edaa25e6fcd504ef6dce42a3c44c92410c87035400818bdb00b934"
+        },
+        {
+          "path": "prompts.json",
+          "size": 774,
+          "sha256": "ad6d860d415a934431e06c5b9423e4aa670fdbd909d88bf8bcca4fa7d4b9c791"
+        },
+        {
+          "path": "result.json",
+          "size": 623,
+          "sha256": "14168867c0179b5152451cddeef3de4d934175adcbab5e7abe45e19d391573d9"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "4e0f1646f6729091ad6a48f5635780ff621ffe6d39617f1496d6f01aecdd7cdf"
+        },
+        {
+          "path": "source.json",
+          "size": 983,
+          "sha256": "b95f3e6d0bbd467fc552366c863b5844d342eb12588818888558b2b110ff88f5"
+        },
+        {
+          "path": "timing.json",
+          "size": 118,
+          "sha256": "2048c5dd1fe05571d1fc44695689aaa9ede66ef3871c33ae5dbe203db9e8c77e"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 102335,
+          "sha256": "0074cdb528609d30c916882ea18ed13e8a89bb679b022bd7de5b9690f9c77879"
+        }
+      ]
+    },
+    {
+      "config": "claude-code-with-skills__anthropic-claude-opus-4-7",
+      "task": "organize-messy-files",
+      "trial": "submissions/skillsbench/v1.1/claude-code-with-skills__anthropic-claude-opus-4-7/2026-06-08__pr2-pr3-selected-3trial/organize-messy-files__pr2-c16x5-9e207bc6-0003",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 829,
+          "sha256": "04087511498f7492be1bab71ef7a9e7c19962569596f257990f3e21ac15fa691"
+        },
+        {
+          "path": "prompts.json",
+          "size": 774,
+          "sha256": "ad6d860d415a934431e06c5b9423e4aa670fdbd909d88bf8bcca4fa7d4b9c791"
+        },
+        {
+          "path": "result.json",
+          "size": 623,
+          "sha256": "1adbc95da28f94a3e8e15d0c45a1ed300e60c1080d179d4f59c702ce1b88c98e"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "bac5826487bc1e4497eb1a46ec1ee36f0b7a395d0e7a533757f7a32ab94e1041"
+        },
+        {
+          "path": "source.json",
+          "size": 982,
+          "sha256": "9c00e6a1d4fe6d3b08e1c170192d91e33dc68de5e55b7018c40985f24627d08e"
+        },
+        {
+          "path": "timing.json",
+          "size": 118,
+          "sha256": "002c5e95ff5770c528b1340c62f0c3fa6e5a0d6456d6b0eeeef4fa02a550058e"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 87586,
+          "sha256": "00d7683326126efe1960ce5b0b530a9c43df49320492131f1b09352f1fa135fa"
+        }
+      ]
+    },
+    {
+      "config": "claude-code-no-skills__anthropic-claude-opus-4-7",
+      "task": "energy-market-pricing",
+      "trial": "submissions/skillsbench/v1.1/claude-code-no-skills__anthropic-claude-opus-4-7/2026-06-08__pr2-pr3-selected-3trial/energy-market-pricing__pr2-c16x5-3d6e04a1-0003",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 717,
+          "sha256": "75ad907c46089f3cb9e1361c9361ab018b2a7b73f1d208c7bdbc14ccb4e753d8"
+        },
+        {
+          "path": "prompts.json",
+          "size": 3138,
+          "sha256": "ebba3f65e4678b1e72bb8e3ca6411c9103ec5fa349d81cc04d0380b9c9f5e6c1"
+        },
+        {
+          "path": "result.json",
+          "size": 625,
+          "sha256": "0cd9686a45937bf18abf7a09f4715601e75451096f0ecc16ff720d31414cdeab"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "b797dbe748726cd7271dc6255be2a31de9dd77a0399bdffa66c478198872052c"
+        },
+        {
+          "path": "source.json",
+          "size": 991,
+          "sha256": "6e6dff9217d10c49a04bffe09376b34ade90ec49072121f82d10175ca9bfdf4b"
+        },
+        {
+          "path": "timing.json",
+          "size": 118,
+          "sha256": "f27eca94ad08138edb8789f48faf6e71764f4f0ff80d69b7eb86bcab2b6a2abb"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 30392,
+          "sha256": "794d2bba5bceea063891946700aabe6bd2053d3e2cc0fd2c5561a20dfb8d6906"
+        }
+      ]
+    },
+    {
+      "config": "claude-code-no-skills__anthropic-claude-opus-4-7",
+      "task": "energy-market-pricing",
+      "trial": "submissions/skillsbench/v1.1/claude-code-no-skills__anthropic-claude-opus-4-7/2026-06-08__pr2-pr3-selected-3trial/energy-market-pricing__pr2-c16x5-4f555688-0002",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 717,
+          "sha256": "0ebf8de81e946f17d9a437958819b600affdb8ab95645410f6ba5b59fb9581ea"
+        },
+        {
+          "path": "prompts.json",
+          "size": 3138,
+          "sha256": "ebba3f65e4678b1e72bb8e3ca6411c9103ec5fa349d81cc04d0380b9c9f5e6c1"
+        },
+        {
+          "path": "result.json",
+          "size": 628,
+          "sha256": "02dc2094156f7371aeb32365ae10109201bd34b6e35a7464792ad3fca74464a0"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "ddf5c651ca8216ba0f22daa2359b04258d4c71f5b00ceb5711bd2fe286e14007"
+        },
+        {
+          "path": "source.json",
+          "size": 991,
+          "sha256": "b60d8928bcc599bac05cfd7ad3c76b54c6bc7af765741d482590e38976d596ea"
+        },
+        {
+          "path": "timing.json",
+          "size": 121,
+          "sha256": "bcc1910718f2827f4203127b6cb26802c286aa5ea44010fa345516d5f66f44dc"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 80580,
+          "sha256": "e4419161b6afa77869c8f9c2817be6f85f1b15e507cc3ef8a29daafcdbb99f29"
+        }
+      ]
+    },
+    {
+      "config": "claude-code-no-skills__anthropic-claude-opus-4-7",
+      "task": "energy-market-pricing",
+      "trial": "submissions/skillsbench/v1.1/claude-code-no-skills__anthropic-claude-opus-4-7/2026-06-08__pr2-pr3-selected-3trial/energy-market-pricing__pr2-c16x5-ee1f4164-0001",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 717,
+          "sha256": "3ec07d1566876b36baa07aae4b9297c3317c4c6fb5e2234435202b300c656a72"
+        },
+        {
+          "path": "prompts.json",
+          "size": 3138,
+          "sha256": "ebba3f65e4678b1e72bb8e3ca6411c9103ec5fa349d81cc04d0380b9c9f5e6c1"
+        },
+        {
+          "path": "result.json",
+          "size": 626,
+          "sha256": "78ac166c929b4cd987c560224b06c789d2f4d65702e1eaac75a0d25df498095e"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "39350edcf4854c99a0c4d4d0b56114d5db552ad242c12091338da8a594ac76bb"
+        },
+        {
+          "path": "source.json",
+          "size": 991,
+          "sha256": "b7e412efaa78eee52806b20e8de9cdfeb758f23fddca6dac4603670a924864f4"
+        },
+        {
+          "path": "timing.json",
+          "size": 119,
+          "sha256": "111599ef15c0d702073e387566d4a82f2db258f57d8f7e67edfbe3514345fb26"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 44534,
+          "sha256": "911dac602902398f2714e35a6e8d4debf9709cb88a712a442f90e2328c2eae9b"
+        }
+      ]
+    },
+    {
+      "config": "claude-code-no-skills__anthropic-claude-opus-4-7",
+      "task": "exoplanet-detection-period",
+      "trial": "submissions/skillsbench/v1.1/claude-code-no-skills__anthropic-claude-opus-4-7/2026-06-08__pr2-pr3-selected-3trial/exoplanet-detection-period__pr2-c16x5-2a94a338-0002",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 722,
+          "sha256": "b7fe313f825c7e7caa734b98f0b5b11dd25f4bbc2a8a604574bfb565fc7ea866"
+        },
+        {
+          "path": "prompts.json",
+          "size": 868,
+          "sha256": "a150c094c70f2e5ebf2b929df7946c5624d54114d1ff38afcbe1e5da72efa9da"
+        },
+        {
+          "path": "result.json",
+          "size": 634,
+          "sha256": "d8d510328a5e11a7a60c522af1405b5cc6cfc88872a177a519d3df7066bd99fa"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "7b32ebce3490a3c417481a0cad15a510695ebab123eb65cdd7a8bac341580417"
+        },
+        {
+          "path": "source.json",
+          "size": 1007,
+          "sha256": "11111c44a66feab5fc9d3e0a07982b76164cf6ab2ad9cf52c7073cf02cefb763"
+        },
+        {
+          "path": "timing.json",
+          "size": 117,
+          "sha256": "224f46fba5ff035e70899e5982ac58116f0b233dc946be3d6c300d106e77bc8a"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 302580,
+          "sha256": "7bb96d276f45faa21e7e05e4b1e9411a8097dc108703a2625c91c8c92df27cf3"
+        }
+      ]
+    },
+    {
+      "config": "claude-code-no-skills__anthropic-claude-opus-4-7",
+      "task": "exoplanet-detection-period",
+      "trial": "submissions/skillsbench/v1.1/claude-code-no-skills__anthropic-claude-opus-4-7/2026-06-08__pr2-pr3-selected-3trial/exoplanet-detection-period__pr2-c16x5-a610263a-0001",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 722,
+          "sha256": "097486b0d5863a8fda1fdcfab1dda47fef7f71faf089b728a84d70f7349f54c7"
+        },
+        {
+          "path": "prompts.json",
+          "size": 868,
+          "sha256": "a150c094c70f2e5ebf2b929df7946c5624d54114d1ff38afcbe1e5da72efa9da"
+        },
+        {
+          "path": "result.json",
+          "size": 636,
+          "sha256": "43d84723069389ea6155f7c7db2507c96b57624638411db51ea008014289ddd8"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "989cf49d826235424352040f5046d6cfb8fe18f2530afb37bab66ad139efb13a"
+        },
+        {
+          "path": "source.json",
+          "size": 1006,
+          "sha256": "fe36ca606fccfd9c603b081438a0e1c1c52cfe6ab752e356ba4b1a6d3482e140"
+        },
+        {
+          "path": "timing.json",
+          "size": 119,
+          "sha256": "916fb2e5b3d895a227b2a3290acb316800b91bd5bf09dedbabcbaac662cabbe4"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 16724,
+          "sha256": "2ca214617981478148a2d0d121fd3fa6572ba6b22a9e5b4627cec081f9168c0f"
+        }
+      ]
+    },
+    {
+      "config": "claude-code-no-skills__anthropic-claude-opus-4-7",
+      "task": "exoplanet-detection-period",
+      "trial": "submissions/skillsbench/v1.1/claude-code-no-skills__anthropic-claude-opus-4-7/2026-06-08__pr2-pr3-selected-3trial/exoplanet-detection-period__pr2-c16x5-fae63828-0003",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 722,
+          "sha256": "5b0638694367e26d2c74eff8102590dc6d0776b6c0fd67366b6575532adc9bd6"
+        },
+        {
+          "path": "prompts.json",
+          "size": 868,
+          "sha256": "a150c094c70f2e5ebf2b929df7946c5624d54114d1ff38afcbe1e5da72efa9da"
+        },
+        {
+          "path": "result.json",
+          "size": 634,
+          "sha256": "76be7ddc8255ebeecbc5a80c39d2d97ed4698605a3215b1a9fdd9e22a030695e"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "1d7f19b269fba54dac6c926f4c7575a2fba53ce8d2292af3b5f63e81fdf18e2c"
+        },
+        {
+          "path": "source.json",
+          "size": 1006,
+          "sha256": "2cca7f69014594573801bdb1f2fd2eff4b37a45fb90f9e31a4b7f76171e18da6"
+        },
+        {
+          "path": "timing.json",
+          "size": 117,
+          "sha256": "5e7775f7449bc3078f9d025f5f780ec7d9fb5ea739addaff63bff39adab5a701"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 79781,
+          "sha256": "0d52d7bce27c4ee97cd6c94a2b801d1243899a7d30f774a6ded9701d87709b5c"
+        }
+      ]
+    },
+    {
+      "config": "claude-code-no-skills__anthropic-claude-opus-4-7",
+      "task": "financial-modeling-qa",
+      "trial": "submissions/skillsbench/v1.1/claude-code-no-skills__anthropic-claude-opus-4-7/2026-06-08__pr2-pr3-selected-3trial/financial-modeling-qa__pr2-c16x5-2f30ccb3-0002",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 716,
+          "sha256": "a9bdde72a6be2c1f06ee24f301fd599e8f8b85e0180873ae8bb9773d5178c561"
+        },
+        {
+          "path": "prompts.json",
+          "size": 648,
+          "sha256": "3df38e80326c30c0a057282330579044eb95884af2304f910acb1230d2e8ad63"
+        },
+        {
+          "path": "result.json",
+          "size": 624,
+          "sha256": "1bfccb4e0afada9d2dd2cb33b1858c9501ff9ae1538955fc93372f559a5285e9"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "33cfe8edf42d874ce729f686326c3052d73d0ead6b264239b36cf3c135373ba2"
+        },
+        {
+          "path": "source.json",
+          "size": 991,
+          "sha256": "7c4d7843c88fc1ee5f8790772eb5b64d3bcda6d813490459bceb812eec52265a"
+        },
+        {
+          "path": "timing.json",
+          "size": 117,
+          "sha256": "baa64ed440913379800a71585d442a65d0152c003749df80b2e24ccff4cb45c9"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 10602,
+          "sha256": "9263a1e1c1ad3f38fc02d2347a0688721301ac30a942930318b816e5f5ff83f4"
+        }
+      ]
+    },
+    {
+      "config": "claude-code-no-skills__anthropic-claude-opus-4-7",
+      "task": "financial-modeling-qa",
+      "trial": "submissions/skillsbench/v1.1/claude-code-no-skills__anthropic-claude-opus-4-7/2026-06-08__pr2-pr3-selected-3trial/financial-modeling-qa__pr2-c16x5-4b75662a-0003",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 716,
+          "sha256": "769ec7e174e742184af882118fbb9b3a8b1bf3031155f4d96f18ece5f1221ac4"
+        },
+        {
+          "path": "prompts.json",
+          "size": 648,
+          "sha256": "3df38e80326c30c0a057282330579044eb95884af2304f910acb1230d2e8ad63"
+        },
+        {
+          "path": "result.json",
+          "size": 624,
+          "sha256": "465f88b7629308f359ab6fe57a5927f5b979b01edb69cb8db159deb6a1ab7df5"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "886328173614265dd81dc0e7cc9f996ea36c9699c7e2a146b04d999dd1c254bc"
+        },
+        {
+          "path": "source.json",
+          "size": 991,
+          "sha256": "e6bf96cf871df73f59637fedd67a4ca3585e8ec0cc7611e0d69855a25bc4deca"
+        },
+        {
+          "path": "timing.json",
+          "size": 117,
+          "sha256": "36ff6624079d0b5eabfcaf4ea7f9d8c9530f7ab7b6120f5ff6c7db2b8b5800e5"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 12243,
+          "sha256": "b6adc7334ab8ac8ba4d541aaede411c509628bb159e961ea19214a27e492c817"
+        }
+      ]
+    },
+    {
+      "config": "claude-code-no-skills__anthropic-claude-opus-4-7",
+      "task": "financial-modeling-qa",
+      "trial": "submissions/skillsbench/v1.1/claude-code-no-skills__anthropic-claude-opus-4-7/2026-06-08__pr2-pr3-selected-3trial/financial-modeling-qa__pr2-c16x5-ee750a21-0001",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 716,
+          "sha256": "9c44e7ac972829673caf2c4bc60fe149690a96c13bbeb2f4634f1610a05dc67b"
+        },
+        {
+          "path": "prompts.json",
+          "size": 648,
+          "sha256": "3df38e80326c30c0a057282330579044eb95884af2304f910acb1230d2e8ad63"
+        },
+        {
+          "path": "result.json",
+          "size": 626,
+          "sha256": "a7fedbdb10e073c6567f7d96c4d3e830521f4983342c0b29869c9e85e2a6cc7f"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "4075ea666783463627cb8c7d2bb5d2f62863c047b57eea2d80c61dc40817e7b3"
+        },
+        {
+          "path": "source.json",
+          "size": 991,
+          "sha256": "4a216ecb2e0435a87681479b4b183746a548baed5fb34e5691432315f992c3d3"
+        },
+        {
+          "path": "timing.json",
+          "size": 119,
+          "sha256": "076ca83d3eae4a515a071dc4357dff37309eee0fa8b531851f930e4d5ffdf692"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 13803,
+          "sha256": "e6364dc54f65b0fa9468b50b6368076291f5d04fcf994720c8eb15351ee221b5"
+        }
+      ]
+    },
+    {
+      "config": "claude-code-no-skills__anthropic-claude-opus-4-7",
+      "task": "mars-clouds-clustering",
+      "trial": "submissions/skillsbench/v1.1/claude-code-no-skills__anthropic-claude-opus-4-7/2026-06-08__pr2-pr3-selected-3trial/mars-clouds-clustering__pr2-c16x5-845a72c6-0003",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 718,
+          "sha256": "b6e46c5ec970b75ed83bde25bc533563a7df52891c0ec56b3aa6ed80d1ace788"
+        },
+        {
+          "path": "prompts.json",
+          "size": 2805,
+          "sha256": "2be2d2b9528f3cccbbb7c2b83db9c9346099a314aa89cfbeef997282eadbff03"
+        },
+        {
+          "path": "result.json",
+          "size": 625,
+          "sha256": "6132703edd0a202980564f68c3836e8cfad72d7e42c4a35e85ed8ecb09e23da9"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "3e8e5707d2f0aa65cfe17627c7e5a248acfdfe98264b37e458c7aea88f48855e"
+        },
+        {
+          "path": "source.json",
+          "size": 994,
+          "sha256": "ec55e73a658491c17cc42d54ad436337118cf2d9c4eecbef973389033d0324e8"
+        },
+        {
+          "path": "timing.json",
+          "size": 117,
+          "sha256": "053f6bec36240f56177cc95b23654a3cf5fed42eb41bc9b037a20b1bbd212011"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 31455,
+          "sha256": "e8ebe848811217a689e2e076826c72a355af1e9b4d47f471942b47d56fa14fe3"
+        }
+      ]
+    },
+    {
+      "config": "claude-code-no-skills__anthropic-claude-opus-4-7",
+      "task": "mars-clouds-clustering",
+      "trial": "submissions/skillsbench/v1.1/claude-code-no-skills__anthropic-claude-opus-4-7/2026-06-08__pr2-pr3-selected-3trial/mars-clouds-clustering__pr2-c16x5-96ab6fea-0002",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 718,
+          "sha256": "ba1c831acc1546da530cefbb1f397826ec96a7d2158e0353d8472bd80d0e5fe4"
+        },
+        {
+          "path": "prompts.json",
+          "size": 2805,
+          "sha256": "2be2d2b9528f3cccbbb7c2b83db9c9346099a314aa89cfbeef997282eadbff03"
+        },
+        {
+          "path": "result.json",
+          "size": 626,
+          "sha256": "39a475f7b085953449cc4f098e714067e34a7a2e4af0502cf10f737deca734df"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "72a4cfd7d92d798f3eacc74d7889824db9d3985d88d48b002580ea0ce53a08f1"
+        },
+        {
+          "path": "source.json",
+          "size": 994,
+          "sha256": "1d2a4084b07976771d26ac83778764098b33f8b55ecae4ecb262293a73936fc7"
+        },
+        {
+          "path": "timing.json",
+          "size": 118,
+          "sha256": "b4fbdfcdfc3796d4e99c8f6e03fb26e82574c80a20e0854537f7f0e3eafa89d2"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 31658,
+          "sha256": "c264e741f4a4000efa94cb185f6405b89bfe5a9e684cdcd0698af9d46023e7b8"
+        }
+      ]
+    },
+    {
+      "config": "claude-code-no-skills__anthropic-claude-opus-4-7",
+      "task": "mars-clouds-clustering",
+      "trial": "submissions/skillsbench/v1.1/claude-code-no-skills__anthropic-claude-opus-4-7/2026-06-08__pr2-pr3-selected-3trial/mars-clouds-clustering__pr2-c16x5-b3207f99-0001",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 718,
+          "sha256": "6afdc00dc8c905ebcece068d63b8cf905c2ec059aede601a4be4995c68979379"
+        },
+        {
+          "path": "prompts.json",
+          "size": 2805,
+          "sha256": "2be2d2b9528f3cccbbb7c2b83db9c9346099a314aa89cfbeef997282eadbff03"
+        },
+        {
+          "path": "result.json",
+          "size": 625,
+          "sha256": "869ce377b740890b838b4325146dd2477bdd3dcfac1129fff16c545084cb0311"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "142e6fa27d027e09ccf13c09e1fd55f428bef100c2c99dcfb8f63b2890c281b7"
+        },
+        {
+          "path": "source.json",
+          "size": 994,
+          "sha256": "b7bc88ea5dff49d91d4c2e5f78982ae2555152da09e3b6ea619c5483fd7221f1"
+        },
+        {
+          "path": "timing.json",
+          "size": 117,
+          "sha256": "31a10613466c81f1dc5555c675a646f5b9badfd5638356af71c8f09ce617f5ab"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 31412,
+          "sha256": "aa8e0e6c4f1e07e4c8548482c91063c0eaba8825ee5ee19180d511dbd445fea6"
+        }
+      ]
+    },
+    {
+      "config": "claude-code-no-skills__anthropic-claude-opus-4-7",
+      "task": "organize-messy-files",
+      "trial": "submissions/skillsbench/v1.1/claude-code-no-skills__anthropic-claude-opus-4-7/2026-06-08__pr2-pr3-selected-3trial/organize-messy-files__pr2-c16x5-244be3c7-0002",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 715,
+          "sha256": "4f0f51b2f21eb0b4aa891faea986a361e1442e8322fa5907a360ed305e4ff781"
+        },
+        {
+          "path": "prompts.json",
+          "size": 774,
+          "sha256": "ad6d860d415a934431e06c5b9423e4aa670fdbd909d88bf8bcca4fa7d4b9c791"
+        },
+        {
+          "path": "result.json",
+          "size": 623,
+          "sha256": "19419118d2ac2dbaf995759ad8332b469fd1a08d4694de2de2c8b34fd86d43c3"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "a290af1913a23ce9e9c9e95726eda4c2e2284a5de5426d632015f79f487f6b3f"
+        },
+        {
+          "path": "source.json",
+          "size": 989,
+          "sha256": "57d239edb39dfc35f67b1751363e7238dde5eca707769ac8d5239f0c2956e915"
+        },
+        {
+          "path": "timing.json",
+          "size": 118,
+          "sha256": "c87c7a80081d1806b0619ef9524e22d1e27c396178e6f844f64ea62950ea4ce3"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 132787,
+          "sha256": "2f50f33f561aa0c5910f9ed8b50948c58b0b74d1504f43e91181d6f0af98ed90"
+        }
+      ]
+    },
+    {
+      "config": "claude-code-no-skills__anthropic-claude-opus-4-7",
+      "task": "organize-messy-files",
+      "trial": "submissions/skillsbench/v1.1/claude-code-no-skills__anthropic-claude-opus-4-7/2026-06-08__pr2-pr3-selected-3trial/organize-messy-files__pr2-c16x5-364f5dc5-0003",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 715,
+          "sha256": "1c98e35f17abf036af9a5a841f6062e418a1dbf408a56ee9427ec7975072a00b"
+        },
+        {
+          "path": "prompts.json",
+          "size": 774,
+          "sha256": "ad6d860d415a934431e06c5b9423e4aa670fdbd909d88bf8bcca4fa7d4b9c791"
+        },
+        {
+          "path": "result.json",
+          "size": 623,
+          "sha256": "d7bcdc4ffe0b146017e8b200dd398ff0c3ed7d579e86ece2e544bfa90b97a873"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "1e8f8ce716e69099ee32bce4a526b138f176191991693f5da39040b58ae5f489"
+        },
+        {
+          "path": "source.json",
+          "size": 989,
+          "sha256": "6d648be3efd5f90f797f42fadb0fb7903c9fbe031b55c9167d7b6b46c8f88085"
+        },
+        {
+          "path": "timing.json",
+          "size": 118,
+          "sha256": "47417c80e553a472451c6d0841d50e7a3acfc825a494dff0da4094012b65030d"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 169637,
+          "sha256": "37b8efcc4a87c0757394dd3b4fb5d863e8b778ba1e3ad97ccf6d54f074f1c2a0"
+        }
+      ]
+    },
+    {
+      "config": "claude-code-no-skills__anthropic-claude-opus-4-7",
+      "task": "organize-messy-files",
+      "trial": "submissions/skillsbench/v1.1/claude-code-no-skills__anthropic-claude-opus-4-7/2026-06-08__pr2-pr3-selected-3trial/organize-messy-files__pr2-c16x5-66017a2a-0001",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 715,
+          "sha256": "457b1a53a23242b47b04a5d1a86e9e65c5eefbfbd793a80f698afc74800995a9"
+        },
+        {
+          "path": "prompts.json",
+          "size": 774,
+          "sha256": "ad6d860d415a934431e06c5b9423e4aa670fdbd909d88bf8bcca4fa7d4b9c791"
+        },
+        {
+          "path": "result.json",
+          "size": 624,
+          "sha256": "6c85d979c04e8ef18533989d32b5c29982f4923084b3633b228fbda6413247b9"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "0b58bd11280798b35399ac7a1924c862d4e7f9b53ff99caa203495dec3392f58"
+        },
+        {
+          "path": "source.json",
+          "size": 989,
+          "sha256": "75d33ad86e796bc82f88d1d26a84db403db2219fa6bfa2dd6ff15a6794c8d182"
+        },
+        {
+          "path": "timing.json",
+          "size": 119,
+          "sha256": "990079d0d1daed2c01b43d05e6b55a0783adcff3a0857b6dd62006259b9b3a36"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 191317,
+          "sha256": "2d890576150b408558a1bea04a27761b93437231c691ff70f04c05350b53d98d"
+        }
+      ]
+    },
+    {
+      "config": "codex-with-skills__openai-gpt-5.5",
+      "task": "energy-market-pricing",
+      "trial": "submissions/skillsbench/v1.1/codex-with-skills__openai-gpt-5.5/2026-06-08__pr2-pr3-selected-3trial/energy-market-pricing__pr2-c16x5-20a6d2c2-0001",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 763,
+          "sha256": "146bcf1cfc9323fbb2166bddc9c551df0e8adf2e1e0101a2f32aa57e6f6d6d91"
+        },
+        {
+          "path": "prompts.json",
+          "size": 3138,
+          "sha256": "ebba3f65e4678b1e72bb8e3ca6411c9103ec5fa349d81cc04d0380b9c9f5e6c1"
+        },
+        {
+          "path": "result.json",
+          "size": 588,
+          "sha256": "66375f15b6553f565e3c73939d60e17f49baf053898b69fee0431173ee096b16"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "0d6c85b8894017d017b9d0ab31501b7ad5d89f7fa633df1909b0bbf9db372a14"
+        },
+        {
+          "path": "source.json",
+          "size": 985,
+          "sha256": "cc4462e8c53c7c098f7b531f4441f81f8e5a3e553e4037578d2305ecd6d97446"
+        },
+        {
+          "path": "timing.json",
+          "size": 119,
+          "sha256": "aae1fa8f5421427c608353e429d1aa3c2b434b370ea0e03077bf0afcfa967c66"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 52292,
+          "sha256": "7bdbf80965239a459ecc6c29a4f895540361f4155e390d716c7d48d22189de4a"
+        }
+      ]
+    },
+    {
+      "config": "codex-with-skills__openai-gpt-5.5",
+      "task": "energy-market-pricing",
+      "trial": "submissions/skillsbench/v1.1/codex-with-skills__openai-gpt-5.5/2026-06-08__pr2-pr3-selected-3trial/energy-market-pricing__pr2-c16x5-2b9068a8-0003",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 763,
+          "sha256": "ac2865fb3866442d5f83453224afb7bc98c9efed197c09e57584211440c93b61"
+        },
+        {
+          "path": "prompts.json",
+          "size": 3138,
+          "sha256": "ebba3f65e4678b1e72bb8e3ca6411c9103ec5fa349d81cc04d0380b9c9f5e6c1"
+        },
+        {
+          "path": "result.json",
+          "size": 589,
+          "sha256": "4d212066e0bb2b4c97ee8266e62e52c1f2374cf29ebf2252adb974d94eb2b866"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "3b970139b5f63941e9b67978c053f3619b634c843de2c06a5c72a61369f02f82"
+        },
+        {
+          "path": "source.json",
+          "size": 985,
+          "sha256": "76504322917173d64b0218effcfcd3e861c80c48d3b52ecba9c8dbfbd99c706a"
+        },
+        {
+          "path": "timing.json",
+          "size": 120,
+          "sha256": "f653c09aa3579acc09d2a391b6f9158b76cb5872f71f6305b15aec85dd7f6d0c"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 58634,
+          "sha256": "d76129e0c5cf9bc4b2da054ac37d4f2efd4f4e2da1b519d47b0f68ccec7ef809"
+        }
+      ]
+    },
+    {
+      "config": "codex-with-skills__openai-gpt-5.5",
+      "task": "energy-market-pricing",
+      "trial": "submissions/skillsbench/v1.1/codex-with-skills__openai-gpt-5.5/2026-06-08__pr2-pr3-selected-3trial/energy-market-pricing__pr2-c16x5-fb0ef13e-0002",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 763,
+          "sha256": "906631f9fd074371754e4a052d38c8f069f5ec2354c8d47c5ff4c100459a28f5"
+        },
+        {
+          "path": "prompts.json",
+          "size": 3138,
+          "sha256": "ebba3f65e4678b1e72bb8e3ca6411c9103ec5fa349d81cc04d0380b9c9f5e6c1"
+        },
+        {
+          "path": "result.json",
+          "size": 588,
+          "sha256": "9d20cb95d3d2f84d60781f5bf9b8b3e3facd6fcb4fb46a7b022cf84cdf04bb4b"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "936279913d5aa66e0f398be38dcfe6fac842b1a682ade09b23c05d65d5a70d38"
+        },
+        {
+          "path": "source.json",
+          "size": 985,
+          "sha256": "4ff4d4696c1a4f0257abb8594c892d0186ca8a90f6ed65f2ad5e575f6a9f6164"
+        },
+        {
+          "path": "timing.json",
+          "size": 119,
+          "sha256": "69871b88ede916a09bfbfde7b3b0ceca89a8a06164e1ec7b55cc17ea28558e0b"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 47164,
+          "sha256": "85f99de48bcdac98d4a78f05e78adc72a888c53e44d685a5287b098bac598ad7"
+        }
+      ]
+    },
+    {
+      "config": "codex-with-skills__openai-gpt-5.5",
+      "task": "exoplanet-detection-period",
+      "trial": "submissions/skillsbench/v1.1/codex-with-skills__openai-gpt-5.5/2026-06-08__pr2-pr3-selected-3trial/exoplanet-detection-period__pr2-c16x5-7b623e04-0002",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 773,
+          "sha256": "90648df1539f51028f5ae9f209ceef66261444935cf0e6e248173eaec1b63882"
+        },
+        {
+          "path": "prompts.json",
+          "size": 868,
+          "sha256": "a150c094c70f2e5ebf2b929df7946c5624d54114d1ff38afcbe1e5da72efa9da"
+        },
+        {
+          "path": "result.json",
+          "size": 599,
+          "sha256": "aaff40967f0878e50cea8dd26fbd838561030cabce324af0eaf64d6b0ec9153b"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "f9119078d8d94a189525e61f36755553986ed7bc409dc517348e39532d16687f"
+        },
+        {
+          "path": "source.json",
+          "size": 1002,
+          "sha256": "b07f215d2c5776f6befa016b2fa8df4fd399c7774fb1fbacb097bef5605b9e1c"
+        },
+        {
+          "path": "timing.json",
+          "size": 120,
+          "sha256": "e144961e2c62ac968d4db5eaf105e0d642c19f20b5c5a004d39ba892f3712e6e"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 1090034,
+          "sha256": "71f3b40be7bc72600426036e902f4704b4bfb90cc8fd2d11c21e994867fe70a0"
+        }
+      ]
+    },
+    {
+      "config": "codex-with-skills__openai-gpt-5.5",
+      "task": "exoplanet-detection-period",
+      "trial": "submissions/skillsbench/v1.1/codex-with-skills__openai-gpt-5.5/2026-06-08__pr2-pr3-selected-3trial/exoplanet-detection-period__pr2-c16x5-da8171e3-0003",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 773,
+          "sha256": "87e78cacac4af4aa13a072fd5176449d391005326d772011c0785432d2a099d6"
+        },
+        {
+          "path": "prompts.json",
+          "size": 868,
+          "sha256": "a150c094c70f2e5ebf2b929df7946c5624d54114d1ff38afcbe1e5da72efa9da"
+        },
+        {
+          "path": "result.json",
+          "size": 619,
+          "sha256": "eff637d4c0b4f522d3f8bce49cb7ae19934a035fddc39c15096b8fc77c40cbc7"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "78e3f408206c2c32ee98650d5ca7412a1081c0779187122f3ee7f4271c004107"
+        },
+        {
+          "path": "source.json",
+          "size": 1001,
+          "sha256": "0024b2ddb72ea1aeeb6744260cf9f18a803f0c657909e1ce2c53368976d5f0f8"
+        },
+        {
+          "path": "timing.json",
+          "size": 92,
+          "sha256": "4083de313ad5440e219dceeb7981b44c7ca8e7ff2e7fc0c8060cf0eff6aac295"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 731614,
+          "sha256": "7683735f3095109eaf57c848b81522e363020d8b32c5219cf7b086cc23b68dc4"
+        }
+      ]
+    },
+    {
+      "config": "codex-with-skills__openai-gpt-5.5",
+      "task": "exoplanet-detection-period",
+      "trial": "submissions/skillsbench/v1.1/codex-with-skills__openai-gpt-5.5/2026-06-08__pr2-pr3-selected-3trial/exoplanet-detection-period__pr2-c16x5-ef37c944-0001",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 773,
+          "sha256": "63edad175e4f608c86a23d030c5498a3bb7aa331f8cbe92b0602e64c37a53042"
+        },
+        {
+          "path": "prompts.json",
+          "size": 868,
+          "sha256": "a150c094c70f2e5ebf2b929df7946c5624d54114d1ff38afcbe1e5da72efa9da"
+        },
+        {
+          "path": "result.json",
+          "size": 599,
+          "sha256": "f70f520007eb9238a73d919b41e0b5ec5e5022b93fb49f6d50b66c2a283d824a"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "fc9b8df354c6a9bb9ba9ece9eadeebbe381d41fb270055543fe8b3312bcc0dbd"
+        },
+        {
+          "path": "source.json",
+          "size": 1002,
+          "sha256": "0790b1a0be15905ba63261711ef0ca524d90321071062f11f4fff47ae934946d"
+        },
+        {
+          "path": "timing.json",
+          "size": 120,
+          "sha256": "682f2e335ca7a55a23d0e35290ffb97264bd71447fe92590f1b4b55039aa0043"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 1907663,
+          "sha256": "f0e435cd657295714e464f272f6b1ce53d74ae7c8397b7a4a6c5f525ab17d585"
+        }
+      ]
+    },
+    {
+      "config": "codex-with-skills__openai-gpt-5.5",
+      "task": "financial-modeling-qa",
+      "trial": "submissions/skillsbench/v1.1/codex-with-skills__openai-gpt-5.5/2026-06-08__pr2-pr3-selected-3trial/financial-modeling-qa__pr2-c16x5-00486812-0001",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 762,
+          "sha256": "f0f2b9615adc2d985e4cad36ea6de2cbeeb8123808ccb6e90da57f4957388d35"
+        },
+        {
+          "path": "prompts.json",
+          "size": 648,
+          "sha256": "3df38e80326c30c0a057282330579044eb95884af2304f910acb1230d2e8ad63"
+        },
+        {
+          "path": "result.json",
+          "size": 588,
+          "sha256": "f5e12477dd87261d2353bf3fa8ac550c2e3dd69a2a7a4da04991cc1f81b4689c"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "a60eb269d8c5a3685d3d4be6031131408af8e66f9aa762814a44ce2865f82ad3"
+        },
+        {
+          "path": "source.json",
+          "size": 985,
+          "sha256": "e77b5385561ad86de5106bbf77e499e4228d8a7c9eeb0f7c52bb6cf1f905dbab"
+        },
+        {
+          "path": "timing.json",
+          "size": 119,
+          "sha256": "0aa57f574c6c4cf232cd2c6808bc8e76a0bb32e93e630d5160274f77fec0ce8d"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 34686,
+          "sha256": "0e79b9d991d2c52dca7367aae94cafa6a8576f9f5bc24d311b394cc4b4f48e55"
+        }
+      ]
+    },
+    {
+      "config": "codex-with-skills__openai-gpt-5.5",
+      "task": "financial-modeling-qa",
+      "trial": "submissions/skillsbench/v1.1/codex-with-skills__openai-gpt-5.5/2026-06-08__pr2-pr3-selected-3trial/financial-modeling-qa__pr2-c16x5-2eaf765e-0002",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 762,
+          "sha256": "0dc7c5bece552e6f72f6ccf940c77f4c79b1ecc2e95a308428fa53206ae69b7a"
+        },
+        {
+          "path": "prompts.json",
+          "size": 648,
+          "sha256": "3df38e80326c30c0a057282330579044eb95884af2304f910acb1230d2e8ad63"
+        },
+        {
+          "path": "result.json",
+          "size": 587,
+          "sha256": "4ff8c89f67c61118880633598474a9a5c7344c75ba038484537bf282214e132b"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "3c9985a06ccf01db0b1d87828a2e67bd070882d48cf9b0d76d30a257a876a25e"
+        },
+        {
+          "path": "source.json",
+          "size": 987,
+          "sha256": "b8c639143c44993c38e410f15d4e00ce4092a121d3a80915d7134cdb9602cad9"
+        },
+        {
+          "path": "timing.json",
+          "size": 118,
+          "sha256": "b446144030825de00e92199fe961a194d11773732082802158570d7a955c0840"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 2485621,
+          "sha256": "836208cf79c0592e3723b5a89821d7408185d3af9480c777ec5696d5a6435aca"
+        }
+      ]
+    },
+    {
+      "config": "codex-with-skills__openai-gpt-5.5",
+      "task": "financial-modeling-qa",
+      "trial": "submissions/skillsbench/v1.1/codex-with-skills__openai-gpt-5.5/2026-06-08__pr2-pr3-selected-3trial/financial-modeling-qa__pr2-c16x5-48ed5a70-0003",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 762,
+          "sha256": "33cff15292ead2a5fcc25bfac7e38f5d64b6ab4a5df0369a529280aedf598eff"
+        },
+        {
+          "path": "prompts.json",
+          "size": 648,
+          "sha256": "3df38e80326c30c0a057282330579044eb95884af2304f910acb1230d2e8ad63"
+        },
+        {
+          "path": "result.json",
+          "size": 587,
+          "sha256": "599187466132773f5b880f2e69474d07e6932eeaea952bccd504d04bf8a5203d"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "e0946219e3b140c50642701de28e5c7dbbe91212db621ea3660bcaa9ca3189bb"
+        },
+        {
+          "path": "source.json",
+          "size": 985,
+          "sha256": "98def0df9a5835ef272f905e2d77e48f95ec9246c8203a19bdbb4e0ef648d279"
+        },
+        {
+          "path": "timing.json",
+          "size": 118,
+          "sha256": "7771717e954a267cce9619bb1f7ba2347b926aed1ed8ba38dad02c542d9b0486"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 24393,
+          "sha256": "596d14c85f7ee80aa44e537710f30efc82c73f60bec64c0704f645a7004cbb4e"
+        }
+      ]
+    },
+    {
+      "config": "codex-with-skills__openai-gpt-5.5",
+      "task": "mars-clouds-clustering",
+      "trial": "submissions/skillsbench/v1.1/codex-with-skills__openai-gpt-5.5/2026-06-08__pr2-pr3-selected-3trial/mars-clouds-clustering__pr2-c16x5-b7e443b5-0002",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 765,
+          "sha256": "5b3e732a9beb696e5ea201d5631cd461f757b61fd1d757ff0fe62da53d62a040"
+        },
+        {
+          "path": "prompts.json",
+          "size": 2805,
+          "sha256": "2be2d2b9528f3cccbbb7c2b83db9c9346099a314aa89cfbeef997282eadbff03"
+        },
+        {
+          "path": "result.json",
+          "size": 589,
+          "sha256": "87c938cbe9dbd317e61a983a2d0918bca4ce0851525a683a146eab8854b158f4"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "242fe70324105940b47c19f396b2011b7e37128e5667135f380c5922cfa6375d"
+        },
+        {
+          "path": "source.json",
+          "size": 989,
+          "sha256": "71ab93c6ca2063941fd215773d99955ee462013d99a1788495905b165eec5e02"
+        },
+        {
+          "path": "timing.json",
+          "size": 118,
+          "sha256": "097256099bd4d0ab0ee1c38910aeeb5bd71c1aa5fc1b126dc7b52941a2028d0c"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 125031,
+          "sha256": "0891df53674d96fff0718bc598f009fc0844526be00b712ff69ea0695d5ca628"
+        }
+      ]
+    },
+    {
+      "config": "codex-with-skills__openai-gpt-5.5",
+      "task": "mars-clouds-clustering",
+      "trial": "submissions/skillsbench/v1.1/codex-with-skills__openai-gpt-5.5/2026-06-08__pr2-pr3-selected-3trial/mars-clouds-clustering__pr2-c16x5-e8c547b4-0001",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 765,
+          "sha256": "61871863fc712dcffa793928f04e061ae0b38056669b5abfc5891bf5d09119fb"
+        },
+        {
+          "path": "prompts.json",
+          "size": 2805,
+          "sha256": "2be2d2b9528f3cccbbb7c2b83db9c9346099a314aa89cfbeef997282eadbff03"
+        },
+        {
+          "path": "result.json",
+          "size": 589,
+          "sha256": "66fcdb6a1b9f68aafaf2f7666f87b180e678c2f2f6e1236e8a5f1f1cb0f5cc4f"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "4b0f3f086a297db9395e3952e40ed4176b59284950483511e0901511d28006d9"
+        },
+        {
+          "path": "source.json",
+          "size": 988,
+          "sha256": "ecae03a440df0f036ff399c0b51b86589b6d561db04608c8e72a37ee607b9c12"
+        },
+        {
+          "path": "timing.json",
+          "size": 118,
+          "sha256": "82c50d1e26a07b82be389e0f8ee88f18397e41d3602964f6845cce7a7f4030e6"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 55000,
+          "sha256": "eeb6ae6d600a0adb6ab017d88da063f619abb8f6fe42c9418b07474ac0d5a768"
+        }
+      ]
+    },
+    {
+      "config": "codex-with-skills__openai-gpt-5.5",
+      "task": "mars-clouds-clustering",
+      "trial": "submissions/skillsbench/v1.1/codex-with-skills__openai-gpt-5.5/2026-06-08__pr2-pr3-selected-3trial/mars-clouds-clustering__pr2-c16x5-f19a47aa-0003",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 765,
+          "sha256": "3cc13d99309faee8daa44f84c93470009ed4d0f5b353577c646fcc21ca360e37"
+        },
+        {
+          "path": "prompts.json",
+          "size": 2805,
+          "sha256": "2be2d2b9528f3cccbbb7c2b83db9c9346099a314aa89cfbeef997282eadbff03"
+        },
+        {
+          "path": "result.json",
+          "size": 588,
+          "sha256": "04189bc9afa3a8b7ae742f1bb27eefd642f7cf7af110bcb4530f82ae9924f717"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "392c9f8be22d7a047d6ad20b10654a637cffc4edb63071e8482ecc9a475045b1"
+        },
+        {
+          "path": "source.json",
+          "size": 989,
+          "sha256": "32fc9c6fe4237893f46dac8d2c7c8b53cf90fb5182c48c7809fc5946fe3fd645"
+        },
+        {
+          "path": "timing.json",
+          "size": 117,
+          "sha256": "1a1739a37f79fea21644ebeed7ab4f13658fa5abde28db17d614b12d42463d31"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 173508,
+          "sha256": "9fa81df98d3fc408144cd079544177b814625272914087f82df411190e064792"
+        }
+      ]
+    },
+    {
+      "config": "codex-with-skills__openai-gpt-5.5",
+      "task": "organize-messy-files",
+      "trial": "submissions/skillsbench/v1.1/codex-with-skills__openai-gpt-5.5/2026-06-08__pr2-pr3-selected-3trial/organize-messy-files__pr2-c16x5-e53b9fb3-0002",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 760,
+          "sha256": "05aa151ab5ce21497710be546e25bb7a393346e253663f49ae59b53b751f49c4"
+        },
+        {
+          "path": "prompts.json",
+          "size": 774,
+          "sha256": "ad6d860d415a934431e06c5b9423e4aa670fdbd909d88bf8bcca4fa7d4b9c791"
+        },
+        {
+          "path": "result.json",
+          "size": 585,
+          "sha256": "73e511f329430a1893dd99050fba30bf411a6325ebc173af314e03f3368040ab"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "5ee39c5fcfe3e338b916cc383a9bd5b2546f147f6e91b752157c5420ff4465b1"
+        },
+        {
+          "path": "source.json",
+          "size": 984,
+          "sha256": "32b138c0dcdbaecc6525cbd0a2356cfbb4eaaca8c0208a4502b272117c744988"
+        },
+        {
+          "path": "timing.json",
+          "size": 118,
+          "sha256": "3583a952b0b75e6cf38f7e5cadb5aa85fa29f9ec444c4bb96289c7b4314628b4"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 3242351,
+          "sha256": "d9d84feb94b613167f010caddc0ed9bd6518f480ab82c10f7f884212cb5084ff"
+        }
+      ]
+    },
+    {
+      "config": "codex-with-skills__openai-gpt-5.5",
+      "task": "organize-messy-files",
+      "trial": "submissions/skillsbench/v1.1/codex-with-skills__openai-gpt-5.5/2026-06-08__pr2-pr3-selected-3trial/organize-messy-files__pr2-c16x5-f582b865-0003",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 760,
+          "sha256": "e606a934c0f3a9bd86a39ecfb8ff64aa0efcc5e85b71f48bc2fd3bb690048979"
+        },
+        {
+          "path": "prompts.json",
+          "size": 774,
+          "sha256": "ad6d860d415a934431e06c5b9423e4aa670fdbd909d88bf8bcca4fa7d4b9c791"
+        },
+        {
+          "path": "result.json",
+          "size": 584,
+          "sha256": "0c1b1687fd2322cf124ba1dd18be2b90192bf21ddceddef7a2f94e65603f15e2"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "ec05adcb9b316cd2f615d9b2dacab68bc5059e5999f363ac7c115e32feb0df6b"
+        },
+        {
+          "path": "source.json",
+          "size": 983,
+          "sha256": "0af6c85857a743fa312da324435dac3444bf491e1be4bb342970836574f0879b"
+        },
+        {
+          "path": "timing.json",
+          "size": 117,
+          "sha256": "74376b36fc34fa2e57bbfcd30a9d8ca430edcf28f741f3f3e577822c8e9b5e09"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 213014,
+          "sha256": "3c542a30997875b61fc6dcde6dd8d055c03524fd57461efc062bb68bb81c24ef"
+        }
+      ]
+    },
+    {
+      "config": "codex-with-skills__openai-gpt-5.5",
+      "task": "organize-messy-files",
+      "trial": "submissions/skillsbench/v1.1/codex-with-skills__openai-gpt-5.5/2026-06-08__pr2-pr3-selected-3trial/organize-messy-files__pr2-c16x5-fc111d6f-0001",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 760,
+          "sha256": "53867e1bbd3bfd5c4b2d4a7f643cb7c1f4a500a3e91eda030d16b8b09732812f"
+        },
+        {
+          "path": "prompts.json",
+          "size": 774,
+          "sha256": "ad6d860d415a934431e06c5b9423e4aa670fdbd909d88bf8bcca4fa7d4b9c791"
+        },
+        {
+          "path": "result.json",
+          "size": 589,
+          "sha256": "33bbd96fb7b92846463b6b1988a0a1d89b9a7d5d2c55136feba369f58ba489f2"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "fc9d907f344dd1d4d2143222a65ba89bab3b0f914a610fec0a96b0f72733be58"
+        },
+        {
+          "path": "source.json",
+          "size": 983,
+          "sha256": "ca7a2323ece72f901954ea48c47e153fddb1b19354e74dadcaa2c3213b975b68"
+        },
+        {
+          "path": "timing.json",
+          "size": 122,
+          "sha256": "f5282694bae8b24859c2a0aec4f9dc58b960096c862750086193a97919dc49f2"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 314259,
+          "sha256": "eef1552fd0f69b9ff37a0858a2bc4b66a993e750538cfa5f45a616addbd0b801"
+        }
+      ]
+    },
+    {
+      "config": "codex-no-skills__openai-gpt-5.5",
+      "task": "energy-market-pricing",
+      "trial": "submissions/skillsbench/v1.1/codex-no-skills__openai-gpt-5.5/2026-06-08__pr2-pr3-selected-3trial/energy-market-pricing__pr2-c16x5-5f988e9c-0001",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 648,
+          "sha256": "6ccf2ce29359d1fb1bf5b36bed2fecfa7b9c1f31e26ca586f9dc2929826b8a50"
+        },
+        {
+          "path": "prompts.json",
+          "size": 3138,
+          "sha256": "ebba3f65e4678b1e72bb8e3ca6411c9103ec5fa349d81cc04d0380b9c9f5e6c1"
+        },
+        {
+          "path": "result.json",
+          "size": 588,
+          "sha256": "1c69e5e6969a4cb3708becbdcbe1c88953c7ac3ade455c3fcc69701e1e46152e"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "6aef46071ad42129250b3a49311513b7ae1161a8494e64d7f3ce41544f850f72"
+        },
+        {
+          "path": "source.json",
+          "size": 991,
+          "sha256": "cbc88c5092e0614cac6d21eafc6b112ff1e25978115daea85b919d3ec4a980bb"
+        },
+        {
+          "path": "timing.json",
+          "size": 119,
+          "sha256": "a35a13f72d27f8e0e493d38e339a01e57a84ee40146abb81ea3fdc3e607f2580"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 55713,
+          "sha256": "80a908fef24e35bedece8ffc0b7d16004a7d9681912695af6c2781efa2332c70"
+        }
+      ]
+    },
+    {
+      "config": "codex-no-skills__openai-gpt-5.5",
+      "task": "energy-market-pricing",
+      "trial": "submissions/skillsbench/v1.1/codex-no-skills__openai-gpt-5.5/2026-06-08__pr2-pr3-selected-3trial/energy-market-pricing__pr2-c16x5-db47e169-0002",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 648,
+          "sha256": "34a5019c3149617ce1f7edc41e159659af63b20d1586045c2f342bbde899d496"
+        },
+        {
+          "path": "prompts.json",
+          "size": 3138,
+          "sha256": "ebba3f65e4678b1e72bb8e3ca6411c9103ec5fa349d81cc04d0380b9c9f5e6c1"
+        },
+        {
+          "path": "result.json",
+          "size": 589,
+          "sha256": "8edbe29842080d44f84d57dc5665b6125c55656d9379cb76abdb3148c4cf884c"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "c371ae86800c441e9491e1e34b713ccee102cf0d73d7ff8dca8bc564ecf52550"
+        },
+        {
+          "path": "source.json",
+          "size": 991,
+          "sha256": "eb9c537fe473797bbd914e19923af486ef0e4d53c44c999a3a342117f624600f"
+        },
+        {
+          "path": "timing.json",
+          "size": 120,
+          "sha256": "db7b9d612dd769aea20207ba06ceef8503fcc505df373aa453308b8c757c396c"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 43685,
+          "sha256": "686d34c0d72bc22b2c2d4d7a1a3df06468d27b386056572f6d4c3aa6d3543779"
+        }
+      ]
+    },
+    {
+      "config": "codex-no-skills__openai-gpt-5.5",
+      "task": "energy-market-pricing",
+      "trial": "submissions/skillsbench/v1.1/codex-no-skills__openai-gpt-5.5/2026-06-08__pr2-pr3-selected-3trial/energy-market-pricing__pr2-c16x5-edf4d3be-0003",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 648,
+          "sha256": "71fb4a97f974932c0f49900fc89d091866ece8dc72788f3c28fd171278d33fb2"
+        },
+        {
+          "path": "prompts.json",
+          "size": 3138,
+          "sha256": "ebba3f65e4678b1e72bb8e3ca6411c9103ec5fa349d81cc04d0380b9c9f5e6c1"
+        },
+        {
+          "path": "result.json",
+          "size": 588,
+          "sha256": "d04dd45244076085c0b7c8b2965a6855503e6a1fa1f302bb3a7c6567bb172fd5"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "cae7a4e8e3fdb52f4d1a6053481e52a94e3dc5bb57d7cde4b6933658a21d8a5c"
+        },
+        {
+          "path": "source.json",
+          "size": 991,
+          "sha256": "32fcfae48c385a7233150dd7c23fe8e486f562dd13efad2e3dd3749f01010e81"
+        },
+        {
+          "path": "timing.json",
+          "size": 119,
+          "sha256": "f717ec7e156da399b060c6de4bd7af8761a70105dc25726e9aba724e7e0c1331"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 48398,
+          "sha256": "58e3d720147fedd999444a6daae758645fa28c58519d73833c977574b2688a4c"
+        }
+      ]
+    },
+    {
+      "config": "codex-no-skills__openai-gpt-5.5",
+      "task": "exoplanet-detection-period",
+      "trial": "submissions/skillsbench/v1.1/codex-no-skills__openai-gpt-5.5/2026-06-08__pr2-pr3-selected-3trial/exoplanet-detection-period__pr2-c16x5-9c84409d-0001",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 653,
+          "sha256": "376720a8f254cd2cba5c7542326de9ee61c6ebe3874a73dc5bf8128c1d4be0da"
+        },
+        {
+          "path": "prompts.json",
+          "size": 868,
+          "sha256": "a150c094c70f2e5ebf2b929df7946c5624d54114d1ff38afcbe1e5da72efa9da"
+        },
+        {
+          "path": "result.json",
+          "size": 598,
+          "sha256": "d5e8b1d2ff3b2485310059df7e7faf90a36657b1d988fb13efffe5ee6f81f62f"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "c3a8c9a2a1e429eb1e1049a57df4bfc5d25c3763afb4392949ae5b05ebf6647c"
+        },
+        {
+          "path": "source.json",
+          "size": 1007,
+          "sha256": "f513270db31d0ccbb66cf7999ee79294a46d19a43a7fdc2d8906a5ec98cea1be"
+        },
+        {
+          "path": "timing.json",
+          "size": 119,
+          "sha256": "c04958891a1800a3f6a0cdb954d62a230457571817502f95d5e9953a90f49aec"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 162096,
+          "sha256": "f5f930efd5020eac0446416eadd0b89aae6819558f9d72f8bf85d6ff2bf45c55"
+        }
+      ]
+    },
+    {
+      "config": "codex-no-skills__openai-gpt-5.5",
+      "task": "exoplanet-detection-period",
+      "trial": "submissions/skillsbench/v1.1/codex-no-skills__openai-gpt-5.5/2026-06-08__pr2-pr3-selected-3trial/exoplanet-detection-period__pr2-c16x5-cf1e01bd-0002",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 653,
+          "sha256": "38e7b1e6ed2260674ba1efc0ab49cf69ddb1e32af11d6dd7ca2a4454e15782ef"
+        },
+        {
+          "path": "prompts.json",
+          "size": 868,
+          "sha256": "a150c094c70f2e5ebf2b929df7946c5624d54114d1ff38afcbe1e5da72efa9da"
+        },
+        {
+          "path": "result.json",
+          "size": 598,
+          "sha256": "a65e56c1deb39ec8d0d91a8255ec3ee293a74976ce64ab9121836a8746272975"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "a6a8cf180aa63b53e642ee5768d2cdec05fbfa4a9e05582168e49f69b29ff2f8"
+        },
+        {
+          "path": "source.json",
+          "size": 1007,
+          "sha256": "298ea80946e713f009cf822ad1d55bb6b5a1c199c13648326acf427fc9080c7b"
+        },
+        {
+          "path": "timing.json",
+          "size": 119,
+          "sha256": "fad6fc0e2f9459fbe84b89e49b0251e62e6dc730355ae6b8605263547b1d5bb9"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 553102,
+          "sha256": "2fcc801ee209354aa5d03e4387ad544f9dbab2e2913057e9b29cb3c86ba37524"
+        }
+      ]
+    },
+    {
+      "config": "codex-no-skills__openai-gpt-5.5",
+      "task": "exoplanet-detection-period",
+      "trial": "submissions/skillsbench/v1.1/codex-no-skills__openai-gpt-5.5/2026-06-08__pr2-pr3-selected-3trial/exoplanet-detection-period__pr2-missing-capped5-50eb932658",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 653,
+          "sha256": "875b6619c51f5f10a3b6f6fa7b7615813df0509150912df8a2f58e1c02e28a8c"
+        },
+        {
+          "path": "prompts.json",
+          "size": 868,
+          "sha256": "a150c094c70f2e5ebf2b929df7946c5624d54114d1ff38afcbe1e5da72efa9da"
+        },
+        {
+          "path": "result.json",
+          "size": 591,
+          "sha256": "f4cad53c0e1a2e5e31d8ac33152e18cf5a17d997584f0544e7d1b3273c9a9ebe"
+        },
+        {
+          "path": "source.json",
+          "size": 952,
+          "sha256": "0301a4f57e3800cffab4a5345bebdc1af006970db052725d7d35a9cea6648238"
+        },
+        {
+          "path": "timing.json",
+          "size": 101,
+          "sha256": "a7f10006e2faeedfa66b43cb9c2e84b1ad8ef95342a0bd3f7c895700705a34d6"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 684222,
+          "sha256": "30298ecd463b5d8406ba92f5d4d7b34c261307d3ca710ecc3f26ab0e4f2a606d"
+        }
+      ]
+    },
+    {
+      "config": "codex-no-skills__openai-gpt-5.5",
+      "task": "financial-modeling-qa",
+      "trial": "submissions/skillsbench/v1.1/codex-no-skills__openai-gpt-5.5/2026-06-08__pr2-pr3-selected-3trial/financial-modeling-qa__pr2-c16x5-11c2401f-0002",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 647,
+          "sha256": "81be3241454855f7452ee85e7e01be5280415effc07144a7e3447200e660058b"
+        },
+        {
+          "path": "prompts.json",
+          "size": 648,
+          "sha256": "3df38e80326c30c0a057282330579044eb95884af2304f910acb1230d2e8ad63"
+        },
+        {
+          "path": "result.json",
+          "size": 587,
+          "sha256": "368672a0c36fafa2792043c2ee754678cf17a80873fedf5599b59bd4d033bb98"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "9d25575bafd9677ecb219e15614f97cdd7fd2375e5b9d85bf355398df06dfb81"
+        },
+        {
+          "path": "source.json",
+          "size": 991,
+          "sha256": "d54451440ee2ee176ed73bd66f857dd683f83b2dfd27db8133ff1b52f1bda1d3"
+        },
+        {
+          "path": "timing.json",
+          "size": 118,
+          "sha256": "52d5f5d6f701000413e0c84cae19f4e5a175fb9951cf66f2954d75f4ee1c71a0"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 34679,
+          "sha256": "c09e41553026b674cf73098f2a250798f5e31b63ce2e6d83d84e017ba856a019"
+        }
+      ]
+    },
+    {
+      "config": "codex-no-skills__openai-gpt-5.5",
+      "task": "financial-modeling-qa",
+      "trial": "submissions/skillsbench/v1.1/codex-no-skills__openai-gpt-5.5/2026-06-08__pr2-pr3-selected-3trial/financial-modeling-qa__pr2-c16x5-3f46cf6b-0003",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 647,
+          "sha256": "8c5f73f671a7f422ca69ae3e70df9ed3e7b95f498d310aa40bb9910d262c4fa1"
+        },
+        {
+          "path": "prompts.json",
+          "size": 648,
+          "sha256": "3df38e80326c30c0a057282330579044eb95884af2304f910acb1230d2e8ad63"
+        },
+        {
+          "path": "result.json",
+          "size": 586,
+          "sha256": "bc2993cccdb78ee1a007eb8abaea6d2d7e56e2c05d3a05ee7c2d0e2621d2f662"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "97228700b9ddc1948df6d2405f282d66270818dbfe320a9cb937113335df9dd1"
+        },
+        {
+          "path": "source.json",
+          "size": 991,
+          "sha256": "a6f91d4457bd24ef9831dea55dc0fc395e58c1f9f56f425921f1a9295196a75a"
+        },
+        {
+          "path": "timing.json",
+          "size": 117,
+          "sha256": "edf72e0f44158f709ceaf646dfbde3c126aa9c6bf4e62e747b8fb0d68fc107ef"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 28599,
+          "sha256": "a259504d2dd50bcf12c9a36bcfb17b1a2e57e913cb2324e40b1ae1e45d3eb9eb"
+        }
+      ]
+    },
+    {
+      "config": "codex-no-skills__openai-gpt-5.5",
+      "task": "financial-modeling-qa",
+      "trial": "submissions/skillsbench/v1.1/codex-no-skills__openai-gpt-5.5/2026-06-08__pr2-pr3-selected-3trial/financial-modeling-qa__pr2-c16x5-5ebc19f7-0001",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 647,
+          "sha256": "910b64f9a6cda148e32972ac9c21fea2b8ca0da0d7f95b263e960faa7dc42d07"
+        },
+        {
+          "path": "prompts.json",
+          "size": 648,
+          "sha256": "3df38e80326c30c0a057282330579044eb95884af2304f910acb1230d2e8ad63"
+        },
+        {
+          "path": "result.json",
+          "size": 588,
+          "sha256": "c339b79c6a8ae90a7ce899141f6f1242dcdc40d51c47649dc168b6e92439dd1c"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "2ecd540345a7e7863b7768c2f1194bde7c03565c53af76322cbe840e4dec7a37"
+        },
+        {
+          "path": "source.json",
+          "size": 991,
+          "sha256": "d7493087dbee28552c61613c10a1e8f5f805698bb24ee581374de30dcc682ce8"
+        },
+        {
+          "path": "timing.json",
+          "size": 119,
+          "sha256": "69cc339aa754f4cfeab6ebbb2404421f763bb65cc924d3907d3ba78a6439bb15"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 31919,
+          "sha256": "cdd3c5c969e9c42a798f5548cfb20991007c7ed3d0ed3e0b76d4e3f332786a79"
+        }
+      ]
+    },
+    {
+      "config": "codex-no-skills__openai-gpt-5.5",
+      "task": "mars-clouds-clustering",
+      "trial": "submissions/skillsbench/v1.1/codex-no-skills__openai-gpt-5.5/2026-06-08__pr2-pr3-selected-3trial/mars-clouds-clustering__pr2-c16x5-7c3b6657-0001",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 649,
+          "sha256": "0f3773a516b811effc87571462b7c981fff5a3f0758764f3685c275eaf01cbbd"
+        },
+        {
+          "path": "prompts.json",
+          "size": 2805,
+          "sha256": "2be2d2b9528f3cccbbb7c2b83db9c9346099a314aa89cfbeef997282eadbff03"
+        },
+        {
+          "path": "result.json",
+          "size": 589,
+          "sha256": "dd36859074c82de6c16d8e377776ac71d7f7a60e135cf1f49914467b561d1f7a"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "4f89f04c4c683304902416d8df6d602496f27fec97d1f66549a0c53a8ad6b4bc"
+        },
+        {
+          "path": "source.json",
+          "size": 995,
+          "sha256": "1038d473032ba3c7f27bca40772ea3d74270431f8e7b8be473365aa102a0939a"
+        },
+        {
+          "path": "timing.json",
+          "size": 118,
+          "sha256": "39560cc95288f8540c7c8d94b29ceff6419955b762383314a60a5e13e2b34911"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 217586,
+          "sha256": "364e623e260db0b923fbc10069cedbc6958749c9962712a3ae81c8b88070b581"
+        }
+      ]
+    },
+    {
+      "config": "codex-no-skills__openai-gpt-5.5",
+      "task": "mars-clouds-clustering",
+      "trial": "submissions/skillsbench/v1.1/codex-no-skills__openai-gpt-5.5/2026-06-08__pr2-pr3-selected-3trial/mars-clouds-clustering__pr2-c16x5-8fe1a72c-0002",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 649,
+          "sha256": "d3c7ea199e00ab1473c30a92ccd621eb1109533a1ae99d9718cb143cadec8dac"
+        },
+        {
+          "path": "prompts.json",
+          "size": 2805,
+          "sha256": "2be2d2b9528f3cccbbb7c2b83db9c9346099a314aa89cfbeef997282eadbff03"
+        },
+        {
+          "path": "result.json",
+          "size": 589,
+          "sha256": "0b1f910cbeef97435f326624933c780a1381e46c22ebba001582862e4146aaed"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "a41fd42af5afb5a728ea381a4399d3c0d1899a266b775ff91287599d6e8c4990"
+        },
+        {
+          "path": "source.json",
+          "size": 994,
+          "sha256": "aded6ae3cdafc901dd7b8d4b342204fac7ca6b68e0a13ca52ef3bbabe122de4a"
+        },
+        {
+          "path": "timing.json",
+          "size": 118,
+          "sha256": "1238224fc5ef5dc0012c8a2ed8ba74b43d48d5d3aba7305a0efaeffdd0277634"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 37992,
+          "sha256": "08b69401ea683ad05d9efe5c0cdd2458419dba5396e41a5d7ad6a8213bfa66d5"
+        }
+      ]
+    },
+    {
+      "config": "codex-no-skills__openai-gpt-5.5",
+      "task": "mars-clouds-clustering",
+      "trial": "submissions/skillsbench/v1.1/codex-no-skills__openai-gpt-5.5/2026-06-08__pr2-pr3-selected-3trial/mars-clouds-clustering__pr2-c16x5-979286a2-0003",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 649,
+          "sha256": "0dcac857a7dd86d23e239aed57c1d45c926b97ce24c4f61468a9aba01a3e9f3d"
+        },
+        {
+          "path": "prompts.json",
+          "size": 2805,
+          "sha256": "2be2d2b9528f3cccbbb7c2b83db9c9346099a314aa89cfbeef997282eadbff03"
+        },
+        {
+          "path": "result.json",
+          "size": 588,
+          "sha256": "7b80bc729c1f024bf39f2fe5ba947b0b85847c30f94e599a9ad561819657cf51"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "272e7bf0ba210d19c4e3f25ae94ac411a8002e547d0b4d1ba205a031619220cc"
+        },
+        {
+          "path": "source.json",
+          "size": 995,
+          "sha256": "e7829fa6646d2ea1358bf84c898e56b5b27c0412f9bb305eacb262f11a406dad"
+        },
+        {
+          "path": "timing.json",
+          "size": 118,
+          "sha256": "1c25f6111ba7974abb32f1d061fe8a6da5c51469a7dffd04f444ae1f1e229f68"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 127048,
+          "sha256": "40c800d0a3dff4597a9b41e657e5d3d9dbdf1eafa68d8a5d940493755a867b85"
+        }
+      ]
+    },
+    {
+      "config": "codex-no-skills__openai-gpt-5.5",
+      "task": "organize-messy-files",
+      "trial": "submissions/skillsbench/v1.1/codex-no-skills__openai-gpt-5.5/2026-06-08__pr2-pr3-selected-3trial/organize-messy-files__pr2-c16x5-15dc49f9-0002",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 646,
+          "sha256": "b79f50156cf68f3b23ac47a065530c3e7f4abff32073a4d68ea4b99c0a0da478"
+        },
+        {
+          "path": "prompts.json",
+          "size": 774,
+          "sha256": "ad6d860d415a934431e06c5b9423e4aa670fdbd909d88bf8bcca4fa7d4b9c791"
+        },
+        {
+          "path": "result.json",
+          "size": 585,
+          "sha256": "d6aa3d3387f9725d4b3d55e3a06caa0c77e2e15d88ceb6d285be430420912203"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "51a35662c9c371e72861b9a221a27649b35d950cd599921da3bda583eb1d5422"
+        },
+        {
+          "path": "source.json",
+          "size": 989,
+          "sha256": "882202344522f44b11c8e4eb89f1316d56b20fee4844cd371ae9fc81fd616c8e"
+        },
+        {
+          "path": "timing.json",
+          "size": 118,
+          "sha256": "22126fb256d521d8eda3fb58ebbb47de76df6e3f907004e16ee51fba7fb32a26"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 927447,
+          "sha256": "18c5ab7f1a6b56ccc9c64f447c5388a1e90ac5c453b8d4ed35c4e40d31ba7792"
+        }
+      ]
+    },
+    {
+      "config": "codex-no-skills__openai-gpt-5.5",
+      "task": "organize-messy-files",
+      "trial": "submissions/skillsbench/v1.1/codex-no-skills__openai-gpt-5.5/2026-06-08__pr2-pr3-selected-3trial/organize-messy-files__pr2-c16x5-6f2edfd1-0003",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 646,
+          "sha256": "a678430cacac1831bd3a1c2bbc8e1e0d61320bcb2d9c602231d96d7abd9a4c27"
+        },
+        {
+          "path": "prompts.json",
+          "size": 774,
+          "sha256": "ad6d860d415a934431e06c5b9423e4aa670fdbd909d88bf8bcca4fa7d4b9c791"
+        },
+        {
+          "path": "result.json",
+          "size": 585,
+          "sha256": "aa9915750f3fef45197b9d50c42ad9daa65e6c560b944fda18f86c4964349569"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "3281d246a501563e5d5b12e8e986038e331c35683570355b65ae0eb5f61d02c7"
+        },
+        {
+          "path": "source.json",
+          "size": 990,
+          "sha256": "37265c077118b5b92236bf8216c1b3c118fa5294ab1ed52b4ce6a40099ab7360"
+        },
+        {
+          "path": "timing.json",
+          "size": 118,
+          "sha256": "73ed051ce2ce07bfabcae1b97c2e7958295673d1c12f80a8e28f6cac39727b75"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 1296193,
+          "sha256": "50e40d9ed658c26aa2cdf6d1582921e10ff23a08529e3fefc3dbbdb7934fbc37"
+        }
+      ]
+    },
+    {
+      "config": "codex-no-skills__openai-gpt-5.5",
+      "task": "organize-messy-files",
+      "trial": "submissions/skillsbench/v1.1/codex-no-skills__openai-gpt-5.5/2026-06-08__pr2-pr3-selected-3trial/organize-messy-files__pr2-c16x5-84d7badf-0001",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 646,
+          "sha256": "e74ba681269fbe50981300d002f2ce00f2751ffe30928756cf96e275e76384bf"
+        },
+        {
+          "path": "prompts.json",
+          "size": 774,
+          "sha256": "ad6d860d415a934431e06c5b9423e4aa670fdbd909d88bf8bcca4fa7d4b9c791"
+        },
+        {
+          "path": "result.json",
+          "size": 585,
+          "sha256": "61e63438ff62a2c0c5f4e8b43ec01d5405e7cd5f1f9eb5d1bd0ea9c193d5fc64"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "5d44ec876d55ab78c593b6466487762f5b77a9f270924af18877f287bdd65f81"
+        },
+        {
+          "path": "source.json",
+          "size": 989,
+          "sha256": "c0036cb1c906aa8fb7efb8c5e735ad2871d6be13d2189cf76b16731c2edd987c"
+        },
+        {
+          "path": "timing.json",
+          "size": 118,
+          "sha256": "68dbdf8b2100d50e496518b34a80825e37e91155ff37946f51337e0ebabcf7d9"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 226231,
+          "sha256": "a0053f84bbef3353cb699f477ecd90d0379dfbbbf559c02f3ee2128e9edf912b"
+        }
+      ]
+    },
+    {
+      "config": "gemini-cli-with-skills__google-gemini-3.1-pro",
+      "task": "energy-market-pricing",
+      "trial": "submissions/skillsbench/v1.1/gemini-cli-with-skills__google-gemini-3.1-pro/2026-06-08__pr2-pr3-selected-3trial/energy-market-pricing__pr2-missing-capped5-0df133a793",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 730,
+          "sha256": "13e0dad0b9255243aad9da52b77855eeae5888877ec7f223ab7f65cdd5739bd2"
+        },
+        {
+          "path": "prompts.json",
+          "size": 3138,
+          "sha256": "ebba3f65e4678b1e72bb8e3ca6411c9103ec5fa349d81cc04d0380b9c9f5e6c1"
+        },
+        {
+          "path": "result.json",
+          "size": 602,
+          "sha256": "687da49eebdddc42fcc8f1236a0c4d909bbeda9c47670a6da69b40aafe06a2fc"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "846ffd8e213ed4d3d72e4de0f69b50a51c5748b1dfe204abacdcc37dea4e606f"
+        },
+        {
+          "path": "source.json",
+          "size": 910,
+          "sha256": "8fce8469a82062f2542a4460e77511cc0ab8c227ad8d64989196ae43e1cdaa7f"
+        },
+        {
+          "path": "timing.json",
+          "size": 120,
+          "sha256": "3578f9baae14d0ed5c01b61c615f5f29b388d06bf2baac5eb1ab5e1f1f28d804"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 39349,
+          "sha256": "a1a5643805c7d001879b9f177096ae5d471d5ef81420cf56acc82580fa5ae7f5"
+        }
+      ]
+    },
+    {
+      "config": "gemini-cli-with-skills__google-gemini-3.1-pro",
+      "task": "energy-market-pricing",
+      "trial": "submissions/skillsbench/v1.1/gemini-cli-with-skills__google-gemini-3.1-pro/2026-06-08__pr2-pr3-selected-3trial/energy-market-pricing__pr2-missing-capped5-30a0751504",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 730,
+          "sha256": "3dce8fd4a74b62ec5633aed15f20ba57a97c87049ee67aa7b6ca00616fd03959"
+        },
+        {
+          "path": "prompts.json",
+          "size": 3138,
+          "sha256": "ebba3f65e4678b1e72bb8e3ca6411c9103ec5fa349d81cc04d0380b9c9f5e6c1"
+        },
+        {
+          "path": "result.json",
+          "size": 601,
+          "sha256": "d9b9b62801ae88f0908687becfbe510ad4229f4464aeeb02bf938c3c604e2107"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "a3e97f15422b1d9790081a3e6688edab014e27540ea2c8bc1ebb510a95e71be6"
+        },
+        {
+          "path": "source.json",
+          "size": 910,
+          "sha256": "8bd30d14073fb8743b71e4226542b6434ed49bc04004d8b9df54d13dfc197f17"
+        },
+        {
+          "path": "timing.json",
+          "size": 119,
+          "sha256": "2503cbac01bc869225374db4fd15ea9f192ba199a89eefe57193c53bb4da2de4"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 26147,
+          "sha256": "022614535305c4765744c6b41b68eaee94b542a2cc6c10ea0b2f82488258b9ce"
+        }
+      ]
+    },
+    {
+      "config": "gemini-cli-with-skills__google-gemini-3.1-pro",
+      "task": "energy-market-pricing",
+      "trial": "submissions/skillsbench/v1.1/gemini-cli-with-skills__google-gemini-3.1-pro/2026-06-08__pr2-pr3-selected-3trial/energy-market-pricing__pr2-missing-capped5-cdced48563",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 730,
+          "sha256": "2a0ab11a61336260aec96901a09a314acc2e0846cd222d03a2aa6bbb39db20d9"
+        },
+        {
+          "path": "prompts.json",
+          "size": 3138,
+          "sha256": "ebba3f65e4678b1e72bb8e3ca6411c9103ec5fa349d81cc04d0380b9c9f5e6c1"
+        },
+        {
+          "path": "result.json",
+          "size": 602,
+          "sha256": "b5d794e867e0f5c705324b9b1ac7030926016023cec5c4938fc68b90905fb4b6"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "81d96309fd832db1ff2b3ccab20d52f24fb05db19e3c7e39b925661c92b941c2"
+        },
+        {
+          "path": "source.json",
+          "size": 910,
+          "sha256": "ce560ff572ceb60e63c58d4b09c565c72a6d770ee415b056bfb8188aac3fdb2e"
+        },
+        {
+          "path": "timing.json",
+          "size": 120,
+          "sha256": "997deb4d40161331becfd61dd4f40d840aeace2c41b36a1c2a38cf77bb26dd8c"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 30325,
+          "sha256": "7bcf4cfe340a043546f58fc9acd27b6d70dc0b0ed96f225e65f3dc43e7379d46"
+        }
+      ]
+    },
+    {
+      "config": "gemini-cli-with-skills__google-gemini-3.1-pro",
+      "task": "exoplanet-detection-period",
+      "trial": "submissions/skillsbench/v1.1/gemini-cli-with-skills__google-gemini-3.1-pro/2026-06-08__pr2-pr3-selected-3trial/exoplanet-detection-period__pr2-missing-capped5-6f85b99f27",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 740,
+          "sha256": "dd90ec1a720fb28a9c209b0b1bb804ece601dbf11b99ff5f146fa389b029e9c8"
+        },
+        {
+          "path": "prompts.json",
+          "size": 868,
+          "sha256": "a150c094c70f2e5ebf2b929df7946c5624d54114d1ff38afcbe1e5da72efa9da"
+        },
+        {
+          "path": "result.json",
+          "size": 612,
+          "sha256": "e03e824d804a0891796b46816cfc63605733ddf0b8279551710a694635d70a53"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "338303dccec6f8e2f0f87752b6ff0193d1454bc0449f72bea9202dc0bf43f9db"
+        },
+        {
+          "path": "source.json",
+          "size": 920,
+          "sha256": "29ad38652956580fc7e32d5a02b88d8200560a7a798ffc2a5bf491ec4ee8d22d"
+        },
+        {
+          "path": "timing.json",
+          "size": 120,
+          "sha256": "8eb64f6c830392fafdba2280226a56f428e72930f329d1c610c863f3b4aea466"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 29728,
+          "sha256": "a0916ccd7a7da568b371f616844d4f7e9f5f76167c6bbcf38a8ccb0794ce77b0"
+        }
+      ]
+    },
+    {
+      "config": "gemini-cli-with-skills__google-gemini-3.1-pro",
+      "task": "exoplanet-detection-period",
+      "trial": "submissions/skillsbench/v1.1/gemini-cli-with-skills__google-gemini-3.1-pro/2026-06-08__pr2-pr3-selected-3trial/exoplanet-detection-period__pr2-missing-capped5-b0c973d8b7",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 740,
+          "sha256": "aa2fb4bc0a01f105ea0102524899f868864b37c8cbbd1c44d9d7992071ca0dcc"
+        },
+        {
+          "path": "prompts.json",
+          "size": 868,
+          "sha256": "a150c094c70f2e5ebf2b929df7946c5624d54114d1ff38afcbe1e5da72efa9da"
+        },
+        {
+          "path": "result.json",
+          "size": 631,
+          "sha256": "f6eb0259cb094f77f8a4b0fecb4b42d46bc92495cdf4cb12f3f462647c7e5c86"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "391998775c4ab646719e1707e17f7c98b18219b8af3bf308b30313d600f23cfb"
+        },
+        {
+          "path": "source.json",
+          "size": 928,
+          "sha256": "ae33fc23d5fd5bfd049b5ef205b828df81d20152d87a8b428ce574778c390521"
+        },
+        {
+          "path": "timing.json",
+          "size": 91,
+          "sha256": "02b5a9266218e4b2a442a6039085bbe3fd5a74cda4d57be71311e544fba6a1e7"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 46615,
+          "sha256": "fb14767fd3e81b794236f2a7b83cc439d133ce49d24624ce828e331a6a965113"
+        }
+      ]
+    },
+    {
+      "config": "gemini-cli-with-skills__google-gemini-3.1-pro",
+      "task": "exoplanet-detection-period",
+      "trial": "submissions/skillsbench/v1.1/gemini-cli-with-skills__google-gemini-3.1-pro/2026-06-08__pr2-pr3-selected-3trial/exoplanet-detection-period__pr2-missing-capped5-fde85c57f2",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 740,
+          "sha256": "c1e98cb3d2ec2d72f41c7157f7ccac8d905c6ccc5dbbed7ce30dda8ebdc1029d"
+        },
+        {
+          "path": "prompts.json",
+          "size": 868,
+          "sha256": "a150c094c70f2e5ebf2b929df7946c5624d54114d1ff38afcbe1e5da72efa9da"
+        },
+        {
+          "path": "result.json",
+          "size": 612,
+          "sha256": "06e5142e48c3640b57f3bdaf370c078e0c4acfc8fbe98518295808a37a8af2a2"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "dbeee577655901bee1d4c2393d57004b4250b2118e14dfbf8f243bd14aa82179"
+        },
+        {
+          "path": "source.json",
+          "size": 920,
+          "sha256": "29884e454ae033094633b209454467bbe95f119f6a3f3759444bb1247a4eb4dc"
+        },
+        {
+          "path": "timing.json",
+          "size": 120,
+          "sha256": "05d090391cc11d74e6946a6abe52ea7129f711e4c041730871b3c39acd906b31"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 53130,
+          "sha256": "46ffecea45a268981702d7168563653254f8b1932d8885a68587b699b3c9ff4d"
+        }
+      ]
+    },
+    {
+      "config": "gemini-cli-with-skills__google-gemini-3.1-pro",
+      "task": "financial-modeling-qa",
+      "trial": "submissions/skillsbench/v1.1/gemini-cli-with-skills__google-gemini-3.1-pro/2026-06-08__pr2-pr3-selected-3trial/financial-modeling-qa__pr2-missing-capped5-3783f5cac0",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 729,
+          "sha256": "f5f8cc2b16b54ef58892dc516e862dcc910bfe8b86b7413646dd10b8180fd3f9"
+        },
+        {
+          "path": "prompts.json",
+          "size": 648,
+          "sha256": "3df38e80326c30c0a057282330579044eb95884af2304f910acb1230d2e8ad63"
+        },
+        {
+          "path": "result.json",
+          "size": 600,
+          "sha256": "c0f2b363d585eb91d15b53051e69f83366c29173acefa305c2fbbf96d5507e04"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "bf63584f6617eff82b9e2bd8301c9a856dbce108b75d350c6d22fb7a54324f67"
+        },
+        {
+          "path": "source.json",
+          "size": 910,
+          "sha256": "1799f79196ff53b358e461f7444aee7325e7d1cd71792f0638b51ddfc04aa6b3"
+        },
+        {
+          "path": "timing.json",
+          "size": 118,
+          "sha256": "367c5a306b47d5578dc1d7aaea62a5a50629547b020ca7da379fe51099a1d28e"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 27882,
+          "sha256": "2bd2649dcf4faa01e6d60116515885d8f67ea92bee9ac722f5f04a273ee3e8e0"
+        }
+      ]
+    },
+    {
+      "config": "gemini-cli-with-skills__google-gemini-3.1-pro",
+      "task": "financial-modeling-qa",
+      "trial": "submissions/skillsbench/v1.1/gemini-cli-with-skills__google-gemini-3.1-pro/2026-06-08__pr2-pr3-selected-3trial/financial-modeling-qa__pr2-missing-capped5-aab0e61fcc",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 729,
+          "sha256": "88da9d2582478b6a916cd390d42cebc3953a753b19d7a127c1af8eaf923b177e"
+        },
+        {
+          "path": "prompts.json",
+          "size": 648,
+          "sha256": "3df38e80326c30c0a057282330579044eb95884af2304f910acb1230d2e8ad63"
+        },
+        {
+          "path": "result.json",
+          "size": 600,
+          "sha256": "1c098742a52ecdb016a5a1d36e53b8796d802ca781850bc34036e11408f04574"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "54d2932bd7032b7cfd67d713e53568c41c6026d1b43c728084676f0d5d9c65c7"
+        },
+        {
+          "path": "source.json",
+          "size": 910,
+          "sha256": "ac8127f9870adf7c9e6d8b8019f9e589fa86fad9965877fe3c323c26c29a92dc"
+        },
+        {
+          "path": "timing.json",
+          "size": 118,
+          "sha256": "61f3e69abb4ef80d1e004d75fef9af1519c61ccd69431d72cc5ebd7efc38c598"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 20780,
+          "sha256": "39211f304af6a8c2a05bf64b27680cdfd563c7762540e43f43c871917bf94fc3"
+        }
+      ]
+    },
+    {
+      "config": "gemini-cli-with-skills__google-gemini-3.1-pro",
+      "task": "financial-modeling-qa",
+      "trial": "submissions/skillsbench/v1.1/gemini-cli-with-skills__google-gemini-3.1-pro/2026-06-08__pr2-pr3-selected-3trial/financial-modeling-qa__pr2-missing-capped5-ace666b8e2",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 729,
+          "sha256": "0750e93117dd0c16a24830e17b7e1a3148e2d59c21efd49404499ddd97a535af"
+        },
+        {
+          "path": "prompts.json",
+          "size": 648,
+          "sha256": "3df38e80326c30c0a057282330579044eb95884af2304f910acb1230d2e8ad63"
+        },
+        {
+          "path": "result.json",
+          "size": 600,
+          "sha256": "dc578375a9e43c22b1dee3839a44ceada39757534b440ed711f30e572a7476dd"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "4af20930000795a55c069e5264ef01bb56c03939e65c49c2fe7cc3ab17c83000"
+        },
+        {
+          "path": "source.json",
+          "size": 910,
+          "sha256": "b2a3dad75cc97ce326efa93197fc51a65c9f6bb32e2cee5f6255c2497798ba6d"
+        },
+        {
+          "path": "timing.json",
+          "size": 118,
+          "sha256": "8fc9ad13eded2fbad2f5ec2dbd4ef81de0c29b1867ac365126446c08ce203f34"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 18757,
+          "sha256": "8a4c2fc670b4efbaff41239a5e8adbd0a46749dcd7f401211e829ac1874f33d8"
+        }
+      ]
+    },
+    {
+      "config": "gemini-cli-with-skills__google-gemini-3.1-pro",
+      "task": "mars-clouds-clustering",
+      "trial": "submissions/skillsbench/v1.1/gemini-cli-with-skills__google-gemini-3.1-pro/2026-06-08__pr2-pr3-selected-3trial/mars-clouds-clustering__pr2-missing-capped5-abec0830cb",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 732,
+          "sha256": "72b83dab31fa6ea3459f40ea162a70bcb631b32982c01aed78b881f6fe7478ef"
+        },
+        {
+          "path": "prompts.json",
+          "size": 2805,
+          "sha256": "2be2d2b9528f3cccbbb7c2b83db9c9346099a314aa89cfbeef997282eadbff03"
+        },
+        {
+          "path": "result.json",
+          "size": 684,
+          "sha256": "757998a33aaebf5e7b58bf3c7de291d7896a8976ccbb8b1ed90589f5c722ad6a"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "09affa0706fee561e693d7297a46185ee374463ca5b0d49d586551179363d741"
+        },
+        {
+          "path": "source.json",
+          "size": 919,
+          "sha256": "757706c91c4eb276e5f75a0db56fce96f70d4657f55ba0612d09c28c494839ff"
+        },
+        {
+          "path": "timing.json",
+          "size": 90,
+          "sha256": "3ef70ea1d1ccf29df4db14d4db502d756e0103d1ff7daa16bfe46c10e17a6163"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 11703,
+          "sha256": "f810d7e4ae851a0933acb5a5f5402ea119247e7f85f01a2685496a63f6008eac"
+        }
+      ]
+    },
+    {
+      "config": "gemini-cli-with-skills__google-gemini-3.1-pro",
+      "task": "mars-clouds-clustering",
+      "trial": "submissions/skillsbench/v1.1/gemini-cli-with-skills__google-gemini-3.1-pro/2026-06-08__pr2-pr3-selected-3trial/mars-clouds-clustering__pr2-missing-capped5-b979ac7cc1",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 732,
+          "sha256": "e2a98e33c5d26b774be7ad1648bc4231e52ba41455e02e8451a8cc0f7d3b6118"
+        },
+        {
+          "path": "prompts.json",
+          "size": 2805,
+          "sha256": "2be2d2b9528f3cccbbb7c2b83db9c9346099a314aa89cfbeef997282eadbff03"
+        },
+        {
+          "path": "result.json",
+          "size": 684,
+          "sha256": "0b6028d0666ab1c0243d45b5162fd63bde47bbb6f2d32e21afe11494b2b377aa"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "3e874dc0ef6c544cc61bfc57186bf5419e474ee4532f7538002c9cc5c66f47d6"
+        },
+        {
+          "path": "source.json",
+          "size": 919,
+          "sha256": "17edce6cab5c4f5b2a712f56680649f41f7b38fcd0fa1484e0c2a297c379aa2f"
+        },
+        {
+          "path": "timing.json",
+          "size": 90,
+          "sha256": "48fa4fd23bf12eab7bdd3f8c5abd6ac4a86fe8c8814316ad0a6ae535d4717f0b"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 5873,
+          "sha256": "1ede605b7f139ea534f3e5642934c3dd0eda89aa463876cd3d4c27de1c14bb01"
+        }
+      ]
+    },
+    {
+      "config": "gemini-cli-with-skills__google-gemini-3.1-pro",
+      "task": "mars-clouds-clustering",
+      "trial": "submissions/skillsbench/v1.1/gemini-cli-with-skills__google-gemini-3.1-pro/2026-06-08__pr2-pr3-selected-3trial/mars-clouds-clustering__pr2-new0903-2dafdfe2f8",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 806,
+          "sha256": "57b36ab4a11905541814740968455b7d9f1370554b07d105496d5d916fffd7b0"
+        },
+        {
+          "path": "prompts.json",
+          "size": 2805,
+          "sha256": "2be2d2b9528f3cccbbb7c2b83db9c9346099a314aa89cfbeef997282eadbff03"
+        },
+        {
+          "path": "result.json",
+          "size": 684,
+          "sha256": "d34fb5f79d61bb460030f5ca02cb5a549e1fe309b81f7831e91d6f2cb950d8d4"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "9d2c727f19776498034d9aa1bab1d7e0ee8db8537a5c1b801384be3a47ec3a75"
+        },
+        {
+          "path": "source.json",
+          "size": 946,
+          "sha256": "67bb6ba23f26ca941e3d81c6b009ca1cfe7761af2c5f2416572b7cd42ad90e79"
+        },
+        {
+          "path": "timing.json",
+          "size": 90,
+          "sha256": "8c2b09f3a5a57872648dd5b0d6c934c1b42c047988f4a6418588be5e7e0e341c"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 11474,
+          "sha256": "67b6d316d4bb81e9b0a6137363f31e673d1c1f058e316af66f9a9f0cddb2612c"
+        }
+      ]
+    },
+    {
+      "config": "gemini-cli-with-skills__google-gemini-3.1-pro",
+      "task": "organize-messy-files",
+      "trial": "submissions/skillsbench/v1.1/gemini-cli-with-skills__google-gemini-3.1-pro/2026-06-08__pr2-pr3-selected-3trial/organize-messy-files__pr2-missing-capped5-47421cc272",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 727,
+          "sha256": "df2784ed4b02c194d3da2dd4c68c6cd4c13564c0203fb7a1daf4a39f1c67413d"
+        },
+        {
+          "path": "prompts.json",
+          "size": 774,
+          "sha256": "ad6d860d415a934431e06c5b9423e4aa670fdbd909d88bf8bcca4fa7d4b9c791"
+        },
+        {
+          "path": "result.json",
+          "size": 598,
+          "sha256": "356379f86c02553d82a069ff86df72321e45cb9ca8951fde7a748ae0d1bf0c56"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "fe5c4d597c86fbced1cad98894056f7f8e444b45835e834d9db32631b56d4dae"
+        },
+        {
+          "path": "source.json",
+          "size": 915,
+          "sha256": "66aafbb2fd246823a07ab33b924b676b726f56b8116fbcf1bddc1c6a2ba37ee4"
+        },
+        {
+          "path": "timing.json",
+          "size": 118,
+          "sha256": "821f03a11ec20c8902ae38452cef261518fb85c524620ede3eb542fca0951343"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 29904,
+          "sha256": "ef79b82efd4072b34635c292185fb16d03eb530f007532c4c132962f822f6317"
+        }
+      ]
+    },
+    {
+      "config": "gemini-cli-with-skills__google-gemini-3.1-pro",
+      "task": "organize-messy-files",
+      "trial": "submissions/skillsbench/v1.1/gemini-cli-with-skills__google-gemini-3.1-pro/2026-06-08__pr2-pr3-selected-3trial/organize-messy-files__pr2-missing-capped5-51c79356a0",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 727,
+          "sha256": "4d0fadaca973f3353b598ed2bbef21333f9af969b67ba465d70852c9dc2492d8"
+        },
+        {
+          "path": "prompts.json",
+          "size": 774,
+          "sha256": "ad6d860d415a934431e06c5b9423e4aa670fdbd909d88bf8bcca4fa7d4b9c791"
+        },
+        {
+          "path": "result.json",
+          "size": 598,
+          "sha256": "1e0215df2ef091314531586e1801af339b444bdb28703f89037db827bb4215fc"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "cf2c13fa590dd180d26eeb55c9c1b4f498b3fdba12bbec2c26726707a74ab835"
+        },
+        {
+          "path": "source.json",
+          "size": 908,
+          "sha256": "cf0ebd141918de62c1357d923df518bb460bd92c7f1fd8c73695ed44ea78f557"
+        },
+        {
+          "path": "timing.json",
+          "size": 118,
+          "sha256": "eecd83c483fc669aedc6f73f33b441afc7921b2390adb9cce31d02a6010b3c96"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 19644,
+          "sha256": "059965063ee7650096bc35f67a62a5fe553490dd1462b35ad9d5d4c6e45c30b7"
+        }
+      ]
+    },
+    {
+      "config": "gemini-cli-with-skills__google-gemini-3.1-pro",
+      "task": "organize-messy-files",
+      "trial": "submissions/skillsbench/v1.1/gemini-cli-with-skills__google-gemini-3.1-pro/2026-06-08__pr2-pr3-selected-3trial/organize-messy-files__pr2-missing-capped5-9b20866c95",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 727,
+          "sha256": "9dc1b4fa0062147cfabfb705c01cde591f93920e5de34e8f450e1cf28d78b1d3"
+        },
+        {
+          "path": "prompts.json",
+          "size": 774,
+          "sha256": "ad6d860d415a934431e06c5b9423e4aa670fdbd909d88bf8bcca4fa7d4b9c791"
+        },
+        {
+          "path": "result.json",
+          "size": 598,
+          "sha256": "0e0f6ff470ef8f4a39e093613cdc140eb7e1cef90f0db3084fc003a1ddd128cd"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "e2a2d39648c62a68ca46a8a5f417524b53c790101ee461b3b910a473aa563f9f"
+        },
+        {
+          "path": "source.json",
+          "size": 915,
+          "sha256": "ab716da4ec306ba2f9814a1a420a666ed5c7101691487cc764b7ac6d263e8b10"
+        },
+        {
+          "path": "timing.json",
+          "size": 118,
+          "sha256": "7c27e2ad2a0f0abfd0612cfc09dae6bd55b313682ce9ea2d2826891fdafa3a2c"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 27744,
+          "sha256": "8d9a0e64c5e93791a0bf6d889819648e1ce363bade966b3b53e30d8e31c15139"
+        }
+      ]
+    },
+    {
+      "config": "gemini-cli-no-skills__google-gemini-3.1-pro",
+      "task": "energy-market-pricing",
+      "trial": "submissions/skillsbench/v1.1/gemini-cli-no-skills__google-gemini-3.1-pro/2026-06-08__pr2-pr3-selected-3trial/energy-market-pricing__pr2-missing-capped5-2d63dc8940",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 597,
+          "sha256": "418c4257b2aad4e062275b55cce3803c23e94ca370973b2d284d6d44bd8e974b"
+        },
+        {
+          "path": "prompts.json",
+          "size": 3138,
+          "sha256": "ebba3f65e4678b1e72bb8e3ca6411c9103ec5fa349d81cc04d0380b9c9f5e6c1"
+        },
+        {
+          "path": "result.json",
+          "size": 601,
+          "sha256": "a76f2e639136556b239a1ca56911d7fad79d9d79cf60a03cff77cbd8ee815e16"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "fea9a931aca1d8b9a343f30173cf56c93e5f58c58a659aa0fc7160dce353cd91"
+        },
+        {
+          "path": "source.json",
+          "size": 922,
+          "sha256": "02b2c8db8599e22656bfc6ef03707e5df9059b347e9f646bd6e17785482ff4c8"
+        },
+        {
+          "path": "timing.json",
+          "size": 119,
+          "sha256": "eb6a99786ba5426824128e5824926964617a05b6b2343b8815adb80ac9149478"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 40841,
+          "sha256": "235e10582345b5ae8b9f1335ee9eb88dd725a086aff55fbb2e1a2a4437787c0e"
+        }
+      ]
+    },
+    {
+      "config": "gemini-cli-no-skills__google-gemini-3.1-pro",
+      "task": "energy-market-pricing",
+      "trial": "submissions/skillsbench/v1.1/gemini-cli-no-skills__google-gemini-3.1-pro/2026-06-08__pr2-pr3-selected-3trial/energy-market-pricing__pr2-missing-capped5-49ae2a6179",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 597,
+          "sha256": "bf955b158cce996bd1d0db499af6942c4f0f5b50e1672657a1eada3c931a0284"
+        },
+        {
+          "path": "prompts.json",
+          "size": 3138,
+          "sha256": "ebba3f65e4678b1e72bb8e3ca6411c9103ec5fa349d81cc04d0380b9c9f5e6c1"
+        },
+        {
+          "path": "result.json",
+          "size": 602,
+          "sha256": "743c5bdc234611f22a0aef254646bc0452adb0b0edafccf10bd86c2195c1a586"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "346c9891a9aa957c26ac0c139df189d043d5db68ca747303c139b54ee01eb430"
+        },
+        {
+          "path": "source.json",
+          "size": 929,
+          "sha256": "0723b7a5bc686266a75e4cc9d5e0ebc72ea65a6431df3909958385cca2bbdc7e"
+        },
+        {
+          "path": "timing.json",
+          "size": 120,
+          "sha256": "65c6bb871abdbc1d3a1435a3f4548ab7507cf66c36e01b6aa8079e3ba21e587e"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 32444,
+          "sha256": "d442ba52c8b3ec284d45b1c83c9e4136ef980829c6de8a2403e0969f27c237b5"
+        }
+      ]
+    },
+    {
+      "config": "gemini-cli-no-skills__google-gemini-3.1-pro",
+      "task": "energy-market-pricing",
+      "trial": "submissions/skillsbench/v1.1/gemini-cli-no-skills__google-gemini-3.1-pro/2026-06-08__pr2-pr3-selected-3trial/energy-market-pricing__pr2-missing-capped5-f934679d2b",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 597,
+          "sha256": "48bb0a1227e618df1fda18a4e6f15fe8f8ad79b7a61c3ff916f8dcf3dd4476f9"
+        },
+        {
+          "path": "prompts.json",
+          "size": 3138,
+          "sha256": "ebba3f65e4678b1e72bb8e3ca6411c9103ec5fa349d81cc04d0380b9c9f5e6c1"
+        },
+        {
+          "path": "result.json",
+          "size": 601,
+          "sha256": "2e7a1bb76a5e8514803fab6a962296182bbb0420bf2a34bd6decede4a06ae8df"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "afcc175fe519980522510c94ad8f823c62a4234570401dbb53a800ec744ac330"
+        },
+        {
+          "path": "source.json",
+          "size": 922,
+          "sha256": "a257400b2de48ce07ebbd5e3f6cb765151dfbdcd7adddcf9750dc141bec7ab2e"
+        },
+        {
+          "path": "timing.json",
+          "size": 119,
+          "sha256": "b20dfea69c41e0cea5ffd69f80bc97bb776023a86562b9858899dcf8f265ea69"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 26216,
+          "sha256": "25958224a163a650314da0bd4938668298a61ce6d88c7485c66cd27524de270a"
+        }
+      ]
+    },
+    {
+      "config": "gemini-cli-no-skills__google-gemini-3.1-pro",
+      "task": "exoplanet-detection-period",
+      "trial": "submissions/skillsbench/v1.1/gemini-cli-no-skills__google-gemini-3.1-pro/2026-06-08__pr2-pr3-selected-3trial/exoplanet-detection-period__pr2-missing-capped5-4a14ad72a6",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 602,
+          "sha256": "e76aeac7cf5abb0ff11da22bc8835a9dd1753114c62681c563a188ddb92b306e"
+        },
+        {
+          "path": "prompts.json",
+          "size": 868,
+          "sha256": "a150c094c70f2e5ebf2b929df7946c5624d54114d1ff38afcbe1e5da72efa9da"
+        },
+        {
+          "path": "result.json",
+          "size": 612,
+          "sha256": "1a3a864ab3e829c7abebc2692cabafc95d7e8792e08734519a7181ec0ff07e70"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "a54b20303d668be39f99ab413e17532303468af763b9c6134cbecd2477642ef5"
+        },
+        {
+          "path": "source.json",
+          "size": 939,
+          "sha256": "a8fdde9cbbca9c277ef415a67a122ea34cb0520a7e2fbd57bb5d30383f1f0b6b"
+        },
+        {
+          "path": "timing.json",
+          "size": 120,
+          "sha256": "3c1cbbd373a7913f3f8c752a5a2de9aa16c46c1107c791e0c5e418ee9a79950c"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 70264,
+          "sha256": "0615ffaac44ef2a1ccfd7b8edcb2c34e7397a468332a9eae83f8796e86707721"
+        }
+      ]
+    },
+    {
+      "config": "gemini-cli-no-skills__google-gemini-3.1-pro",
+      "task": "exoplanet-detection-period",
+      "trial": "submissions/skillsbench/v1.1/gemini-cli-no-skills__google-gemini-3.1-pro/2026-06-08__pr2-pr3-selected-3trial/exoplanet-detection-period__pr2-missing-capped5-8e353aad34",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 602,
+          "sha256": "43fa04ab528e084488f7e658f514cb2b814942ad64e3b7528c0c5d2fc0b01248"
+        },
+        {
+          "path": "prompts.json",
+          "size": 868,
+          "sha256": "a150c094c70f2e5ebf2b929df7946c5624d54114d1ff38afcbe1e5da72efa9da"
+        },
+        {
+          "path": "result.json",
+          "size": 612,
+          "sha256": "c5fe3859a467c1b43b4d3e1c37c1ae90123154e09f18581b61883e71289cfe79"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "01691305f36db33ce67cde0dac9e99c4f153215e4393d47f1a0944cc84ea5ae3"
+        },
+        {
+          "path": "source.json",
+          "size": 932,
+          "sha256": "dd31ab24c36da68b6edc6bd696d4a5ac232dd153027b55e94dde32fbf3916164"
+        },
+        {
+          "path": "timing.json",
+          "size": 120,
+          "sha256": "a4df5402155ef38b67db9cffd16df39c78ea3cad26b89caa30c869e9ce662272"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 45075,
+          "sha256": "980db94238f645cc2973117bab42005a3eec4cf9e0348ce9c6a67f89d74b40c8"
+        }
+      ]
+    },
+    {
+      "config": "gemini-cli-no-skills__google-gemini-3.1-pro",
+      "task": "exoplanet-detection-period",
+      "trial": "submissions/skillsbench/v1.1/gemini-cli-no-skills__google-gemini-3.1-pro/2026-06-08__pr2-pr3-selected-3trial/exoplanet-detection-period__pr2-missing-capped5-bf600772cf",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 602,
+          "sha256": "5d54322b3839e66ef49a34a2ac6f81de1608b93dec4e4da3ba885824bbe1c6c8"
+        },
+        {
+          "path": "prompts.json",
+          "size": 868,
+          "sha256": "a150c094c70f2e5ebf2b929df7946c5624d54114d1ff38afcbe1e5da72efa9da"
+        },
+        {
+          "path": "result.json",
+          "size": 612,
+          "sha256": "6df7f9789e17cb833afb1ac308bfeed01e9d6dd2eaff83937197f0ee0a0d7245"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "3aa1efd24724f92aaaf4918366cc90a6f28602074882fcb5a785d69ce36f43e0"
+        },
+        {
+          "path": "source.json",
+          "size": 939,
+          "sha256": "5ac27a9f80dbe10ee975984b6c0745292d41950253ff6eea90755291eef1de97"
+        },
+        {
+          "path": "timing.json",
+          "size": 120,
+          "sha256": "6648697b6e8d21eabfebbf15fabcc536c91bf082a8b54cd7c70acec417f87a44"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 80724,
+          "sha256": "8a9ff210c43e331e7f36857f86d411ced09183faac161f4388a10c2236adc456"
+        }
+      ]
+    },
+    {
+      "config": "gemini-cli-no-skills__google-gemini-3.1-pro",
+      "task": "financial-modeling-qa",
+      "trial": "submissions/skillsbench/v1.1/gemini-cli-no-skills__google-gemini-3.1-pro/2026-06-08__pr2-pr3-selected-3trial/financial-modeling-qa__pr2-missing-capped5-62985adebc",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 596,
+          "sha256": "8687a606ec5ef16b2aa6b2852f5764b202aadc5d9c31a45a6e728b757ca8ef30"
+        },
+        {
+          "path": "prompts.json",
+          "size": 648,
+          "sha256": "3df38e80326c30c0a057282330579044eb95884af2304f910acb1230d2e8ad63"
+        },
+        {
+          "path": "result.json",
+          "size": 599,
+          "sha256": "1301eaa03efc18ecacff1ce56735ec41819a84b6d13113ff9c42272c27855cc0"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "5e7e6c51871ba2f7051b497dc4078855975e72d3ee58e6c497450ae1e9e03a6b"
+        },
+        {
+          "path": "source.json",
+          "size": 922,
+          "sha256": "6d8028d43088cdb210cab8d370863456909cd0c16abc815acb15de07dd7a416d"
+        },
+        {
+          "path": "timing.json",
+          "size": 117,
+          "sha256": "c45c9ab025a5c27ded5f4a3be23d9ddf12e9a252ee396b24ce75dc6a68e183b6"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 25869,
+          "sha256": "2bec8909a8980f12d6857bfab464bfca056e7eb3f044af672ca2ce3509ccc634"
+        }
+      ]
+    },
+    {
+      "config": "gemini-cli-no-skills__google-gemini-3.1-pro",
+      "task": "financial-modeling-qa",
+      "trial": "submissions/skillsbench/v1.1/gemini-cli-no-skills__google-gemini-3.1-pro/2026-06-08__pr2-pr3-selected-3trial/financial-modeling-qa__pr2-missing-capped5-abbf5ccfe4",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 596,
+          "sha256": "b03d490a77946060df3063ca793f80b68564d5d9b0bb19635dc367fe3fb39297"
+        },
+        {
+          "path": "prompts.json",
+          "size": 648,
+          "sha256": "3df38e80326c30c0a057282330579044eb95884af2304f910acb1230d2e8ad63"
+        },
+        {
+          "path": "result.json",
+          "size": 601,
+          "sha256": "21f9e608e3ca9c6c0d60576c55dce042e4cb1afa4da7f17fe2e85649d70833c8"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "e14ca838dade19d412da0d53fc08f4d7443786b78ee2feeac5766a0401793e5d"
+        },
+        {
+          "path": "source.json",
+          "size": 922,
+          "sha256": "a6170c054a5932af5f0b3efb54e8b63c2dde71b86c243d62b9153c696e14f8c0"
+        },
+        {
+          "path": "timing.json",
+          "size": 119,
+          "sha256": "0953ac22485a444dda4fe89ff65da2a28437971d33f68af5315c3c03a436461a"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 22822,
+          "sha256": "0b1217270e6a993cada28a7d7a9536dd7a93ad8b927af69615cb9394e2a5ca0c"
+        }
+      ]
+    },
+    {
+      "config": "gemini-cli-no-skills__google-gemini-3.1-pro",
+      "task": "financial-modeling-qa",
+      "trial": "submissions/skillsbench/v1.1/gemini-cli-no-skills__google-gemini-3.1-pro/2026-06-08__pr2-pr3-selected-3trial/financial-modeling-qa__pr2-missing-capped5-c78ed86943",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 596,
+          "sha256": "14c7040a27d73ff28e8f21bf7c8e8627f5d9dbe3d57b23e9b506ec7ab731323d"
+        },
+        {
+          "path": "prompts.json",
+          "size": 648,
+          "sha256": "3df38e80326c30c0a057282330579044eb95884af2304f910acb1230d2e8ad63"
+        },
+        {
+          "path": "result.json",
+          "size": 600,
+          "sha256": "6c607a2591c8efc5796f0b3ad5af24653671bb5eae4ca9eea9d73b1e33b192fb"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "c3b93160b34743cd24fcfe4c224735b85fa5a320f277e2618677aa99cc88e941"
+        },
+        {
+          "path": "source.json",
+          "size": 922,
+          "sha256": "5c258f1440078f1bfcfafb4619f271be57e3e7588f42154ef27903cd85de16ee"
+        },
+        {
+          "path": "timing.json",
+          "size": 118,
+          "sha256": "a8cd918290cc1ed61f5c6486e40761695973d6332910a20c548512a9222c2da7"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 25026,
+          "sha256": "6a5a7827122ffc397a3ab77839cd060cbf10e0f8193b294ca1fe762e8650ed3a"
+        }
+      ]
+    },
+    {
+      "config": "gemini-cli-no-skills__google-gemini-3.1-pro",
+      "task": "mars-clouds-clustering",
+      "trial": "submissions/skillsbench/v1.1/gemini-cli-no-skills__google-gemini-3.1-pro/2026-06-08__pr2-pr3-selected-3trial/mars-clouds-clustering__pr2-missing-capped5-5c3d8bdbff",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 598,
+          "sha256": "b1c38edbbfe253cc970a1b27c3e6e267f3b56403d2964170d1c92077ee50e9b0"
+        },
+        {
+          "path": "prompts.json",
+          "size": 2805,
+          "sha256": "2be2d2b9528f3cccbbb7c2b83db9c9346099a314aa89cfbeef997282eadbff03"
+        },
+        {
+          "path": "result.json",
+          "size": 767,
+          "sha256": "9c1ecfb6aee74f37456dc8b7b9ff153ba7e46576609281efa731eb7d292f2ff4"
+        },
+        {
+          "path": "source.json",
+          "size": 932,
+          "sha256": "bb012cde702a502b8efe41d06fc7d656215f81ba3fa82c955f0ebc8fa726ad07"
+        },
+        {
+          "path": "timing.json",
+          "size": 71,
+          "sha256": "0d6d80660aa63fcd64f7f02c52afa438acf9574a398ead5f7b74c8b7a86ce660"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 3399,
+          "sha256": "cc724dd32325d784f924a75e1c72cc73eadbd3c9d68e429a90b3cc0bfc3aded6"
+        }
+      ]
+    },
+    {
+      "config": "gemini-cli-no-skills__google-gemini-3.1-pro",
+      "task": "mars-clouds-clustering",
+      "trial": "submissions/skillsbench/v1.1/gemini-cli-no-skills__google-gemini-3.1-pro/2026-06-08__pr2-pr3-selected-3trial/mars-clouds-clustering__pr2-missing-capped5-b5d4b2f514",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 598,
+          "sha256": "cae9a999910e3bae438171b5abc6db852270e54e7e238da03a3219fd194e08ad"
+        },
+        {
+          "path": "prompts.json",
+          "size": 2805,
+          "sha256": "2be2d2b9528f3cccbbb7c2b83db9c9346099a314aa89cfbeef997282eadbff03"
+        },
+        {
+          "path": "result.json",
+          "size": 765,
+          "sha256": "a45da123142431fe2697acd4cbc849cab5105e7211f0706f7cbe740949654b1e"
+        },
+        {
+          "path": "source.json",
+          "size": 932,
+          "sha256": "2a9beb76ea27461890496009d22ca84e34e002836857a8ecf078dd7d90dbc5a4"
+        },
+        {
+          "path": "timing.json",
+          "size": 70,
+          "sha256": "007c60c7c39270424f0711b9e91b8938727b67b13268ac979a5be2e479d8efec"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 16207,
+          "sha256": "d5a2bde96d5fc0d88ca3b463c5ed44051ea2cb9f441944db82697ef674a46ed0"
+        }
+      ]
+    },
+    {
+      "config": "gemini-cli-no-skills__google-gemini-3.1-pro",
+      "task": "mars-clouds-clustering",
+      "trial": "submissions/skillsbench/v1.1/gemini-cli-no-skills__google-gemini-3.1-pro/2026-06-08__pr2-pr3-selected-3trial/mars-clouds-clustering__pr2-missing-capped5-c7881f31d4",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 598,
+          "sha256": "9e764feafb3d0994178e040761ce75a856f47fcd3bbcdc93308dd9d838dfdbe0"
+        },
+        {
+          "path": "prompts.json",
+          "size": 2805,
+          "sha256": "2be2d2b9528f3cccbbb7c2b83db9c9346099a314aa89cfbeef997282eadbff03"
+        },
+        {
+          "path": "result.json",
+          "size": 600,
+          "sha256": "d1ba5732240f56620db50183c70b0caf9ddd68396f0cbc74b9510d99748bc075"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "9733dd922b915208ac295c8ea9dbf586c67ba99d67abed6851f104bff6b27f8f"
+        },
+        {
+          "path": "source.json",
+          "size": 923,
+          "sha256": "d3c23d8bc5bca4e8084b9a9faa54c33b0403c747770130b8789cab88e2d20bf2"
+        },
+        {
+          "path": "timing.json",
+          "size": 117,
+          "sha256": "9be27bfd99c86e103d337ebcbb15bb6e6ea56244221654982cb6fa0edfcc2d58"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 17023,
+          "sha256": "b9c159d881862664f3433f76a7079f3ba27fc3e7a4a8b71afb81bc89deea7faf"
+        }
+      ]
+    },
+    {
+      "config": "gemini-cli-no-skills__google-gemini-3.1-pro",
+      "task": "organize-messy-files",
+      "trial": "submissions/skillsbench/v1.1/gemini-cli-no-skills__google-gemini-3.1-pro/2026-06-08__pr2-pr3-selected-3trial/organize-messy-files__pr2-missing-capped5-84d835158f",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 595,
+          "sha256": "bf9def35e59dbe3b4c80fbb907b8fdb169c87bd1eba49ad3c691cac40a20b6e3"
+        },
+        {
+          "path": "prompts.json",
+          "size": 774,
+          "sha256": "ad6d860d415a934431e06c5b9423e4aa670fdbd909d88bf8bcca4fa7d4b9c791"
+        },
+        {
+          "path": "result.json",
+          "size": 600,
+          "sha256": "b99b850f35b0a432f2bffac84a23bae7eefaf28331399329fbd65d86716a679b"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "adba421d4587e8ada6d148a83840d320140c22a953dee890cc932895e201d199"
+        },
+        {
+          "path": "source.json",
+          "size": 927,
+          "sha256": "f05881719250da6ce307a14c05b0db22e79356151547d90ba2f426da4b31f7a5"
+        },
+        {
+          "path": "timing.json",
+          "size": 120,
+          "sha256": "1e1dacbf8565ec3e44d69847ed3eb52cd66926c590875f28256d30a78c3ff5f6"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 17564,
+          "sha256": "31632795b2af2a398c4fe0d7652538469a06796edbacfd9b1d27ac6b490f25fe"
+        }
+      ]
+    },
+    {
+      "config": "gemini-cli-no-skills__google-gemini-3.1-pro",
+      "task": "organize-messy-files",
+      "trial": "submissions/skillsbench/v1.1/gemini-cli-no-skills__google-gemini-3.1-pro/2026-06-08__pr2-pr3-selected-3trial/organize-messy-files__pr2-missing-capped5-a2db40454a",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 595,
+          "sha256": "b537bf2b504262efcbd69c95461ff9d7f9760f4456590e493da02986b61f9883"
+        },
+        {
+          "path": "prompts.json",
+          "size": 774,
+          "sha256": "ad6d860d415a934431e06c5b9423e4aa670fdbd909d88bf8bcca4fa7d4b9c791"
+        },
+        {
+          "path": "result.json",
+          "size": 598,
+          "sha256": "8d3625daecb1ac6856c2960737eaa99a002c307cafb33dd91b88f506b83445a0"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "ee0a38ac6e65fd530e92cf6483afea55bd07af9e745868abcd43a59c21fb08a5"
+        },
+        {
+          "path": "source.json",
+          "size": 927,
+          "sha256": "18498228f7b5bafe4a0456f00f0b8f0fab3c92f544e701d014ce84da293b6319"
+        },
+        {
+          "path": "timing.json",
+          "size": 118,
+          "sha256": "75b846a2101b3aa4bd6dddd326b6b0b82bea3364726533a4af79f384832d5339"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 14177,
+          "sha256": "1d4c36880bbbbfe0593ff3ed6c0f6c5026d3e7259a955e360a8847cd80e851d6"
+        }
+      ]
+    },
+    {
+      "config": "gemini-cli-no-skills__google-gemini-3.1-pro",
+      "task": "organize-messy-files",
+      "trial": "submissions/skillsbench/v1.1/gemini-cli-no-skills__google-gemini-3.1-pro/2026-06-08__pr2-pr3-selected-3trial/organize-messy-files__pr2-missing-capped5-d95c332762",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 595,
+          "sha256": "5253d7c5ff069d350ec25af19436cfb44bf90256379176e518020151f8106ab6"
+        },
+        {
+          "path": "prompts.json",
+          "size": 774,
+          "sha256": "ad6d860d415a934431e06c5b9423e4aa670fdbd909d88bf8bcca4fa7d4b9c791"
+        },
+        {
+          "path": "result.json",
+          "size": 597,
+          "sha256": "a9425f3ee3d0c706513cfc7edc8399b7585a429ed3fb84215a60018ec72e268a"
+        },
+        {
+          "path": "rewards.jsonl",
+          "size": 142,
+          "sha256": "6f3a376e9c5fe824b3bef3a4d55949efa4f6bfbb6ffa4d8b3e55a069325415b7"
+        },
+        {
+          "path": "source.json",
+          "size": 927,
+          "sha256": "a671d3c5eedd646607f03b707c95466ca059b44632f62846886e3e94bf73ac8d"
+        },
+        {
+          "path": "timing.json",
+          "size": 117,
+          "sha256": "680b593406fc58cdda42386fb3b6e39dc35b7327e5ae87b5de3b997f1f98d9f3"
+        },
+        {
+          "path": "trajectory/acp_trajectory.jsonl",
+          "size": 19405,
+          "sha256": "4b6e3f93271e21e99a698b195c76c6b84e7103fb54e620a11b33d98f1d8d1d85"
+        }
+      ]
+    }
+  ]
+}

@@ -1,1 +1,10 @@
 /target
+
+# Entorno Python de los scripts de experimentación
+/.venv/
+__pycache__/
+
+# Datos en bruto: grandes o con información local/privada.
+# Se versionan los manifiestos (data/manifests/) para poder reproducir la descarga.
+/data/raw/
+/.cache/

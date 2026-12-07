@@ -20,6 +20,10 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
   La demo imprime una tabla ejecutor/efecto con resumen de lecturas y posibles escrituras.
 - Módulo `value`: `TraceValue` (`Integer(i64)`, `Text(String)`, `Boolean(bool)`) y el alias
   `Fields = BTreeMap<String, TraceValue>`, con tres tests unitarios.
+- E1.03.01, adquisición de trazas reales: `scripts/fetch_skillsbench_sample.py` (muestra reproducible de 90 trials
+  de SkillsBench v1.1 con el manifiesto versionado), `scripts/characterize_skillsbench_sample.py`,
+  `scripts/capture_claude_code.ps1` (trazas propias de Claude Code en stream-json, solo lectura) y el informe
+  `docs/research/E1.03.01-adquisicion-de-trazas.md`.
 
 ### Changed
 
@@ -28,3 +32,5 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
   Las magnitudes monetarias van en céntimos y el margen en puntos básicos.
 - La demo se divide en funciones (`profitability_trace`, `print_summary`, `print_revenue_lookup`) y añade
   una consulta tipada de un argumento con `Option` + `match`.
+- Hoja de ruta de E1 reorganizada (E1.01-E1.10) para basar el diseño en evidencia empírica. El modelo de trazas de
+  E1.02 queda congelado como modelo preliminar.

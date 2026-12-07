@@ -27,17 +27,34 @@ sin que un programador diseñe a mano cada habilidad?
 
 ## Hoja de ruta (fase E1)
 
-| Subfase | Concepto | Estado |
+Las decisiones de diseño se basan en **trazas de agentes reales**: la muestra pública de
+[SkillsBench](https://arxiv.org/abs/2602.12670) y ejecuciones propias instrumentadas.
+
+| Fase | Objetivo | Estado |
 | :--- | :--- | :--- |
-| E1.01 | Trazas de ejecución | ✅ Entorno y versionado |
-| E1.02 | Fundamentos de trazas y análisis de dependencias | 🚧 En curso |
-| E1.03 | Grafos de ejecución | ⏳ |
-| E1.04 | Clasificación semántica (determinista / neuronal) | ⏳ |
-| E1.05 | Representación intermedia (IR) | ⏳ |
-| E1.06 | Compilación | ⏳ |
-| E1.07 | Runtime | ⏳ |
-| E1.08 | Generalización | ⏳ |
-| E1.09 | Benchmark frente a agentes convencionales | ⏳ |
+| E1.01 | Entorno Rust y repositorio | ✅ |
+| E1.02 | Modelo preliminar de trazas | ✅ parcial (congelado) |
+| E1.03 | Adquisición de trazas reales | 🚧 [E1.03.01](docs/research/E1.03.01-adquisicion-de-trazas.md) |
+| E1.04 | Análisis exploratorio del corpus | ⏳ |
+| E1.05 | Normalización de formatos | ⏳ |
+| E1.06 | Inferencia de dependencias | ⏳ |
+| E1.07 | Detección de operaciones compilables | ⏳ |
+| E1.08 | Síntesis de programas reutilizables | ⏳ |
+| E1.09 | Ejecución sobre entradas nuevas | ⏳ |
+| E1.10 | Benchmark experimental | ⏳ |
+
+## Datos
+
+Los datos en bruto no se versionan. Para reproducir la muestra:
+
+```sh
+python -m venv .venv
+.venv/Scripts/python -m pip install -r scripts/requirements.txt   # en Linux/macOS: .venv/bin/python
+.venv/Scripts/python scripts/fetch_skillsbench_sample.py
+.venv/Scripts/python scripts/characterize_skillsbench_sample.py
+```
+
+El manifiesto `data/manifests/skillsbench_sample_v1.json` fija la revisión del dataset y el SHA-256 de cada fichero.
 
 ## Uso
 

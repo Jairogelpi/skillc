@@ -33,31 +33,69 @@ a 1 (solo «interpretar resultados»).
 - Empezamos con casos controlados (sintéticos) para depurar los algoritmos y después usamos trazas reales de agentes.
   Los casos sintéticos **no** demuestran superioridad frente a otros compiladores; no presentarlos así.
 - Idioma de trabajo: **español**.
+- **Principio rector desde 2026-12-07:** las decisiones de arquitectura de skillc se **justifican con evidencia
+  empírica de agentes reales**, no con ejemplos imaginados. El modelo sintético de E1.02 se conserva como modelo
+  preliminar y batería de tests, pero **no se amplía** hasta tener esa evidencia.
 
 ## 3. Hoja de ruta — Fase E1: compilación de habilidades a partir de trazas
 
-| Subfase | Concepto | Qué programamos | Estado |
-| :--- | :--- | :--- | :--- |
-| E1.01 | Trazas de ejecución | Entorno, versionado | Hecho |
-| E1.02 | Fundamentos de trazas → análisis de dependencias | `TraceStep` ✔, `OperationKind` ✔, `EffectKind` ✔, `TraceValue`/`Fields` ✔ | En curso |
-| E1.03 | Grafos de ejecución | Representar relaciones entre operaciones | Pendiente |
-| E1.04 | Clasificación semántica | Separar operaciones deterministas y neuronales | Pendiente |
-| E1.05 | Representación intermedia (IR) | Nuestro lenguaje interno | Pendiente |
-| E1.06 | Compilación | Transformar operaciones en programas | Pendiente |
-| E1.07 | Runtime | Ejecutar los programas compilados | Pendiente |
-| E1.08 | Generalización | Entradas y situaciones no observadas | Pendiente |
-| E1.09 | Benchmark | Medir frente a agentes convencionales | Pendiente |
+Reorganizada el 2026-12-07 para empezar por trazas reales antes de seguir diseñando estructuras de datos.
 
-**Progreso detallado dentro de E1** (orden de trabajo actual):
-entorno ✔ → representación de trazas ✔ → clasificación de ejecutores ✔ → sistema de efectos ✔ →
-entradas y salidas estructuradas ✔ → **proveniencia de datos** (siguiente: E1.02.04, referencias
-productor-consumidor) → inferencia de dependencias → análisis de flujo de datos → grafos dirigidos →
-representación intermedia → compilación y runtime → generalización y benchmark.
+| Fase | Objetivo | Estado |
+| :--- | :--- | :--- |
+| E1.01 | Entorno Rust y repositorio | Completado |
+| E1.02 | Modelo preliminar de trazas (`TraceStep`, `OperationKind`, `EffectKind`, `TraceValue`/`Fields`) | Completado parcialmente (congelado) |
+| E1.03 | Adquisición de trazas reales | **En curso**: E1.03.01 hecho ([informe](docs/research/E1.03.01-adquisicion-de-trazas.md)) |
+| E1.04 | Análisis exploratorio del corpus | Siguiente |
+| E1.05 | Normalización de formatos (ACP, sesión nativa de Claude Code, stream-json, Codex JSONL) | Pendiente |
+| E1.06 | Inferencia de dependencias (proveniencia productor-consumidor) | Pendiente |
+| E1.07 | Detección de operaciones compilables | Pendiente |
+| E1.08 | Síntesis de programas reutilizables | Pendiente |
+| E1.09 | Ejecución sobre entradas nuevas | Pendiente |
+| E1.10 | Benchmark experimental | Pendiente |
+
+**Tres fuentes de evidencia:**
+
+- **A. Trazas públicas:** SkillsBench (`benchflow/skillsbench-leaderboard`), para descubrir patrones, formatos,
+  errores y oportunidades de compilación.
+- **B. Agentes propios:** Claude Code (operativo) y Codex (no instalado), para controlar experimentalmente las
+  entradas, los modelos y las condiciones.
+- **C. Entornos verificables:** AppWorld y Odoo (pendiente), para comprobar que los programas compilados producen
+  los efectos correctos y ningún efecto secundario no deseado.
+
+**Preguntas de investigación:**
+
+| ID | Pregunta |
+| :--- | :--- |
+| H1 | ¿Qué porcentaje de las operaciones requiere realmente inferencia neuronal? |
+| H2 | ¿Qué operaciones se repiten entre ejecuciones independientes? |
+| H3 | ¿Podemos identificar automáticamente dependencias entre llamadas? |
+| H4 | ¿Podemos transformar secuencias recurrentes en código parametrizado? |
+| H5 | ¿Qué porcentaje de las operaciones compiladas generaliza a entradas nuevas? |
+| H6 | ¿Podemos hacer todo lo anterior sin introducir efectos incorrectos? |
+
+**Qué capturar de cada ejecución:** peticiones y respuestas del modelo; llamadas a herramientas con sus argumentos
+y resultados; tokens de entrada, salida y caché; errores, reintentos y cambios de estrategia; dependencias
+observables; estado inicial y final del entorno cuando sea accesible; latencia y coste. **No** el razonamiento
+privado del modelo: solo operaciones observables y sus efectos.
+
+**Hallazgos de E1.03.01 que condicionan el diseño** (detalle en el informe):
+
+- El 78,5 % de las tool calls son `execute` (shell): los efectos casi nunca están declarados, así que inferir efectos
+  de comandos de shell es un problema central.
+- El `kind` de ACP (`read`, `edit`, `search`, `fetch`, `execute`…) es una primera señal de efecto.
+- El 10,5 % de las llamadas fallan (hasta un 29 % en Codex): hay que distinguir los intentos fallidos de las
+  operaciones que contribuyen al resultado.
+- Hay errores de infraestructura que deben filtrarse antes de analizar.
+- Las entradas y salidas de herramientas son texto libre: la estructura hay que inferirla.
+- SkillsBench no trae tokens ni coste; las capturas propias de Claude Code sí.
+- La cifra de «7.308 trayectorias» **no** está verificada (el artículo menciona 9.396 ficheros de resultados): no usarla.
 
 **Distinción fundamental:** `SKILL.md` = intención (lo que *debería* hacer) · Traza = evidencia (lo que *hizo*) ·
 IR = representación ejecutable que construye skillc. Una traza observada una vez **no** es un programa generalizable.
 
-**Limitaciones conocidas y deliberadas de `TraceStep`** (se resolverán una a una):
+**Limitaciones conocidas del modelo preliminar `TraceStep`** (se revisarán con la evidencia de E1.04-E1.05):
+
 - ~~no distingue entre LLM, API y código~~ → resuelto con `OperationKind`;
 - ~~todo es texto, incluso los números~~ → resuelto con `Fields` / `TraceValue`;
 - solo hay enteros, texto y booleanos: faltan decimales, objetos, listas, nulos y tipos por esquema;
@@ -97,7 +135,7 @@ automáticamente es una tarea de investigación.
 | Herramienta | Uso |
 | :--- | :--- |
 | **Rust** | Compilador, runtime y análisis de grafos (lenguaje principal) |
-| **Python** | Experimentación científica y modelos neuronales (más adelante) |
+| **Python** | Adquisición y análisis exploratorio de trazas (`scripts/`, venv en `.venv/`); más adelante, modelos neuronales |
 | **JSON** | Intercambio de trazas y de representaciones intermedias |
 | **Git** | Control de versiones y reproducibilidad |
 
@@ -128,6 +166,22 @@ automáticamente es una tarea de investigación.
   usar `$env:GH_TOKEN = (gh auth token --user Jairogelpi)` en la misma orden, sin cambiar la cuenta activa.
 - Si `cargo` no aparece en una terminal recién abierta, reiniciar la terminal o anteponer
   `$env:Path = "$env:USERPROFILE\.cargo\bin;$env:Path"`.
+- **Python 3.14** con un venv en `.venv/` (ignorado):
+  `python -m venv .venv; .\.venv\Scripts\python.exe -m pip install -r scripts\requirements.txt`.
+  Los scripts se ejecutan con `-I` (modo aislado).
+- **Claude Code 2.1.337** (`claude`) disponible para capturas propias. **Codex CLI no está instalado**: necesita
+  una cuenta de OpenAI y es decisión del usuario.
+- **Hugging Face**: descargas anónimas (sin `HF_TOKEN`). Funcionan, con límites de tasa más bajos.
+
+### Política de datos
+
+- `data/raw/` está **ignorado por git**: datos grandes y trazas propias que pueden contener rutas locales o
+  información privada (el evento `init` de Claude Code expone plugins, memorias, etc.). Nunca versionarlo.
+- `data/manifests/` **sí se versiona**: revisión fijada, selección y SHA-256 de cada fichero, para poder
+  reproducir cualquier muestra.
+- Los resultados y decisiones de cada fase van en `docs/research/<fase>-<tema>.md`.
+- Las capturas propias se hacen siempre en **solo lectura** salvo que el experimento lo requiera, y el script
+  verifica el `cwd` antes de guardar.
 
 ## 6. Estructura y comandos
 
@@ -142,7 +196,16 @@ skillc/
 ├── Cargo.lock           # Dependencias fijadas (versionado: es un binario)
 ├── rust-toolchain.toml  # stable + rustfmt + clippy
 ├── .editorconfig, .gitattributes  # Formato y finales de línea LF
-├── .gitignore           # Excluye /target
+├── .gitignore           # Excluye /target, /.venv, /data/raw
+├── data/
+│   ├── manifests/skillsbench_sample_v1.json  # Muestra reproducible (versionado)
+│   └── raw/             # Datos en bruto (IGNORADO): skillsbench/, claude-code/
+├── docs/research/       # Informes de cada fase (E1.03.01-adquisicion-de-trazas.md)
+├── scripts/
+│   ├── requirements.txt                    # huggingface_hub==2.6.0
+│   ├── fetch_skillsbench_sample.py         # Descarga la muestra y escribe el manifiesto
+│   ├── characterize_skillsbench_sample.py  # Estadísticas de la muestra
+│   └── capture_claude_code.ps1             # Traza propia de Claude Code (stream-json, solo lectura)
 ├── .github/
 │   ├── workflows/ci.yml # fmt, clippy -D warnings, tests Linux+Windows, MSRV
 │   ├── dependabot.yml   # Actualizaciones semanales (cargo y actions)
@@ -186,7 +249,7 @@ Añade las entradas nuevas al final, con fecha (AAAA-MM-DD), qué se hizo y por 
   input, output: String }`, y `main.rs` con `mod trace; use trace::TraceStep;` que imprime un paso `get_revenue`.
   Conceptos: `struct`, `pub`, `u64`, `String`, `mod`, `use`, `fn`, `let` (inmutable) y `println!`.
   Verificado en Docker (fmt, clippy pedantic, test y run → salida esperada).
-- **2026-12-07 — Entorno local operativo.** Repo publicado en https://github.com/Jairogelpi/skillc con el CI en verde
+- **2026-12-07 — Entorno local operativo.** Repo publicado en <https://github.com/Jairogelpi/skillc> con el CI en verde
   (rustfmt, clippy, tests Linux+Windows, MSRV). El usuario desactivó Smart App Control y `cargo run`, `clippy` y `test`
   funcionan de forma nativa en Windows.
 - **2026-12-07 — E1.02 Tipado de operaciones con `enum`.** `OperationKind { Llm, Tool, Compute }` con
@@ -209,3 +272,15 @@ Añade las entradas nuevas al final, con fecha (AAAA-MM-DD), qué se hizo y por 
   (`too_many_lines`, 117/100) obligó a dividir `main` en `profitability_trace() -> [TraceStep; 5]`,
   `print_summary(&[TraceStep])` y `print_revenue_lookup(&[TraceStep])`, en vez de silenciar el lint.
   Las funciones reciben slices prestados (`&[T]`).
+- **2026-12-07 — Reorganización de E1: evidencia empírica primero.** El usuario decide pasar a trazas reales antes
+  de seguir diseñando estructuras de datos. Nueva hoja de ruta E1.01-E1.10 y preguntas H1-H6. El modelo de E1.02
+  queda congelado. Un subagente verificó las fuentes: SkillsBench (arXiv 2602.12670) tiene verificadores
+  deterministas, pero la cifra de 7.308 trayectorias no aparece (el artículo dice 9.396).
+- **2026-12-07 — E1.03.01 Adquisición de trazas reales.** Muestra `skillsbench_sample_v1`: 90 trials (5 tareas ×
+  3 harness-modelo × with/no skills × 3 trials), con la revisión del dataset fijada, semilla `20261207` y el
+  manifiesto con SHA-256 versionado. Hallazgos: 239 configuraciones, formatos heterogéneos (ACP frente a la sesión
+  nativa de Claude Code en `paper-v1`), un 78,5 % de tool calls de shell y un 10,5 % de llamadas fallidas. Traza
+  propia `trace_001` con Claude Code (stream-json, solo lectura): 7 tool calls, 8 turnos, 0,44 USD, tokens y caché.
+  **Incidencia:** la primera captura se ejecutó en `C:\` porque en PS 5.1 `$PSScriptRoot` está vacío en los valores
+  por defecto de `param()`. Se descartó y el script ahora verifica el `cwd`. Codex no está instalado (decisión
+  pendiente del usuario). Informe completo en `docs/research/E1.03.01-adquisicion-de-trazas.md`.
