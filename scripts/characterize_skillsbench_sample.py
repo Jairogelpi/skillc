@@ -1,13 +1,14 @@
-"""Caracterización básica de la muestra SkillsBench (E1.03.01, sección 5 del informe).
+"""Caracterización básica de una muestra SkillsBench (informes E1.03.01 y E1.03.02).
 
-Lee data/manifests/skillsbench_sample_v1.json y los ficheros descargados en data/raw/skillsbench/.
+Lee data/manifests/skillsbench_sample_<sample>.json y los ficheros descargados en data/raw/skillsbench/.
 
 Uso (desde la raíz del repo):
-    .venv/Scripts/python.exe scripts/characterize_skillsbench_sample.py
+    .venv/Scripts/python.exe scripts/characterize_skillsbench_sample.py --sample v2
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from collections import Counter, defaultdict
@@ -15,13 +16,17 @@ from pathlib import Path
 from statistics import mean, median
 
 ROOT = Path(__file__).resolve().parent.parent
-MANIFEST = ROOT / "data" / "manifests" / "skillsbench_sample_v1.json"
+MANIFEST_DIR = ROOT / "data" / "manifests"
 RAW_DIR = ROOT / "data" / "raw" / "skillsbench"
 
 
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
-    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--sample", default="v1")
+    args = parser.parse_args()
+    manifest_path = MANIFEST_DIR / f"skillsbench_sample_{args.sample}.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
 
     per_config: dict[str, dict] = defaultdict(
         lambda: {"rewards": [], "calls": [], "exec_s": [], "errors": 0, "failed": 0}
@@ -49,7 +54,7 @@ def main() -> int:
             stats["failed"] += event.get("status") == "failed"
         stats["calls"].append(calls)
 
-    print("config\tn\tpass\tmean_reward\tmedian_calls\tfailed_calls_pct\tmedian_exec_s\tinfra_errors")
+    print("config\tn\tpass\tmean_reward\tmedian_calls\tfailed_calls_pct\tmedian_exec_s\tresult_errors")
     for config, stats in per_config.items():
         total_calls = sum(stats["calls"])
         print(

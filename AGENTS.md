@@ -45,7 +45,7 @@ Reorganizada el 2026-12-07 para empezar por trazas reales antes de seguir diseñ
 | :--- | :--- | :--- |
 | E1.01 | Entorno Rust y repositorio | Completado |
 | E1.02 | Modelo preliminar de trazas (`TraceStep`, `OperationKind`, `EffectKind`, `TraceValue`/`Fields`) | Completado parcialmente (congelado) |
-| E1.03 | Adquisición de trazas reales | **En curso**: E1.03.01 hecho ([informe](docs/research/E1.03.01-adquisicion-de-trazas.md)) |
+| E1.03 | Adquisición de trazas reales | **En curso**: [E1.03.01](docs/research/E1.03.01-adquisicion-de-trazas.md) ✔, [E1.03.02](docs/research/E1.03.02-ampliacion-y-codex.md) ✔ |
 | E1.04 | Análisis exploratorio del corpus | Siguiente |
 | E1.05 | Normalización de formatos (ACP, sesión nativa de Claude Code, stream-json, Codex JSONL) | Pendiente |
 | E1.06 | Inferencia de dependencias (proveniencia productor-consumidor) | Pendiente |
@@ -58,8 +58,8 @@ Reorganizada el 2026-12-07 para empezar por trazas reales antes de seguir diseñ
 
 - **A. Trazas públicas:** SkillsBench (`benchflow/skillsbench-leaderboard`), para descubrir patrones, formatos,
   errores y oportunidades de compilación.
-- **B. Agentes propios:** Claude Code (operativo) y Codex (no instalado), para controlar experimentalmente las
-  entradas, los modelos y las condiciones.
+- **B. Agentes propios:** Claude Code y Codex (ambos operativos), para controlar experimentalmente las entradas,
+  los modelos y las condiciones.
 - **C. Entornos verificables:** AppWorld y Odoo (pendiente), para comprobar que los programas compilados producen
   los efectos correctos y ningún efecto secundario no deseado.
 
@@ -88,7 +88,14 @@ privado del modelo: solo operaciones observables y sus efectos.
   operaciones que contribuyen al resultado.
 - Hay errores de infraestructura que deben filtrarse antes de analizar.
 - Las entradas y salidas de herramientas son texto libre: la estructura hay que inferirla.
-- SkillsBench no trae tokens ni coste; las capturas propias de Claude Code sí.
+- SkillsBench no trae tokens ni coste. Las capturas propias de Claude Code traen tokens y coste; las de Codex, solo tokens.
+- (E1.03.02) **El harness importa tanto como el modelo:** Opus 4.7 pasa 12/15 en Claude Code y 8/15 en OpenHands.
+- (E1.03.02) **El `status` de las tool calls depende del harness:** GPT-5.5 tiene un 26-29 % de `failed` en Codex y
+  un 0-0,3 % en OpenHands. Normalizar exige entender la semántica de cada harness.
+- (E1.03.02) **Un comando de shell puede mezclar lectura, escritura y `git commit`:** Codex lo intentó en una tarea
+  de «inspección». Una tool call no equivale a una operación ni admite un único `EffectKind`.
+- (E1.03.02) **`AGENTS.md` forma parte del entorno experimental:** cambia el comportamiento de los agentes que se
+  capturan sobre este repo. Hay que registrarlo como variable o capturar en un entorno controlado.
 - La cifra de «7.308 trayectorias» **no** está verificada (el artículo menciona 9.396 ficheros de resultados): no usarla.
 
 **Distinción fundamental:** `SKILL.md` = intención (lo que *debería* hacer) · Traza = evidencia (lo que *hizo*) ·
@@ -169,8 +176,9 @@ automáticamente es una tarea de investigación.
 - **Python 3.14** con un venv en `.venv/` (ignorado):
   `python -m venv .venv; .\.venv\Scripts\python.exe -m pip install -r scripts\requirements.txt`.
   Los scripts se ejecutan con `-I` (modo aislado).
-- **Claude Code 2.1.337** (`claude`) disponible para capturas propias. **Codex CLI no está instalado**: necesita
-  una cuenta de OpenAI y es decisión del usuario.
+- **Claude Code 2.1.337** (`claude`) y **Codex CLI 0.174.0** (`npm install -g @openai/codex`, con sesión de ChatGPT
+  ya iniciada) disponibles para capturas propias. En Windows, Codex se lanza con `codex.cmd` vía `Start-Process`
+  y stdin vacío (ver `scripts/capture_codex.ps1`). `rg` (ripgrep) **no** está instalado.
 - **Hugging Face**: descargas anónimas (sin `HF_TOKEN`). Funcionan, con límites de tasa más bajos.
 
 ### Política de datos
@@ -198,14 +206,15 @@ skillc/
 ├── .editorconfig, .gitattributes  # Formato y finales de línea LF
 ├── .gitignore           # Excluye /target, /.venv, /data/raw
 ├── data/
-│   ├── manifests/skillsbench_sample_v1.json  # Muestra reproducible (versionado)
-│   └── raw/             # Datos en bruto (IGNORADO): skillsbench/, claude-code/
-├── docs/research/       # Informes de cada fase (E1.03.01-adquisicion-de-trazas.md)
+│   ├── manifests/       # skillsbench_sample_v1.json (90), skillsbench_sample_v2.json (150): versionados
+│   └── raw/             # Datos en bruto (IGNORADO): skillsbench/, claude-code/, codex/
+├── docs/research/       # Informes por fase: E1.03.01-adquisicion-de-trazas.md, E1.03.02-ampliacion-y-codex.md
 ├── scripts/
 │   ├── requirements.txt                    # huggingface_hub==2.6.0
-│   ├── fetch_skillsbench_sample.py         # Descarga la muestra y escribe el manifiesto
-│   ├── characterize_skillsbench_sample.py  # Estadísticas de la muestra
-│   └── capture_claude_code.ps1             # Traza propia de Claude Code (stream-json, solo lectura)
+│   ├── fetch_skillsbench_sample.py         # --sample v1|v2: descarga y escribe el manifiesto
+│   ├── characterize_skillsbench_sample.py  # --sample v1|v2: estadísticas de la muestra
+│   ├── capture_claude_code.ps1             # Traza propia de Claude Code (stream-json, solo lectura)
+│   └── capture_codex.ps1                   # Traza propia de Codex (exec --json, sandbox read-only)
 ├── .github/
 │   ├── workflows/ci.yml # fmt, clippy -D warnings, tests Linux+Windows, MSRV
 │   ├── dependabot.yml   # Actualizaciones semanales (cargo y actions)
@@ -284,3 +293,11 @@ Añade las entradas nuevas al final, con fecha (AAAA-MM-DD), qué se hizo y por 
   **Incidencia:** la primera captura se ejecutó en `C:\` porque en PS 5.1 `$PSScriptRoot` está vacío en los valores
   por defecto de `param()`. Se descartó y el script ahora verifica el `cwd`. Codex no está instalado (decisión
   pendiente del usuario). Informe completo en `docs/research/E1.03.01-adquisicion-de-trazas.md`.
+- **2026-12-07 — E1.03.02 Muestra v2 y Codex.** El usuario aprueba instalar Codex y ampliar a 150 trials.
+  Codex CLI 0.174.0 instalado con npm (ya había una sesión de ChatGPT iniciada). Muestra `v2` = v1 + OpenHands con
+  Opus 4.7 y GPT-5.5 (los mismos modelos en otro harness), con las mismas 5 tareas (v1 ⊂ v2) y 150 trials. El script
+  de descarga y el de caracterización aceptan `--sample`. Traza `codex/trace_001`: cambio de estrategia tras fallar
+  `rg`, y un intento de editar `AGENTS.md`/`CHANGELOG.md` y hacer `git commit` en una tarea de inspección, **bloqueado
+  por el sandbox** (repo intacto, verificado). Incidencias en Windows: Codex lee stdin y `codex.ps1` convierte stderr
+  en errores; se resolvieron con `Start-Process` + `codex.cmd` + stdin vacío. Informe en
+  `docs/research/E1.03.02-ampliacion-y-codex.md`.

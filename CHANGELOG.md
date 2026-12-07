@@ -24,6 +24,9 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
   de SkillsBench v1.1 con el manifiesto versionado), `scripts/characterize_skillsbench_sample.py`,
   `scripts/capture_claude_code.ps1` (trazas propias de Claude Code en stream-json, solo lectura) y el informe
   `docs/research/E1.03.01-adquisicion-de-trazas.md`.
+- E1.03.02: muestra `skillsbench_sample_v2` (150 trials; v1 + OpenHands con Opus 4.7 y GPT-5.5),
+  `scripts/capture_codex.ps1` (trazas propias de Codex con `exec --json` y el sandbox de solo lectura) y el
+  informe `docs/research/E1.03.02-ampliacion-y-codex.md`.
 
 ### Changed
 
@@ -34,3 +37,4 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
   una consulta tipada de un argumento con `Option` + `match`.
 - Hoja de ruta de E1 reorganizada (E1.01-E1.10) para basar el diseño en evidencia empírica. El modelo de trazas de
   E1.02 queda congelado como modelo preliminar.
+- `fetch_skillsbench_sample.py` y `characterize_skillsbench_sample.py` aceptan `--sample v1|v2`.

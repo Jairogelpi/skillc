@@ -34,7 +34,7 @@ Las decisiones de diseño se basan en **trazas de agentes reales**: la muestra p
 | :--- | :--- | :--- |
 | E1.01 | Entorno Rust y repositorio | ✅ |
 | E1.02 | Modelo preliminar de trazas | ✅ parcial (congelado) |
-| E1.03 | Adquisición de trazas reales | 🚧 [E1.03.01](docs/research/E1.03.01-adquisicion-de-trazas.md) |
+| E1.03 | Adquisición de trazas reales | 🚧 [E1.03.01](docs/research/E1.03.01-adquisicion-de-trazas.md), [E1.03.02](docs/research/E1.03.02-ampliacion-y-codex.md) |
 | E1.04 | Análisis exploratorio del corpus | ⏳ |
 | E1.05 | Normalización de formatos | ⏳ |
 | E1.06 | Inferencia de dependencias | ⏳ |
@@ -50,11 +50,11 @@ Los datos en bruto no se versionan. Para reproducir la muestra:
 ```sh
 python -m venv .venv
 .venv/Scripts/python -m pip install -r scripts/requirements.txt   # en Linux/macOS: .venv/bin/python
-.venv/Scripts/python scripts/fetch_skillsbench_sample.py
-.venv/Scripts/python scripts/characterize_skillsbench_sample.py
+.venv/Scripts/python scripts/fetch_skillsbench_sample.py --sample v2      # v1: 90 trials, v2: 150
+.venv/Scripts/python scripts/characterize_skillsbench_sample.py --sample v2
 ```
 
-El manifiesto `data/manifests/skillsbench_sample_v1.json` fija la revisión del dataset y el SHA-256 de cada fichero.
+Los manifiestos de `data/manifests/` fijan la revisión del dataset y el SHA-256 de cada fichero.
 
 ## Uso
 
