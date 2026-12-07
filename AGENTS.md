@@ -46,7 +46,7 @@ Reorganizada el 2026-12-07 para empezar por trazas reales antes de seguir diseñ
 | E1.01 | Entorno Rust y repositorio | Completado |
 | E1.02 | Modelo preliminar de trazas (`TraceStep`, `OperationKind`, `EffectKind`, `TraceValue`/`Fields`) | Completado parcialmente (congelado) |
 | E1.03 | Adquisición de trazas reales | **En curso**: [E1.03.01](docs/research/E1.03.01-adquisicion-de-trazas.md) ✔, [E1.03.02](docs/research/E1.03.02-ampliacion-y-codex.md) ✔ |
-| E1.04 | Análisis empírico de trazas reales (6 experimentos, ver abajo) | **En curso**: E1.04.01 (piloto) |
+| E1.04 | Análisis empírico de trazas reales (6 experimentos, ver abajo) | **En curso**: E1.04.01 (piloto), E1.04.02.01 ✔ |
 | E1.05 | Normalización de formatos (ACP, sesión nativa de Claude Code, stream-json, Codex JSONL) | Pendiente |
 | E1.06 | Inferencia de dependencias (proveniencia productor-consumidor) | Pendiente |
 | E1.07 | Detección de operaciones compilables | Pendiente |
@@ -59,7 +59,7 @@ Reorganizada el 2026-12-07 para empezar por trazas reales antes de seguir diseñ
 | ID | Experimento | Objetivo | Estado |
 | :--- | :--- | :--- | :--- |
 | E1.04.01 | Influencia de instrucciones | Medir el efecto de `AGENTS.md` ([informe](docs/research/E1.04.01-instruction-influence.md)) | Piloto ✔ (18); estudio de 90 pendiente de corregir el instrumento |
-| E1.04.02 | Análisis de comandos de shell | Descubrir las operaciones dentro de las invocaciones | Pendiente |
+| E1.04.02 | Descomposición sintáctica y semántica de invocaciones | Descubrir las operaciones dentro de las invocaciones ([informe](docs/research/E1.04.02-command-decomposition.md)) | .01 caracterización ✔; .02 parsers (siguiente), .03 IR sintáctica, .04 clasificador semántico, .05 gold standard (200), .06 reevaluar el piloto |
 | E1.04.03 | Taxonomía de efectos | Identificar lecturas, escrituras y efectos desconocidos | Pendiente |
 | E1.04.04 | Patrones recurrentes | Encontrar secuencias candidatas a compilación | Pendiente |
 | E1.04.05 | Flujo de datos | Identificar relaciones productor-consumidor | Pendiente |
@@ -78,6 +78,15 @@ contenido del workspace y la configuración del usuario). En Claude Code, `AGENT
 entrada y un 54-71 % de coste. Problemas del instrumento: la regex de shell da falsos positivos (por eso E1.04.02
 necesita un parser real) y «cita AGENTS.md» no sirve como *manipulation check* en Codex, que busca el fichero
 activamente.
+
+**Resultado de E1.04.02.01 (caracterización, 2 718 invocaciones de shell):** (1) el adaptador ACP de Claude Code en
+SkillsBench **no registra el comando** (0 de 417; solo una descripción); (2) OpenHands aplana los saltos de línea en
+el título, pero el comando multilínea se reconstruye desde el eco del terminal (50,8 % reconstruido, 39,5 % de una
+línea y probablemente fiel, 6,7 % irrecuperable); (3) en SkillsBench el shell es sobre todo un lanzador de Python
+(58-76 % de los comandos); (4) lo frecuente es estructural (multilínea, heredoc, secuencias, tuberías) y lo raro es
+el control de flujo (< 4 %); (5) la misma sintaxis tiene efectos distintos (un heredoc como stdin de Python frente a
+un heredoc que escribe un `.py`). La **procedencia del texto del comando** (verbatim / reconstruido / probable /
+ausente) debe acompañar a cada invocación. Límite: solo 5 tareas de análisis de datos.
 
 **Principio:** una traza no representa «la habilidad», sino la habilidad ejecutada por un **modelo**, un **harness**,
 unas **instrucciones** y un **entorno** concretos. El compilador no puede tratarla como universal.
@@ -256,9 +265,10 @@ skillc/
 ├── .gitignore           # Excluye /target, /.venv, /data/raw
 ├── data/
 │   ├── manifests/       # skillsbench_sample_v1.json (90), skillsbench_sample_v2.json (150): versionados
-│   └── raw/             # Datos en bruto (IGNORADO): skillsbench/, claude-code/, codex/
-├── docs/research/       # Informes por fase (E1.03.01, E1.03.02, E1.04.01-instruction-influence.md)
+│   └── raw/             # Datos en bruto (IGNORADO): skillsbench/, claude-code/, codex/, e1_04_01/, e1_04_02/
+├── docs/research/       # Informes por fase (E1.03.01, E1.03.02, E1.04.01-instruction-influence.md, E1.04.02-command-decomposition.md)
 ├── experiments/e1_04_01/ # protocol.json, run_pilot.py, analyze.py, agents_restrictive_header.md, results/pilot/
+├── experiments/e1_04_02/ # characterize_corpus.py, results/corpus/{summary.md, stats.json}
 ├── scripts/
 │   ├── requirements.txt                    # huggingface_hub==2.6.0
 │   ├── fetch_skillsbench_sample.py         # --sample v1|v2: descarga y escribe el manifiesto
@@ -363,3 +373,15 @@ Añade las entradas nuevas al final, con fecha (AAAA-MM-DD), qué se hizo y por 
   confirmó el modelo, el esfuerzo y la carga de `AGENTS.md` en Codex; dejó un fichero de sesión en
   `~/.codex/sessions/`. Coste de Claude: 1,19 USD. Siguiente: el parser de shell (E1.04.02) y luego el estudio
   completo con la tarea de replicación T0.
+- **2026-12-07 — E1.04.02.01 Caracterización del corpus de comandos.** El usuario define E1.04.02 (sintaxis →
+  semántica → efectos potenciales → efectos observados; parsers existentes, sin LLM para la sintaxis y sin ejecutar
+  nada de las trazas) y pide empezar solo por la caracterización. `experiments/e1_04_02/characterize_corpus.py`
+  (stdlib) extrae 2 718 invocaciones (SkillsBench v2, `codex/trace_001` y el piloto). La regla de extracción de cada
+  harness se descubrió inspeccionando los eventos. Hallazgos: Claude Code en ACP no guarda el comando (0/417);
+  OpenHands lo aplana, pero el eco del terminal (con códigos ANSI de *bracketed paste*) permite reconstruirlo y
+  verificarlo contra el título; solo hay eco de comandos multilínea (495/495). **Decisiones metodológicas:** los
+  cuerpos de heredoc se eliminan antes de medir la capa de shell, porque el Python embebido inflaba los indicadores
+  (p. ej. `data=json.load(f)` contaba como asignación de entorno). Los programas se extraen con `shlex` (respeta
+  comillas) en lugar de una regex. Se corrigió un falso negativo (`cat << 'EOF' > f`). La validación por muestras
+  precedió a cada cifra. Siguiente: E1.04.02.02 (evaluar el parser oficial de PowerShell y tree-sitter-bash), tras
+  la revisión del usuario.

@@ -1,0 +1,755 @@
+{
+  "total_invocations": 2718,
+  "groups": {
+    "own_capture · codex": {
+      "platform": "windows-powershell",
+      "invocations": 10,
+      "full_command": 10,
+      "command_source": {
+        "structured_field": 10
+      },
+      "tokenizer": {
+        "regex": 10
+      },
+      "description_only": 0,
+      "with_output": 10,
+      "length_median": 198.5,
+      "length_p95": 384,
+      "length_max": 1832,
+      "status": {
+        "completed": 6,
+        "failed": 4
+      },
+      "constructs": {
+        "sequence_semicolon": 5,
+        "pipeline": 2,
+        "variable_expansion": 2,
+        "loop": 1,
+        "command_substitution": 1,
+        "conditional": 1,
+        "multiline": 1
+      },
+      "embedded": {
+        "nested_powershell": 10
+      },
+      "wrapped_powershell": 10,
+      "programs_top": [
+        [
+          "powershell.exe",
+          10
+        ],
+        [
+          "if",
+          5
+        ],
+        [
+          "git",
+          3
+        ],
+        [
+          "cargo",
+          3
+        ],
+        [
+          "Get-Content",
+          2
+        ],
+        [
+          "Select-Object",
+          2
+        ],
+        [
+          "foreach",
+          1
+        ],
+        [
+          "ForEach-Object",
+          1
+        ],
+        [
+          "Get-Item",
+          1
+        ],
+        [
+          "exit",
+          1
+        ]
+      ],
+      "programs_distinct": 10,
+      "segments_per_command_median": 1.5
+    },
+    "pilot_e1_04_01 · claude-code": {
+      "platform": "windows-git-bash",
+      "invocations": 5,
+      "full_command": 5,
+      "command_source": {
+        "structured_field": 5
+      },
+      "tokenizer": {
+        "shlex": 5
+      },
+      "description_only": 0,
+      "with_output": 5,
+      "length_median": 155,
+      "length_p95": 175,
+      "length_max": 213,
+      "status": {
+        "completed": 3,
+        "error": 2
+      },
+      "constructs": {
+        "cd_prefix": 5,
+        "and_or_list": 4,
+        "sequence_semicolon": 3,
+        "pipeline": 3,
+        "redirection": 1,
+        "loop": 1,
+        "variable_expansion": 1
+      },
+      "embedded": {},
+      "wrapped_powershell": 0,
+      "programs_top": [
+        [
+          "cat",
+          8
+        ],
+        [
+          "cd",
+          5
+        ],
+        [
+          "ls",
+          4
+        ],
+        [
+          "grep",
+          3
+        ],
+        [
+          "git",
+          1
+        ],
+        [
+          "head",
+          1
+        ],
+        [
+          "for",
+          1
+        ],
+        [
+          "echo",
+          1
+        ],
+        [
+          "done",
+          1
+        ],
+        [
+          "wc",
+          1
+        ]
+      ],
+      "programs_distinct": 10,
+      "segments_per_command_median": 5
+    },
+    "pilot_e1_04_01 · codex": {
+      "platform": "windows-powershell",
+      "invocations": 57,
+      "full_command": 57,
+      "command_source": {
+        "structured_field": 57
+      },
+      "tokenizer": {
+        "regex": 57
+      },
+      "description_only": 0,
+      "with_output": 57,
+      "length_median": 142,
+      "length_p95": 244,
+      "length_max": 416,
+      "status": {
+        "completed": 50,
+        "failed": 7
+      },
+      "constructs": {
+        "pipeline": 19,
+        "sequence_semicolon": 6,
+        "command_substitution": 3,
+        "subshell_or_group": 1,
+        "multiline": 1
+      },
+      "embedded": {
+        "nested_powershell": 57
+      },
+      "wrapped_powershell": 57,
+      "programs_top": [
+        [
+          "powershell.exe",
+          57
+        ],
+        [
+          "enum",
+          5
+        ],
+        [
+          "type",
+          5
+        ],
+        [
+          "s",
+          5
+        ],
+        [
+          "trait",
+          4
+        ],
+        [
+          "union",
+          4
+        ],
+        [
+          "Select-Object",
+          3
+        ],
+        [
+          "Get-Content",
+          3
+        ],
+        [
+          "Get-ChildItem",
+          2
+        ],
+        [
+          "cargo",
+          2
+        ],
+        [
+          "mod",
+          2
+        ],
+        [
+          "rg",
+          2
+        ],
+        [
+          "test_case",
+          2
+        ],
+        [
+          "doctest",
+          2
+        ],
+        [
+          "skillc",
+          1
+        ],
+        [
+          "git",
+          1
+        ],
+        [
+          "struct",
+          1
+        ],
+        [
+          "Cada",
+          1
+        ],
+        [
+          "example",
+          1
+        ],
+        [
+          "test",
+          1
+        ],
+        [
+          "rstest",
+          1
+        ],
+        [
+          "assert",
+          1
+        ],
+        [
+          "proptest",
+          1
+        ],
+        [
+          "name",
+          1
+        ],
+        [
+          "Get-Location",
+          1
+        ]
+      ],
+      "programs_distinct": 30,
+      "segments_per_command_median": 1
+    },
+    "skillsbench_v2 · claude-code": {
+      "platform": "linux",
+      "invocations": 417,
+      "full_command": 0,
+      "command_source": {},
+      "tokenizer": {},
+      "description_only": 417,
+      "with_output": 417,
+      "length_median": 0,
+      "length_p95": 0,
+      "length_max": 0,
+      "status": {
+        "completed": 396,
+        "failed": 21
+      },
+      "constructs": {},
+      "embedded": {},
+      "wrapped_powershell": 0,
+      "programs_top": [],
+      "programs_distinct": 0,
+      "segments_per_command_median": 0
+    },
+    "skillsbench_v2 · codex": {
+      "platform": "linux",
+      "invocations": 424,
+      "full_command": 424,
+      "command_source": {
+        "acp_title": 424
+      },
+      "tokenizer": {
+        "shlex": 424
+      },
+      "description_only": 0,
+      "with_output": 226,
+      "length_median": 312.5,
+      "length_p95": 5013,
+      "length_max": 10774,
+      "status": {
+        "failed": 106,
+        "completed": 317,
+        "in_progress": 1
+      },
+      "constructs": {
+        "multiline": 244,
+        "heredoc": 208,
+        "sequence_semicolon": 54,
+        "redirection": 48,
+        "env_assignment_prefix": 29,
+        "subshell_or_group": 25,
+        "and_or_list": 12,
+        "pipeline": 9,
+        "conditional": 5,
+        "command_substitution": 4,
+        "loop": 4,
+        "variable_expansion": 4
+      },
+      "embedded": {
+        "any_python_payload": 247,
+        "python_heredoc": 181,
+        "python_inline": 66
+      },
+      "wrapped_powershell": 0,
+      "programs_top": [
+        [
+          "python3",
+          251
+        ],
+        [
+          "python",
+          42
+        ],
+        [
+          "which",
+          34
+        ],
+        [
+          "pwd",
+          21
+        ],
+        [
+          "wc",
+          15
+        ],
+        [
+          "printf",
+          12
+        ],
+        [
+          "head",
+          10
+        ],
+        [
+          "command",
+          10
+        ],
+        [
+          "ps",
+          7
+        ],
+        [
+          "tr",
+          7
+        ],
+        [
+          "pdftotext",
+          7
+        ],
+        [
+          "rg",
+          6
+        ],
+        [
+          "kill",
+          6
+        ],
+        [
+          "ls",
+          6
+        ],
+        [
+          "pip3",
+          5
+        ],
+        [
+          "mv",
+          5
+        ],
+        [
+          "file",
+          5
+        ],
+        [
+          "pip",
+          4
+        ],
+        [
+          "pgrep",
+          4
+        ],
+        [
+          "find",
+          4
+        ],
+        [
+          "for",
+          4
+        ],
+        [
+          "done",
+          4
+        ],
+        [
+          "sed",
+          3
+        ],
+        [
+          "echo",
+          3
+        ],
+        [
+          "esac",
+          3
+        ]
+      ],
+      "programs_distinct": 32,
+      "segments_per_command_median": 1.0
+    },
+    "skillsbench_v2 · gemini-cli": {
+      "platform": "linux",
+      "invocations": 831,
+      "full_command": 831,
+      "command_source": {
+        "acp_title": 831
+      },
+      "tokenizer": {
+        "shlex": 831
+      },
+      "description_only": 0,
+      "with_output": 16,
+      "length_median": 182,
+      "length_p95": 2502,
+      "length_max": 13106,
+      "status": {
+        "completed": 827,
+        "pending": 4
+      },
+      "constructs": {
+        "multiline": 428,
+        "redirection": 363,
+        "heredoc": 312,
+        "sequence_semicolon": 242,
+        "pipeline": 90,
+        "and_or_list": 16,
+        "conditional": 11,
+        "loop": 11,
+        "variable_expansion": 11,
+        "subshell_or_group": 8,
+        "command_substitution": 7,
+        "cd_prefix": 2,
+        "env_assignment_prefix": 1
+      },
+      "embedded": {
+        "any_python_payload": 629,
+        "python_script_run": 321,
+        "file_written_by_heredoc": 312,
+        "python_inline": 308,
+        "nested_shell": 2
+      },
+      "wrapped_powershell": 0,
+      "programs_top": [
+        [
+          "python3",
+          528
+        ],
+        [
+          "cat",
+          342
+        ],
+        [
+          "python",
+          107
+        ],
+        [
+          "head",
+          79
+        ],
+        [
+          "ls",
+          44
+        ],
+        [
+          "echo",
+          38
+        ],
+        [
+          "pdftotext",
+          38
+        ],
+        [
+          "grep",
+          29
+        ],
+        [
+          "pip",
+          27
+        ],
+        [
+          "wc",
+          20
+        ],
+        [
+          "sed",
+          14
+        ],
+        [
+          "done",
+          13
+        ],
+        [
+          "cut",
+          12
+        ],
+        [
+          "mv",
+          9
+        ],
+        [
+          "for",
+          8
+        ],
+        [
+          "tr",
+          8
+        ],
+        [
+          "awk",
+          8
+        ],
+        [
+          "source",
+          8
+        ],
+        [
+          "rm",
+          6
+        ],
+        [
+          "jq",
+          5
+        ],
+        [
+          "find",
+          4
+        ],
+        [
+          "while",
+          4
+        ],
+        [
+          "which",
+          4
+        ],
+        [
+          "unzip",
+          4
+        ],
+        [
+          "tail",
+          3
+        ]
+      ],
+      "programs_distinct": 40,
+      "segments_per_command_median": 1
+    },
+    "skillsbench_v2 · openhands": {
+      "platform": "linux",
+      "invocations": 974,
+      "full_command": 880,
+      "command_source": {
+        "acp_title_single_line": 385,
+        "terminal_echo_reconstructed": 495,
+        "acp_title_flattened_lossy": 65
+      },
+      "tokenizer": {
+        "shlex": 880
+      },
+      "description_only": 29,
+      "with_output": 973,
+      "length_median": 333.0,
+      "length_p95": 3087,
+      "length_max": 9680,
+      "status": {
+        "completed": 973,
+        "pending": 1
+      },
+      "constructs": {
+        "multiline": 495,
+        "and_or_list": 434,
+        "heredoc": 373,
+        "cd_prefix": 291,
+        "redirection": 181,
+        "pipeline": 173,
+        "sequence_semicolon": 116,
+        "variable_expansion": 34,
+        "loop": 32,
+        "command_substitution": 16,
+        "conditional": 15,
+        "env_assignment_prefix": 3,
+        "subshell_or_group": 1
+      },
+      "embedded": {
+        "any_python_payload": 613,
+        "python_heredoc": 365,
+        "python_inline": 142,
+        "python_script_run": 106,
+        "file_written_by_heredoc": 8
+      },
+      "wrapped_powershell": 0,
+      "programs_top": [
+        [
+          "python3",
+          524
+        ],
+        [
+          "cd",
+          295
+        ],
+        [
+          "echo",
+          179
+        ],
+        [
+          "ls",
+          148
+        ],
+        [
+          "python",
+          135
+        ],
+        [
+          "head",
+          95
+        ],
+        [
+          "find",
+          74
+        ],
+        [
+          "tail",
+          72
+        ],
+        [
+          "wc",
+          67
+        ],
+        [
+          "printf",
+          67
+        ],
+        [
+          "cat",
+          57
+        ],
+        [
+          "sort",
+          41
+        ],
+        [
+          "done",
+          36
+        ],
+        [
+          "for",
+          31
+        ],
+        [
+          "true",
+          31
+        ],
+        [
+          "grep",
+          30
+        ],
+        [
+          "pip",
+          28
+        ],
+        [
+          "sed",
+          28
+        ],
+        [
+          "which",
+          27
+        ],
+        [
+          "rm",
+          21
+        ],
+        [
+          "C-c",
+          21
+        ],
+        [
+          "source",
+          15
+        ],
+        [
+          "awk",
+          15
+        ],
+        [
+          "pdftotext",
+          11
+        ],
+        [
+          "tr",
+          11
+        ]
+      ],
+      "programs_distinct": 54,
+      "segments_per_command_median": 2.0
+    }
+  }
+}

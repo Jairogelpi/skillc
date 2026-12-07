@@ -31,6 +31,10 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
   (`protocol.json`, `run_pilot.py` con workspace aislado y huella de estado, `analyze.py` con métricas por
   ejecución e invocación), manifiesto `data/manifests/e1_04_01_pilot.json` y resultados del piloto (18 ejecuciones)
   en `experiments/e1_04_01/results/pilot/` y `docs/research/E1.04.01-instruction-influence.md`.
+- E1.04.02.01, caracterización del corpus de comandos de shell: `experiments/e1_04_02/characterize_corpus.py`
+  (2 718 invocaciones: cobertura y procedencia del comando por harness, reconstrucción del eco de OpenHands,
+  construcciones sintácticas léxicas, lenguajes embebidos y programas frecuentes con `shlex`), resultados en
+  `experiments/e1_04_02/results/corpus/` e informe `docs/research/E1.04.02-command-decomposition.md`.
 
 ### Changed
 
