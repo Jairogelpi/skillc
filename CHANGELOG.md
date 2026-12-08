@@ -157,6 +157,11 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
     estratificado congelado (`experiments/c2_02/evaluation/split.json`: 52 dev / 51 holdout);
   - perfiles locales medidos sobre `dev` (`experiments/c2_02/results/local_profiles.{json,md}`) y protocolo definitivo
     con estimación presupuestaria en `docs/research/C2.02.05-preregistration.md`.
+- C2.02.05.03–04, perfilado neuronal real, comparador fuerte B2 y selección con `skillc-optimize` (0,5465 USD de 2,60 USD):
+  - binario genérico `src/bin/skillc-optimize.rs` (`CapabilityRegistry` + `OptimizationProblem` JSON → `OptimizationOutcome`);
+  - `experiments/c2_02/{profile_neural.py,run_b2.py,run_optimizer_matrix.py}` y resultados congelados en
+    `experiments/c2_02/results/{pilot_neural.json,neural_profiles.json,b2_dev.json,b2_programs/,optimizer_matrix.{json,md}}`;
+  - informe completo en `docs/research/C2.02.05-profiling-results.md` (`holdout` intacto para C2.02.06).
 
 ### Changed
 

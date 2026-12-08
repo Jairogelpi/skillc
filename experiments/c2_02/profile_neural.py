@@ -117,7 +117,6 @@ def call_model(key: str, exec_key: str, fname: str, text: str, phase: str, phase
     payload = {
         "model": cfg["model_id"],
         "max_tokens": 64,
-        "temperature": 0.0,
         "system": SYSTEM_PROMPT,
         "messages": [
             {
@@ -138,8 +137,12 @@ def call_model(key: str, exec_key: str, fname: str, text: str, phase: str, phase
         method="POST",
     )
     t0 = time.perf_counter()
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as err:
+        detail = err.read().decode("utf-8", errors="replace")
+        sys.exit(f"HTTP {err.code} para {cfg['model_id']}: {detail}")
     ms = (time.perf_counter() - t0) * 1000.0
 
     usage = data.get("usage") or {}

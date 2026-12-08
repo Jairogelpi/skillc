@@ -1,0 +1,193 @@
+{
+ "split": "dev_only",
+ "dev_docs": 52,
+ "holdout_touched": false,
+ "total_ledger_usd": 0.2775,
+ "profiles": [
+  {
+   "executor_id": "X3_haiku_4_5",
+   "model_id": "claude-haiku-4-5-20251001",
+   "class": "x3_small_llm",
+   "origin": "measured",
+   "validity_domain": "organize-messy-files-dev-v1",
+   "effects_potential": [
+    "NETWORK"
+   ],
+   "effect_enforcement": "enforced",
+   "quality": {
+    "successes": 52,
+    "trials": 52,
+    "point_estimate": 1.0,
+    "wilson_z196_lower": 0.9312,
+    "wilson_z196_upper": 1.0,
+    "wilson_z1645_lower": 0.9505
+   },
+   "coverage": {
+    "successes": 52,
+    "trials": 52,
+    "point_estimate": 1.0
+   },
+   "cost_usd": {
+    "build_usd": 0.0,
+    "exec_usd": 0.001449,
+    "verify_usd": 0.0,
+    "profiling_total_usd": 0.07534
+   },
+   "mean_input_tokens": 1323.8,
+   "mean_output_tokens": 25.0,
+   "latency_p50_ms": 859.48,
+   "latency_p95_ms": 1044.5
+  },
+  {
+   "executor_id": "X4_sonnet_5_5",
+   "model_id": "claude-sonnet-5-5",
+   "class": "x4_large_llm",
+   "origin": "measured",
+   "validity_domain": "organize-messy-files-dev-v1",
+   "effects_potential": [
+    "NETWORK"
+   ],
+   "effect_enforcement": "enforced",
+   "quality": {
+    "successes": 51,
+    "trials": 52,
+    "point_estimate": 0.9808,
+    "wilson_z196_lower": 0.8988,
+    "wilson_z196_upper": 0.9966,
+    "wilson_z1645_lower": 0.9183
+   },
+   "coverage": {
+    "successes": 51,
+    "trials": 52,
+    "point_estimate": 0.9808
+   },
+   "cost_usd": {
+    "build_usd": 0.0,
+    "exec_usd": 0.003888,
+    "verify_usd": 0.0,
+    "profiling_total_usd": 0.20216
+   },
+   "mean_input_tokens": 1824.6,
+   "mean_output_tokens": 23.9,
+   "latency_p50_ms": 786.5,
+   "latency_p95_ms": 1183.73
+  }
+ ],
+ "cascades": [
+  {
+   "cascade_id": "X2a_zs_t002_to_X3_haiku_4_5",
+   "primary": "X2a_tfidf_zeroshot",
+   "fallback": "X3_haiku_4_5",
+   "tau": 0.02,
+   "escalations": {
+    "successes": 2,
+    "trials": 52
+   },
+   "direct_quality": {
+    "successes": 50,
+    "trials": 50
+   },
+   "fallback_quality_on_escalated": {
+    "successes": 2,
+    "trials": 2
+   },
+   "fallback_wilson_95_lower": 0.3424,
+   "e2e_dev_correct": 52,
+   "e2e_dev_trials": 52,
+   "e2e_dev_accuracy": 1.0,
+   "e2e_dev_wilson_95_lower": 0.9312
+  },
+  {
+   "cascade_id": "X2a_zs_t002_to_X4_sonnet_5_5",
+   "primary": "X2a_tfidf_zeroshot",
+   "fallback": "X4_sonnet_5_5",
+   "tau": 0.02,
+   "escalations": {
+    "successes": 2,
+    "trials": 52
+   },
+   "direct_quality": {
+    "successes": 50,
+    "trials": 50
+   },
+   "fallback_quality_on_escalated": {
+    "successes": 2,
+    "trials": 2
+   },
+   "fallback_wilson_95_lower": 0.3424,
+   "e2e_dev_correct": 52,
+   "e2e_dev_trials": 52,
+   "e2e_dev_accuracy": 1.0,
+   "e2e_dev_wilson_95_lower": 0.9312
+  },
+  {
+   "cascade_id": "X2a_zs_t005_to_X3_haiku_4_5",
+   "primary": "X2a_tfidf_zeroshot",
+   "fallback": "X3_haiku_4_5",
+   "tau": 0.05,
+   "escalations": {
+    "successes": 8,
+    "trials": 52
+   },
+   "direct_quality": {
+    "successes": 44,
+    "trials": 44
+   },
+   "fallback_quality_on_escalated": {
+    "successes": 8,
+    "trials": 8
+   },
+   "fallback_wilson_95_lower": 0.6756,
+   "e2e_dev_correct": 52,
+   "e2e_dev_trials": 52,
+   "e2e_dev_accuracy": 1.0,
+   "e2e_dev_wilson_95_lower": 0.9312
+  },
+  {
+   "cascade_id": "X2a_zs_t005_to_X4_sonnet_5_5",
+   "primary": "X2a_tfidf_zeroshot",
+   "fallback": "X4_sonnet_5_5",
+   "tau": 0.05,
+   "escalations": {
+    "successes": 8,
+    "trials": 52
+   },
+   "direct_quality": {
+    "successes": 44,
+    "trials": 44
+   },
+   "fallback_quality_on_escalated": {
+    "successes": 7,
+    "trials": 8
+   },
+   "fallback_wilson_95_lower": 0.5291,
+   "e2e_dev_correct": 51,
+   "e2e_dev_trials": 52,
+   "e2e_dev_accuracy": 0.9808,
+   "e2e_dev_wilson_95_lower": 0.8988
+  },
+  {
+   "cascade_id": "X3_haiku_c090_to_X4_sonnet",
+   "primary": "X3_haiku_4_5",
+   "fallback": "X4_sonnet_5_5",
+   "tau": 0.9,
+   "escalations": {
+    "successes": 0,
+    "trials": 52
+   },
+   "direct_quality": {
+    "successes": 52,
+    "trials": 52
+   },
+   "fallback_quality_on_escalated": {
+    "successes": 0,
+    "trials": 0
+   },
+   "fallback_wilson_95_lower": 0.0,
+   "e2e_dev_correct": 52,
+   "e2e_dev_trials": 52,
+   "e2e_dev_accuracy": 1.0,
+   "e2e_dev_wilson_95_lower": 0.9312
+  }
+ ]
+}

@@ -89,7 +89,7 @@ Reorganizada el 2026-12-07 para empezar por trazas reales antes de seguir diseñ
 
 | **C2.01** | **Diagnóstico de unidades de ejecución** ([prerregistro](docs/research/C2.01-preregistration.md), [guía v1.0](docs/research/C2.01-annotation-guide.md), [resultados](docs/research/C2.01-execution-units.md)) | **Cerrado (NO-GO)**: 15 trazas × 2 pasadas, 0 USD. 4/5 puertas pasan; falla `effects_agreement` global `core+support` 84,6 % < 90 % (`core` 93,0 %). Resultados y guía v1.0 conservados intactos |
 | **C2.01-R1** | **Validación correctiva de la guía v1.1** ([prerregistro](docs/research/C2.01-R1-preregistration.md), [guía v1.1](docs/research/C2.01-R1-annotation-guide.md), [resultados](docs/research/C2.01-R1-execution-units.md)) | **Aprobado (GO)**: 15 trazas nuevas disjuntas × 2 pasadas, 0 USD. **5/5 puertas pasan**: F1 `core` 0,808, κ `nature` 1,000, `effects_agreement` **96,28 %** (`core` 95,08 %, `support` 96,85 %), 2 tareas mixtas, 6 pares con alternativa más barata |
-| **C2.02** | **Capability Registry y Strategy Optimizer genérico** ([prerregistro](docs/research/C2.02-preregistration.md), [validación](docs/research/C2.02-optimizer-validation.md), [protocolo .05](docs/research/C2.02.05-preregistration.md)) | **C2.02.01–04 aprobados; C2.02.05.01–02 completados (0 USD)**: correcciones matemáticas aplicadas en Rust (85/85 tests, pedantic limpio); `organize-messy-files` congelado (`dev` 52 / `holdout` 51, 0 duplicados) y ejecutores locales perfilados (`X1_rules` 51/52, `X2a_tfidf_zeroshot` 51/52, `X2a_tfidf_logreg_cv` 52/52, `X2b_lsa_embed_cv` 52/52). **Detenido antes de C2.02.05.03** (presupuesto estimado ~1,00 USD, tope 2,60 USD) |
+| **C2.02** | **Capability Registry y Strategy Optimizer genérico** ([prerregistro](docs/research/C2.02-preregistration.md), [validación](docs/research/C2.02-optimizer-validation.md), [protocolo .05](docs/research/C2.02.05-preregistration.md), [resultados .05](docs/research/C2.02.05-profiling-results.md)) | **C2.02.01–.05 completados (pendiente de revisión antes de .06 holdout)**: `skillc-optimize` ejecutado sobre perfiles reales medidos en `dev` (`organize-messy-files` + control `energy-market-pricing`). Gasto total API: **0,5465 USD** de 2,60 USD (reserva de 1,50 USD intacta). `holdout` (51 docs) sin tocar |
 
 **Hoja de ruta posterior a E1** (propuesta, sujeta a los resultados de cada etapa):
 
@@ -1083,3 +1083,20 @@ Añade las entradas nuevas al final, con fecha (AAAA-MM-DD), qué se hizo y por 
     separables localmente (efecto techo en `X2`).
   - **Detenido antes de C2.02.05.03:** protocolo definitivo con estimación presupuestaria (~1,00 USD estimado; tope
     propuesto 2,60 USD con piloto previo de 0,10 USD). Sin llamadas de pago a la API.
+- **2026-12-09 — C2.02.05.03–04: perfilado neuronal real, B2 y matriz del optimizador en Rust**
+  (`src/bin/skillc-optimize.rs`, `experiments/c2_02/{profile_neural.py,run_b2.py,run_optimizer_matrix.py}`,
+  `docs/research/C2.02.05-profiling-results.md`).
+  - **Enmienda 1 publicada (`19b9164`) antes del piloto:** saldo verificado (~6,39 USD restantes, 4,89 USD sobre la
+    reserva de 1,50 USD), modelos confirmados (`X3 = claude-haiku-4-5-20251001`, `X4/B2 = claude-sonnet-5-5`),
+    `U_extract` reclasificado a `Empirical`, distinción $Q_{\text{doc}}$ vs. $Q_{\text{skill}}$, e igualdad
+    informativa para B2 (etiquetas de `dev`, `scikit-learn`, APIs).
+  - **Gasto total real:** **0,5465 USD** de 2,60 USD (piloto 0,0172 USD; `X3` 0,0705 USD; `X4` 0,1898 USD; B2 0,2690
+    USD incluyendo 4 intentos truncados antes de subir `max_tokens` a 8 192). Reserva de 1,50 USD intacta.
+  - **Perfiles reales en `dev` (52 docs, `holdout` sin tocar):** `X3` Haiku 4.5 **52/52 (100 %)** a 0,00145 USD/doc;
+    `X4` Sonnet 5.5 **51/52 (98,1 %)** a 0,00389 USD/doc; B2 congelado (`gen_1`/`gen_2` 52/52 OOF, `gen_3` 50/52).
+    Cascadas `X2a_zs → X3`: 52/52 E2E en `dev`, con cota de Wilson condicionada en escalados de 34,2 % (2/2) y 67,6 % (8/8).
+  - **Optimizador real en Rust (`skillc-optimize`, 85/85 tests y `clippy` pedantic limpios):** sobre la matriz de
+    restricciones cambia automáticamente entre `X1_rules`, `X3_haiku_4_5` ($N=10$, $Q_{\min}=0{,}88$, etiquetado $2),
+    `X2a_tfidf_logreg_cv` ($N=10000$ o `NETWORK` prohibido), `B2_generated_code` (control `energy-market-pricing`) y
+    `ABSTAIN` ($Q_{\min} \ge 0{,}90$ con $n=52$).
+  - **Detenido antes de C2.02.06 (evaluación en `holdout`).**

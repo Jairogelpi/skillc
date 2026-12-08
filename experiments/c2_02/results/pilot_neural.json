@@ -1,0 +1,22 @@
+{
+ "X3_haiku_4_5": {
+  "pilot_docs": 3,
+  "correct": 3,
+  "pilot_cost_usd": 0.004837,
+  "mean_cost_per_doc_usd": 0.001612,
+  "projected_52_docs_usd": 0.0838,
+  "mean_in_tokens": 1479.0,
+  "mean_out_tokens": 26.7,
+  "mean_latency_ms": 905.0
+ },
+ "X4_sonnet_5_5": {
+  "pilot_docs": 3,
+  "correct": 3,
+  "pilot_cost_usd": 0.012394,
+  "mean_cost_per_doc_usd": 0.004131,
+  "projected_52_docs_usd": 0.2148,
+  "mean_in_tokens": 1934.0,
+  "mean_out_tokens": 26.3,
+  "mean_latency_ms": 799.6
+ }
+}

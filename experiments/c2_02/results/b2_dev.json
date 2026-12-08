@@ -1,0 +1,68 @@
+{
+ "split": "dev_only",
+ "holdout_touched": false,
+ "b2_total_build_usd": 0.126434,
+ "total_ledger_usd": 0.54653,
+ "generations": [
+  {
+   "gen_idx": 1,
+   "model_id": "claude-sonnet-5-5",
+   "input_tokens": 2464,
+   "output_tokens": 4479,
+   "build_usd": 0.049718,
+   "gen_latency_ms": 29319.3,
+   "sha256": "71cd16baa92c225ea73116c2685f579c7ac77c4a4e6e84f8ed49b411226c4203",
+   "file": "experiments/c2_02/results/b2_programs/gen_1.py",
+   "eval": {
+    "dev_oof_correct": 52,
+    "dev_oof_trials": 52,
+    "dev_oof_accuracy": 1.0,
+    "dev_oof_wilson_z196_lower": 0.9312,
+    "dev_oof_covered": 52,
+    "cv_total_ms": 6666.63,
+    "mean_ms_per_doc": 128.2
+   },
+   "status": "ok"
+  },
+  {
+   "gen_idx": 2,
+   "model_id": "claude-sonnet-5-5",
+   "input_tokens": 2464,
+   "output_tokens": 4638,
+   "build_usd": 0.051308,
+   "gen_latency_ms": 31052.1,
+   "sha256": "93f9f83ad116adbed3166a24ee3e8e4fb07a5b1c696442a2d3a54bda02f5a090",
+   "file": "experiments/c2_02/results/b2_programs/gen_2.py",
+   "eval": {
+    "dev_oof_correct": 52,
+    "dev_oof_trials": 52,
+    "dev_oof_accuracy": 1.0,
+    "dev_oof_wilson_z196_lower": 0.9312,
+    "dev_oof_covered": 52,
+    "cv_total_ms": 6358.87,
+    "mean_ms_per_doc": 122.29
+   },
+   "status": "ok"
+  },
+  {
+   "gen_idx": 3,
+   "model_id": "claude-sonnet-5-5",
+   "input_tokens": 2464,
+   "output_tokens": 2048,
+   "build_usd": 0.025408,
+   "gen_latency_ms": 12349.61,
+   "sha256": "b26b731b621f06eec46a13f8ee18384eded257e6362b0c01dca35e5075712040",
+   "file": "experiments/c2_02/results/b2_programs/gen_3.py",
+   "eval": {
+    "dev_oof_correct": 50,
+    "dev_oof_trials": 52,
+    "dev_oof_accuracy": 0.9615,
+    "dev_oof_wilson_z196_lower": 0.8702,
+    "dev_oof_covered": 52,
+    "cv_total_ms": 19659.58,
+    "mean_ms_per_doc": 378.07
+   },
+   "status": "ok"
+  }
+ ]
+}
