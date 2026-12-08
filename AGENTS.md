@@ -89,7 +89,8 @@ Reorganizada el 2026-12-07 para empezar por trazas reales antes de seguir diseñ
 
 | **C2.01** | **Diagnóstico de unidades de ejecución** ([prerregistro](docs/research/C2.01-preregistration.md), [guía v1.0](docs/research/C2.01-annotation-guide.md), [resultados](docs/research/C2.01-execution-units.md)) | **Cerrado (NO-GO)**: 15 trazas × 2 pasadas, 0 USD. 4/5 puertas pasan; falla `effects_agreement` global `core+support` 84,6 % < 90 % (`core` 93,0 %). Resultados y guía v1.0 conservados intactos |
 | **C2.01-R1** | **Validación correctiva de la guía v1.1** ([prerregistro](docs/research/C2.01-R1-preregistration.md), [guía v1.1](docs/research/C2.01-R1-annotation-guide.md), [resultados](docs/research/C2.01-R1-execution-units.md)) | **Aprobado (GO)**: 15 trazas nuevas disjuntas × 2 pasadas, 0 USD. **5/5 puertas pasan**: F1 `core` 0,808, κ `nature` 1,000, `effects_agreement` **96,28 %** (`core` 95,08 %, `support` 96,85 %), 2 tareas mixtas, 6 pares con alternativa más barata |
-| **C2.02** | **Capability Registry y Strategy Optimizer genérico** ([prerregistro](docs/research/C2.02-preregistration.md), [validación](docs/research/C2.02-optimizer-validation.md), [resultados .05](docs/research/C2.02.05-profiling-results.md), [holdout .06](docs/research/C2.02.06-holdout-evaluation.md)) | **Cerrado (pendiente de revisión antes de C3)**: viabilidad y calibración demostradas (todas las estrategias elegidas por `skillc-optimize` lograron **51/51** y 0 violaciones de efectos en `holdout`); utilidad frente a B1 demostrada en coste (−100 % API, amortizado en 4 ejecuciones) y parcial en latencia E2E (−35,4 % por `pypdf`); diferenciación frente a B2 parcial (calidad similar, ventaja en adaptación automática a restricciones y abstención). Gasto total C2.02: **0,8991 USD** (reserva de 1,50 USD intacta) |
+| **C2.02** | **Capability Registry y Strategy Optimizer genérico** ([prerregistro](docs/research/C2.02-preregistration.md), [validación](docs/research/C2.02-optimizer-validation.md), [resultados .05](docs/research/C2.02.05-profiling-results.md), [holdout .06](docs/research/C2.02.06-holdout-evaluation.md)) | **Aprobado y cerrado definitivamente (2026-12-09)**: viabilidad algorítmica demostrada dentro del modelo evaluado; validación empírica inicial favorable (sin afirmar calibración estadística universal); utilidad frente a B1 demostrada en coste recurrente de API (−100 %) y parcial en latencia E2E (−35,4 % por `pypdf`, oportunidad `pdftotext` registrada sin ejecutar); diferenciación frente a B2 parcial (adaptación a restricciones/volumen/red/abstención); rentabilidad económica total pendiente. Gasto total C2.02: **0,8991 USD** (reserva de 1,50 USD intacta). `organize-messy-files` congelada |
+| **C3.00** | **Arquitectura de Context Compiler y Reuse Engine** ([documento](docs/research/C3.00-context-reuse-architecture.md)) | **En revisión (0 USD de API, sin código nuevo)**: capacidades de INV-00 recuperadas; modelo formal de dependencias de información (5 clases de contexto); contrato de validez exacta (`ValidityContract`) e invalidación conservadora; modelo económico extendido; propuesta de interfaz genérica compatible con `CapabilityRegistry` y `StrategyOptimizer`; selección objetiva de nueva habilidad (`invoice-fraud-detection` #1, `enterprise-information-search` #2); comparadores fuertes (`B2-equal`) e hipótesis `C3-H1`–`C3-H5`. Detenido a la espera de aprobación antes de C3.01 |
 
 **Hoja de ruta posterior a E1** (propuesta, sujeta a los resultados de cada etapa):
 
@@ -1118,3 +1119,20 @@ Añade las entradas nuevas al final, con fecha (AAAA-MM-DD), qué se hizo y por 
     (−100 % API, amortizado en 4 directorios) y parcial en latencia E2E (−35,4 % por cuello de botella de `pypdf`);
     diferenciación frente a B2 parcial (adaptación automática a restricciones/horizonte/abstención, con efecto techo
     en calidad nominal). **Detenido antes de C3.**
+- **2026-12-09 — Aprobación definitiva de C2.02 y documento de arquitectura C3.00 (0 USD)**
+  (`docs/research/C2.02.06-holdout-evaluation.md`, `docs/research/C3.00-context-reuse-architecture.md`).
+  - **C2.02 aprobado y cerrado definitivamente** con lectura matizada: viabilidad algorítmica demostrada dentro del
+    modelo evaluado; validación empírica inicial favorable (sin calibración universal); utilidad frente a B1 demostrada
+    en coste API y parcial en latencia E2E; diferenciación frente a B2 parcial; rentabilidad económica total pendiente.
+    Oportunidad `pypdf` → `pdftotext` registrada sin ejecutar; `organize-messy-files` y `energy-market-pricing`
+    congeladas.
+  - **C3.00 redactado (0 USD de API, sin código nuevo ni infraestructura):** recuperación de Context Compiler (SCOPE)
+    y Reuse/Evolution Engine (SkillCache + H09) desde INV-00; modelo formal de dependencias de información por unidad
+    con 5 clases (`Mandatory`, `Optional`, `Derivable`, `Redundant`, `Unknown`); contrato de validez exacta
+    (`ValidityContract`, 7 dimensiones) con invalidación conservadora por índice inverso (caché semántica fuera de
+    alcance); modelo económico extendido (recuperación, verificación, escritura, almacenamiento y mantenimiento +
+    incertidumbre de Wilson en $h$); propuesta de interfaz genérica compatible con `CapabilityRegistry` y
+    `StrategyOptimizer`; matriz objetiva de selección de nueva habilidad (`invoice-fraud-detection` candidata #1 con
+    puerta de no degeneración en C3.01.1 y `enterprise-information-search` respaldo #2); comparadores fuertes
+    (`B1`, `B2-plain`, `B2-equal`, ablaciones) e hipótesis `C3-H1`–`C3-H5` admitiendo resultados negativos.
+  - **Detenido para revisión y aprobación del usuario antes de abrir C3.01.**

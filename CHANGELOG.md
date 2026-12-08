@@ -165,7 +165,17 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 - C2.02.06, evaluación reservada de `organize-messy-files` y cierre de C2.02 (0,3526 USD de 1,50 USD):
   - `run_optimizer_matrix_v2.py` (`optimizer_matrix_v2.{json,md}`) y prerregistro `docs/research/C2.02.06-preregistration.md`;
   - `eval_holdout.py` (`results/holdout_eval.json`) y `run_b1_holdout.py` (`results/b1_holdout.json`);
-  - informe de cierre con calibración, *regret* económico y veredicto en `docs/research/C2.02.06-holdout-evaluation.md`.
+  - informe de cierre con calibración, *regret* económico, veredicto y resolución definitiva de aprobación en
+    `docs/research/C2.02.06-holdout-evaluation.md`.
+- C3.00, documento de decisión arquitectónica del *Context Compiler* y *Reuse Engine* y propuesta experimental de C3
+  (`docs/research/C3.00-context-reuse-architecture.md`, 0 USD de API, sin código nuevo):
+  - recuperación de capacidades de INV-00 (SCOPE, SkillCache, invalidación por dependencias inversas);
+  - modelo formal de dependencias de información por unidad (5 clases de contexto) y contrato de validez exacta
+    (`ValidityContract`, 7 dimensiones) con invalidación conservadora *fail-closed*;
+  - modelo económico extendido (recuperación, verificación, escritura, almacenamiento, mantenimiento e incertidumbre en $h$)
+    y propuesta de interfaz genérica compatible con `CapabilityRegistry` y `StrategyOptimizer`;
+  - selección objetiva de nueva habilidad (`invoice-fraud-detection` #1 / `enterprise-information-search` #2),
+    comparadores fuertes (`B2-equal`) e hipótesis prerregistradas `C3-H1`–`C3-H5`.
 
 ### Changed
 
