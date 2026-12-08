@@ -140,6 +140,15 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
   - 30 anotaciones principales (`pass_A`, `pass_B`) + 3 anotaciones secundarias entre modelos (`pass_C_crossmodel`, `flash`);
   - resultados (`agreement.json`, `disagreements.md`) e informe `docs/research/C2.01-R1-execution-units.md`
     (veredicto prerregistrado: **GO**, 5/5 puertas; acuerdo global de efectos **96,28 %**).
+- C2.02.01–C2.02.04, núcleo genérico de optimización en Rust (0 USD de API):
+  - prerregistro formal `docs/research/C2.02-preregistration.md`;
+  - `skillc::registry` (`src/registry/`): `CapabilityRegistry`, `ExecutionUnit`, `ExecutionContract`, `Executor`,
+    `ExecutorProfile` (`Synthetic`/`Measured`), `SampleEstimate` (cotas de Wilson), `CostModel`, efectos de 3 ámbitos
+    y validación topológica del DAG;
+  - `skillc::optimizer` (`src/optimizer/`): buscador exacto *Branch-and-Bound* (`optimize`), enumerador exhaustivo
+    (`optimize_exhaustive`), cascadas, penalizaciones de interacción, abstención explícita y salida explicable;
+  - validación algorítmica (`src/optimizer/tests.rs`, 81/81 tests, 50/50 vs. enumeración exhaustiva), informe
+    `docs/research/C2.02-optimizer-validation.md` y borrador de protocolo `docs/research/C2.02.05-profiling-protocol.md`.
 
 ### Changed
 

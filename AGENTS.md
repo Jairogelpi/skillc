@@ -88,7 +88,8 @@ Reorganizada el 2026-12-07 para empezar por trazas reales antes de seguir diseñ
 | **C2.00** | **Visión, mapa de capacidades y propuesta de C2.01** ([documento](docs/research/C2.00-vision-capability-map.md)) | **Aprobado** (2026-12-08), con correcciones: 4 harnesses, evidencia de Odoo separada, 3 matizaciones del modelo formal. C2.01 = diagnóstico **sin API**: unidades de ejecución, clases EXECUTE/DECIDE/GENERATE, ejecutores candidatos, protocolo de perfiles, criterios de tareas mixtas |
 
 | **C2.01** | **Diagnóstico de unidades de ejecución** ([prerregistro](docs/research/C2.01-preregistration.md), [guía v1.0](docs/research/C2.01-annotation-guide.md), [resultados](docs/research/C2.01-execution-units.md)) | **Cerrado (NO-GO)**: 15 trazas × 2 pasadas, 0 USD. 4/5 puertas pasan; falla `effects_agreement` global `core+support` 84,6 % < 90 % (`core` 93,0 %). Resultados y guía v1.0 conservados intactos |
-| **C2.01-R1** | **Validación correctiva de la guía v1.1** ([prerregistro](docs/research/C2.01-R1-preregistration.md), [guía v1.1](docs/research/C2.01-R1-annotation-guide.md), [resultados](docs/research/C2.01-R1-execution-units.md)) | **Completado (GO — pendiente de revisión)**: 15 trazas nuevas disjuntas × 2 pasadas, 0 USD. **5/5 puertas pasan**: F1 `core` 0,808, κ `nature` 1,000, `effects_agreement` **96,28 %** (`core` 95,08 %, `support` 96,85 %), 2 tareas mixtas, 6 pares con alternativa más barata. Comprobación secundaria entre modelos (`flash`, `organize-messy-files`): >95 % en efectos. Siguiente propuesto: **C2.02** (*Capability Registry* + selector genérico de estrategias), solo con aprobación |
+| **C2.01-R1** | **Validación correctiva de la guía v1.1** ([prerregistro](docs/research/C2.01-R1-preregistration.md), [guía v1.1](docs/research/C2.01-R1-annotation-guide.md), [resultados](docs/research/C2.01-R1-execution-units.md)) | **Aprobado (GO)**: 15 trazas nuevas disjuntas × 2 pasadas, 0 USD. **5/5 puertas pasan**: F1 `core` 0,808, κ `nature` 1,000, `effects_agreement` **96,28 %** (`core` 95,08 %, `support` 96,85 %), 2 tareas mixtas, 6 pares con alternativa más barata |
+| **C2.02** | **Capability Registry y Strategy Optimizer genérico** ([prerregistro](docs/research/C2.02-preregistration.md), [validación](docs/research/C2.02-optimizer-validation.md), [borrador .05](docs/research/C2.02.05-profiling-protocol.md)) | **C2.02.01–04 completados (0 USD, pendiente de revisión)**: `skillc::registry` + `skillc::optimizer` en Rust, 11/11 criterios de aceptación algorítmica (50/50 *Branch-and-Bound* vs. enumeración exhaustiva), 81/81 tests en verde. Detenido antes de C2.02.05 (perfilado real con API) |
 
 **Hoja de ruta posterior a E1** (propuesta, sujeta a los resultados de cada etapa):
 
@@ -418,7 +419,11 @@ skillc/
 │   ├── dependabot.yml   # Actualizaciones semanales (cargo y actions)
 │   └── pull_request_template.md
 ├── src/
-│   ├── lib.rs     # Biblioteca `skillc`: `pub mod compiler; program; runtime; syntax; trace; value;`
+│   ├── lib.rs     # Biblioteca `skillc`: `pub mod compiler; optimizer; program; registry; runtime; syntax; trace; value;`
+│   ├── registry.rs # Capability Registry (C2.02.02): catálogo tipado de unidades, contratos y perfiles (Wilson)
+│   ├── registry/  # error, types (UnitId, ExecutorId, Effect, EffectEnforcement, ExecutorClass), profile (SampleEstimate, CostModel)
+│   ├── optimizer.rs # Strategy Optimizer genérico (C2.02.03–04): Branch-and-Bound exacto + enumerador exhaustivo
+│   ├── optimizer/ # model (CascadeSpec, InteractionPenalty, OptimizationOutcome), solver, tests (10 suites, 50 casos aleatorios)
 │   ├── compiler.rs # Compilador experimental (E1.C1.05): Config, Candidate, Analysis, Logged
 │   ├── compiler/  # request (05.01), facts + binding (05.02), transform (05.03), knowledge, property, plan,
 │   │              # checks, schema (05.04), equivalence + select (05.05), emit (05.06), rng, sha256, tests
@@ -1038,3 +1043,23 @@ Añade las entradas nuevas al final, con fecha (AAAA-MM-DD), qué se hizo y por 
   - **Detenido aquí** para revisión y aprobación de **C2.02** (*Capability Registry* + selector genérico de estrategias
     independiente del dominio, con cascada como estrategia candidata y B2 como comparador fuerte en igualdad de
     ejecutores/verificadores).
+- **2026-12-08 — C2.02.01–C2.02.04: Capability Registry, Strategy Optimizer genérico y validación algorítmica**
+  (`src/registry/`, `src/optimizer/`, `docs/research/C2.02-preregistration.md`,
+  `docs/research/C2.02-optimizer-validation.md`, `docs/research/C2.02.05-profiling-protocol.md`).
+  - **C2.01-R1 aprobado**; GO para C2.02 (0 USD de API en .01–.04; C1 y C2.01/R1 intactos).
+  - **C2.02.01 (prerregistro, `361c219`):** modelo formal independiente del dominio separando explícitamente
+    corrección algorítmica de validez empírica, con cotas conservadoras de Wilson, cota de la unión sin hipótesis de
+    independencia entre errores, efectos como restricciones duras y abstención explícita.
+  - **C2.02.02 (`skillc::registry`):** `UnitId`/`ExecutorId` (`#[serde(transparent)]`), `Effect` (3 ámbitos v1.1),
+    `EffectEnforcement` (`Unverified < ObservedOnly < Enforced`), `ExecutorClass` (`X0`–`X5`), `ProfileOrigin`
+    (`Synthetic`/`Measured`), `SampleEstimate` (Wilson), `CostModel`, `CapabilityRegistry` con ordenación topológica
+    determinista (Kahn con `BTreeSet`) y detección de ciclos.
+  - **C2.02.03 (`skillc::optimizer`):** `CascadeSpec`, `InteractionPenalty` (costes aguas arriba→abajo), buscador
+    exacto *Branch-and-Bound* (`optimize`), enumerador exhaustivo de referencia (`optimize_exhaustive`) y salida
+    explicable (`Selected` / `Abstain`, `RejectedCandidate`, `uncertainty_notes`). `X5Agent` no es admitido por defecto.
+  - **C2.02.04 (validación algorítmica):** 11/11 criterios superados (`cargo fmt --check`, `cargo clippy --all-targets
+    --locked -- -D warnings` pedantic limpio, **81/81 tests en verde**), incluyendo 50/50 coincidencias exactas entre
+    *Branch-and-Bound* y enumeración exhaustiva en problemas sintéticos multi-unidad con cascadas e interacciones.
+  - **Borrador de C2.02.05:** protocolo de perfilado empírico real (`organize-messy-files` + control determinista
+    `energy-market-pricing`, con B2 como comparador fuerte en igualdad de ejecutores y verificadores). **Detenido aquí**
+    antes de consumir API.

@@ -4,7 +4,9 @@
 //! (`src/main.rs`) es una demo que la consume.
 
 pub mod compiler;
+pub mod optimizer;
 pub mod program;
+pub mod registry;
 pub mod runtime;
 pub mod syntax;
 pub mod trace;
