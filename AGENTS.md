@@ -65,7 +65,7 @@ Reorganizada el 2026-12-07 para empezar por trazas reales antes de seguir diseñ
 | E1.08 | Síntesis de programas reutilizables | Pendiente |
 | E1.09 | Ejecución sobre entradas nuevas | Pendiente |
 | E1.10 | Benchmark experimental | Pendiente |
-| **E1.C1** | **Corte vertical: primera habilidad compilada de extremo a extremo** (`energy-market-pricing`) | **En curso (prioridad)**: .01 ✔, .02 ✔, .03 ✔ (aprobados); [.04](docs/research/E1.C1.04-evaluation-protocol.md): .04.01 casos congelados ✔, .04.02 verificador ampliado ✔ |
+| **E1.C1** | **Corte vertical: primera habilidad compilada de extremo a extremo** (`energy-market-pricing`) | **En curso (prioridad)**: .01 ✔, .02 ✔, .03 ✔ (aprobados); [.04](docs/research/E1.C1.04-evaluation-protocol.md): .04.01 casos congelados ✔, .04.02 verificador ampliado ✔, [reproducción](docs/research/E1.C1.04-reproduction.md) ✔, [.04.03 IR](docs/research/E1.C1.04.03-program-ir.md) ✔ (**pendientes de revisión**) |
 
 **Experimentos de E1.04:**
 
@@ -355,7 +355,10 @@ skillc/
 │                        # analyze_programs.py -> results/operations.{md,json} (AST; nunca lee oracle/ ni verifier/)
 │   └── evaluation/      # SOLO EVALUACIÓN (nunca se monta para el compilador ni el runtime): Dockerfile
 │                        # (skillc-e1c1-eval), reference.py (modelo + certificado de Lagrange), calibrate.py,
-│                        # freeze_cases.py -> cases/{dev,holdout}.json, verify.py, selftest.py
+│                        # freeze_cases.py -> cases/{dev,holdout}.json, verify.py, selftest.py,
+│                        # diagnose_prices.py -> results/price_diagnosis.json
+│   └── runtime/         # Runtime aislado: Dockerfile (skillc-e1c1-runtime) + requirements.lock (paquetes de las
+│                        # trazas, fijados); reproduce.py [--judge-only] -> results/reproduction.{json,md}
 ├── scripts/
 │   ├── requirements.txt                    # huggingface_hub==2.6.0
 │   ├── fetch_skillsbench_sample.py         # --sample v1|v2: descarga y escribe el manifiesto
@@ -367,7 +370,10 @@ skillc/
 │   ├── dependabot.yml   # Actualizaciones semanales (cargo y actions)
 │   └── pull_request_template.md
 ├── src/
-│   ├── lib.rs     # Biblioteca `skillc` (modelo y análisis del compilador): `pub mod syntax; pub mod trace;`
+│   ├── lib.rs     # Biblioteca `skillc`: `pub mod program; pub mod syntax; pub mod trace; pub mod value;`
+│   ├── program.rs # IR de programa compilado (E1.C1.04.03): SkillProgram + reexportaciones
+│   ├── program/   # parameter (Rational, vinculación con evidencia), artifact, step, contract, environment,
+│   │              # validate (ValidationError, execution_order), tests
 │   ├── syntax.rs  # IR sintáctica común (E1.04.02.03): reexporta los tipos de syntax/
 │   ├── syntax/    # span, language, provenance, diagnostic, node (árbol recursivo), invocation (capas), tests
 │   ├── main.rs    # Demo: profitability_trace(), print_summary(), print_revenue_lookup()
@@ -622,3 +628,48 @@ Añade las entradas nuevas al final, con fecha (AAAA-MM-DD), qué se hizo y por 
     - el borrado `rm -rf` de los casos lo bloqueó la comprobación de seguridad y no hacía falta.
 
   Siguiente: reproducir en el runtime aislado los 18 programas recuperados; después, la IR mínima en Rust.
+- **2026-12-08 — E1.C1.04 Reproducción aislada y E1.C1.04.03 IR mínima** (pendientes de revisión).
+  - **Reproducción** (`docs/research/E1.C1.04-reproduction.md`): los 18 programas recuperados se ejecutaron en el
+    runtime aislado sobre D01 (sin red, solo lectura, 1 CPU/4 GB; paquetes de las trazas fijados en
+    `requirements.lock`). Los 18 escriben el informe y los 18 pasan el verificador original (4/4).
+    - El verificador ampliado encuentra defectos en 12. Diez son de precios, invisibles para el original:
+      - **5 con el signo de los LMP mezclado**: exactamente en los 510 nudos con generador, o en los 2359 sin él.
+        Causa: `escalar_numpy == expresión_cvxpy` invierte los lados de la igualdad, y con ellos el signo del
+        dual. Los 5 son de la condición con habilidades.
+      - **5 con otro modelo físico** (tomas y desfasadores, como MATPOWER/PYPOWER; 4 sin habilidades). Es una
+        ambigüedad de la especificación: el modelo del contrato solo está en el verificador.
+    - Los otros dos: `results.pkl` escrito sin autorización, y un informe correcto con código de salida 1.
+    - **Lecciones:**
+      - La recompensa 1,0 y el consenso no bastan para elegir candidatos.
+      - El análisis estático de E1.C1.03 acertó 3 de los 4 programas que señalaba y no vio 2.
+      - El código de salida no indica si el resultado es correcto.
+    - **Errores de herramientas corregidos:**
+      - SHA-256 sobre CRLF: `write_text` en Windows convierte `
+` en `
+`; la inversa exacta, comprobada
+        con el hash, es `
+ → 
+`.
+      - El lock incluía un `WARNING` de pip y `docker build -q` falló en silencio; ahora se comprueban las imágenes
+        antes de reproducir.
+      - El verificador original agotó el límite de 900 s con 3 en paralelo. Se subió a 3600 s y se volvió a
+        juzgar con `--judge-only`, sin repetir las ejecuciones.
+    - **Debilidad registrada del verificador ampliado** (congelado, no se corrige): con MCP = 0, la caja de
+      redondeo fue de ±0,5, más laxa de lo previsto.
+  - **IR mínima en Rust** (`src/program/`, `docs/research/E1.C1.04.03-program-ir.md`): `SkillProgram` con
+    parámetros, artefactos, pasos, contrato y entorno, sin tipos de dominio.
+    - Las apariciones de un literal son `Candidate`, `Bound` o `Rejected`, con evidencia y una regla
+      `Generic`/`TaskHeuristic`/`Manual`; la exposición es `Request` o `Fixed` (top-k).
+    - `validate()` reúne todos los errores; entre otros, comprueba que `transform(observado)` reproduzca el
+      literal **exactamente**, con aritmética racional y sin `f64`.
+    - 26 pruebas nuevas (41 en total); clippy pedantic y fmt sin avisos.
+    - Conceptos de Rust: newtypes, enums etiquetados de serde, `deny_unknown_fields`, invariantes que serde no
+      respeta, error propio con `std::error::Error`, lifetimes explícitos, algoritmo de Kahn.
+  - **Pendiente de decisión del investigador:**
+    - definición de «reproducible» para B3 (propuesta: se ejecuta y escribe el informe, sin veredicto de
+      verificador);
+    - comprobación diferencial propia de C1 para los LMP;
+    - tratamiento del modelo físico ambiguo;
+    - versión 2 de la caja de redondeo.
+
+  Siguiente, tras la revisión: E1.C1.05, transformación automática a la IR.

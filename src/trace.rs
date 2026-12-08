@@ -1,3 +1,5 @@
+use serde::{Deserialize, Serialize};
+
 use crate::value::Fields;
 
 /// Quién ejecutó una operación de la traza (ejecutor **observado**).
@@ -34,7 +36,8 @@ impl OperationKind {
 ///
 /// Primer modelo de efectos: más adelante se añadirán la transmisión de
 /// información, el consumo de recursos y las comunicaciones externas.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
 pub enum EffectKind {
     /// No interactúa con el estado externo del dominio.
     NoExternalEffect,

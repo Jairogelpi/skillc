@@ -64,10 +64,18 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
   desarrollo y reservados con semilla y criterio de discriminación (`experiments/e1_c1/evaluation/cases/`),
   imagen de evaluación aislada y verificador ampliado con certificado de Lagrange de los LMP (`reference.py`,
   `verify.py`), calibrado (`calibration.json`) y autocomprobado (`selftest.json`).
+- E1.C1.04: runtime aislado (`experiments/e1_c1/runtime/`: Dockerfile y `requirements.lock`) y reproducción de los
+  18 programas recuperados con juicio doble (`reproduce.py`, `results/reproduction.{json,md}`), diagnóstico de los
+  LMP (`evaluation/diagnose_prices.py`, `results/price_diagnosis.json`) e informe
+  (`docs/research/E1.C1.04-reproduction.md`).
+- E1.C1.04.03: IR mínima de programa compilado (`src/program/`): parámetros con vinculación y evidencia
+  (`Candidate`/`Bound`/`Rejected`), artefactos con SHA-256 y procedencia, pasos, contrato y entorno; serialización
+  serde y validación completa (`SkillProgram::validate`, `execution_order`).
 
 ### Changed
 
 - `select_skill.py` expresa el efecto de la habilidad en puntos porcentuales (pp).
+- `trace::EffectKind` deriva `Serialize`/`Deserialize` (lo reutiliza la IR de programa).
 - El crate se separa en biblioteca (`src/lib.rs`, `skillc::trace`) y binario de demo (`src/main.rs`).
 - `TraceStep::input` y `TraceStep::output` pasan de `String` a `Fields` (datos con nombre, tipo y valor).
   Las magnitudes monetarias van en céntimos y el margen en puntos básicos.
