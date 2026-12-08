@@ -117,6 +117,12 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
     - los artefactos de B3, C1−S y C1−S0.
   - **Conclusión:** utilidad frente al agente convencional demostrada; diferenciación frente a B2 débil.
   - `E1.C1-end-to-end-compilation.md` recoge el estado tras E1.C1.08.
+- C2.00, visión y mapa de capacidades (`docs/research/C2.00-vision-capability-map.md`):
+  - visión congelada de skillc como optimizador universal de habilidades (selección de ejecutores por unidad);
+  - arquitectura e hipótesis recuperadas de INV-00.02;
+  - mapa de capacidades originales, implementadas y pendientes;
+  - propuesta de C2.01 sin API (hipótesis O1–O7).
+  Se cierra E1.C1.
 
 ### Changed
 

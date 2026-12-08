@@ -10,8 +10,18 @@ Instrucciones para agentes de IA que trabajen en este proyecto (`C:\Users\User\D
 
 ## 1. Qué es skillc
 
-`skillc` es un **compilador de habilidades de agentes a partir de trazas de ejecución**: un proyecto
-de investigación y aprendizaje.
+**Visión congelada (2026-12-08, [C2.00](docs/research/C2.00-vision-capability-map.md)):**
+
+> skillc no es un recuperador de scripts ni un generador de programas reutilizables a partir de trazas. Es un
+> **compilador y optimizador universal de habilidades para agentes de IA**, cuyo objetivo es encontrar
+> automáticamente estrategias de ejecución de menor coste, preservando capacidades, calidad y efectos.
+
+Problema: `min_π E[C(π)]` sujeto a `Q(π) ≥ Q_min` y `R(π) ≤ R_max`, donde π asigna un **ejecutor** a cada
+unidad de la habilidad: caché, código, modelo pequeño, LLM grande o agente/abstención. La visión solo cambia por
+decisión explícita del usuario, registrada en la bitácora. Las trazas y la compilación a código (C1) son **una vía**
+de construir ejecutores, no el producto. Es un proyecto de investigación y aprendizaje.
+
+Texto original de esta sección (se conserva):
 
 Hoy, un agente recibe una habilidad (`SKILL.md`) y un LLM la interpreta en **cada** ejecución,
 paso a paso. skillc busca observar trazas de esas ejecuciones y **compilar** la habilidad para que:
@@ -65,7 +75,8 @@ Reorganizada el 2026-12-07 para empezar por trazas reales antes de seguir diseñ
 | E1.08 | Síntesis de programas reutilizables | Pendiente |
 | E1.09 | Ejecución sobre entradas nuevas | Pendiente |
 | E1.10 | Benchmark experimental | Pendiente |
-| **E1.C1** | **Corte vertical: primera habilidad compilada de extremo a extremo** (`energy-market-pricing`) | **En curso (prioridad)**: .01 ✔, .02 ✔, .03 ✔ (aprobados); [.04](docs/research/E1.C1.04-evaluation-protocol.md): .04.01 casos congelados ✔, .04.02 verificador ampliado ✔, [reproducción](docs/research/E1.C1.04-reproduction.md) ✔, [.04.03 IR](docs/research/E1.C1.04.03-program-ir.md) ✔ (aprobados); **.05 compilador experimental** ✔: [prerregistro](docs/research/E1.C1.05-preregistration.md) y [resultados](docs/research/E1.C1.05-compiler.md) (aprobados, con 4 correcciones documentales); **.06 [runtime mínimo](docs/research/E1.C1.06-runtime.md)** ✔ (aprobado); **.07 [evaluación reservada](docs/research/E1.C1.07-holdout-evaluation.md)** ✔: **GO** (9/9 válidos, H10 contenido, 7/7 criterios del [prerregistro](docs/research/E1.C1.07-preregistration.md)); aprobado; **.08 benchmark y amortización** (autorizado): [prerregistro](docs/research/E1.C1.08-preregistration.md), parte 1 (piloto de coste de B1) ✔: [3 ejecuciones](experiments/e1_c1/results/benchmark/pilot.md), 0,405 USD, ~0,135 USD y ~56 s por ejecución; aprobado; **parte 2 ejecutada** → [informe](docs/research/E1.C1.08-benchmark.md): utilidad frente al agente demostrada; diferenciación frente a B2 **débil** (B2 5/5 generaciones con 10/10). **Pendiente de revisión conjunta; no empezar C2** |
+| **E1.C1** | **Corte vertical: primera habilidad compilada de extremo a extremo** (`energy-market-pricing`) | **En curso (prioridad)**: .01 ✔, .02 ✔, .03 ✔ (aprobados); [.04](docs/research/E1.C1.04-evaluation-protocol.md): .04.01 casos congelados ✔, .04.02 verificador ampliado ✔, [reproducción](docs/research/E1.C1.04-reproduction.md) ✔, [.04.03 IR](docs/research/E1.C1.04.03-program-ir.md) ✔ (aprobados); **.05 compilador experimental** ✔: [prerregistro](docs/research/E1.C1.05-preregistration.md) y [resultados](docs/research/E1.C1.05-compiler.md) (aprobados, con 4 correcciones documentales); **.06 [runtime mínimo](docs/research/E1.C1.06-runtime.md)** ✔ (aprobado); **.07 [evaluación reservada](docs/research/E1.C1.07-holdout-evaluation.md)** ✔: **GO** (9/9 válidos, H10 contenido, 7/7 criterios del [prerregistro](docs/research/E1.C1.07-preregistration.md)); aprobado; **.08 benchmark y amortización** (autorizado): [prerregistro](docs/research/E1.C1.08-preregistration.md), parte 1 (piloto de coste de B1) ✔: [3 ejecuciones](experiments/e1_c1/results/benchmark/pilot.md), 0,405 USD, ~0,135 USD y ~56 s por ejecución; aprobado; **parte 2 ejecutada** → [informe](docs/research/E1.C1.08-benchmark.md): utilidad frente al agente demostrada; diferenciación frente a B2 **débil** (B2 5/5 generaciones con 10/10). **Cerrado y congelado** (2026-12-08); los resultados negativos frente a B2 se conservan |
+| **C2.00** | **Visión, mapa de capacidades y propuesta de C2.01** ([documento](docs/research/C2.00-vision-capability-map.md)) | Propuesta, pendiente de aprobación. C2.01 = diagnóstico **sin API**: unidades de ejecución, clases EXECUTE/DECIDE/GENERATE, ejecutores candidatos, protocolo de perfiles, criterios de tareas mixtas |
 
 **Experimentos de E1.04:**
 
@@ -917,3 +928,22 @@ Añade las entradas nuevas al final, con fecha (AAAA-MM-DD), qué se hizo y por 
     - la selección entre varias trazas evita los programas G2 y G3 verificados pero incorrectos (frente a B3), pero
       B2 llega a lo mismo sin trazas.
   - Pendiente de revisión conjunta con el usuario. **No empezar C2.**
+- **2026-12-08 — C2.00: visión congelada y mapa de capacidades** (`docs/research/C2.00-vision-capability-map.md`).
+  Tras revisar E1.C1.08, el usuario pide recuperar la visión original antes de C2.
+  - **Visión congelada:** skillc es un compilador y optimizador universal de habilidades para agentes, no un
+    recuperador de scripts. Problema: `min E[C(π)]` con `Q ≥ Q_min` y `R ≤ R_max`, eligiendo ejecutores **por
+    unidad**. Se actualizan §1 y el README.
+  - **C1 queda cerrado y congelado**; sus resultados negativos frente a B2 se conservan.
+  - **Recuperado de INV-00 v0.7** (memoria del proyecto Odoo, no versionada aquí):
+    - las metodologías de INV-00.02;
+    - los siete motores y las tres vías de compilación;
+    - la prioridad de optimización;
+    - H01–H10 y su estado: H02 y H09 respaldadas, el resto inconclusas, ninguna refutada;
+    - la advertencia de §29: la diferenciación no puede ser «compilar skills».
+  - **Mapa:** las 15 capacidades con su motor, su evidencia en skillc, su estado y lo que falta.
+  - **Lección de C1:** en una habilidad totalmente determinista el óptimo es trivial (todo código), así que C1 y B2
+    empatan. C2 necesita **tareas mixtas**, y el coste de construcción forma parte de C(π).
+  - **C2.01 propuesto** en torno a 7 preguntas (hipótesis O1–O7): diagnóstico sin API, con una guía de anotación,
+    una muestra pequeña de trazas existentes, criterios de tareas y el borrador del protocolo. B2 pasa a ser un
+    ejecutor candidato, no el rival que dirige la arquitectura.
+  - Pendiente de aprobación. **No** se ha llamado a la API ni se ha añadido infraestructura.

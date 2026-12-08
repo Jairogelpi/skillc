@@ -3,7 +3,7 @@
 [![CI](https://github.com/Jairogelpi/skillc/actions/workflows/ci.yml/badge.svg)](https://github.com/Jairogelpi/skillc/actions/workflows/ci.yml)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#licencia)
 
-**Compilador de habilidades de agentes a partir de trazas de ejecución.**
+**Compilador y optimizador universal de habilidades para agentes de IA.** Busca automáticamente la estrategia de ejecución de menor coste que preserve las capacidades, la calidad y los efectos de la habilidad ([visión](docs/research/C2.00-vision-capability-map.md)).
 
 > Proyecto de investigación en una fase temprana. La API y las representaciones internas cambiarán.
 
