@@ -123,6 +123,12 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
   - mapa de capacidades originales, implementadas y pendientes;
   - propuesta de C2.01 sin API (hipótesis O1–O7).
   Se cierra E1.C1.
+- C2.01, prerregistro del diagnóstico de unidades de ejecución:
+  - `docs/research/C2.01-preregistration.md` y la guía de anotación `docs/research/C2.01-annotation-guide.md`;
+  - `experiments/c2_01/select_traces.py` y `selection.json` (15 trazas);
+  - `render.py` (transcripciones);
+  - `agreement.py` (validación, emparejamiento, F1, κ, acuerdo de efectos, puertas).
+  C2.00 corregido tras su aprobación.
 
 ### Changed
 

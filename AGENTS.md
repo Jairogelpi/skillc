@@ -46,6 +46,15 @@ a 1 (solo «interpretar resultados»).
 - **Principio rector desde 2026-12-07:** las decisiones de arquitectura de skillc se **justifican con evidencia
   empírica de agentes reales**, no con ejemplos imaginados. El modelo sintético de E1.02 se conserva como modelo
   preliminar y batería de tests, pero **no se amplía** hasta tener esa evidencia.
+- **Regla contra la desviación (desde 2026-12-08, C2.00 aprobado):** cada pieza nueva de software se justifica por
+  una **capacidad del producto** (P1–P9 de C2.00) **y** por una **hipótesis experimental concreta**. Si no existe esa
+  relación, no se desarrolla. Por ejemplo:
+  - un parser, solo para identificar unidades que no se pueden representar;
+  - una IR, para componer y sustituir ejecutores;
+  - un clasificador, para reducir inferencia bajo restricciones de calidad;
+  - una caché, para reutilizar resultados cuya validez se pueda comprobar;
+  - un verificador, para preservar capacidades y efectos;
+  - un optimizador, para reducir el coste global.
 
 ## 3. Hoja de ruta — Fase E1: compilación de habilidades a partir de trazas
 
@@ -76,7 +85,19 @@ Reorganizada el 2026-12-07 para empezar por trazas reales antes de seguir diseñ
 | E1.09 | Ejecución sobre entradas nuevas | Pendiente |
 | E1.10 | Benchmark experimental | Pendiente |
 | **E1.C1** | **Corte vertical: primera habilidad compilada de extremo a extremo** (`energy-market-pricing`) | **En curso (prioridad)**: .01 ✔, .02 ✔, .03 ✔ (aprobados); [.04](docs/research/E1.C1.04-evaluation-protocol.md): .04.01 casos congelados ✔, .04.02 verificador ampliado ✔, [reproducción](docs/research/E1.C1.04-reproduction.md) ✔, [.04.03 IR](docs/research/E1.C1.04.03-program-ir.md) ✔ (aprobados); **.05 compilador experimental** ✔: [prerregistro](docs/research/E1.C1.05-preregistration.md) y [resultados](docs/research/E1.C1.05-compiler.md) (aprobados, con 4 correcciones documentales); **.06 [runtime mínimo](docs/research/E1.C1.06-runtime.md)** ✔ (aprobado); **.07 [evaluación reservada](docs/research/E1.C1.07-holdout-evaluation.md)** ✔: **GO** (9/9 válidos, H10 contenido, 7/7 criterios del [prerregistro](docs/research/E1.C1.07-preregistration.md)); aprobado; **.08 benchmark y amortización** (autorizado): [prerregistro](docs/research/E1.C1.08-preregistration.md), parte 1 (piloto de coste de B1) ✔: [3 ejecuciones](experiments/e1_c1/results/benchmark/pilot.md), 0,405 USD, ~0,135 USD y ~56 s por ejecución; aprobado; **parte 2 ejecutada** → [informe](docs/research/E1.C1.08-benchmark.md): utilidad frente al agente demostrada; diferenciación frente a B2 **débil** (B2 5/5 generaciones con 10/10). **Cerrado y congelado** (2026-12-08); los resultados negativos frente a B2 se conservan |
-| **C2.00** | **Visión, mapa de capacidades y propuesta de C2.01** ([documento](docs/research/C2.00-vision-capability-map.md)) | Propuesta, pendiente de aprobación. C2.01 = diagnóstico **sin API**: unidades de ejecución, clases EXECUTE/DECIDE/GENERATE, ejecutores candidatos, protocolo de perfiles, criterios de tareas mixtas |
+| **C2.00** | **Visión, mapa de capacidades y propuesta de C2.01** ([documento](docs/research/C2.00-vision-capability-map.md)) | **Aprobado** (2026-12-08), con correcciones: 4 harnesses, evidencia de Odoo separada, 3 matizaciones del modelo formal. C2.01 = diagnóstico **sin API**: unidades de ejecución, clases EXECUTE/DECIDE/GENERATE, ejecutores candidatos, protocolo de perfiles, criterios de tareas mixtas |
+
+| **C2.01** | **Diagnóstico de unidades de ejecución** ([prerregistro](docs/research/C2.01-preregistration.md), [guía](docs/research/C2.01-annotation-guide.md)) | **En curso**: 5 tareas × 3 trazas; 2 pasadas de anotación separadas; puertas para C2.02: F1 ≥ 0,80, κ ≥ 0,70, efectos ≥ 90 %, ≥ 2 tareas mixtas, ≥ 3 alternativas. Sin API |
+
+**Hoja de ruta posterior a E1** (propuesta, sujeta a los resultados de cada etapa):
+
+| Etapa | Tema | Contenido |
+| :--- | :--- | :--- |
+| C1 | Compilación determinista | Viabilidad demostrada; diferenciación débil. Cerrado |
+| C2 | Optimización neurosimbólica | Selección y composición de ejecutores |
+| C3 | Especialización y reutilización | Caché, modelos pequeños, reducción de contexto |
+| C4 | Optimización adaptativa | Aprendizaje, deriva, desoptimización |
+| C5 | Universalización | Integración con distintos agentes, habilidades y proveedores |
 
 **Experimentos de E1.04:**
 
@@ -947,3 +968,27 @@ Añade las entradas nuevas al final, con fecha (AAAA-MM-DD), qué se hizo y por 
     una muestra pequeña de trazas existentes, criterios de tareas y el borrador del protocolo. B2 pasa a ser un
     ejecutor candidato, no el rival que dirige la arquitectura.
   - Pendiente de aprobación. **No** se ha llamado a la API ni se ha añadido infraestructura.
+- **2026-12-08 — C2.00 aprobado; C2.01 prerregistrado** (`docs/research/C2.01-preregistration.md`,
+  `docs/research/C2.01-annotation-guide.md`, `experiments/c2_01/`).
+  - **El usuario aprueba C2.00.** La arquitectura de siete motores queda como candidata, no como definitiva.
+  - **Correcciones a C2.00:**
+    - la muestra v2 tiene 4 harnesses, no 3;
+    - la evidencia del laboratorio de Odoo va aparte de la de skillc;
+    - naturaleza ≠ ejecutor;
+    - la seguridad es una restricción que se hace cumplir, no una estimación;
+    - las dependencias entre unidades afectan al coste, y la mochila de elección múltiple es solo una aproximación
+      inicial.
+  - **Regla del proyecto:** cada pieza de software se justifica por una capacidad y una hipótesis (§2). Hoja de ruta
+    C1–C5 añadida.
+  - **Selección prerregistrada:** 5 tareas × 3 trazas con skills, una por harness que registra comandos (Codex,
+    Gemini CLI, OpenHands), semilla 20261208. Claude Code queda fuera porque su adaptador ACP no guarda los
+    comandos. `energy-market-pricing` se anota como control; C1 no se toca.
+  - **Instrumento:**
+    - `render.py` genera las transcripciones, no versionadas;
+    - la guía v1.0 incluye `UNKNOWN` y separa naturaleza, ejecutor, necesidad, alternativas, evidencia y efectos
+      potenciales, observados y autorizados;
+    - `agreement.py` hace el emparejamiento por Jaccard ≥ 0,5 y calcula F1, κ, el acuerdo de efectos, el bootstrap y
+      las puertas. Se probó con datos sintéticos.
+  - **Pasadas:** subagentes separados del mismo modelo, uno por pasada y tarea; el agente principal no anota. Se
+    llaman pasadas, no anotadores independientes.
+  - Sin API ni trazas nuevas.

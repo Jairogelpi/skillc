@@ -1,0 +1,172 @@
+{
+ "seed": 20261208,
+ "manifest": "data/manifests/skillsbench_sample_v2.json",
+ "rule": "(prerregistro C2.01, §3):\n- Las 5 tareas de la muestra SkillsBench v2.\n- Solo configuraciones con skills (`*-with-skills`), porque el objeto de estudio es la habilidad.\n- Solo harnesses que registran el texto de los comandos: Codex, Gemini CLI y OpenHands. El adaptador ACP de\n  Claude Code en SkillsBench solo guarda una descripción (0 de 417 comandos, E1.04.02.01), así que sus trazas no\n  permiten identificar unidades.\n- Por tarea, una traza por harness (3 trazas). OpenHands tiene dos modelos: se elige uno al azar por tarea.\n- Dentro de cada configuración, uno de sus 3 trials al azar. No se filtra por recompensa.\n- Semilla 20261208; las tareas se recorren en orden alfabético y, dentro de cada una, los harnesses en el orden\n  codex, gemini-cli, openhands.",
+ "traces": [
+  {
+   "trace_id": "energy-market-pricing__codex",
+   "task": "energy-market-pricing",
+   "harness": "codex",
+   "config": "codex-with-skills__openai-gpt-5.5",
+   "trial": "submissions/skillsbench/v1.1/codex-with-skills__openai-gpt-5.5/2026-06-08__pr2-pr3-selected-3trial/energy-market-pricing__pr2-c16x5-fb0ef13e-0002",
+   "trajectory_sha256": "85f99de48bcdac98d4a78f05e78adc72a888c53e44d685a5287b098bac598ad7",
+   "reward": 1.0,
+   "partial_trajectory": false,
+   "error": null
+  },
+  {
+   "trace_id": "energy-market-pricing__gemini-cli",
+   "task": "energy-market-pricing",
+   "harness": "gemini-cli",
+   "config": "gemini-cli-with-skills__google-gemini-3.1-pro",
+   "trial": "submissions/skillsbench/v1.1/gemini-cli-with-skills__google-gemini-3.1-pro/2026-06-08__pr2-pr3-selected-3trial/energy-market-pricing__pr2-missing-capped5-0df133a793",
+   "trajectory_sha256": "a1a5643805c7d001879b9f177096ae5d471d5ef81420cf56acc82580fa5ae7f5",
+   "reward": 1.0,
+   "partial_trajectory": false,
+   "error": null
+  },
+  {
+   "trace_id": "energy-market-pricing__openhands",
+   "task": "energy-market-pricing",
+   "harness": "openhands",
+   "config": "openhands-with-skills__anthropic-claude-opus-4-7",
+   "trial": "submissions/skillsbench/v1.1/openhands-with-skills__anthropic-claude-opus-4-7/2026-06-08__pr2-pr3-selected-3trial/energy-market-pricing__pr2-missing-capped5-fda1aa167e",
+   "trajectory_sha256": "9b979b9e29fdc0289596de673d1997c3ffb61b2dc95b706ca6b2db7aed7d5010",
+   "reward": 1.0,
+   "partial_trajectory": false,
+   "error": null
+  },
+  {
+   "trace_id": "exoplanet-detection-period__codex",
+   "task": "exoplanet-detection-period",
+   "harness": "codex",
+   "config": "codex-with-skills__openai-gpt-5.5",
+   "trial": "submissions/skillsbench/v1.1/codex-with-skills__openai-gpt-5.5/2026-06-08__pr2-pr3-selected-3trial/exoplanet-detection-period__pr2-c16x5-ef37c944-0001",
+   "trajectory_sha256": "f0e435cd657295714e464f272f6b1ce53d74ae7c8397b7a4a6c5f525ab17d585",
+   "reward": 1.0,
+   "partial_trajectory": false,
+   "error": null
+  },
+  {
+   "trace_id": "exoplanet-detection-period__gemini-cli",
+   "task": "exoplanet-detection-period",
+   "harness": "gemini-cli",
+   "config": "gemini-cli-with-skills__google-gemini-3.1-pro",
+   "trial": "submissions/skillsbench/v1.1/gemini-cli-with-skills__google-gemini-3.1-pro/2026-06-08__pr2-pr3-selected-3trial/exoplanet-detection-period__pr2-missing-capped5-b0c973d8b7",
+   "trajectory_sha256": "fb14767fd3e81b794236f2a7b83cc439d133ce49d24624ce828e331a6a965113",
+   "reward": 1.0,
+   "partial_trajectory": true,
+   "error": "Agent prompt exceeded wall-clock budget 3600s"
+  },
+  {
+   "trace_id": "exoplanet-detection-period__openhands",
+   "task": "exoplanet-detection-period",
+   "harness": "openhands",
+   "config": "openhands-with-skills__openai-gpt-5.5",
+   "trial": "submissions/skillsbench/v1.1/openhands-with-skills__openai-gpt-5.5/2026-06-08__pr2-pr3-selected-3trial/exoplanet-detection-period__pr2-missing-capped5-4173bd4c6d",
+   "trajectory_sha256": "73a6295813a8aa0c0f972a6b97d5a132d74f005a5a48b32008b2fbc156b896a1",
+   "reward": 1.0,
+   "partial_trajectory": false,
+   "error": null
+  },
+  {
+   "trace_id": "financial-modeling-qa__codex",
+   "task": "financial-modeling-qa",
+   "harness": "codex",
+   "config": "codex-with-skills__openai-gpt-5.5",
+   "trial": "submissions/skillsbench/v1.1/codex-with-skills__openai-gpt-5.5/2026-06-08__pr2-pr3-selected-3trial/financial-modeling-qa__pr2-c16x5-48ed5a70-0003",
+   "trajectory_sha256": "596d14c85f7ee80aa44e537710f30efc82c73f60bec64c0704f645a7004cbb4e",
+   "reward": 1.0,
+   "partial_trajectory": false,
+   "error": null
+  },
+  {
+   "trace_id": "financial-modeling-qa__gemini-cli",
+   "task": "financial-modeling-qa",
+   "harness": "gemini-cli",
+   "config": "gemini-cli-with-skills__google-gemini-3.1-pro",
+   "trial": "submissions/skillsbench/v1.1/gemini-cli-with-skills__google-gemini-3.1-pro/2026-06-08__pr2-pr3-selected-3trial/financial-modeling-qa__pr2-missing-capped5-aab0e61fcc",
+   "trajectory_sha256": "39211f304af6a8c2a05bf64b27680cdfd563c7762540e43f43c871917bf94fc3",
+   "reward": 1.0,
+   "partial_trajectory": false,
+   "error": null
+  },
+  {
+   "trace_id": "financial-modeling-qa__openhands",
+   "task": "financial-modeling-qa",
+   "harness": "openhands",
+   "config": "openhands-with-skills__anthropic-claude-opus-4-7",
+   "trial": "submissions/skillsbench/v1.1/openhands-with-skills__anthropic-claude-opus-4-7/2026-06-08__pr2-pr3-selected-3trial/financial-modeling-qa__pr2-missing-capped5-b569beb67b",
+   "trajectory_sha256": "94393a91e5915ebb08004f0dbe5a134f60e4454154f8cd5f97eafbf30036e8fa",
+   "reward": 0.0,
+   "partial_trajectory": false,
+   "error": null
+  },
+  {
+   "trace_id": "mars-clouds-clustering__codex",
+   "task": "mars-clouds-clustering",
+   "harness": "codex",
+   "config": "codex-with-skills__openai-gpt-5.5",
+   "trial": "submissions/skillsbench/v1.1/codex-with-skills__openai-gpt-5.5/2026-06-08__pr2-pr3-selected-3trial/mars-clouds-clustering__pr2-c16x5-f19a47aa-0003",
+   "trajectory_sha256": "9fa81df98d3fc408144cd079544177b814625272914087f82df411190e064792",
+   "reward": 1.0,
+   "partial_trajectory": false,
+   "error": null
+  },
+  {
+   "trace_id": "mars-clouds-clustering__gemini-cli",
+   "task": "mars-clouds-clustering",
+   "harness": "gemini-cli",
+   "config": "gemini-cli-with-skills__google-gemini-3.1-pro",
+   "trial": "submissions/skillsbench/v1.1/gemini-cli-with-skills__google-gemini-3.1-pro/2026-06-08__pr2-pr3-selected-3trial/mars-clouds-clustering__pr2-new0903-2dafdfe2f8",
+   "trajectory_sha256": "67b6d316d4bb81e9b0a6137363f31e673d1c1f058e316af66f9a9f0cddb2612c",
+   "reward": 0.0,
+   "partial_trajectory": true,
+   "error": "Agent idle for 600s with no new tool call, message, or thought (last activity 600s ago, 8 tool calls so far)"
+  },
+  {
+   "trace_id": "mars-clouds-clustering__openhands",
+   "task": "mars-clouds-clustering",
+   "harness": "openhands",
+   "config": "openhands-with-skills__openai-gpt-5.5",
+   "trial": "submissions/skillsbench/v1.1/openhands-with-skills__openai-gpt-5.5/2026-06-08__pr2-pr3-selected-3trial/mars-clouds-clustering__pr2-missing-capped5-cc6ef73172",
+   "trajectory_sha256": "01f3b8310ee9a927de9c980f60aa6a89a189384fcb91bd0f622468850daedee5",
+   "reward": 1.0,
+   "partial_trajectory": false,
+   "error": null
+  },
+  {
+   "trace_id": "organize-messy-files__codex",
+   "task": "organize-messy-files",
+   "harness": "codex",
+   "config": "codex-with-skills__openai-gpt-5.5",
+   "trial": "submissions/skillsbench/v1.1/codex-with-skills__openai-gpt-5.5/2026-06-08__pr2-pr3-selected-3trial/organize-messy-files__pr2-c16x5-f582b865-0003",
+   "trajectory_sha256": "3c542a30997875b61fc6dcde6dd8d055c03524fd57461efc062bb68bb81c24ef",
+   "reward": 1.0,
+   "partial_trajectory": false,
+   "error": null
+  },
+  {
+   "trace_id": "organize-messy-files__gemini-cli",
+   "task": "organize-messy-files",
+   "harness": "gemini-cli",
+   "config": "gemini-cli-with-skills__google-gemini-3.1-pro",
+   "trial": "submissions/skillsbench/v1.1/gemini-cli-with-skills__google-gemini-3.1-pro/2026-06-08__pr2-pr3-selected-3trial/organize-messy-files__pr2-missing-capped5-9b20866c95",
+   "trajectory_sha256": "8d9a0e64c5e93791a0bf6d889819648e1ce363bade966b3b53e30d8e31c15139",
+   "reward": 0.0,
+   "partial_trajectory": false,
+   "error": null
+  },
+  {
+   "trace_id": "organize-messy-files__openhands",
+   "task": "organize-messy-files",
+   "harness": "openhands",
+   "config": "openhands-with-skills__openai-gpt-5.5",
+   "trial": "submissions/skillsbench/v1.1/openhands-with-skills__openai-gpt-5.5/2026-06-08__pr2-pr3-selected-3trial/organize-messy-files__pr2-missing-capped5-90bdb17895",
+   "trajectory_sha256": "a9e5520d5fe51f81f07d78d4b72d1218bc2419fde8efcd9aad86ec0bb8233e33",
+   "reward": 0.0,
+   "partial_trajectory": false,
+   "error": null
+  }
+ ]
+}
