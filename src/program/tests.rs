@@ -52,7 +52,7 @@ fn occurrence(
     clippy::too_many_lines,
     reason = "un programa completo de ejemplo, literal"
 )]
-fn example() -> SkillProgram {
+pub(crate) fn example() -> SkillProgram {
     let artifact = |id: &str| Artifact {
         id: ArtifactId(id.into()),
         language: Language::Python,

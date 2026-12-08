@@ -65,7 +65,7 @@ Reorganizada el 2026-12-07 para empezar por trazas reales antes de seguir diseñ
 | E1.08 | Síntesis de programas reutilizables | Pendiente |
 | E1.09 | Ejecución sobre entradas nuevas | Pendiente |
 | E1.10 | Benchmark experimental | Pendiente |
-| **E1.C1** | **Corte vertical: primera habilidad compilada de extremo a extremo** (`energy-market-pricing`) | **En curso (prioridad)**: .01 ✔, .02 ✔, .03 ✔ (aprobados); [.04](docs/research/E1.C1.04-evaluation-protocol.md): .04.01 casos congelados ✔, .04.02 verificador ampliado ✔, [reproducción](docs/research/E1.C1.04-reproduction.md) ✔, [.04.03 IR](docs/research/E1.C1.04.03-program-ir.md) ✔ (aprobados); **.05 compilador experimental** ✔: [prerregistro](docs/research/E1.C1.05-preregistration.md) y [resultados](docs/research/E1.C1.05-compiler.md) (**pendientes de revisión**; evaluación reservada sin ejecutar) |
+| **E1.C1** | **Corte vertical: primera habilidad compilada de extremo a extremo** (`energy-market-pricing`) | **En curso (prioridad)**: .01 ✔, .02 ✔, .03 ✔ (aprobados); [.04](docs/research/E1.C1.04-evaluation-protocol.md): .04.01 casos congelados ✔, .04.02 verificador ampliado ✔, [reproducción](docs/research/E1.C1.04-reproduction.md) ✔, [.04.03 IR](docs/research/E1.C1.04.03-program-ir.md) ✔ (aprobados); **.05 compilador experimental** ✔: [prerregistro](docs/research/E1.C1.05-preregistration.md) y [resultados](docs/research/E1.C1.05-compiler.md) (aprobados, con 4 correcciones documentales); **.06 [runtime mínimo](docs/research/E1.C1.06-runtime.md)** ✔ (`skillc-run`; desarrollo D01–D06; **pendiente de revisión**); .07 evaluación reservada: **sin ejecutar**, solo con autorización |
 
 **Experimentos de E1.04:**
 
@@ -360,7 +360,10 @@ skillc/
 │                        # diagnose_prices.py -> results/price_diagnosis.json
 │   └── runtime/         # Runtime aislado: Dockerfile (skillc-e1c1-runtime) + requirements.lock (paquetes de las
 │                        # trazas, fijados); reproduce.py [--judge-only] -> results/reproduction.{json,md}
-│                        # [--extended-v2] -> results/reproduction_v2.{json,md} (enmienda 1)
+│                        # [--extended-v2] -> results/reproduction_v2.{json,md} (enmienda 1);
+│                        # E1.C1.06: freeze.py (congela el artefacto en data/raw/e1_c1/artifact/C1/ ->
+│                        # results/artifact/C1/manifest.json), dev_check.py (D01-D06 con skillc-run ->
+│                        # results/runtime/dev_check.{json,md})
 │   └── compiler/        # E1.C1.05: Dockerfile (skillc-e1c1-compiler: binario + pyfacts sobre el runtime) y
 │                        # compile.py [C1 C1-S C1-S0] (entrada mínima, analyze/select aislados, ejecutor del plan
 │                        # con caché por contenido) -> results/compile/<variante>/
@@ -375,11 +378,14 @@ skillc/
 │   ├── dependabot.yml   # Actualizaciones semanales (cargo y actions)
 │   └── pull_request_template.md
 ├── src/
-│   ├── lib.rs     # Biblioteca `skillc`: `pub mod compiler; program; syntax; trace; value;`
+│   ├── lib.rs     # Biblioteca `skillc`: `pub mod compiler; program; runtime; syntax; trace; value;`
 │   ├── compiler.rs # Compilador experimental (E1.C1.05): Config, Candidate, Analysis, Logged
 │   ├── compiler/  # request (05.01), facts + binding (05.02), transform (05.03), knowledge, property, plan,
 │   │              # checks, schema (05.04), equivalence + select (05.05), emit (05.06), rng, sha256, tests
 │   ├── bin/skillc-compile.rs # Binario: `analyze <in> <out>` y `select <in> <out>`
+│   ├── bin/skillc-run.rs     # Binario (E1.C1.06): ejecuta un artefacto congelado sobre una petición nueva
+│   ├── runtime.rs # Runtime mínimo (E1.C1.06): Status, Verification, RunRecord, envoltorio de recursos
+│   ├── runtime/   # bundle (carga + integridad), request (plantilla y parámetros), effects, tests
 │   ├── program.rs # IR de programa compilado (E1.C1.04.03): SkillProgram + reexportaciones
 │   ├── program/   # parameter (Rational, vinculación con evidencia), artifact, step, contract, environment,
 │   │              # validate (ValidationError, execution_order), tests
@@ -715,8 +721,10 @@ Añade las entradas nuevas al final, con fecha (AAAA-MM-DD), qué se hizo y por 
   - **Ablaciones:**
     - C1−S: 16 `verified`;
     - C1−S0: 7 `verified`;
-    - las dos eligen el mismo programa, porque la mayoría era correcta y no porque detectaran el error. Sin las
-      citas del SKILL.md no hay K6.
+    - las dos eligen el mismo programa (corregido en la revisión: las ablaciones no mejoran ni empeoran el
+      resultado final; en C1−S el grupo correcto tiene 6 de 16, el más numeroso pero no la mayoría absoluta, y la
+      otra composición de trazas es una hipótesis). Sin las citas del SKILL.md no hay K6, y sus `verified` son
+      aceptados con comprobaciones omitidas.
   - **Coste:** 0 tokens y 0 USD. Cómputo: 4 591 s en C1 (C1−S y C1−S0 salen de la caché). Pared: 27 min.
   - **Desviación:** el primer lanzamiento falló al preparar la entrada, porque había unidades sin programa
     (`final_program: null`). Se filtraron como en `reproduce.py`; ningún criterio cambió.
@@ -732,3 +740,42 @@ Añade las entradas nuevas al final, con fecha (AAAA-MM-DD), qué se hizo y por 
     - binarios en `src/bin/`.
 
   Siguiente, tras la revisión: evaluación reservada (B0–B3, C1 y ablaciones), solo con autorización.
+
+- **2026-12-08 — E1.C1.06 Runtime mínimo de habilidades compiladas** (`docs/research/E1.C1.06-runtime.md`;
+  pendiente de revisión).
+  - **Correcciones de E1.C1.05** (documentales; los números no cambian):
+    - verificado completamente (C1: 11) frente a aceptado con comprobaciones omitidas (C1−S: 16, C1−S0: 7);
+    - 13 heurísticas específicas de la tarea: 0 intervenciones manuales ≠ 0 conocimiento humano;
+    - las ablaciones no mejoran ni empeoran el resultado final; la otra composición de trazas es una hipótesis;
+    - coste desglosado en inferencia, cómputo, pared y adquisición de las trazas (7 860,5 s de agente; tokens no
+      disponibles).
+  - **Compilador v1.1** (`09d2941`): `request.json` con `fixed_text`, necesario para rechazar cambios del contrato
+    de salida; `verified_complete` / `verified_with_skipped_checks`. La nueva ejecución da resultados idénticos.
+  - **Congelado** (`freeze.py`): paquete en `data/raw/e1_c1/artifact/C1/`; manifiesto versionado con SHA-256
+    `689199be…` (commit, imagen y fuentes del compilador, configuración, entradas y ficheros).
+  - **Runtime** (`src/runtime/`, `skillc-run`), R1–R8:
+    - carga y 7 comprobaciones de integridad, entre ellas la derivación exacta del compilado a partir del
+      original;
+    - petición en texto (plantilla + `fixed_text`) o estructurada (renderizada en la misma plantilla), con tipos
+      de la IR y rechazos tipados;
+    - Docker sin red, raíz de solo lectura, `--cap-drop ALL`, `no-new-privileges`, límites de CPU, memoria y
+      procesos, y sonda de la imagen, el intérprete y los paquetes;
+    - efectos por instantáneas; tiempo máximo con `docker kill`;
+    - `run.json` con las condiciones `this_run`, `compile_time` y `not_checked`, y el aviso de indeterminación.
+  - **Desarrollo** (`dev_check.py`, solo D01–D06; los reservados no se leen ni se montan):
+    - D01–D05 se completan y pasan el verificador v2 en los dos modos, con `report.json` idéntico;
+    - D06 termina sin informe (código 4) por una excepción del programa, no por un rechazo diseñado: la IR no
+      tiene precondiciones;
+    - 11/11 pruebas de rechazo, integridad y tiempo máximo;
+    - 4,6 s de media por ejecución; 0 tokens.
+  - **Conceptos de Rust:**
+    - `Command::spawn` con hilos que leen stdout y stderr, para que no se bloquee una tubería llena;
+    - `try_wait` en bucle para el tiempo máximo;
+    - `ExitCode::from(u8)`;
+    - cierres `FnMut` que toman prestado el iterador de argumentos;
+    - `#[cfg(test)] pub(crate) mod` para compartir un ejemplo de prueba entre módulos;
+    - `Vec::splice`;
+    - `Result::is_ok_and`.
+
+  Siguiente, tras la revisión: E1.C1.07, la evaluación reservada (B0–B3, C1 y ablaciones), solo con
+  autorización.

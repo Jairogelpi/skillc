@@ -5,6 +5,7 @@
 
 pub mod compiler;
 pub mod program;
+pub mod runtime;
 pub mod syntax;
 pub mod trace;
 pub mod value;

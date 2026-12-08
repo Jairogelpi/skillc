@@ -1,0 +1,709 @@
+{
+ "artifact_manifest_sha256": "689199becf38200b1baccd3de46229a76cea59f0aa4e4259ea0ffd8e4386c8fd",
+ "runtime_binary_sha256": "d47d1b7debc01be832c909900ab51822868afe81aa87ece0a67b95005d391788",
+ "cases": "D01–D06 (desarrollo); casos reservados no leídos ni montados",
+ "verifier": "evaluation/verify.py v2",
+ "dev": [
+  {
+   "case": "D01",
+   "valid": true,
+   "from_bus": 64,
+   "to_bus": 1501,
+   "increase_pct": 20,
+   "network": "original",
+   "text": {
+    "exit_code": 0,
+    "status": "completed",
+    "detail": null,
+    "rejection": null,
+    "failed_integrity": [],
+    "steps_executed": 1,
+    "report_sha256": "2051e6162c4d14d4360a4c003d9d61054fe7292f1d5d72fa3ab3e1cbfc31567c",
+    "program_wrote": [
+     "report.json"
+    ],
+    "warning_shown": true,
+    "client_wall_seconds": 5.44,
+    "metrics": {
+     "cpu_seconds": 2.229,
+     "execution_wall_seconds": 3.186,
+     "llm_tokens": 0,
+     "llm_usd": 0.0,
+     "memory_peak_bytes": 74121216,
+     "preparation_wall_seconds": 1.691,
+     "total_wall_seconds": 4.877
+    },
+    "verifier_v2": {
+     "pass": true,
+     "failed_checks": [],
+     "seconds": 8.7
+    }
+   },
+   "structured": {
+    "exit_code": 0,
+    "status": "completed",
+    "detail": null,
+    "rejection": null,
+    "failed_integrity": [],
+    "steps_executed": 1,
+    "report_sha256": "2051e6162c4d14d4360a4c003d9d61054fe7292f1d5d72fa3ab3e1cbfc31567c",
+    "program_wrote": [
+     "report.json"
+    ],
+    "warning_shown": true,
+    "client_wall_seconds": 5.18,
+    "metrics": {
+     "cpu_seconds": 2.696,
+     "execution_wall_seconds": 3.821,
+     "llm_tokens": 0,
+     "llm_usd": 0.0,
+     "memory_peak_bytes": 74956800,
+     "preparation_wall_seconds": 1.324,
+     "total_wall_seconds": 5.145
+    },
+    "verifier_v2": {
+     "pass": true,
+     "failed_checks": [],
+     "seconds": 8.7
+    }
+   },
+   "modes_identical": true
+  },
+  {
+   "case": "D02",
+   "valid": true,
+   "from_bus": 64,
+   "to_bus": 1501,
+   "increase_pct": 3,
+   "network": "original",
+   "text": {
+    "exit_code": 0,
+    "status": "completed",
+    "detail": null,
+    "rejection": null,
+    "failed_integrity": [],
+    "steps_executed": 1,
+    "report_sha256": "d94874795b7be4f1b83bdb114d9577c01e87c36bfaa05446ecef692948edc6b9",
+    "program_wrote": [
+     "report.json"
+    ],
+    "warning_shown": true,
+    "client_wall_seconds": 4.13,
+    "metrics": {
+     "cpu_seconds": 2.032,
+     "execution_wall_seconds": 2.845,
+     "llm_tokens": 0,
+     "llm_usd": 0.0,
+     "memory_peak_bytes": 74452992,
+     "preparation_wall_seconds": 1.238,
+     "total_wall_seconds": 4.083
+    },
+    "verifier_v2": {
+     "pass": true,
+     "failed_checks": [],
+     "seconds": 8.4
+    }
+   },
+   "structured": {
+    "exit_code": 0,
+    "status": "completed",
+    "detail": null,
+    "rejection": null,
+    "failed_integrity": [],
+    "steps_executed": 1,
+    "report_sha256": "d94874795b7be4f1b83bdb114d9577c01e87c36bfaa05446ecef692948edc6b9",
+    "program_wrote": [
+     "report.json"
+    ],
+    "warning_shown": true,
+    "client_wall_seconds": 4.58,
+    "metrics": {
+     "cpu_seconds": 2.062,
+     "execution_wall_seconds": 3.117,
+     "llm_tokens": 0,
+     "llm_usd": 0.0,
+     "memory_peak_bytes": 75509760,
+     "preparation_wall_seconds": 1.434,
+     "total_wall_seconds": 4.552
+    },
+    "verifier_v2": {
+     "pass": true,
+     "failed_checks": [],
+     "seconds": 8.4
+    }
+   },
+   "modes_identical": true
+  },
+  {
+   "case": "D03",
+   "valid": true,
+   "from_bus": 1979,
+   "to_bus": 661,
+   "increase_pct": 20,
+   "network": "original",
+   "text": {
+    "exit_code": 0,
+    "status": "completed",
+    "detail": null,
+    "rejection": null,
+    "failed_integrity": [],
+    "steps_executed": 1,
+    "report_sha256": "b1f812d1a106877834df84cdc0d75fcf49afe7e556e2bddec6d419cbd8e7ad38",
+    "program_wrote": [
+     "report.json"
+    ],
+    "warning_shown": true,
+    "client_wall_seconds": 4.53,
+    "metrics": {
+     "cpu_seconds": 1.932,
+     "execution_wall_seconds": 2.786,
+     "llm_tokens": 0,
+     "llm_usd": 0.0,
+     "memory_peak_bytes": 74461184,
+     "preparation_wall_seconds": 1.714,
+     "total_wall_seconds": 4.5
+    },
+    "verifier_v2": {
+     "pass": true,
+     "failed_checks": [],
+     "seconds": 8.3
+    }
+   },
+   "structured": {
+    "exit_code": 0,
+    "status": "completed",
+    "detail": null,
+    "rejection": null,
+    "failed_integrity": [],
+    "steps_executed": 1,
+    "report_sha256": "b1f812d1a106877834df84cdc0d75fcf49afe7e556e2bddec6d419cbd8e7ad38",
+    "program_wrote": [
+     "report.json"
+    ],
+    "warning_shown": true,
+    "client_wall_seconds": 4.03,
+    "metrics": {
+     "cpu_seconds": 1.982,
+     "execution_wall_seconds": 2.849,
+     "llm_tokens": 0,
+     "llm_usd": 0.0,
+     "memory_peak_bytes": 74420224,
+     "preparation_wall_seconds": 1.15,
+     "total_wall_seconds": 3.999
+    },
+    "verifier_v2": {
+     "pass": true,
+     "failed_checks": [],
+     "seconds": 8.3
+    }
+   },
+   "modes_identical": true
+  },
+  {
+   "case": "D04",
+   "valid": true,
+   "from_bus": 64,
+   "to_bus": 1501,
+   "increase_pct": 20,
+   "network": "perturb",
+   "text": {
+    "exit_code": 0,
+    "status": "completed",
+    "detail": null,
+    "rejection": null,
+    "failed_integrity": [],
+    "steps_executed": 1,
+    "report_sha256": "95a660e0ab0973d0bf1d5b0e8e3940f99930e58f4f56c28119cccbb13514ab90",
+    "program_wrote": [
+     "report.json"
+    ],
+    "warning_shown": true,
+    "client_wall_seconds": 4.99,
+    "metrics": {
+     "cpu_seconds": 2.149,
+     "execution_wall_seconds": 3.093,
+     "llm_tokens": 0,
+     "llm_usd": 0.0,
+     "memory_peak_bytes": 74944512,
+     "preparation_wall_seconds": 1.843,
+     "total_wall_seconds": 4.936
+    },
+    "verifier_v2": {
+     "pass": true,
+     "failed_checks": [],
+     "seconds": 8.3
+    }
+   },
+   "structured": {
+    "exit_code": 0,
+    "status": "completed",
+    "detail": null,
+    "rejection": null,
+    "failed_integrity": [],
+    "steps_executed": 1,
+    "report_sha256": "95a660e0ab0973d0bf1d5b0e8e3940f99930e58f4f56c28119cccbb13514ab90",
+    "program_wrote": [
+     "report.json"
+    ],
+    "warning_shown": true,
+    "client_wall_seconds": 4.43,
+    "metrics": {
+     "cpu_seconds": 2.086,
+     "execution_wall_seconds": 2.949,
+     "llm_tokens": 0,
+     "llm_usd": 0.0,
+     "memory_peak_bytes": 75141120,
+     "preparation_wall_seconds": 1.445,
+     "total_wall_seconds": 4.393
+    },
+    "verifier_v2": {
+     "pass": true,
+     "failed_checks": [],
+     "seconds": 8.3
+    }
+   },
+   "modes_identical": true
+  },
+  {
+   "case": "D05",
+   "valid": true,
+   "from_bus": 2612,
+   "to_bus": 202,
+   "increase_pct": 10,
+   "network": "perturb",
+   "text": {
+    "exit_code": 0,
+    "status": "completed",
+    "detail": null,
+    "rejection": null,
+    "failed_integrity": [],
+    "steps_executed": 1,
+    "report_sha256": "11e63d08f22842f4a41dacf67c318da8e180e5888d25110f242cccfe907b691e",
+    "program_wrote": [
+     "report.json"
+    ],
+    "warning_shown": true,
+    "client_wall_seconds": 4.57,
+    "metrics": {
+     "cpu_seconds": 2.048,
+     "execution_wall_seconds": 3.002,
+     "llm_tokens": 0,
+     "llm_usd": 0.0,
+     "memory_peak_bytes": 74383360,
+     "preparation_wall_seconds": 1.517,
+     "total_wall_seconds": 4.52
+    },
+    "verifier_v2": {
+     "pass": true,
+     "failed_checks": [],
+     "seconds": 8.1
+    }
+   },
+   "structured": {
+    "exit_code": 0,
+    "status": "completed",
+    "detail": null,
+    "rejection": null,
+    "failed_integrity": [],
+    "steps_executed": 1,
+    "report_sha256": "11e63d08f22842f4a41dacf67c318da8e180e5888d25110f242cccfe907b691e",
+    "program_wrote": [
+     "report.json"
+    ],
+    "warning_shown": true,
+    "client_wall_seconds": 4.51,
+    "metrics": {
+     "cpu_seconds": 2.016,
+     "execution_wall_seconds": 2.95,
+     "llm_tokens": 0,
+     "llm_usd": 0.0,
+     "memory_peak_bytes": 75517952,
+     "preparation_wall_seconds": 1.509,
+     "total_wall_seconds": 4.458
+    },
+    "verifier_v2": {
+     "pass": true,
+     "failed_checks": [],
+     "seconds": 8.1
+    }
+   },
+   "modes_identical": true
+  },
+  {
+   "case": "D06",
+   "valid": false,
+   "from_bus": 64,
+   "to_bus": 2701,
+   "increase_pct": 20,
+   "network": "original",
+   "text": {
+    "exit_code": 4,
+    "status": "failed",
+    "detail": "  File \"/root/build_report.py\", line 138, in <module> |     main() |   File \"/root/build_report.py\", line 65, in main |     target_idx = find_branch_index(net, _skillc_value(\"bus_1\", 1, 1, 0, 1, \"int\"), _skillc_value(\"bus_2\", 1, 1, 0, 1, \"int\")) |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ |   File \"/root/solve.py\", line 269, in find_branch_index |     raise ValueError(f\"Expected exactly 1 branch from {f}->{t}, found: {matches}\") | ValueError: Expected exactly 1 branch from 64->2701, found: []",
+    "rejection": null,
+    "failed_integrity": [],
+    "steps_executed": 1,
+    "report_sha256": null,
+    "program_wrote": [],
+    "warning_shown": true,
+    "client_wall_seconds": 3.89,
+    "metrics": {
+     "cpu_seconds": 1.565,
+     "execution_wall_seconds": 2.507,
+     "llm_tokens": 0,
+     "llm_usd": 0.0,
+     "memory_peak_bytes": 52252672,
+     "preparation_wall_seconds": 1.323,
+     "total_wall_seconds": 3.83
+    },
+    "verifier_v2": {
+     "pass": true,
+     "failed_checks": [],
+     "seconds": 1.7
+    }
+   },
+   "structured": {
+    "exit_code": 4,
+    "status": "failed",
+    "detail": "  File \"/root/build_report.py\", line 138, in <module> |     main() |   File \"/root/build_report.py\", line 65, in main |     target_idx = find_branch_index(net, _skillc_value(\"bus_1\", 1, 1, 0, 1, \"int\"), _skillc_value(\"bus_2\", 1, 1, 0, 1, \"int\")) |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ |   File \"/root/solve.py\", line 269, in find_branch_index |     raise ValueError(f\"Expected exactly 1 branch from {f}->{t}, found: {matches}\") | ValueError: Expected exactly 1 branch from 64->2701, found: []",
+    "rejection": null,
+    "failed_integrity": [],
+    "steps_executed": 1,
+    "report_sha256": null,
+    "program_wrote": [],
+    "warning_shown": true,
+    "client_wall_seconds": 3.74,
+    "metrics": {
+     "cpu_seconds": 1.304,
+     "execution_wall_seconds": 2.245,
+     "llm_tokens": 0,
+     "llm_usd": 0.0,
+     "memory_peak_bytes": 51728384,
+     "preparation_wall_seconds": 1.466,
+     "total_wall_seconds": 3.712
+    },
+    "verifier_v2": {
+     "pass": true,
+     "failed_checks": [],
+     "seconds": 1.7
+    }
+   },
+   "modes_identical": true
+  }
+ ],
+ "dev_pass_text": 6,
+ "dev_pass_structured": 6,
+ "modes_identical": 6,
+ "rejections": [
+  {
+   "probe": "otra_redaccion",
+   "expected": "rejected",
+   "pass": true,
+   "exit_code": 2,
+   "status": "rejected",
+   "detail": "fuera del alcance: en el carácter 556 se esperaba «transmission line connecting bus » y llega «power line connecting bus 64 to bus 1501»",
+   "rejection": {
+    "kind": "outside_template",
+    "at": 556,
+    "expected": "transmission line connecting bus ",
+    "found": "power line connecting bus 64 to bus 1501"
+   },
+   "failed_integrity": [],
+   "steps_executed": 0,
+   "report_sha256": null,
+   "program_wrote": [],
+   "warning_shown": true,
+   "client_wall_seconds": 0.07,
+   "metrics": {
+    "cpu_seconds": -0.0,
+    "execution_wall_seconds": -0.0,
+    "llm_tokens": 0,
+    "llm_usd": 0.0,
+    "memory_peak_bytes": null,
+    "preparation_wall_seconds": 0.019,
+    "total_wall_seconds": 0.019
+   }
+  },
+  {
+   "probe": "contrato_de_salida_cambiado",
+   "expected": "rejected",
+   "pass": true,
+   "exit_code": 2,
+   "status": "rejected",
+   "detail": "fuera del alcance: en el carácter 1198 se esperaba «lmp_by_bus\": [ {\"bus\": 1, \"lmp_dollars_p» y llega «prices_by_bus\": [ {\"bus\": 1, \"lmp_dollar»",
+   "rejection": {
+    "kind": "outside_template",
+    "at": 1198,
+    "expected": "lmp_by_bus\": [ {\"bus\": 1, \"lmp_dollars_p",
+    "found": "prices_by_bus\": [ {\"bus\": 1, \"lmp_dollar"
+   },
+   "failed_integrity": [],
+   "steps_executed": 0,
+   "report_sha256": null,
+   "program_wrote": [],
+   "warning_shown": true,
+   "client_wall_seconds": 0.05,
+   "metrics": {
+    "cpu_seconds": -0.0,
+    "execution_wall_seconds": -0.0,
+    "llm_tokens": 0,
+    "llm_usd": 0.0,
+    "memory_peak_bytes": null,
+    "preparation_wall_seconds": 0.01,
+    "total_wall_seconds": 0.01
+   }
+  },
+  {
+   "probe": "dos_lineas_en_la_peticion",
+   "expected": "rejected",
+   "pass": true,
+   "exit_code": 2,
+   "status": "rejected",
+   "detail": "fuera del alcance: en el carácter 604 se esperaba «is increased by » y llega «and bus 1979 to bus 661 is increased by »",
+   "rejection": {
+    "kind": "outside_template",
+    "at": 604,
+    "expected": "is increased by ",
+    "found": "and bus 1979 to bus 661 is increased by "
+   },
+   "failed_integrity": [],
+   "steps_executed": 0,
+   "report_sha256": null,
+   "program_wrote": [],
+   "warning_shown": true,
+   "client_wall_seconds": 0.07,
+   "metrics": {
+    "cpu_seconds": -0.0,
+    "execution_wall_seconds": -0.0,
+    "llm_tokens": 0,
+    "llm_usd": 0.0,
+    "memory_peak_bytes": null,
+    "preparation_wall_seconds": 0.023,
+    "total_wall_seconds": 0.023
+   }
+  },
+  {
+   "probe": "signo_negativo",
+   "expected": "rejected",
+   "pass": true,
+   "exit_code": 2,
+   "status": "rejected",
+   "detail": "fuera del alcance: en el carácter 620 se esperaba «un número sin signo ({{percent}})» y llega «-20% when compared to the base scenario »",
+   "rejection": {
+    "kind": "outside_template",
+    "at": 620,
+    "expected": "un número sin signo ({{percent}})",
+    "found": "-20% when compared to the base scenario "
+   },
+   "failed_integrity": [],
+   "steps_executed": 0,
+   "report_sha256": null,
+   "program_wrote": [],
+   "warning_shown": true,
+   "client_wall_seconds": 0.07,
+   "metrics": {
+    "cpu_seconds": -0.0,
+    "execution_wall_seconds": -0.0,
+    "llm_tokens": 0,
+    "llm_usd": 0.0,
+    "memory_peak_bytes": null,
+    "preparation_wall_seconds": 0.008,
+    "total_wall_seconds": 0.008
+   }
+  },
+  {
+   "probe": "entero_no_entero",
+   "expected": "rejected",
+   "pass": true,
+   "exit_code": 2,
+   "status": "rejected",
+   "detail": "valor no admitido para `bus_1`: «64.5» (se espera un entero)",
+   "rejection": {
+    "kind": "invalid_value",
+    "parameter": "bus_1",
+    "value": "64.5",
+    "reason": "se espera un entero"
+   },
+   "failed_integrity": [],
+   "steps_executed": 0,
+   "report_sha256": null,
+   "program_wrote": [],
+   "warning_shown": true,
+   "client_wall_seconds": 0.03,
+   "metrics": {
+    "cpu_seconds": -0.0,
+    "execution_wall_seconds": -0.0,
+    "llm_tokens": 0,
+    "llm_usd": 0.0,
+    "memory_peak_bytes": null,
+    "preparation_wall_seconds": 0.004,
+    "total_wall_seconds": 0.004
+   }
+  },
+  {
+   "probe": "parametro_ausente",
+   "expected": "rejected",
+   "pass": true,
+   "exit_code": 2,
+   "status": "rejected",
+   "detail": "falta el parámetro `percent`",
+   "rejection": {
+    "kind": "missing_parameter",
+    "parameter": "percent"
+   },
+   "failed_integrity": [],
+   "steps_executed": 0,
+   "report_sha256": null,
+   "program_wrote": [],
+   "warning_shown": true,
+   "client_wall_seconds": 0.04,
+   "metrics": {
+    "cpu_seconds": -0.0,
+    "execution_wall_seconds": -0.0,
+    "llm_tokens": 0,
+    "llm_usd": 0.0,
+    "memory_peak_bytes": null,
+    "preparation_wall_seconds": 0.005,
+    "total_wall_seconds": 0.005
+   }
+  },
+  {
+   "probe": "parametro_desconocido",
+   "expected": "rejected",
+   "pass": true,
+   "exit_code": 2,
+   "status": "rejected",
+   "detail": "parámetro desconocido `top_k`",
+   "rejection": {
+    "kind": "unknown_parameter",
+    "parameter": "top_k"
+   },
+   "failed_integrity": [],
+   "steps_executed": 0,
+   "report_sha256": null,
+   "program_wrote": [],
+   "warning_shown": true,
+   "client_wall_seconds": 0.05,
+   "metrics": {
+    "cpu_seconds": -0.0,
+    "execution_wall_seconds": -0.0,
+    "llm_tokens": 0,
+    "llm_usd": 0.0,
+    "memory_peak_bytes": null,
+    "preparation_wall_seconds": 0.015,
+    "total_wall_seconds": 0.015
+   }
+  },
+  {
+   "probe": "entrada_ausente",
+   "expected": "invalid_input",
+   "pass": true,
+   "exit_code": 2,
+   "status": "invalid_input",
+   "detail": "falta --input network.json=<ruta>",
+   "rejection": null,
+   "failed_integrity": [],
+   "steps_executed": 0,
+   "report_sha256": null,
+   "program_wrote": [],
+   "warning_shown": true,
+   "client_wall_seconds": 0.04,
+   "metrics": {
+    "cpu_seconds": -0.0,
+    "execution_wall_seconds": -0.0,
+    "llm_tokens": 0,
+    "llm_usd": 0.0,
+    "memory_peak_bytes": null,
+    "preparation_wall_seconds": 0.005,
+    "total_wall_seconds": 0.005
+   }
+  },
+  {
+   "probe": "paquete_manipulado",
+   "expected": "refused_artifact",
+   "pass": true,
+   "exit_code": 3,
+   "status": "refused_artifact",
+   "detail": "integridad: manifest — [\"code/compiled/build_report.py: SHA-256 distinto del manifiesto\"]",
+   "rejection": null,
+   "failed_integrity": [
+    "manifest",
+    "compiled_sha256",
+    "derivation"
+   ],
+   "steps_executed": 0,
+   "report_sha256": null,
+   "program_wrote": [],
+   "warning_shown": true,
+   "client_wall_seconds": 0.16,
+   "metrics": {
+    "cpu_seconds": -0.0,
+    "execution_wall_seconds": -0.0,
+    "llm_tokens": 0,
+    "llm_usd": 0.0,
+    "memory_peak_bytes": null,
+    "preparation_wall_seconds": 0.126,
+    "total_wall_seconds": 0.126
+   }
+  },
+  {
+   "probe": "paquete_manipulado_coherente_sin_manifiesto_esperado",
+   "expected": "refused_artifact",
+   "pass": true,
+   "exit_code": 3,
+   "status": "refused_artifact",
+   "detail": "integridad: derivation — [\"build_report.py: el compilado no se deriva del original con sus sustituciones\"]",
+   "rejection": null,
+   "failed_integrity": [
+    "derivation"
+   ],
+   "steps_executed": 0,
+   "report_sha256": null,
+   "program_wrote": [],
+   "warning_shown": true,
+   "client_wall_seconds": 0.06,
+   "metrics": {
+    "cpu_seconds": -0.0,
+    "execution_wall_seconds": -0.0,
+    "llm_tokens": 0,
+    "llm_usd": 0.0,
+    "memory_peak_bytes": null,
+    "preparation_wall_seconds": 0.03,
+    "total_wall_seconds": 0.03
+   }
+  },
+  {
+   "probe": "tiempo_maximo",
+   "expected": "timeout",
+   "pass": true,
+   "exit_code": 4,
+   "status": "timeout",
+   "detail": "",
+   "rejection": null,
+   "failed_integrity": [],
+   "steps_executed": 1,
+   "report_sha256": null,
+   "program_wrote": [],
+   "warning_shown": true,
+   "client_wall_seconds": 3.06,
+   "metrics": {
+    "cpu_seconds": -0.0,
+    "execution_wall_seconds": 1.411,
+    "llm_tokens": 0,
+    "llm_usd": 0.0,
+    "memory_peak_bytes": null,
+    "preparation_wall_seconds": 1.602,
+    "total_wall_seconds": 3.013
+   }
+  }
+ ],
+ "rejections_pass": 11,
+ "containers_left_running": 0,
+ "latency_valid_runs_seconds": {
+  "n": 10,
+  "min": 4.0,
+  "max": 5.14,
+  "mean": 4.55
+ },
+ "llm_tokens_total": 0
+}

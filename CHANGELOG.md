@@ -82,9 +82,22 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 - E1.C1.05, resultados del compilador en C1, C1−S y C1−S0 (`experiments/e1_c1/results/compile/`: IR, código
   compilado (registro), decisiones, comprobaciones, selección y coste) e informe
   `docs/research/E1.C1.05-compiler.md`.
+- E1.C1.06, runtime mínimo: módulo `runtime` (`bundle`, `request`, `effects`) y binario `skillc-run`. Ejecuta un
+  artefacto congelado sobre peticiones nuevas en texto o estructuradas, con integridad SHA-256 y derivación
+  exacta, Docker aislado, efectos, tiempos máximos y `run.json`, y sin LLM.
+- `experiments/e1_c1/runtime/freeze.py`: congela el artefacto seleccionado
+  (`results/artifact/C1/manifest.json`).
+- `experiments/e1_c1/runtime/dev_check.py`: pruebas de desarrollo D01–D06 y de rechazo
+  (`results/runtime/dev_check.{json,md}`); informe `docs/research/E1.C1.06-runtime.md`.
 
 ### Changed
 
+- Compilador v1.1: `request.json` incluye `fixed_text`, `matching` y `compiler_version`; `compile_report.json`
+  separa `verified_complete` de `verified_with_skipped_checks`. `compile.py` acepta `--cost-file` y ya no borra
+  el destino al exportar.
+- `docs/research/E1.C1.05-compiler.md`, 4 correcciones: verificado completamente frente a aceptado con
+  comprobaciones omitidas, las 13 heurísticas de la tarea, sin afirmaciones de mejora por las ablaciones, y coste
+  desglosado.
 - `select_skill.py` expresa el efecto de la habilidad en puntos porcentuales (pp).
 - `trace::EffectKind` deriva `Serialize`/`Deserialize` (lo reutiliza la IR de programa).
 - El crate se separa en biblioteca (`src/lib.rs`, `skillc::trace`) y binario de demo (`src/main.rs`).

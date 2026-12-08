@@ -26,7 +26,7 @@ mod step;
 mod validate;
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;
 
 pub use artifact::{Artifact, ArtifactId, ArtifactOrigin, Sha256};
 pub use contract::{Condition, Contract, Enforcement, FileFormat, FileSpec, NetworkAccess};
