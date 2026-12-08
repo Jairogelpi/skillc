@@ -65,7 +65,7 @@ Reorganizada el 2026-12-07 para empezar por trazas reales antes de seguir diseñ
 | E1.08 | Síntesis de programas reutilizables | Pendiente |
 | E1.09 | Ejecución sobre entradas nuevas | Pendiente |
 | E1.10 | Benchmark experimental | Pendiente |
-| **E1.C1** | **Corte vertical: primera habilidad compilada de extremo a extremo** (`energy-market-pricing`) | **En curso (prioridad)**: .01 selección ✔ (aprobada con condiciones), .02 recuperación ✔, .03 operaciones ✔ (pendientes de revisión) |
+| **E1.C1** | **Corte vertical: primera habilidad compilada de extremo a extremo** (`energy-market-pricing`) | **En curso (prioridad)**: .01 ✔, .02 ✔, .03 ✔ (aprobados); [.04](docs/research/E1.C1.04-evaluation-protocol.md): .04.01 casos congelados ✔, .04.02 verificador ampliado ✔ |
 
 **Experimentos de E1.04:**
 
@@ -353,6 +353,9 @@ skillc/
 │                        # extract_programs.py -> results/programs.json (programas finales con procedencia;
 │                        #   código en data/raw/e1_c1/programs/, no versionado),
 │                        # analyze_programs.py -> results/operations.{md,json} (AST; nunca lee oracle/ ni verifier/)
+│   └── evaluation/      # SOLO EVALUACIÓN (nunca se monta para el compilador ni el runtime): Dockerfile
+│                        # (skillc-e1c1-eval), reference.py (modelo + certificado de Lagrange), calibrate.py,
+│                        # freeze_cases.py -> cases/{dev,holdout}.json, verify.py, selftest.py
 ├── scripts/
 │   ├── requirements.txt                    # huggingface_hub==2.6.0
 │   ├── fetch_skillsbench_sample.py         # --sample v1|v2: descarga y escribe el manifiesto
@@ -595,3 +598,27 @@ Añade las entradas nuevas al final, con fecha (AAAA-MM-DD), qué se hizo y por 
 
   Siguiente: revisión del investigador; después el paso 4 (IR mínima), con los diez casos congelados y la
   verificación ampliada antes de compilar.
+- **2026-12-08 — E1.C1.04.01 Casos congelados y E1.C1.04.02 Verificador ampliado.** El investigador aprueba .02-.03
+  y autoriza E1.C1.04 con condiciones: aislar la evaluación por permisos del entorno, separar los casos de
+  desarrollo de los reservados, reproducir los programas e IR genérica. Protocolo:
+  `docs/research/E1.C1.04-evaluation-protocol.md`.
+  - **Entorno de evaluación:** imagen `skillc-e1c1-eval`, réplica del verificador original (ubuntu:24.04, numpy
+    1.26.4, scipy 1.11.4, cvxpy 1.4.2). En `python:3.12-slim` no hay wheel de cvxpy 1.4.2.
+  - **Modelo de referencia** (`reference.py`): el LP del contrato en MW, con scipy/HiGHS. Coincide con el
+    verificador original (cvxpy/CLARABEL) a 0,0003 $/h.
+  - **Concepto nuevo:** certificado de Lagrange con caja de redondeo. Valida los LMP sin exigir igualdad, porque
+    acepta cualquier dual óptimo. Calibrado antes de ver programas:
+    - los precios válidos dan una brecha ≤ 10⁻⁸;
+    - los erróneos dan ≥ 2·10⁻²: escala del SKILL.md 8·10³, signo cambiado 2,7;
+    - con la formulación del SKILL.md, el signo correcto es `−dual/baseMVA`.
+  - **Casos** (`freeze_cases.py`, semilla 20261208): 6 de desarrollo y 10 reservados.
+    - Hallazgo: la reducción en 64-1501 se satura a partir de +5 %, así que se añadió un **criterio de
+      discriminación**: un programa con los parámetros o los datos originales cableados debe suspender.
+    - Las líneas de desarrollo y las reservadas son disjuntas.
+  - **Autocomprobación** (17/17): la referencia pasa y cada mutación suspende la comprobación que le corresponde.
+  - **Errores corregidos:**
+    - líneas en paralelo (91-200): una línea se identifica por el par de nudos y por su límite;
+    - HiGHS con estado 4 (dificultades numéricas): se prueban los tres algoritmos;
+    - el borrado `rm -rf` de los casos lo bloqueó la comprobación de seguridad y no hacía falta.
+
+  Siguiente: reproducir en el runtime aislado los 18 programas recuperados; después, la IR mínima en Rust.

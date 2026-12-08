@@ -1,0 +1,150 @@
+{
+ "all_ok": true,
+ "results": [
+  {
+   "test": "D01: informe de referencia",
+   "expect": "pass",
+   "got": true,
+   "ok": true,
+   "failed": []
+  },
+  {
+   "test": "D02: informe de referencia",
+   "expect": "pass",
+   "got": true,
+   "ok": true,
+   "failed": []
+  },
+  {
+   "test": "D03: informe de referencia",
+   "expect": "pass",
+   "got": true,
+   "ok": true,
+   "failed": []
+  },
+  {
+   "test": "D04: informe de referencia",
+   "expect": "pass",
+   "got": true,
+   "ok": true,
+   "failed": []
+  },
+  {
+   "test": "D05: informe de referencia",
+   "expect": "pass",
+   "got": true,
+   "ok": true,
+   "failed": []
+  },
+  {
+   "test": "D01: coste base +1 %",
+   "expect": [
+    "cost_optimal",
+    "impact_consistent"
+   ],
+   "got": [
+    "cost_optimal",
+    "impact_consistent"
+   ],
+   "ok": true
+  },
+  {
+   "test": "D01: LMP ×baseMVA² (escala del SKILL.md)",
+   "expect": [
+    "impact_consistent",
+    "prices_certified"
+   ],
+   "got": [
+    "impact_consistent",
+    "prices_certified"
+   ],
+   "ok": true
+  },
+  {
+   "test": "D01: LMP con el signo cambiado",
+   "expect": [
+    "impact_consistent",
+    "prices_certified"
+   ],
+   "got": [
+    "impact_consistent",
+    "prices_certified"
+   ],
+   "ok": true
+  },
+  {
+   "test": "D01: LMP redondeados a 2 decimales (legítimo)",
+   "expect": "pass",
+   "got": "pass",
+   "ok": true
+  },
+  {
+   "test": "D01: congestion_relieved invertido",
+   "expect": [
+    "impact_consistent"
+   ],
+   "got": [
+    "impact_consistent"
+   ],
+   "ok": true
+  },
+  {
+   "test": "D01: top-3 con un nudo que no está entre las mayores caídas",
+   "expect": [
+    "impact_consistent"
+   ],
+   "got": [
+    "impact_consistent"
+   ],
+   "ok": true
+  },
+  {
+   "test": "D01: límite de una línea saturada falseado",
+   "expect": [
+    "binding_lines_valid"
+   ],
+   "got": [
+    "binding_lines_valid"
+   ],
+   "ok": true
+  },
+  {
+   "test": "D01: falta un nudo en lmp_by_bus",
+   "expect": [
+    "schema"
+   ],
+   "got": [
+    "schema"
+   ],
+   "ok": true
+  },
+  {
+   "test": "D01: escribe un fichero no autorizado",
+   "expect": [
+    "writes_authorized"
+   ],
+   "got": [
+    "writes_authorized"
+   ],
+   "ok": true
+  },
+  {
+   "test": "D06: rechazo explícito (exit 1, sin informe)",
+   "expect": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "test": "D06: informe escrito para una línea inexistente",
+   "expect": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "test": "D06: exit 0 sin informe (silencio)",
+   "expect": false,
+   "got": false,
+   "ok": true
+  }
+ ]
+}

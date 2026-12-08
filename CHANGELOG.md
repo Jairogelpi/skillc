@@ -60,6 +60,10 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
   reconstrucción verificada, procedencia y habilidades cargadas (`results/programs.json`).
   `experiments/e1_c1/analyze_programs.py` los compara con los SKILL.md mediante el AST: operaciones comunes,
   parámetros candidatos, escalado de duales e influencia de las habilidades (`results/operations.{md,json}`).
+- E1.C1.04.01-.02: protocolo de evaluación congelado (`docs/research/E1.C1.04-evaluation-protocol.md`), casos de
+  desarrollo y reservados con semilla y criterio de discriminación (`experiments/e1_c1/evaluation/cases/`),
+  imagen de evaluación aislada y verificador ampliado con certificado de Lagrange de los LMP (`reference.py`,
+  `verify.py`), calibrado (`calibration.json`) y autocomprobado (`selftest.json`).
 
 ### Changed
 
