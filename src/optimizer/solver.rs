@@ -170,6 +170,10 @@ fn validate_cascades_and_interactions(
             .validate(&format!("cascade({}).direct_quality", c.id))?;
         c.direct_coverage
             .validate(&format!("cascade({}).direct_coverage", c.id))?;
+        c.fallback_quality_on_escalated
+            .validate(&format!("cascade({}).fallback_quality_on_escalated", c.id))?;
+        c.fallback_coverage_on_escalated
+            .validate(&format!("cascade({}).fallback_coverage_on_escalated", c.id))?;
     }
 
     for p in &problem.interactions {
@@ -219,19 +223,27 @@ fn build_candidates(
 
         for exec in registry.executors_for(uid) {
             let p = &exec.profile;
-            let q_low = p.quality.wilson_lower(z);
-            let cov_low = p.coverage.wilson_lower(z);
-            let reasons = check_local_constraints(
+            let q_low = p.quality.conservative_lower(z);
+            let cov_low = p.coverage.conservative_lower(z);
+            let mut reasons = check_local_constraints(
                 &p.effects_potential,
                 p.effect_enforcement,
-                p.quality.trials,
-                p.coverage.trials,
+                p.quality.is_unmeasured(),
+                p.coverage.is_unmeasured(),
                 q_low,
                 cov_low,
                 p.latency_p95_ms,
                 &unit.contract,
                 problem,
             );
+            if let Some(req_dom) = &problem.required_validity_domain {
+                if &p.validity_domain != req_dom {
+                    reasons.push(RejectionReason::ValidityDomainMismatch {
+                        found: p.validity_domain.clone(),
+                        required: req_dom.clone(),
+                    });
+                }
+            }
             let strategy = UnitStrategy::Single {
                 executor_id: exec.id.clone(),
             };
@@ -293,6 +305,35 @@ fn build_candidates(
 }
 
 #[allow(clippy::cast_precision_loss)]
+fn cascade_worst_case_cost(
+    primary: &crate::registry::Executor,
+    fallback: &crate::registry::Executor,
+    c: &CascadeSpec,
+    alpha_low: f64,
+    alpha_high: f64,
+    horizon: u64,
+) -> (f64, f64, f64) {
+    let n = horizon as f64;
+    let build_usd =
+        primary.profile.cost.build_usd + fallback.profile.cost.build_usd + c.guard_build_usd;
+    let per_run_at = |alpha: f64| -> (f64, f64) {
+        let exec_u = primary.profile.cost.exec_usd
+            + c.guard_exec_usd
+            + alpha * fallback.profile.cost.exec_usd;
+        let ver_u = (1.0 - alpha) * primary.profile.cost.verify_usd
+            + alpha * fallback.profile.cost.verify_usd;
+        (exec_u, ver_u)
+    };
+    let (exec_lo, ver_lo) = per_run_at(alpha_low);
+    let (exec_hi, ver_hi) = per_run_at(alpha_high);
+    let (exec_unit, verify_unit) = if (exec_lo + ver_lo) >= (exec_hi + ver_hi) {
+        (exec_lo, ver_lo)
+    } else {
+        (exec_hi, ver_hi)
+    };
+    (build_usd, n * exec_unit, n * verify_unit)
+}
+
 fn eval_cascade(
     registry: &CapabilityRegistry,
     problem: &OptimizationProblem,
@@ -304,23 +345,23 @@ fn eval_cascade(
     let primary = registry.executor(&c.primary).expect("primario validado");
     let fallback = registry.executor(&c.fallback).expect("respaldo validado");
     let z = problem.confidence_z;
-    let n = problem.horizon as f64;
 
     let mut union_effects = primary.profile.effects_potential.clone();
+    union_effects.extend(c.guard_effects.iter().copied());
     union_effects.extend(fallback.profile.effects_potential.iter().copied());
     let enforcement = primary
         .profile
         .effect_enforcement
+        .min(c.guard_enforcement)
         .min(fallback.profile.effect_enforcement);
 
     let alpha_low = c.escalations.wilson_lower(z);
     let alpha_high = c.escalations.wilson_upper(z);
     let q_dir_low = c.direct_quality.wilson_lower(z);
-    let q_fb_low = fallback.profile.quality.wilson_lower(z);
+    let q_fb_low = c.fallback_quality_on_escalated.wilson_lower(z);
     let cov_dir_low = c.direct_coverage.wilson_lower(z);
-    let cov_fb_low = fallback.profile.coverage.wilson_lower(z);
+    let cov_fb_low = c.fallback_coverage_on_escalated.wilson_lower(z);
 
-    // Cota conservadora sin asumir independencia entre etapas (prerregistro §2.4).
     let err_bound =
         ((1.0 - alpha_low) * (1.0 - q_dir_low) + alpha_high * (1.0 - q_fb_low)).clamp(0.0, 1.0);
     let q_low = (1.0 - err_bound).clamp(0.0, 1.0);
@@ -328,30 +369,38 @@ fn eval_cascade(
         ((1.0 - alpha_low) * (1.0 - cov_dir_low) + alpha_high * (1.0 - cov_fb_low)).clamp(0.0, 1.0);
     let cov_low = (1.0 - noncov_bound).clamp(0.0, 1.0);
 
-    // Latencia conservadora en peor caso de la cascada (primario + guarda + respaldo).
     let latency_p95_ms = primary
         .profile
         .latency_p95_ms
         .saturating_add(c.guard_latency_p95_ms)
         .saturating_add(fallback.profile.latency_p95_ms);
 
-    let quality_trials = c.direct_quality.trials.min(fallback.profile.quality.trials);
-    let cov_trials = c
-        .direct_coverage
-        .trials
-        .min(fallback.profile.coverage.trials);
+    let quality_unmeasured =
+        c.direct_quality.trials == 0 || c.fallback_quality_on_escalated.trials == 0;
+    let cov_unmeasured =
+        c.direct_coverage.trials == 0 || c.fallback_coverage_on_escalated.trials == 0;
 
-    let reasons = check_local_constraints(
+    let mut reasons = check_local_constraints(
         &union_effects,
         enforcement,
-        quality_trials,
-        cov_trials,
+        quality_unmeasured,
+        cov_unmeasured,
         q_low,
         cov_low,
         latency_p95_ms,
         &unit.contract,
         problem,
     );
+    if let Some(req_dom) = &problem.required_validity_domain {
+        for prof in [&primary.profile, &fallback.profile] {
+            if &prof.validity_domain != req_dom {
+                reasons.push(RejectionReason::ValidityDomainMismatch {
+                    found: prof.validity_domain.clone(),
+                    required: req_dom.clone(),
+                });
+            }
+        }
+    }
 
     let strategy = UnitStrategy::Cascade {
         cascade_id: c.id.clone(),
@@ -361,16 +410,8 @@ fn eval_cascade(
     let label = strategy.label();
 
     if reasons.is_empty() {
-        let build_usd =
-            primary.profile.cost.build_usd + fallback.profile.cost.build_usd + c.guard_build_usd;
-        // Se usa alpha_high (conservador) para no subestimar el coste de escalado al respaldo.
-        let exec_unit = primary.profile.cost.exec_usd
-            + c.guard_exec_usd
-            + alpha_high * fallback.profile.cost.exec_usd;
-        let verify_unit = (1.0 - alpha_high) * primary.profile.cost.verify_usd
-            + alpha_high * fallback.profile.cost.verify_usd;
-        let exec_usd = n * exec_unit;
-        let verify_usd = n * verify_unit;
+        let (build_usd, exec_usd, verify_usd) =
+            cascade_worst_case_cost(primary, fallback, c, alpha_low, alpha_high, problem.horizon);
 
         let output_tags: BTreeSet<String> = primary
             .output_tags
@@ -408,8 +449,8 @@ fn eval_cascade(
 fn check_local_constraints(
     effects: &BTreeSet<Effect>,
     enforcement: EffectEnforcement,
-    quality_trials: u64,
-    coverage_trials: u64,
+    quality_unmeasured: bool,
+    coverage_unmeasured: bool,
     quality_low: f64,
     coverage_low: f64,
     latency_p95_ms: u64,
@@ -430,10 +471,10 @@ fn check_local_constraints(
             required: contract.required_enforcement,
         });
     }
-    if quality_trials == 0 {
+    if quality_unmeasured {
         reasons.push(RejectionReason::ZeroQualitySamples);
     }
-    if coverage_trials == 0 {
+    if coverage_unmeasured {
         reasons.push(RejectionReason::ZeroCoverageSamples);
     }
     let req_q = contract
@@ -661,9 +702,11 @@ fn uncertainty_notes(
 ) -> Vec<String> {
     let mut notes = vec![
         format!(
-            "Cotas conservadoras de Wilson (z = {:.2}) y cota de la unión sin hipótesis de independencia entre errores.",
+            "Cotas conservadoras de Wilson individuales (z = {:.2}) y cota de la unión sin hipótesis de independencia entre errores.",
             problem.confidence_z
         ),
+        "La combinación de varias estimaciones empíricas no conserva automáticamente el mismo nivel de confianza conjunto (requiere ajuste tipo Bonferroni para garantía conjunta).".to_string(),
+        "La latencia acumulada es una suma presupuestaria de p95 por unidad, no una garantía del p95 global.".to_string(),
         "Optimalidad garantizada únicamente sobre el espacio de candidatos y perfiles suministrados.".to_string(),
     ];
     let mut synthetic_count = 0usize;
@@ -763,7 +806,7 @@ fn solve_internal(
                 cost: best.cost,
                 conservative_quality: best.quality_low,
                 conservative_coverage: best.coverage_low,
-                conservative_latency_p95_ms: best.latency_p95_ms,
+                cumulative_latency_p95_estimate_ms: best.latency_p95_ms,
                 feasible_evaluated: ctx.feasible_evaluated,
                 pruned_branches: ctx.pruned_branches,
             })

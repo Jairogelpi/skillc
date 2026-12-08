@@ -1,6 +1,6 @@
 //! Tipos de entrada y salida del optimizador genérico de estrategias (C2.02.03).
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fmt;
 
 use serde::{Deserialize, Serialize};
@@ -26,12 +26,20 @@ pub struct CascadeSpec {
     pub guard_exec_usd: f64,
     /// Latencia p95 de la guarda en milisegundos.
     pub guard_latency_p95_ms: u64,
+    /// Efectos potenciales propios de la guarda o verificador de escalado.
+    pub guard_effects: BTreeSet<Effect>,
+    /// Nivel de cumplimiento garantizado para los efectos de la guarda.
+    pub guard_enforcement: EffectEnforcement,
     /// Tasa de escalado observada (casos escalados / total de casos evaluados).
     pub escalations: SampleEstimate,
     /// Calidad observada en los casos resueltos directamente por `primary` (sin escalar).
     pub direct_quality: SampleEstimate,
     /// Cobertura observada en los casos resueltos directamente por `primary`.
     pub direct_coverage: SampleEstimate,
+    /// Calidad del respaldo condicionada a los casos efectivamente escalados: `P(correcto | escalado)`.
+    pub fallback_quality_on_escalated: SampleEstimate,
+    /// Cobertura del respaldo condicionada a los casos efectivamente escalados: `P(cubierto | escalado)`.
+    pub fallback_coverage_on_escalated: SampleEstimate,
 }
 
 /// Estrategia elegida para una unidad individual.
@@ -104,10 +112,15 @@ pub struct OptimizationProblem {
     pub min_quality: f64,
     /// Cobertura conservadora mínima global (`[0.0, 1.0]`, cota de la unión).
     pub min_coverage: f64,
-    /// Presupuesto máximo opcional de latencia p95 acumulada (ms).
+    /// Presupuesto máximo opcional de latencia p95 acumulada estimada (ms).
+    ///
+    /// Nota: es una aproximación presupuestaria (suma de p95 por unidad), no una garantía estadística
+    /// del percentil 95 de extremo a extremo.
     pub max_latency_p95_ms: Option<u64>,
     /// Cuantil `z >= 0` para intervalos de Wilson (`1.96` por defecto).
     pub confidence_z: f64,
+    /// Dominio de validez exigido a los perfiles; si es `Some`, rechaza perfiles de otro dominio.
+    pub required_validity_domain: Option<String>,
     /// Cascadas candidatas a evaluar junto a los ejecutores individuales.
     pub cascades: Vec<CascadeSpec>,
     /// Penalizaciones de interacción entre pares de ejecutores dependientes.
@@ -118,6 +131,13 @@ pub struct OptimizationProblem {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(tag = "reason", rename_all = "snake_case")]
 pub enum RejectionReason {
+    /// El perfil pertenece a un dominio de validez distinto al exigido por el problema.
+    ValidityDomainMismatch {
+        /// Dominio declarado en el perfil.
+        found: String,
+        /// Dominio exigido por el problema.
+        required: String,
+    },
     /// El candidato declara efectos no permitidos por el contrato de la unidad.
     ForbiddenEffects {
         /// Efectos prohibidos detectados.
@@ -194,8 +214,8 @@ pub struct SelectedPlan {
     pub conservative_quality: f64,
     /// Cota inferior conservadora global de cobertura (cota de la unión).
     pub conservative_coverage: f64,
-    /// Latencia p95 acumulada conservadora (ms).
-    pub conservative_latency_p95_ms: u64,
+    /// Estimación acumulada de latencia p95 (suma de p95 por unidad; no garantiza p95 global).
+    pub cumulative_latency_p95_estimate_ms: u64,
     /// Número de combinaciones completas factibles evaluadas.
     pub feasible_evaluated: u64,
     /// Número de ramas podadas por *Branch-and-Bound*.

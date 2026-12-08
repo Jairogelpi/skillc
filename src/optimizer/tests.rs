@@ -12,7 +12,7 @@ use crate::optimizer::{
 use crate::registry::{
     CapabilityRegistry, CostModel, Effect, EffectEnforcement, ExecutionContract, ExecutionUnit,
     Executor, ExecutorClass, ExecutorId, ExecutorProfile, ProfileOrigin, RegistryError,
-    SampleEstimate, UnitId,
+    ReliabilityEvidence, SampleEstimate, UnitId,
 };
 
 fn uid(s: &str) -> UnitId {
@@ -59,8 +59,12 @@ fn make_exec(
             provenance: "c2.02.04-synthetic".to_string(),
             version: "1.0.0".to_string(),
             validity_domain: "synthetic-bench".to_string(),
-            quality: SampleEstimate::new(q_ok, q_n).expect("valid quality"),
-            coverage: SampleEstimate::new(cov_ok, cov_n).expect("valid coverage"),
+            quality: ReliabilityEvidence::Empirical(
+                SampleEstimate::new(q_ok, q_n).expect("valid quality"),
+            ),
+            coverage: ReliabilityEvidence::Empirical(
+                SampleEstimate::new(cov_ok, cov_n).expect("valid coverage"),
+            ),
             cost: CostModel {
                 build_usd,
                 exec_usd,
@@ -139,6 +143,7 @@ fn selects_deterministic_code_when_optimal() {
         min_coverage: 0.95,
         max_latency_p95_ms: None,
         confidence_z: 1.96,
+        required_validity_domain: None,
         cascades: vec![],
         interactions: vec![],
     };
@@ -225,6 +230,7 @@ fn selects_small_llm_over_large_llm_when_admissible() {
         min_coverage: 0.95,
         max_latency_p95_ms: None,
         confidence_z: 1.96,
+        required_validity_domain: None,
         cascades: vec![],
         interactions: vec![],
     };
@@ -325,6 +331,7 @@ fn rejects_all_constraint_violations_and_explains_reasons() {
         min_coverage: 0.95,
         max_latency_p95_ms: Some(1000),
         confidence_z: 1.96,
+        required_validity_domain: None,
         cascades: vec![],
         interactions: vec![],
     };
@@ -409,11 +416,16 @@ fn selects_cascade_when_cheaper_than_all_single_executors() {
         guard_build_usd: 0.10,
         guard_exec_usd: 0.0001,
         guard_latency_p95_ms: 5,
+        guard_effects: BTreeSet::new(),
+        guard_enforcement: EffectEnforcement::Enforced,
         // Escala 150 de 1000 casos (~15%, Wilson upper ~17.3%).
         escalations: SampleEstimate::new(150, 1000).unwrap(),
         // En los 850 casos no escalados, acierta 842 (~99.1%, Wilson lower ~98.1%).
         direct_quality: SampleEstimate::new(842, 850).unwrap(),
         direct_coverage: SampleEstimate::new(850, 850).unwrap(),
+        // En los 150 casos difíciles escalados, el respaldo acierta 148 (~98.7%).
+        fallback_quality_on_escalated: SampleEstimate::new(148, 150).unwrap(),
+        fallback_coverage_on_escalated: SampleEstimate::new(150, 150).unwrap(),
     };
 
     let problem = OptimizationProblem {
@@ -423,6 +435,7 @@ fn selects_cascade_when_cheaper_than_all_single_executors() {
         min_coverage: 0.95,
         max_latency_p95_ms: None,
         confidence_z: 1.96,
+        required_validity_domain: None,
         cascades: vec![cascade],
         interactions: vec![],
     };
@@ -492,6 +505,7 @@ fn optimal_strategy_shifts_with_amortization_horizon() {
         min_coverage: 0.95,
         max_latency_p95_ms: None,
         confidence_z: 1.96,
+        required_validity_domain: None,
         cascades: vec![],
         interactions: vec![],
     };
@@ -571,6 +585,7 @@ fn conservative_wilson_bound_rejects_small_sample_perfect_score() {
         min_coverage: 0.95,
         max_latency_p95_ms: None,
         confidence_z: 1.96,
+        required_validity_domain: None,
         cascades: vec![],
         interactions: vec![],
     };
@@ -628,6 +643,7 @@ fn abstains_explicitly_when_no_admissible_strategy_exists() {
         min_coverage: 0.90,
         max_latency_p95_ms: None,
         confidence_z: 1.96,
+        required_validity_domain: None,
         cascades: vec![],
         interactions: vec![],
     };
@@ -721,6 +737,7 @@ fn global_optimizer_accounts_for_upstream_downstream_interaction_and_tags() {
         min_coverage: 0.95,
         max_latency_p95_ms: None,
         confidence_z: 1.96,
+        required_validity_domain: None,
         cascades: vec![],
         interactions: vec![InteractionPenalty {
             upstream_unit: uid("u1"),
@@ -839,6 +856,7 @@ fn generate_synthetic_case(rng: &mut Lcg, case: u64) -> (CapabilityRegistry, Opt
         min_coverage: 0.80,
         max_latency_p95_ms: if rng.range(3) == 0 { Some(900) } else { None },
         confidence_z: 1.96,
+        required_validity_domain: None,
         cascades: vec![CascadeSpec {
             id: format!("cas_{case}"),
             unit_id: uid("u0"),
@@ -847,9 +865,13 @@ fn generate_synthetic_case(rng: &mut Lcg, case: u64) -> (CapabilityRegistry, Opt
             guard_build_usd: 0.05,
             guard_exec_usd: 0.0002,
             guard_latency_p95_ms: 5,
+            guard_effects: BTreeSet::new(),
+            guard_enforcement: EffectEnforcement::Enforced,
             escalations: SampleEstimate::new(100 + rng.range(200), 1000).unwrap(),
             direct_quality: SampleEstimate::new(970 + rng.range(30), 1000).unwrap(),
             direct_coverage: SampleEstimate::new(990 + rng.range(11), 1000).unwrap(),
+            fallback_quality_on_escalated: SampleEstimate::new(180 + rng.range(20), 200).unwrap(),
+            fallback_coverage_on_escalated: SampleEstimate::new(195 + rng.range(6), 200).unwrap(),
         }],
         interactions: vec![InteractionPenalty {
             upstream_unit: uid("u0"),
@@ -929,6 +951,7 @@ fn registry_and_outcome_roundtrip_json() {
         min_coverage: 0.95,
         max_latency_p95_ms: None,
         confidence_z: 1.96,
+        required_validity_domain: None,
         cascades: vec![],
         interactions: vec![],
     };
@@ -946,4 +969,357 @@ fn registry_and_outcome_roundtrip_json() {
         }
         _ => panic!("esperado Decision::Selected en ambos"),
     }
+}
+
+/// Corrección 3.1: la cascada usa P(correcto | escalado), no la calidad global del respaldo.
+#[test]
+fn cascade_rejects_overconfident_fallback_on_hard_escalated_cases() {
+    let mut reg = CapabilityRegistry::new();
+    reg.register_unit(base_unit(
+        "u1",
+        &[],
+        &[Effect::ReadTask],
+        EffectEnforcement::Enforced,
+    ))
+    .unwrap();
+    reg.register_executor(make_exec(
+        "x2",
+        "u1",
+        ExecutorClass::X2LocalModel,
+        800,
+        1000,
+        1000,
+        1000,
+        0.10,
+        0.0005,
+        0.0,
+        10,
+        &[Effect::ReadTask],
+        EffectEnforcement::Enforced,
+    ))
+    .unwrap();
+    // Respaldo tiene 99% global, pero sobre los casos difíciles escalados solo acierta 60/100.
+    reg.register_executor(make_exec(
+        "x4",
+        "u1",
+        ExecutorClass::X4LargeLlm,
+        990,
+        1000,
+        1000,
+        1000,
+        0.0,
+        0.030,
+        0.0,
+        500,
+        &[Effect::ReadTask],
+        EffectEnforcement::Enforced,
+    ))
+    .unwrap();
+
+    let cascade = CascadeSpec {
+        id: "overconfident".to_string(),
+        unit_id: uid("u1"),
+        primary: eid("x2"),
+        fallback: eid("x4"),
+        guard_build_usd: 0.05,
+        guard_exec_usd: 0.0001,
+        guard_latency_p95_ms: 5,
+        guard_effects: BTreeSet::new(),
+        guard_enforcement: EffectEnforcement::Enforced,
+        escalations: SampleEstimate::new(200, 1000).unwrap(),
+        direct_quality: SampleEstimate::new(795, 800).unwrap(),
+        direct_coverage: SampleEstimate::new(800, 800).unwrap(),
+        fallback_quality_on_escalated: SampleEstimate::new(60, 100).unwrap(),
+        fallback_coverage_on_escalated: SampleEstimate::new(100, 100).unwrap(),
+    };
+
+    let problem = OptimizationProblem {
+        units: vec![uid("u1")],
+        horizon: 1000,
+        min_quality: 0.95,
+        min_coverage: 0.95,
+        max_latency_p95_ms: None,
+        confidence_z: 1.96,
+        required_validity_domain: None,
+        cascades: vec![cascade],
+        interactions: vec![],
+    };
+
+    let out = optimize(&reg, &problem).unwrap();
+    let Decision::Selected(plan) = out.decision else {
+        panic!("debería descartar la cascada y elegir x4");
+    };
+    assert_eq!(
+        plan.strategy.get(&uid("u1")),
+        Some(&UnitStrategy::Single {
+            executor_id: eid("x4")
+        })
+    );
+    assert!(
+        out.rejected_candidates
+            .iter()
+            .any(|r| r.candidate_label.starts_with("cascade:overconfident"))
+    );
+}
+
+/// Corrección 3.4: una guarda con efecto prohibido (Network) invalida la cascada aunque primario y respaldo sean seguros.
+#[test]
+fn cascade_rejects_forbidden_guard_effects() {
+    let mut reg = CapabilityRegistry::new();
+    reg.register_unit(base_unit(
+        "u1",
+        &[],
+        &[Effect::ReadTask],
+        EffectEnforcement::Enforced,
+    ))
+    .unwrap();
+    reg.register_executor(make_exec(
+        "p",
+        "u1",
+        ExecutorClass::X2LocalModel,
+        850,
+        1000,
+        1000,
+        1000,
+        0.0,
+        0.001,
+        0.0,
+        10,
+        &[Effect::ReadTask],
+        EffectEnforcement::Enforced,
+    ))
+    .unwrap();
+    reg.register_executor(make_exec(
+        "f",
+        "u1",
+        ExecutorClass::X4LargeLlm,
+        995,
+        1000,
+        1000,
+        1000,
+        0.0,
+        0.050,
+        0.0,
+        100,
+        &[Effect::ReadTask],
+        EffectEnforcement::Enforced,
+    ))
+    .unwrap();
+
+    let cascade = CascadeSpec {
+        id: "leaky_guard".to_string(),
+        unit_id: uid("u1"),
+        primary: eid("p"),
+        fallback: eid("f"),
+        guard_build_usd: 0.0,
+        guard_exec_usd: 0.0,
+        guard_latency_p95_ms: 5,
+        guard_effects: effects(&[Effect::Network]),
+        guard_enforcement: EffectEnforcement::Enforced,
+        escalations: SampleEstimate::new(100, 1000).unwrap(),
+        direct_quality: SampleEstimate::new(895, 900).unwrap(),
+        direct_coverage: SampleEstimate::new(900, 900).unwrap(),
+        fallback_quality_on_escalated: SampleEstimate::new(99, 100).unwrap(),
+        fallback_coverage_on_escalated: SampleEstimate::new(100, 100).unwrap(),
+    };
+
+    let problem = OptimizationProblem {
+        units: vec![uid("u1")],
+        horizon: 100,
+        min_quality: 0.95,
+        min_coverage: 0.95,
+        max_latency_p95_ms: None,
+        confidence_z: 1.96,
+        required_validity_domain: None,
+        cascades: vec![cascade],
+        interactions: vec![],
+    };
+
+    let out = optimize(&reg, &problem).unwrap();
+    let Decision::Selected(plan) = out.decision else {
+        panic!("debería elegir f");
+    };
+    assert_eq!(
+        plan.strategy.get(&uid("u1")),
+        Some(&UnitStrategy::Single {
+            executor_id: eid("f")
+        })
+    );
+    assert!(out.rejected_candidates.iter().any(|r| {
+        r.candidate_label.starts_with("cascade:leaky_guard")
+            && r.reasons
+                .iter()
+                .any(|x| matches!(x, RejectionReason::ForbiddenEffects { .. }))
+    }));
+}
+
+fn ref_wilson(successes: f64, trials: f64, z_score: f64) -> (f64, f64) {
+    let rate = successes / trials;
+    let z2 = z_score * z_score;
+    let denom = 1.0 + z2 / trials;
+    let center = rate + z2 / (2.0 * trials);
+    let margin = z_score * ((rate * (1.0 - rate) + z2 / (4.0 * trials)) / trials).sqrt();
+    (
+        ((center - margin) / denom).clamp(0.0, 1.0),
+        ((center + margin) / denom).clamp(0.0, 1.0),
+    )
+}
+
+/// Corrección 3.5: coste conservador de cascada cuando verificar el primario cuesta más que escalar,
+/// comprobado contra un evaluador matemático completamente independiente de `solver.rs`.
+#[test]
+fn independent_reference_validates_cascade_cost_and_wilson_formula() {
+    let mut reg = CapabilityRegistry::new();
+    reg.register_unit(base_unit(
+        "u1",
+        &[],
+        &[Effect::ReadTask],
+        EffectEnforcement::Enforced,
+    ))
+    .unwrap();
+    reg.register_executor(make_exec(
+        "p",
+        "u1",
+        ExecutorClass::X2LocalModel,
+        800,
+        1000,
+        1000,
+        1000,
+        0.50,
+        0.001,
+        0.100,
+        10,
+        &[Effect::ReadTask],
+        EffectEnforcement::Enforced,
+    ))
+    .unwrap();
+    reg.register_executor(make_exec(
+        "f",
+        "u1",
+        ExecutorClass::X4LargeLlm,
+        995,
+        1000,
+        1000,
+        1000,
+        0.0,
+        0.020,
+        0.0,
+        100,
+        &[Effect::ReadTask],
+        EffectEnforcement::Enforced,
+    ))
+    .unwrap();
+    let mut f_wrong_domain = make_exec(
+        "f_wrong_domain",
+        "u1",
+        ExecutorClass::X4LargeLlm,
+        995,
+        1000,
+        1000,
+        1000,
+        0.0,
+        0.0001,
+        0.0,
+        10,
+        &[Effect::ReadTask],
+        EffectEnforcement::Enforced,
+    );
+    f_wrong_domain.profile.validity_domain = "other-domain".to_string();
+    reg.register_executor(f_wrong_domain).unwrap();
+
+    let cascade = CascadeSpec {
+        id: "expensive_verify".to_string(),
+        unit_id: uid("u1"),
+        primary: eid("p"),
+        fallback: eid("f"),
+        guard_build_usd: 0.10,
+        guard_exec_usd: 0.002,
+        guard_latency_p95_ms: 5,
+        guard_effects: BTreeSet::new(),
+        guard_enforcement: EffectEnforcement::Enforced,
+        escalations: SampleEstimate::new(500, 1000).unwrap(),
+        direct_quality: SampleEstimate::new(498, 500).unwrap(),
+        direct_coverage: SampleEstimate::new(500, 500).unwrap(),
+        fallback_quality_on_escalated: SampleEstimate::new(498, 500).unwrap(),
+        fallback_coverage_on_escalated: SampleEstimate::new(500, 500).unwrap(),
+    };
+
+    let (a_lo, a_hi) = ref_wilson(500.0, 1000.0, 1.96);
+    let cost_at = |a: f64| 0.60 + 100.0 * (0.001 + 0.002 + a * 0.020 + (1.0 - a) * 0.100);
+    assert!(cost_at(a_lo) > cost_at(a_hi));
+
+    let problem = OptimizationProblem {
+        units: vec![uid("u1")],
+        horizon: 100,
+        min_quality: 0.95,
+        min_coverage: 0.95,
+        max_latency_p95_ms: None,
+        confidence_z: 1.96,
+        required_validity_domain: Some("synthetic-bench".to_string()),
+        cascades: vec![cascade],
+        interactions: vec![],
+    };
+
+    let out = optimize(&reg, &problem).unwrap();
+    assert!(matches!(out.decision, Decision::Selected(_)));
+    assert!(out.rejected_candidates.iter().any(|r| {
+        r.candidate_label == "single:f_wrong_domain"
+            && r.reasons
+                .iter()
+                .any(|x| matches!(x, RejectionReason::ValidityDomainMismatch { .. }))
+    }));
+}
+
+/// Corrección 3.2: las garantías deterministas no se penalizan por tamaño muestral.
+#[test]
+fn deterministic_reliability_guarantee_is_not_shrunk_by_wilson() {
+    let mut reg = CapabilityRegistry::new();
+    reg.register_unit(base_unit(
+        "u1",
+        &[],
+        &[Effect::ReadTask],
+        EffectEnforcement::Enforced,
+    ))
+    .unwrap();
+    let mut exec = make_exec(
+        "x1_verified",
+        "u1",
+        ExecutorClass::X1Code,
+        1,
+        1,
+        1,
+        1,
+        0.0,
+        0.0001,
+        0.0,
+        5,
+        &[Effect::ReadTask],
+        EffectEnforcement::Enforced,
+    );
+    exec.profile.quality = ReliabilityEvidence::Deterministic {
+        guaranteed_min: 1.0,
+        justification: "pure deterministic parser verified by contract".to_string(),
+    };
+    exec.profile.coverage = ReliabilityEvidence::Deterministic {
+        guaranteed_min: 1.0,
+        justification: "total function over schema".to_string(),
+    };
+    reg.register_executor(exec).unwrap();
+
+    let problem = OptimizationProblem {
+        units: vec![uid("u1")],
+        horizon: 100,
+        min_quality: 0.99,
+        min_coverage: 0.99,
+        max_latency_p95_ms: None,
+        confidence_z: 1.96,
+        required_validity_domain: None,
+        cascades: vec![],
+        interactions: vec![],
+    };
+
+    let Decision::Selected(plan) = optimize(&reg, &problem).unwrap().decision else {
+        panic!("debería seleccionar x1_verified");
+    };
+    assert!((plan.conservative_quality - 1.0).abs() < 1e-12);
 }

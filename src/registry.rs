@@ -12,7 +12,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use serde::{Deserialize, Serialize};
 
 pub use error::RegistryError;
-pub use profile::{CostModel, Executor, ExecutorProfile, SampleEstimate};
+pub use profile::{CostModel, Executor, ExecutorProfile, ReliabilityEvidence, SampleEstimate};
 pub use types::{
     Effect, EffectEnforcement, EffectScope, ExecutionContract, ExecutionUnit, ExecutorClass,
     ExecutorId, ProfileOrigin, UnitId,

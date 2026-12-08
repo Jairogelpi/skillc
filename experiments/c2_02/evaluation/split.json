@@ -1,0 +1,1050 @@
+{
+ "seed": 20261208,
+ "task": "organize-messy-files",
+ "total_documents": 103,
+ "dev_count": 52,
+ "holdout_count": 51,
+ "dedup_audit": {
+  "exact_sha256_duplicates": [],
+  "same_arxiv_base_id": [],
+  "near_duplicates_jaccard_ge_0_70": []
+ },
+ "u_extract_summary": {
+  "non_empty_count": 103,
+  "empty_count": 0,
+  "latency_p50_ms": 285.84,
+  "latency_p95_ms": 625.86
+ },
+ "documents": [
+  {
+   "filename": "0704.0117v1.pdf",
+   "sha256": "d1622d1adad040c2c8c177c6c7e65aed55b1d197371acd1af36f717808f22427",
+   "bytes": 129813,
+   "ext": ".pdf",
+   "extracted_chars": 10411,
+   "extract_ms": 414.81,
+   "label": "trapped_ion_and_qc",
+   "split": "dev"
+  },
+  {
+   "filename": "0707.1221v1.pdf",
+   "sha256": "a6eb223be241a02c27162f7d10f17ccdeff629c2e53aa628388b61e456a3143f",
+   "bytes": 896903,
+   "ext": ".pdf",
+   "extracted_chars": 12134,
+   "extract_ms": 767.58,
+   "label": "trapped_ion_and_qc",
+   "split": "dev"
+  },
+  {
+   "filename": "0707.3224v1.pdf",
+   "sha256": "9580a37b54318dcbfdf274ea2cad85cf4c2d5bdb8a5558ea77a6cbc00dc5e7f9",
+   "bytes": 251914,
+   "ext": ".pdf",
+   "extracted_chars": 8291,
+   "extract_ms": 298.33,
+   "label": "DNA",
+   "split": "dev"
+  },
+  {
+   "filename": "0710.4345v1.pdf",
+   "sha256": "a8f844b7ef268608ceed1ed941056e85c0f2c4aa6ffcb6164fcee332eb67c48c",
+   "bytes": 1988119,
+   "ext": ".pdf",
+   "extracted_chars": 2801,
+   "extract_ms": 162.12,
+   "label": "black_hole",
+   "split": "holdout"
+  },
+  {
+   "filename": "0711.1406v1.pdf",
+   "sha256": "a704e49cfe1ba6eb6d82fdfe6dbeab89c92942bf2b9ebd8462f1b27183e1e27e",
+   "bytes": 606432,
+   "ext": ".pdf",
+   "extracted_chars": 10816,
+   "extract_ms": 558.05,
+   "label": "trapped_ion_and_qc",
+   "split": "dev"
+  },
+  {
+   "filename": "0809.1063v1.pdf",
+   "sha256": "230bf1af279cca4578c7b52b29f8d09e5223ee6c02a17a9227b9a3436eea54f8",
+   "bytes": 1870333,
+   "ext": ".pdf",
+   "extracted_chars": 13348,
+   "extract_ms": 164.15,
+   "label": "DNA",
+   "split": "holdout"
+  },
+  {
+   "filename": "0810.0078v2.pdf",
+   "sha256": "fe42544bef87c9d496d711052f33c88fc3a18dd27db12d5152ddad1378891a52",
+   "bytes": 211640,
+   "ext": ".pdf",
+   "extracted_chars": 5059,
+   "extract_ms": 257.23,
+   "label": "black_hole",
+   "split": "dev"
+  },
+  {
+   "filename": "0901.0603v2.pdf",
+   "sha256": "8847dd7cb8b47de012ecd66f7134ea66efa95b62e71744cf735458d3b89c93c1",
+   "bytes": 148901,
+   "ext": ".pdf",
+   "extracted_chars": 5811,
+   "extract_ms": 334.0,
+   "label": "black_hole",
+   "split": "holdout"
+  },
+  {
+   "filename": "0905.4129v3.pdf",
+   "sha256": "dd8de085cffceaaa3b90117b2ad3ed808717a809de99e47277860ed5beaa23e1",
+   "bytes": 256880,
+   "ext": ".pdf",
+   "extracted_chars": 4487,
+   "extract_ms": 281.44,
+   "label": "black_hole",
+   "split": "holdout"
+  },
+  {
+   "filename": "0907.2248v2.pdf",
+   "sha256": "6386facf384464ce3c8629e7d0bf77f5b7bc398c51cf64cb8bc80cb0f675f7f5",
+   "bytes": 684606,
+   "ext": ".pdf",
+   "extracted_chars": 14333,
+   "extract_ms": 484.93,
+   "label": "black_hole",
+   "split": "holdout"
+  },
+  {
+   "filename": "0907.4819v1.pdf",
+   "sha256": "d124bc8a5468c4e636a19f89872d2597db633189ccb7d5a5f0d81b972402995e",
+   "bytes": 399327,
+   "ext": ".pdf",
+   "extracted_chars": 8748,
+   "extract_ms": 469.48,
+   "label": "DNA",
+   "split": "dev"
+  },
+  {
+   "filename": "1002.2759v1.pdf",
+   "sha256": "eded6e6f18fdb2edc1ea0d5650adf67cd443b56a5488e1e4922377d29689b740",
+   "bytes": 165355,
+   "ext": ".pdf",
+   "extracted_chars": 16376,
+   "extract_ms": 779.75,
+   "label": "DNA",
+   "split": "holdout"
+  },
+  {
+   "filename": "1011.5614v2.pdf",
+   "sha256": "8142ad1df94da1630e51d032c30eb3397e1497eb1aa857b0e87c046e65848506",
+   "bytes": 153228,
+   "ext": ".pdf",
+   "extracted_chars": 13197,
+   "extract_ms": 591.64,
+   "label": "trapped_ion_and_qc",
+   "split": "dev"
+  },
+  {
+   "filename": "1101.5182v2.pdf",
+   "sha256": "949b73c72af4b76a2499a514123a80b3c5a55f1d6524226907dc5998cd79dee9",
+   "bytes": 832460,
+   "ext": ".pdf",
+   "extracted_chars": 13335,
+   "extract_ms": 332.99,
+   "label": "DNA",
+   "split": "dev"
+  },
+  {
+   "filename": "1109.4653v1.pdf",
+   "sha256": "71ec3af223e94ed632c86a5993edc1a7434bc7aaad067ae4ad3949308586128a",
+   "bytes": 250461,
+   "ext": ".pdf",
+   "extracted_chars": 14687,
+   "extract_ms": 625.86,
+   "label": "music_history",
+   "split": "holdout"
+  },
+  {
+   "filename": "1202.2518v4.pdf",
+   "sha256": "d8c243a16e514ef6aaaf42e9d324f19d5bcbd6cf94d33bc34a8150a9b91a4a75",
+   "bytes": 562678,
+   "ext": ".pdf",
+   "extracted_chars": 6175,
+   "extract_ms": 249.98,
+   "label": "DNA",
+   "split": "holdout"
+  },
+  {
+   "filename": "1205.5651v1.pdf",
+   "sha256": "9e212f10f894f14391ab454db9456c86353fa798488f5d0d32100a71f05815e4",
+   "bytes": 635263,
+   "ext": ".pdf",
+   "extracted_chars": 8206,
+   "extract_ms": 152.95,
+   "label": "music_history",
+   "split": "holdout"
+  },
+  {
+   "filename": "1210.7091v2.pdf",
+   "sha256": "cc2a3c0298f00a458aba6798b2fbfc739680fb8d6bdfc8a50619d7d2183746a1",
+   "bytes": 5338193,
+   "ext": ".pdf",
+   "extracted_chars": 5886,
+   "extract_ms": 227.63,
+   "label": "DNA",
+   "split": "dev"
+  },
+  {
+   "filename": "1306.5298v2.pdf",
+   "sha256": "e04fac62e86e2c4e48e7b07971274106e25c53a7b032eebe1407e7ebc00476c2",
+   "bytes": 191353,
+   "ext": ".pdf",
+   "extracted_chars": 13298,
+   "extract_ms": 455.69,
+   "label": "black_hole",
+   "split": "holdout"
+  },
+  {
+   "filename": "1308.3843v1.pdf",
+   "sha256": "7406cccf5306a457954f6677e9ad38a1d31b0f25f68ec3837fec94738d6ac465",
+   "bytes": 7880648,
+   "ext": ".pdf",
+   "extracted_chars": 16798,
+   "extract_ms": 318.41,
+   "label": "DNA",
+   "split": "holdout"
+  },
+  {
+   "filename": "1309.3658v2.pdf",
+   "sha256": "9a0d6a9357820d97226f4ff3461b1edc13c4e9db202d851cdcfb0ae8f9f1bd05",
+   "bytes": 379979,
+   "ext": ".pdf",
+   "extracted_chars": 5659,
+   "extract_ms": 167.96,
+   "label": "DNA",
+   "split": "dev"
+  },
+  {
+   "filename": "1311.5931v2.pdf",
+   "sha256": "963d78279dc0014fdffd52b79b7a33a8e94992f20fc84391d85ad82ca796abd1",
+   "bytes": 2097465,
+   "ext": ".pdf",
+   "extracted_chars": 15132,
+   "extract_ms": 328.95,
+   "label": "black_hole",
+   "split": "holdout"
+  },
+  {
+   "filename": "1312.2849v3.pdf",
+   "sha256": "aed5ffbb62008948b6fdd74d7ce6cf6783b6b885f0272748c930e38d073058c8",
+   "bytes": 2110738,
+   "ext": ".pdf",
+   "extracted_chars": 7838,
+   "extract_ms": 234.55,
+   "label": "trapped_ion_and_qc",
+   "split": "holdout"
+  },
+  {
+   "filename": "1401.4725v1.pdf",
+   "sha256": "d00a6f90f0d73bd44f0e0627ac5275c9a8568ac73ee8cd273c0b3222baa5a2a7",
+   "bytes": 1279570,
+   "ext": ".pdf",
+   "extracted_chars": 7549,
+   "extract_ms": 337.92,
+   "label": "DNA",
+   "split": "holdout"
+  },
+  {
+   "filename": "1402.5127v3.pdf",
+   "sha256": "7f33c1ac0e4444380eacdf7a9deb0e9f27335b514b8d3b96630ea6a8cec168bc",
+   "bytes": 551090,
+   "ext": ".pdf",
+   "extracted_chars": 7917,
+   "extract_ms": 276.36,
+   "label": "black_hole",
+   "split": "dev"
+  },
+  {
+   "filename": "1403.1523v2.pdf",
+   "sha256": "38224e262331e448e5ce7998b70e1ffbd383b4413f752043b3e382be4bf33ac6",
+   "bytes": 243818,
+   "ext": ".pdf",
+   "extracted_chars": 6836,
+   "extract_ms": 250.11,
+   "label": "DNA",
+   "split": "holdout"
+  },
+  {
+   "filename": "1403.4513v1.pdf",
+   "sha256": "82e97aca0e45065fe723b22f600e5be3b66a84aa34b559918eeae2049fba1512",
+   "bytes": 537516,
+   "ext": ".pdf",
+   "extracted_chars": 8342,
+   "extract_ms": 114.58,
+   "label": "music_history",
+   "split": "holdout"
+  },
+  {
+   "filename": "1404.2126v1.pdf",
+   "sha256": "171635fb33b251582af5285ff10141d2b2b4e7338821cf3b8b9ec58cb57a571f",
+   "bytes": 228423,
+   "ext": ".pdf",
+   "extracted_chars": 3664,
+   "extract_ms": 148.26,
+   "label": "black_hole",
+   "split": "dev"
+  },
+  {
+   "filename": "1411.1974v2.pdf",
+   "sha256": "98976f7b04daa531f738bd1ee8b5d908c5e16fcb4147e14bc1cd30cec81d2ac4",
+   "bytes": 158927,
+   "ext": ".pdf",
+   "extracted_chars": 6657,
+   "extract_ms": 263.62,
+   "label": "trapped_ion_and_qc",
+   "split": "dev"
+  },
+  {
+   "filename": "1501.07133v2.pdf",
+   "sha256": "23941c9ade2b00ba018d1d7b8e44235d2af6752b94c9fdbc8a0f8c08130dac28",
+   "bytes": 340301,
+   "ext": ".pdf",
+   "extracted_chars": 12511,
+   "extract_ms": 202.53,
+   "label": "DNA",
+   "split": "holdout"
+  },
+  {
+   "filename": "1502.05417v1.pdf",
+   "sha256": "4ee5810237db4fff15cacd5be0bbb90c71cdbd802ec631fd20f00132a74d6984",
+   "bytes": 3372546,
+   "ext": ".pdf",
+   "extracted_chars": 8915,
+   "extract_ms": 1071.12,
+   "label": "music_history",
+   "split": "dev"
+  },
+  {
+   "filename": "1502.07298v1.pdf",
+   "sha256": "56e7dd6074563cf380aec453aae1506915a57fdc3ce27565ecce22177d911d56",
+   "bytes": 395967,
+   "ext": ".pdf",
+   "extracted_chars": 14057,
+   "extract_ms": 565.45,
+   "label": "trapped_ion_and_qc",
+   "split": "dev"
+  },
+  {
+   "filename": "1511.08445v1.pdf",
+   "sha256": "2cd0944053ecca157b7b251005362c2aa9005daba428f7d8fd2fe16adbbe8b96",
+   "bytes": 1567849,
+   "ext": ".pdf",
+   "extracted_chars": 7960,
+   "extract_ms": 159.76,
+   "label": "DNA",
+   "split": "dev"
+  },
+  {
+   "filename": "1607.00266v1.pdf",
+   "sha256": "8842f894dd26ec0a4bb8592814b90873a3897e0c2a7f7ee952cd7ebef861bb5e",
+   "bytes": 1137476,
+   "ext": ".pdf",
+   "extracted_chars": 10752,
+   "extract_ms": 161.89,
+   "label": "DNA",
+   "split": "holdout"
+  },
+  {
+   "filename": "1609.05333v2.pdf",
+   "sha256": "0a1637a0a2eb4de588b4c0abbbddeef51e4e7e830aafaeac316e4d0ff8261602",
+   "bytes": 1390353,
+   "ext": ".pdf",
+   "extracted_chars": 15072,
+   "extract_ms": 325.77,
+   "label": "DNA",
+   "split": "dev"
+  },
+  {
+   "filename": "1708.07404v3.pdf",
+   "sha256": "edd1bc16316e39cf2a71ab958aa685928902a33d14b3e466d78332e7f9f8fc83",
+   "bytes": 125580,
+   "ext": ".pdf",
+   "extracted_chars": 12220,
+   "extract_ms": 508.56,
+   "label": "black_hole",
+   "split": "dev"
+  },
+  {
+   "filename": "1712.05683v3.pdf",
+   "sha256": "d0c60a0463c4867211ced1fb93a281f5cd7081839726d18e56cc2d6d951991b5",
+   "bytes": 1686998,
+   "ext": ".pdf",
+   "extracted_chars": 12692,
+   "extract_ms": 416.91,
+   "label": "trapped_ion_and_qc",
+   "split": "dev"
+  },
+  {
+   "filename": "1804.04839v1.pdf",
+   "sha256": "1044162ad9113088eebf3a1bcc338bc87064603763581ef40033e84c431dc349",
+   "bytes": 445507,
+   "ext": ".pdf",
+   "extracted_chars": 16923,
+   "extract_ms": 603.81,
+   "label": "DNA",
+   "split": "dev"
+  },
+  {
+   "filename": "1807.00924v2.pdf",
+   "sha256": "097f7d5afc2b0b30c9ef53ddfcd2fa1b83131b56fea9bc46bc5bb34d91edd06f",
+   "bytes": 1241016,
+   "ext": ".pdf",
+   "extracted_chars": 16580,
+   "extract_ms": 370.11,
+   "label": "trapped_ion_and_qc",
+   "split": "dev"
+  },
+  {
+   "filename": "1808.04531v1.pdf",
+   "sha256": "cbbb3a0fb0a0e92cd94cb20e5d943fa8fb26d6378f85c520d6c276ef14ed9a63",
+   "bytes": 115301,
+   "ext": ".pdf",
+   "extracted_chars": 6652,
+   "extract_ms": 264.47,
+   "label": "black_hole",
+   "split": "dev"
+  },
+  {
+   "filename": "1901.01045v1.pdf",
+   "sha256": "59789b3749eb3e32e1fbbd0413147fdc9d9a03e6d85be77b1edd97e7f67f767d",
+   "bytes": 264694,
+   "ext": ".pdf",
+   "extracted_chars": 7744,
+   "extract_ms": 140.25,
+   "label": "black_hole",
+   "split": "dev"
+  },
+  {
+   "filename": "1901.01149v1.pdf",
+   "sha256": "40fbb1c4fb8bcb0e98f177babfec96b7f87ca1ea3e6281206883642560d0a25c",
+   "bytes": 63719,
+   "ext": ".pdf",
+   "extracted_chars": 7826,
+   "extract_ms": 321.79,
+   "label": "black_hole",
+   "split": "dev"
+  },
+  {
+   "filename": "1902.00206v1.pdf",
+   "sha256": "82ac9ccd9d8780e8839ed4b788cc5acd78343ee468d77a9d04c6b3d74aa03176",
+   "bytes": 3225612,
+   "ext": ".pdf",
+   "extracted_chars": 11231,
+   "extract_ms": 281.01,
+   "label": "trapped_ion_and_qc",
+   "split": "holdout"
+  },
+  {
+   "filename": "1904.04178v1.pdf",
+   "sha256": "120774f31a9ca8d6b0644ba7097d5e5ec40707dcdcf27b661825324fe2f60607",
+   "bytes": 7884880,
+   "ext": ".pdf",
+   "extracted_chars": 13267,
+   "extract_ms": 368.04,
+   "label": "trapped_ion_and_qc",
+   "split": "dev"
+  },
+  {
+   "filename": "1904.10193v2.pdf",
+   "sha256": "9c43d3c14c5f67c91602de8f025f6ba944355abb5c61993cd810c153b570477b",
+   "bytes": 258533,
+   "ext": ".pdf",
+   "extracted_chars": 6271,
+   "extract_ms": 322.25,
+   "label": "black_hole",
+   "split": "holdout"
+  },
+  {
+   "filename": "1907.04292v1.pdf",
+   "sha256": "64ba422dc9b4dcb3f5923bf99df372117374b6043c94d95484a9823c9514ae18",
+   "bytes": 399522,
+   "ext": ".pdf",
+   "extracted_chars": 16367,
+   "extract_ms": 220.77,
+   "label": "music_history",
+   "split": "dev"
+  },
+  {
+   "filename": "1908.10275v1.pdf",
+   "sha256": "d3975a56fef5e6f1c52f2a2dcacae8c249978ee0795074cee69167bd30c03cd7",
+   "bytes": 293239,
+   "ext": ".pdf",
+   "extracted_chars": 18733,
+   "extract_ms": 215.73,
+   "label": "music_history",
+   "split": "dev"
+  },
+  {
+   "filename": "1909.05563v1.pdf",
+   "sha256": "1d7030ceb21caf2667cfbdb8a97beb56cbee22ca4725dfe4256683e83298605b",
+   "bytes": 917669,
+   "ext": ".pdf",
+   "extracted_chars": 10740,
+   "extract_ms": 202.56,
+   "label": "DNA",
+   "split": "holdout"
+  },
+  {
+   "filename": "1909.06259v1.pdf",
+   "sha256": "4e4df324a7aa718735fa7a83b64ad82587dc7c953485124089f4f837c974e8aa",
+   "bytes": 174638,
+   "ext": ".pdf",
+   "extracted_chars": 5404,
+   "extract_ms": 172.26,
+   "label": "music_history",
+   "split": "holdout"
+  },
+  {
+   "filename": "1911.10219v2.pdf",
+   "sha256": "71eba1c17b84c7b96094bd86187c2ed8840aa43708cf84ebae94fe73565be5d4",
+   "bytes": 961350,
+   "ext": ".pdf",
+   "extracted_chars": 6026,
+   "extract_ms": 126.99,
+   "label": "black_hole",
+   "split": "dev"
+  },
+  {
+   "filename": "2005.11841v3.pdf",
+   "sha256": "df5b30492c090b74e1bb3a3d826cc3db022f69c3533709a75ad2f78374da5b0f",
+   "bytes": 1969718,
+   "ext": ".pdf",
+   "extracted_chars": 8619,
+   "extract_ms": 163.02,
+   "label": "DNA",
+   "split": "holdout"
+  },
+  {
+   "filename": "2007.07950v2.pdf",
+   "sha256": "108027da908600a7298befc38ee12376925e45fe8ae94bedb5c61a7542adc984",
+   "bytes": 1376388,
+   "ext": ".pdf",
+   "extracted_chars": 14072,
+   "extract_ms": 210.19,
+   "label": "trapped_ion_and_qc",
+   "split": "holdout"
+  },
+  {
+   "filename": "2011.02460v1.pdf",
+   "sha256": "2f81cc7a39e67243978f9a0ef4b1d11c7c066eca18d82f47545d49b5e6edbd81",
+   "bytes": 3488792,
+   "ext": ".pdf",
+   "extracted_chars": 14597,
+   "extract_ms": 264.86,
+   "label": "music_history",
+   "split": "dev"
+  },
+  {
+   "filename": "2012.02117v1.pdf",
+   "sha256": "b383aefdea7b2128d52acc09cf1af80f0a062d95b761ae9a84b76fc9ca0568e4",
+   "bytes": 1154053,
+   "ext": ".pdf",
+   "extracted_chars": 16641,
+   "extract_ms": 333.27,
+   "label": "black_hole",
+   "split": "holdout"
+  },
+  {
+   "filename": "2103.05832v2.pdf",
+   "sha256": "1bf8ab59315e354380233433c5e3e387469ff5d1d6d415102ad0b0483d144308",
+   "bytes": 1374864,
+   "ext": ".pdf",
+   "extracted_chars": 15096,
+   "extract_ms": 431.36,
+   "label": "trapped_ion_and_qc",
+   "split": "dev"
+  },
+  {
+   "filename": "2105.03431v1.pdf",
+   "sha256": "d4750fbc36eb0a033674703d97bb5fec5780a97bf06caddd8b40fbe81d7d42fe",
+   "bytes": 703338,
+   "ext": ".pdf",
+   "extracted_chars": 9872,
+   "extract_ms": 328.77,
+   "label": "DNA",
+   "split": "dev"
+  },
+  {
+   "filename": "2205.14860v1.pdf",
+   "sha256": "a73bf31f800177e386df9bdc752b827199a7df83743f27b3469d52431930a8d3",
+   "bytes": 17964970,
+   "ext": ".pdf",
+   "extracted_chars": 13137,
+   "extract_ms": 570.21,
+   "label": "trapped_ion_and_qc",
+   "split": "holdout"
+  },
+  {
+   "filename": "2206.06546v1.pdf",
+   "sha256": "923ab65815baa4c7a50242138542742397b3c6a4c568e7198fe6225cfc6203e4",
+   "bytes": 1544213,
+   "ext": ".pdf",
+   "extracted_chars": 15100,
+   "extract_ms": 403.36,
+   "label": "trapped_ion_and_qc",
+   "split": "holdout"
+  },
+  {
+   "filename": "2206.07754v1.pdf",
+   "sha256": "9d84f3057a6cafb2fa98bb6e8a86390548d597efdf608bd11d6637b124e59b9a",
+   "bytes": 948540,
+   "ext": ".pdf",
+   "extracted_chars": 10383,
+   "extract_ms": 153.95,
+   "label": "music_history",
+   "split": "holdout"
+  },
+  {
+   "filename": "2207.01964v4.pdf",
+   "sha256": "510014effab48f72d4e91c26c2043132f7ee06f881fdbc5466bafa05fd59bfd3",
+   "bytes": 3692166,
+   "ext": ".pdf",
+   "extracted_chars": 13937,
+   "extract_ms": 843.0,
+   "label": "trapped_ion_and_qc",
+   "split": "holdout"
+  },
+  {
+   "filename": "2303.07661v1.pdf",
+   "sha256": "2688f9985c0b90cc63196780470890a6f86b1ad117de6df1d0735f91ef04fd5f",
+   "bytes": 696570,
+   "ext": ".pdf",
+   "extracted_chars": 7157,
+   "extract_ms": 148.68,
+   "label": "black_hole",
+   "split": "dev"
+  },
+  {
+   "filename": "2305.12773v1.pdf",
+   "sha256": "6d84a4a67e6c89b3a04fc5a30ad5bcdf33754870eb5c7d81e46e86231b142308",
+   "bytes": 1257516,
+   "ext": ".pdf",
+   "extracted_chars": 13329,
+   "extract_ms": 468.99,
+   "label": "trapped_ion_and_qc",
+   "split": "holdout"
+  },
+  {
+   "filename": "2306.08568v2.pdf",
+   "sha256": "4d7c344c0fdd4489bfd5e7e5ffe2c8f416094fc6a05df342056cfd241ad099c3",
+   "bytes": 1273887,
+   "ext": ".pdf",
+   "extracted_chars": 12328,
+   "extract_ms": 234.47,
+   "label": "LLM",
+   "split": "dev"
+  },
+  {
+   "filename": "2308.03224v1.pdf",
+   "sha256": "a540ed9479fcb882112d5d855c8e1a9ba3bfde731d3afa1e8cc3e11f68ab80e8",
+   "bytes": 30503946,
+   "ext": ".pdf",
+   "extracted_chars": 11330,
+   "extract_ms": 427.52,
+   "label": "music_history",
+   "split": "dev"
+  },
+  {
+   "filename": "2308.16149v2.pdf",
+   "sha256": "930edd6becf2ce4093ba27c41ad5417c2f6a09f83b24f0e7001038314c1c3c7f",
+   "bytes": 1134944,
+   "ext": ".pdf",
+   "extracted_chars": 9071,
+   "extract_ms": 167.89,
+   "label": "LLM",
+   "split": "holdout"
+  },
+  {
+   "filename": "2309.09686v1.pdf",
+   "sha256": "a234ece4bd83ac74e1456c902a4d52bdf071115a08c8400b24f1dcf0e7bc5c62",
+   "bytes": 581673,
+   "ext": ".pdf",
+   "extracted_chars": 14673,
+   "extract_ms": 339.78,
+   "label": "trapped_ion_and_qc",
+   "split": "holdout"
+  },
+  {
+   "filename": "2310.00034v2.pdf",
+   "sha256": "093196c4f1e025f0990260b5b70185dc258c9207d9c28c44315376185f29fcc6",
+   "bytes": 959389,
+   "ext": ".pdf",
+   "extracted_chars": 12799,
+   "extract_ms": 335.16,
+   "label": "LLM",
+   "split": "dev"
+  },
+  {
+   "filename": "2311.01825v2.pdf",
+   "sha256": "9bdad8b7c58fe8907ba9cae5231a6e4abd92a069f0368be115c98eb347657d81",
+   "bytes": 662165,
+   "ext": ".pdf",
+   "extracted_chars": 23934,
+   "extract_ms": 505.08,
+   "label": "LLM",
+   "split": "dev"
+  },
+  {
+   "filename": "2311.17557v1.pdf",
+   "sha256": "6f802ea2403b47e332b9ecd43acdb5b5cd75da6797a68485e794a4f1a2ec3648",
+   "bytes": 3449673,
+   "ext": ".pdf",
+   "extracted_chars": 6389,
+   "extract_ms": 128.75,
+   "label": "black_hole",
+   "split": "dev"
+  },
+  {
+   "filename": "2312.08588v3.pdf",
+   "sha256": "256d0e68cff4b982b54663f4f1963a02018e20c43d5617ff66f2bb6d4300f430",
+   "bytes": 1653315,
+   "ext": ".pdf",
+   "extracted_chars": 15578,
+   "extract_ms": 451.37,
+   "label": "black_hole",
+   "split": "holdout"
+  },
+  {
+   "filename": "2312.10793v3.pdf",
+   "sha256": "5d48b713a8ff3ce55aa375dfb8c9057b88a96f4cf6efe51535a6159cdf67924f",
+   "bytes": 557017,
+   "ext": ".pdf",
+   "extracted_chars": 12047,
+   "extract_ms": 231.06,
+   "label": "LLM",
+   "split": "holdout"
+  },
+  {
+   "filename": "2312.13585v1.pdf",
+   "sha256": "f658d06fd01e16bfd867b9ccc97ebc1574f7a6ff7505f9d23ae3bed2a6acc5c8",
+   "bytes": 609304,
+   "ext": ".pdf",
+   "extracted_chars": 10646,
+   "extract_ms": 208.5,
+   "label": "LLM",
+   "split": "holdout"
+  },
+  {
+   "filename": "2312.14036v1.pdf",
+   "sha256": "d5f928df22da27ada432799253a4dd25e92801e842f777dc81da301bbfda99ae",
+   "bytes": 558885,
+   "ext": ".pdf",
+   "extracted_chars": 12585,
+   "extract_ms": 260.4,
+   "label": "music_history",
+   "split": "holdout"
+  },
+  {
+   "filename": "2401.10034v3.pdf",
+   "sha256": "5a649e26d6f7f53378c8d5e6598614f787f116620176af74370670d647e36dee",
+   "bytes": 463962,
+   "ext": ".pdf",
+   "extracted_chars": 17040,
+   "extract_ms": 343.37,
+   "label": "LLM",
+   "split": "holdout"
+  },
+  {
+   "filename": "2402.06079v2.pdf",
+   "sha256": "551124266e631f7c87185d7281eb1be0fc725e1b38514e21ab48bee614ddd23e",
+   "bytes": 3974840,
+   "ext": ".pdf",
+   "extracted_chars": 14965,
+   "extract_ms": 319.55,
+   "label": "DNA",
+   "split": "dev"
+  },
+  {
+   "filename": "2402.11651v2.pdf",
+   "sha256": "2482e63ca6c231a3937908b80caf98ad88820e08df926bdcc9dca117158c47ee",
+   "bytes": 585083,
+   "ext": ".pdf",
+   "extracted_chars": 13268,
+   "extract_ms": 418.3,
+   "label": "LLM",
+   "split": "dev"
+  },
+  {
+   "filename": "2403.07378v5.pdf",
+   "sha256": "4f6cd3bd8b53208f297b0f6e50889ea1e9e4355fbb12af343dd3a09f9b2f4189",
+   "bytes": 1459349,
+   "ext": ".pdf",
+   "extracted_chars": 12425,
+   "extract_ms": 285.12,
+   "label": "LLM",
+   "split": "dev"
+  },
+  {
+   "filename": "2404.11572v1.pdf",
+   "sha256": "6063df2916f1461a9a6a1116bec93c2d5eaedc1dd166ef2247972d44be87d456",
+   "bytes": 1989954,
+   "ext": ".pdf",
+   "extracted_chars": 13118,
+   "extract_ms": 328.91,
+   "label": "trapped_ion_and_qc",
+   "split": "holdout"
+  },
+  {
+   "filename": "2405.07574v1.pdf",
+   "sha256": "e94943f52e01e656e340a2520a61c0142970f9bd6d902fd67d0d8a3eaff9f28b",
+   "bytes": 514525,
+   "ext": ".pdf",
+   "extracted_chars": 11996,
+   "extract_ms": 170.0,
+   "label": "music_history",
+   "split": "holdout"
+  },
+  {
+   "filename": "2405.17104v2.pdf",
+   "sha256": "29108bc59fae400f63c4cb0ea39767a4c179c08f8630b12f42b3c256d1640890",
+   "bytes": 4370905,
+   "ext": ".pdf",
+   "extracted_chars": 11774,
+   "extract_ms": 215.54,
+   "label": "LLM",
+   "split": "dev"
+  },
+  {
+   "filename": "2405.19266v4.pdf",
+   "sha256": "958824e5ec1103f4a233962bea1ce6278e4930812397fa111d0458cb0049e509",
+   "bytes": 2786689,
+   "ext": ".pdf",
+   "extracted_chars": 12804,
+   "extract_ms": 191.37,
+   "label": "LLM",
+   "split": "dev"
+  },
+  {
+   "filename": "2407.07093v1.pdf",
+   "sha256": "2f995749eea5abaf51aee0bd540b2f3177b23b1749689649b219bb733f79afd8",
+   "bytes": 808889,
+   "ext": ".pdf",
+   "extracted_chars": 12327,
+   "extract_ms": 305.87,
+   "label": "LLM",
+   "split": "holdout"
+  },
+  {
+   "filename": "2407.12036v2.pdf",
+   "sha256": "d74fe49eb26ae8c9a8fabf1f9bf17339d13a16ed832a3f82a427217cc80c1e94",
+   "bytes": 3989183,
+   "ext": ".pdf",
+   "extracted_chars": 12890,
+   "extract_ms": 177.51,
+   "label": "LLM",
+   "split": "holdout"
+  },
+  {
+   "filename": "2408.08127v1.pdf",
+   "sha256": "1b9d18228a75bcf30a7cb18ec97d433b847a02b8b739c7b3e7bcd9d1422f5b6a",
+   "bytes": 5954515,
+   "ext": ".pdf",
+   "extracted_chars": 8374,
+   "extract_ms": 206.38,
+   "label": "music_history",
+   "split": "dev"
+  },
+  {
+   "filename": "2408.12633v1.pdf",
+   "sha256": "84116c92697dde26e371b51f3382dc995dc25290302a1c72932873082ed6d2d1",
+   "bytes": 5554657,
+   "ext": ".pdf",
+   "extracted_chars": 7430,
+   "extract_ms": 470.92,
+   "label": "music_history",
+   "split": "holdout"
+  },
+  {
+   "filename": "2409.11272v7.pdf",
+   "sha256": "e9b32beeef2b3e1b5d547cf6a1bb1b67f6975cd79930ce995588cd4fd6becc34",
+   "bytes": 1888027,
+   "ext": ".pdf",
+   "extracted_chars": 12967,
+   "extract_ms": 285.84,
+   "label": "LLM",
+   "split": "dev"
+  },
+  {
+   "filename": "2409.15949v1.pdf",
+   "sha256": "112b60de3fd3dc9f68a95da2d9c41622b714ae0e109fcaf04113266e8f7ddd1f",
+   "bytes": 607715,
+   "ext": ".pdf",
+   "extracted_chars": 8269,
+   "extract_ms": 192.94,
+   "label": "music_history",
+   "split": "dev"
+  },
+  {
+   "filename": "2410.03129v2.pdf",
+   "sha256": "48f2912c6d66a1413e743329532d20edca481b51bd349f3146faf26b60412552",
+   "bytes": 4179193,
+   "ext": ".pdf",
+   "extracted_chars": 12574,
+   "extract_ms": 4166.25,
+   "label": "LLM",
+   "split": "holdout"
+  },
+  {
+   "filename": "2411.04734v2.pdf",
+   "sha256": "585523825a18e6408c5a42002d848f29273c4b0bd7610f3cb447939feee378a9",
+   "bytes": 236129,
+   "ext": ".pdf",
+   "extracted_chars": 6922,
+   "extract_ms": 140.83,
+   "label": "black_hole",
+   "split": "holdout"
+  },
+  {
+   "filename": "2411.16408v1.pdf",
+   "sha256": "d84fd631d20ec432a28e21febca09e859a9bf6c8b7e2e728326cf013ca256042",
+   "bytes": 5886931,
+   "ext": ".pdf",
+   "extracted_chars": 14794,
+   "extract_ms": 461.56,
+   "label": "music_history",
+   "split": "holdout"
+  },
+  {
+   "filename": "2501.07557v1.pdf",
+   "sha256": "fac093548b83161b759342532c3ed726db15aebdc96b03ad5e82335784245f3e",
+   "bytes": 5101871,
+   "ext": ".pdf",
+   "extracted_chars": 8045,
+   "extract_ms": 183.57,
+   "label": "music_history",
+   "split": "dev"
+  },
+  {
+   "filename": "2501.14424v2.pdf",
+   "sha256": "c02ab70fd59b68c709cae3d49331487a18ac6a926195331f2758c1663943f706",
+   "bytes": 3250969,
+   "ext": ".pdf",
+   "extracted_chars": 34321,
+   "extract_ms": 1336.29,
+   "label": "trapped_ion_and_qc",
+   "split": "dev"
+  },
+  {
+   "filename": "2502.18036v5.pdf",
+   "sha256": "bea1fb14a20b08170588ba6801c214f5ffa9c6bb29905fde56829f126c2946e8",
+   "bytes": 828569,
+   "ext": ".pdf",
+   "extracted_chars": 16244,
+   "extract_ms": 315.14,
+   "label": "LLM",
+   "split": "holdout"
+  },
+  {
+   "filename": "2502.21321v2.pdf",
+   "sha256": "2045cafb2d4cb167faa68393abdaa24bcec58fe3e7bbc2c25b6dabeb0eeef7ff",
+   "bytes": 2824474,
+   "ext": ".pdf",
+   "extracted_chars": 17099,
+   "extract_ms": 536.89,
+   "label": "LLM",
+   "split": "holdout"
+  },
+  {
+   "filename": "2503.12340v1.pdf",
+   "sha256": "d54c6e9e9e45f15bb3562fbf1d567aeb9a2439f3c2f65acb24b2f519865b0b37",
+   "bytes": 631941,
+   "ext": ".pdf",
+   "extracted_chars": 12310,
+   "extract_ms": 419.5,
+   "label": "LLM",
+   "split": "dev"
+  },
+  {
+   "filename": "2504.10415v2.pdf",
+   "sha256": "5ad550be674b1ce31b4b28d2412d0241a2d34d7d953ae1d7ac7e27f9baf189d4",
+   "bytes": 5082718,
+   "ext": ".pdf",
+   "extracted_chars": 14475,
+   "extract_ms": 325.57,
+   "label": "LLM",
+   "split": "dev"
+  },
+  {
+   "filename": "2505.00035v1.pdf",
+   "sha256": "52a78ff354fbcfd53fbeb6a7681a546fb6926119a24aea1cfd49539cf2f93677",
+   "bytes": 1370077,
+   "ext": ".pdf",
+   "extracted_chars": 15148,
+   "extract_ms": 189.14,
+   "label": "music_history",
+   "split": "dev"
+  },
+  {
+   "filename": "2506.14877v1.pdf",
+   "sha256": "586c4879ae2162c7f1c7cf337b2dd8823e485120a79410ef2f03f66592f4772b",
+   "bytes": 868448,
+   "ext": ".pdf",
+   "extracted_chars": 16452,
+   "extract_ms": 297.68,
+   "label": "music_history",
+   "split": "dev"
+  },
+  {
+   "filename": "2510.00990v1.pdf",
+   "sha256": "67f28220bd9da656287e9f31d3793bab4f297740a6f28d4b77683f0724c2bf17",
+   "bytes": 5539867,
+   "ext": ".pdf",
+   "extracted_chars": 15856,
+   "extract_ms": 194.96,
+   "label": "music_history",
+   "split": "holdout"
+  },
+  {
+   "filename": "2510.18339v1.pdf",
+   "sha256": "851d85cb432206773f6a94b2358597d1d3202e5375718dddd56ee653116cbe0c",
+   "bytes": 581480,
+   "ext": ".pdf",
+   "extracted_chars": 7785,
+   "extract_ms": 185.33,
+   "label": "LLM",
+   "split": "holdout"
+  },
+  {
+   "filename": "DAMOP.pptx",
+   "sha256": "eee2462bfba571cf8c9c3ff7df6d8fd715c9b92b6a8b712d2cfedad3c3eeaf5d",
+   "bytes": 35155947,
+   "ext": ".pptx",
+   "extracted_chars": 4416,
+   "extract_ms": 44.32,
+   "label": "trapped_ion_and_qc",
+   "split": "holdout"
+  },
+  {
+   "filename": "paper_file_1.docx",
+   "sha256": "793f5358aab3867c2948896ac84a18158512c7ae576c6e4bee5386a3123cba28",
+   "bytes": 7552,
+   "ext": ".docx",
+   "extracted_chars": 2824,
+   "extract_ms": 3.9,
+   "label": "trapped_ion_and_qc",
+   "split": "dev"
+  },
+  {
+   "filename": "paper_file_2.docx",
+   "sha256": "5a4dc2898c13d3c4d4dfba9545794463d5bf9017c4447f9a1fa4293aff625f08",
+   "bytes": 12007,
+   "ext": ".docx",
+   "extracted_chars": 1735,
+   "extract_ms": 5.49,
+   "label": "trapped_ion_and_qc",
+   "split": "holdout"
+  }
+ ]
+}

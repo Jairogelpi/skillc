@@ -89,7 +89,7 @@ Reorganizada el 2026-12-07 para empezar por trazas reales antes de seguir diseñ
 
 | **C2.01** | **Diagnóstico de unidades de ejecución** ([prerregistro](docs/research/C2.01-preregistration.md), [guía v1.0](docs/research/C2.01-annotation-guide.md), [resultados](docs/research/C2.01-execution-units.md)) | **Cerrado (NO-GO)**: 15 trazas × 2 pasadas, 0 USD. 4/5 puertas pasan; falla `effects_agreement` global `core+support` 84,6 % < 90 % (`core` 93,0 %). Resultados y guía v1.0 conservados intactos |
 | **C2.01-R1** | **Validación correctiva de la guía v1.1** ([prerregistro](docs/research/C2.01-R1-preregistration.md), [guía v1.1](docs/research/C2.01-R1-annotation-guide.md), [resultados](docs/research/C2.01-R1-execution-units.md)) | **Aprobado (GO)**: 15 trazas nuevas disjuntas × 2 pasadas, 0 USD. **5/5 puertas pasan**: F1 `core` 0,808, κ `nature` 1,000, `effects_agreement` **96,28 %** (`core` 95,08 %, `support` 96,85 %), 2 tareas mixtas, 6 pares con alternativa más barata |
-| **C2.02** | **Capability Registry y Strategy Optimizer genérico** ([prerregistro](docs/research/C2.02-preregistration.md), [validación](docs/research/C2.02-optimizer-validation.md), [borrador .05](docs/research/C2.02.05-profiling-protocol.md)) | **C2.02.01–04 completados (0 USD, pendiente de revisión)**: `skillc::registry` + `skillc::optimizer` en Rust, 11/11 criterios de aceptación algorítmica (50/50 *Branch-and-Bound* vs. enumeración exhaustiva), 81/81 tests en verde. Detenido antes de C2.02.05 (perfilado real con API) |
+| **C2.02** | **Capability Registry y Strategy Optimizer genérico** ([prerregistro](docs/research/C2.02-preregistration.md), [validación](docs/research/C2.02-optimizer-validation.md), [protocolo .05](docs/research/C2.02.05-preregistration.md)) | **C2.02.01–04 aprobados; C2.02.05.01–02 completados (0 USD)**: correcciones matemáticas aplicadas en Rust (85/85 tests, pedantic limpio); `organize-messy-files` congelado (`dev` 52 / `holdout` 51, 0 duplicados) y ejecutores locales perfilados (`X1_rules` 51/52, `X2a_tfidf_zeroshot` 51/52, `X2a_tfidf_logreg_cv` 52/52, `X2b_lsa_embed_cv` 52/52). **Detenido antes de C2.02.05.03** (presupuesto estimado ~1,00 USD, tope 2,60 USD) |
 
 **Hoja de ruta posterior a E1** (propuesta, sujeta a los resultados de cada etapa):
 
@@ -1063,3 +1063,23 @@ Añade las entradas nuevas al final, con fecha (AAAA-MM-DD), qué se hizo y por 
   - **Borrador de C2.02.05:** protocolo de perfilado empírico real (`organize-messy-files` + control determinista
     `energy-market-pricing`, con B2 como comparador fuerte en igualdad de ejecutores y verificadores). **Detenido aquí**
     antes de consumir API.
+- **2026-12-08 — C2.02.05.01–02: correcciones del optimizador, corpus congelado y perfiles locales (0 USD)**
+  (`src/registry/`, `src/optimizer/`, `experiments/c2_02/`, `docs/research/C2.02.05-preregistration.md`).
+  - **C2.02.01–04 aprobados**; GO para preparar C2.02.05 sin gastar API.
+  - **Correcciones matemáticas en Rust (85/85 tests, `clippy` pedantic limpio):**
+    - `CascadeSpec` exige `fallback_quality_on_escalated` y `fallback_coverage_on_escalated` ($P(\text{correcto} \mid \text{escalado})$);
+    - `cascade_worst_case_cost` toma $\max(\text{cost}(\alpha_{\text{low}}), \text{cost}(\alpha_{\text{high}}))$;
+    - `guard_effects` y `guard_enforcement` incluidos en la cascada;
+    - `ReliabilityEvidence` separa garantías `Deterministic` de muestras `Empirical`;
+    - `required_validity_domain` valida dominio de perfiles; `cumulative_latency_p95_estimate_ms` renombrado;
+    - evaluador de referencia independiente en tests (`ref_wilson`).
+  - **Corpus `organize-messy-files` congelado (`experiments/c2_02/evaluation/split.json`):** 103 documentos (100 PDFs
+    arXiv + 3 Office), 0 duplicados exactos, 0 mismos arXiv ID, 0 pares cercanos (Jaccard ≥ 0,70). Partición
+    estratificada: `dev` = 52, `holdout` = 51 (`holdout` sin tocar). `U_extract`: 103/103 no vacíos (p50 = 286 ms).
+  - **Perfiles locales en `dev` (0 USD, `experiments/c2_02/results/local_profiles.{json,md}`):** `X1_rules` 51/52
+    (98,1 %), `X2a_tfidf_zeroshot` 51/52 (98,1 %; con guarda $\tau=0{,}02$ escala 2/52 y acierta 50/50 directos),
+    `X2a_tfidf_logreg_cv` (out-of-fold 5-fold) 52/52 (100,0 %, Wilson $z=1{,}96$ = 93,1 %, p50 = 5,3 ms),
+    `X2b_lsa_embed_cv` 52/52 (100,0 %). Hallazgo: las 5 materias de `organize-messy-files` son ya casi totalmente
+    separables localmente (efecto techo en `X2`).
+  - **Detenido antes de C2.02.05.03:** protocolo definitivo con estimación presupuestaria (~1,00 USD estimado; tope
+    propuesto 2,60 USD con piloto previo de 0,10 USD). Sin llamadas de pago a la API.

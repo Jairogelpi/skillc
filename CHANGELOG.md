@@ -149,6 +149,14 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
     (`optimize_exhaustive`), cascadas, penalizaciones de interacción, abstención explícita y salida explicable;
   - validación algorítmica (`src/optimizer/tests.rs`, 81/81 tests, 50/50 vs. enumeración exhaustiva), informe
     `docs/research/C2.02-optimizer-validation.md` y borrador de protocolo `docs/research/C2.02.05-profiling-protocol.md`.
+- C2.02.05.01–02, correcciones del optimizador y perfilado local de `organize-messy-files` (0 USD):
+  - `ReliabilityEvidence` (`Deterministic` vs. `Empirical`), calidad/cobertura del respaldo condicionada a escalados,
+    coste conservador `max(cost(α_low), cost(α_high))`, efectos/cumplimiento de guardas, `required_validity_domain`,
+    renombre de `cumulative_latency_p95_estimate_ms` y evaluador de referencia independiente (85/85 tests);
+  - descarga reproducible (`data/manifests/c2_02_organize-messy-files.json`), auditoría de duplicados (0) y split
+    estratificado congelado (`experiments/c2_02/evaluation/split.json`: 52 dev / 51 holdout);
+  - perfiles locales medidos sobre `dev` (`experiments/c2_02/results/local_profiles.{json,md}`) y protocolo definitivo
+    con estimación presupuestaria en `docs/research/C2.02.05-preregistration.md`.
 
 ### Changed
 

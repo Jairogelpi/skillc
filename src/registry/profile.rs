@@ -132,6 +132,73 @@ impl CostModel {
     }
 }
 
+/// Evidencia de calidad o cobertura: garantía determinista demostrable o estimación muestral empírica.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(tag = "kind", rename_all = "snake_case")]
+pub enum ReliabilityEvidence {
+    /// Garantía determinista demostrable (p. ej., verificador formal o contrato comprobado en runtime).
+    Deterministic {
+        /// Cota mínima garantizada en `[0.0, 1.0]`.
+        guaranteed_min: f64,
+        /// Justificación verificable de la garantía.
+        justification: String,
+    },
+    /// Estimación empírica sobre una muestra finita (sujeta a cota conservadora de Wilson).
+    Empirical(SampleEstimate),
+}
+
+impl ReliabilityEvidence {
+    /// Valida la evidencia de fiabilidad.
+    ///
+    /// # Errors
+    /// Devuelve [`RegistryError::InvalidValue`] si los valores están fuera de rango.
+    pub fn validate(&self, context: &str) -> Result<(), RegistryError> {
+        match self {
+            Self::Deterministic {
+                guaranteed_min,
+                justification,
+            } => {
+                if !guaranteed_min.is_finite() || !(0.0..=1.0).contains(guaranteed_min) {
+                    return Err(RegistryError::InvalidValue {
+                        context: format!("{context}.guaranteed_min"),
+                        reason: format!("debe estar en [0.0, 1.0], recibido {guaranteed_min}"),
+                    });
+                }
+                if justification.trim().is_empty() {
+                    return Err(RegistryError::InvalidValue {
+                        context: format!("{context}.justification"),
+                        reason: "la garantía determinista exige una justificación no vacía"
+                            .to_string(),
+                    });
+                }
+                Ok(())
+            }
+            Self::Empirical(est) => est.validate(context),
+        }
+    }
+
+    /// Cota conservadora inferior: exacta para garantías deterministas, Wilson para muestras empíricas.
+    #[must_use]
+    pub fn conservative_lower(&self, z: f64) -> f64 {
+        match self {
+            Self::Deterministic { guaranteed_min, .. } => *guaranteed_min,
+            Self::Empirical(est) => est.wilson_lower(z),
+        }
+    }
+
+    /// Indica si falta evidencia muestral (`Empirical` con `trials == 0`).
+    #[must_use]
+    pub const fn is_unmeasured(&self) -> bool {
+        matches!(self, Self::Empirical(est) if est.trials == 0)
+    }
+
+    /// Devuelve `true` si es una estimación empírica (sujeta a incertidumbre estadística).
+    #[must_use]
+    pub const fn is_empirical(&self) -> bool {
+        matches!(self, Self::Empirical(_))
+    }
+}
+
 /// Perfil completo de rendimiento, costes, procedencia y efectos de un ejecutor.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct ExecutorProfile {
@@ -143,10 +210,10 @@ pub struct ExecutorProfile {
     pub version: String,
     /// Dominio de validez declarado para este perfil.
     pub validity_domain: String,
-    /// Evidencia muestral de calidad (éxitos / pruebas).
-    pub quality: SampleEstimate,
-    /// Evidencia muestral de cobertura (respuestas no abstenidas / pruebas).
-    pub coverage: SampleEstimate,
+    /// Evidencia de calidad (determinista demostrable o muestral empírica).
+    pub quality: ReliabilityEvidence,
+    /// Evidencia de cobertura (determinista demostrable o muestral empírica).
+    pub coverage: ReliabilityEvidence,
     /// Modelo de costes (construcción, ejecución, verificación).
     pub cost: CostModel,
     /// Latencia mediana en milisegundos.

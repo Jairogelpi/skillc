@@ -1,0 +1,306 @@
+{
+ "split": "dev_only",
+ "dev_docs": 52,
+ "holdout_touched": false,
+ "api_cost_usd": 0.0,
+ "u_extract": {
+  "non_empty_count": 103,
+  "empty_count": 0,
+  "latency_p50_ms": 285.84,
+  "latency_p95_ms": 625.86
+ },
+ "profiles": [
+  {
+   "executor_id": "X1_rules",
+   "class": "x1_code",
+   "origin": "measured",
+   "validity_domain": "organize-messy-files-dev-v1",
+   "effects_potential": [],
+   "effect_enforcement": "enforced",
+   "quality": {
+    "successes": 51,
+    "trials": 52,
+    "point_estimate": 0.9808,
+    "wilson_z196_lower": 0.8988,
+    "wilson_z196_upper": 0.9966,
+    "wilson_z1645_lower": 0.9183
+   },
+   "coverage": {
+    "successes": 52,
+    "trials": 52,
+    "point_estimate": 1.0
+   },
+   "cost_usd": {
+    "build_usd": 0.0,
+    "exec_usd": 0.0,
+    "verify_usd": 0.0
+   },
+   "build_ms": 0.0,
+   "latency_p50_ms": 19.85,
+   "latency_p95_ms": 27.768,
+   "guard_sweep": [
+    {
+     "tau": 0.3,
+     "escalated": 1,
+     "total": 52,
+     "escalation_rate": 0.0192,
+     "escalation_wilson_95": [
+      0.0034,
+      0.1012
+     ],
+     "direct_correct": 50,
+     "direct_total": 51,
+     "direct_accuracy": 0.9804,
+     "direct_wilson_95_lower": 0.897
+    },
+    {
+     "tau": 0.5,
+     "escalated": 1,
+     "total": 52,
+     "escalation_rate": 0.0192,
+     "escalation_wilson_95": [
+      0.0034,
+      0.1012
+     ],
+     "direct_correct": 50,
+     "direct_total": 51,
+     "direct_accuracy": 0.9804,
+     "direct_wilson_95_lower": 0.897
+    },
+    {
+     "tau": 0.7,
+     "escalated": 1,
+     "total": 52,
+     "escalation_rate": 0.0192,
+     "escalation_wilson_95": [
+      0.0034,
+      0.1012
+     ],
+     "direct_correct": 50,
+     "direct_total": 51,
+     "direct_accuracy": 0.9804,
+     "direct_wilson_95_lower": 0.897
+    }
+   ]
+  },
+  {
+   "executor_id": "X2a_tfidf_zeroshot",
+   "class": "x2_local_model",
+   "origin": "measured",
+   "validity_domain": "organize-messy-files-dev-v1",
+   "effects_potential": [],
+   "effect_enforcement": "enforced",
+   "quality": {
+    "successes": 51,
+    "trials": 52,
+    "point_estimate": 0.9808,
+    "wilson_z196_lower": 0.8988,
+    "wilson_z196_upper": 0.9966,
+    "wilson_z1645_lower": 0.9183
+   },
+   "coverage": {
+    "successes": 52,
+    "trials": 52,
+    "point_estimate": 1.0
+   },
+   "cost_usd": {
+    "build_usd": 0.0,
+    "exec_usd": 0.0,
+    "verify_usd": 0.0
+   },
+   "build_ms": 710.49,
+   "latency_p50_ms": 1.222,
+   "latency_p95_ms": 3.028,
+   "guard_sweep": [
+    {
+     "tau": 0.02,
+     "escalated": 2,
+     "total": 52,
+     "escalation_rate": 0.0385,
+     "escalation_wilson_95": [
+      0.0106,
+      0.1298
+     ],
+     "direct_correct": 50,
+     "direct_total": 50,
+     "direct_accuracy": 1.0,
+     "direct_wilson_95_lower": 0.9286
+    },
+    {
+     "tau": 0.05,
+     "escalated": 8,
+     "total": 52,
+     "escalation_rate": 0.1538,
+     "escalation_wilson_95": [
+      0.0801,
+      0.2752
+     ],
+     "direct_correct": 44,
+     "direct_total": 44,
+     "direct_accuracy": 1.0,
+     "direct_wilson_95_lower": 0.9197
+    },
+    {
+     "tau": 0.1,
+     "escalated": 17,
+     "total": 52,
+     "escalation_rate": 0.3269,
+     "escalation_wilson_95": [
+      0.2152,
+      0.4624
+     ],
+     "direct_correct": 35,
+     "direct_total": 35,
+     "direct_accuracy": 1.0,
+     "direct_wilson_95_lower": 0.9011
+    }
+   ]
+  },
+  {
+   "executor_id": "X2a_tfidf_logreg_cv",
+   "class": "x2_local_model",
+   "origin": "measured",
+   "validity_domain": "organize-messy-files-dev-v1",
+   "effects_potential": [],
+   "effect_enforcement": "enforced",
+   "quality": {
+    "successes": 52,
+    "trials": 52,
+    "point_estimate": 1.0,
+    "wilson_z196_lower": 0.9312,
+    "wilson_z196_upper": 1.0,
+    "wilson_z1645_lower": 0.9505
+   },
+   "coverage": {
+    "successes": 52,
+    "trials": 52,
+    "point_estimate": 1.0
+   },
+   "cost_usd": {
+    "build_usd": 0.0,
+    "exec_usd": 0.0,
+    "verify_usd": 0.0
+   },
+   "build_ms": 332.06,
+   "latency_p50_ms": 5.288,
+   "latency_p95_ms": 7.795,
+   "guard_sweep": [
+    {
+     "tau": 0.1,
+     "escalated": 1,
+     "total": 52,
+     "escalation_rate": 0.0192,
+     "escalation_wilson_95": [
+      0.0034,
+      0.1012
+     ],
+     "direct_correct": 51,
+     "direct_total": 51,
+     "direct_accuracy": 1.0,
+     "direct_wilson_95_lower": 0.93
+    },
+    {
+     "tau": 0.2,
+     "escalated": 6,
+     "total": 52,
+     "escalation_rate": 0.1154,
+     "escalation_wilson_95": [
+      0.054,
+      0.2297
+     ],
+     "direct_correct": 46,
+     "direct_total": 46,
+     "direct_accuracy": 1.0,
+     "direct_wilson_95_lower": 0.9229
+    },
+    {
+     "tau": 0.3,
+     "escalated": 17,
+     "total": 52,
+     "escalation_rate": 0.3269,
+     "escalation_wilson_95": [
+      0.2152,
+      0.4624
+     ],
+     "direct_correct": 35,
+     "direct_total": 35,
+     "direct_accuracy": 1.0,
+     "direct_wilson_95_lower": 0.9011
+    }
+   ]
+  },
+  {
+   "executor_id": "X2b_lsa_embed_cv",
+   "class": "x2_local_model",
+   "origin": "measured",
+   "validity_domain": "organize-messy-files-dev-v1",
+   "effects_potential": [],
+   "effect_enforcement": "enforced",
+   "quality": {
+    "successes": 52,
+    "trials": 52,
+    "point_estimate": 1.0,
+    "wilson_z196_lower": 0.9312,
+    "wilson_z196_upper": 1.0,
+    "wilson_z1645_lower": 0.9505
+   },
+   "coverage": {
+    "successes": 52,
+    "trials": 52,
+    "point_estimate": 1.0
+   },
+   "cost_usd": {
+    "build_usd": 0.0,
+    "exec_usd": 0.0,
+    "verify_usd": 0.0
+   },
+   "build_ms": 439.03,
+   "latency_p50_ms": 8.35,
+   "latency_p95_ms": 12.125,
+   "guard_sweep": [
+    {
+     "tau": 0.1,
+     "escalated": 0,
+     "total": 52,
+     "escalation_rate": 0.0,
+     "escalation_wilson_95": [
+      0.0,
+      0.0688
+     ],
+     "direct_correct": 52,
+     "direct_total": 52,
+     "direct_accuracy": 1.0,
+     "direct_wilson_95_lower": 0.9312
+    },
+    {
+     "tau": 0.2,
+     "escalated": 0,
+     "total": 52,
+     "escalation_rate": 0.0,
+     "escalation_wilson_95": [
+      0.0,
+      0.0688
+     ],
+     "direct_correct": 52,
+     "direct_total": 52,
+     "direct_accuracy": 1.0,
+     "direct_wilson_95_lower": 0.9312
+    },
+    {
+     "tau": 0.3,
+     "escalated": 0,
+     "total": 52,
+     "escalation_rate": 0.0,
+     "escalation_wilson_95": [
+      0.0,
+      0.0688
+     ],
+     "direct_correct": 52,
+     "direct_total": 52,
+     "direct_accuracy": 1.0,
+     "direct_wilson_95_lower": 0.9312
+    }
+   ]
+  }
+ ]
+}
