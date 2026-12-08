@@ -24,14 +24,15 @@
       "skipped": 18
     }
   },
+  "compiler_version": "e1.c1-1.1",
   "cost": {
-    "analyze_seconds": 4.343581825,
+    "analyze_seconds": 4.360837991,
     "llm_tokens": 0,
     "llm_usd": 0.0,
     "run_seconds_total": 1365.5899999999997,
     "runs_planned": 54,
     "runs_with_result": 54,
-    "select_seconds": 3.444990031
+    "select_seconds": 2.540919686
   },
   "invalid": 2,
   "knowledge_missing": [
@@ -134,5 +135,7 @@
     "energy-market-pricing__pr2-missing-capped5-fda1aa167e": "verified"
   },
   "variant": "C1-S",
-  "verified": 16
+  "verified": 16,
+  "verified_complete": 0,
+  "verified_with_skipped_checks": 16
 }

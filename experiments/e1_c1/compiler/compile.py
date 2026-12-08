@@ -15,7 +15,7 @@ Fases (criterios prerregistrados en docs/research/E1.C1.05-preregistration.md):
    de cómputo de las ejecuciones (1 CPU cada una; las de la caché no se repiten ni se vuelven a contar).
 
 Uso (desde la raíz del repositorio, con Docker y la imagen del runtime construida):
-  .venv/Scripts/python.exe -I experiments/e1_c1/compiler/compile.py [C1 C1-S C1-S0]
+  .venv/Scripts/python.exe -I experiments/e1_c1/compiler/compile.py [C1 C1-S C1-S0] [--cost-file cost.json]
 Salidas versionadas: experiments/e1_c1/results/compile/<variante>/ (sin código de terceros).
 """
 
@@ -284,23 +284,30 @@ def run_plan(base: Path, runtime_id: str) -> dict:
     return stats
 
 
-def export(variant: str, base: Path, cost: dict) -> None:
-    """Copia a experiments/ lo versionable: IR, decisiones, comprobaciones, selección y coste (sin código)."""
+def export(variant: str, base: Path, cost: dict, cost_file: str) -> None:
+    """Copia a experiments/ lo versionable: IR, decisiones, comprobaciones, selección y coste (sin código). Solo
+    sobrescribe los ficheros que produce: los registros de coste de otras ejecuciones se conservan."""
     out = base / "out"
     dst = EXP / "results" / "compile" / variant
-    if dst.exists():
-        shutil.rmtree(dst)
-    dst.mkdir(parents=True)
+    dst.mkdir(parents=True, exist_ok=True)
     for name in ("analysis.json", "plan.json", "checks.json", "selection.json", "compile_report.json"):
         shutil.copy2(out / name, dst / name)
     if (out / "compiled").is_dir():
         for name in ("program.json", "build.json", "request.json"):
             shutil.copy2(out / "compiled" / name, dst / name)
-    (dst / "cost.json").write_text(json.dumps(cost, indent=2), encoding="utf-8")
+    (dst / cost_file).write_text(json.dumps(cost, indent=2), encoding="utf-8")
 
 
 def main() -> None:
-    variants = sys.argv[1:] or list(VARIANTS)
+    # --cost-file NOMBRE: dónde se escribe el coste (por defecto cost.json). Una recompilación que sale de la caché
+    # usa otro nombre para no borrar la medida original.
+    args = sys.argv[1:]
+    cost_file = "cost.json"
+    if "--cost-file" in args:
+        i = args.index("--cost-file")
+        cost_file = args[i + 1]
+        del args[i : i + 2]
+    variants = args or list(VARIANTS)
     runtime_id = image_id(RUNTIME_IMAGE)
     compiler_id, build_secs = build_compiler_image()
     print(f"imagen del compilador {compiler_id[:19]} ({build_secs:.0f} s)", flush=True)
@@ -321,7 +328,7 @@ def main() -> None:
                 "runs": stats, "workers": WORKERS,
                 "note": "compute_seconds: suma de los tiempos de pared de las ejecuciones nuevas (1 CPU cada una); "
                         "las tomadas de la caché no se cuentan otra vez"}  # fmt: skip
-        export(variant, base, cost)
+        export(variant, base, cost, cost_file)
 
 
 if __name__ == "__main__":

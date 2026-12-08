@@ -33,6 +33,15 @@ use skillc::program::RuleKind;
 
 type Res<T> = Result<T, Box<dyn Error>>;
 
+/// Versión del compilador. 1.0: E1.C1.05 (`d396a16`). 1.1: E1.C1.06, `request.json` incluye el texto fijo de la
+/// petición (`fixed_text`) y el informe separa `verified` completo de `verified` con comprobaciones omitidas. Las
+/// reglas, las comprobaciones y la selección no cambian.
+const COMPILER_VERSION: &str = "e1.c1-1.1";
+
+/// Cómo debe coincidir una petición nueva con `request.json` (lo aplica el runtime).
+const MATCHING_RULE: &str = "narrativa: `template` (cada {{nombre}} es un número sin signo); resto de la \
+                             petición: `fixed_text` literal; ambos tras normalizar los espacios";
+
 fn read_text(path: &Path) -> Res<String> {
     fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()).into())
 }
@@ -330,6 +339,13 @@ fn select_phase(input: &Path, output: &Path) -> Res<()> {
     let analysis: Analysis = read_json(&output.join("analysis.json"))?;
     let the_plan: Plan = read_json(&output.join("plan.json"))?;
     let candidates: Vec<Candidate> = read_json(&input.join("candidates.json"))?;
+    // v1.1: el texto de la petición posterior a la narrativa (contrato de salida) es fijo; el runtime lo exige.
+    let task_raw = read_text(&input.join("task.md"))?;
+    let body = strip_frontmatter(&task_raw);
+    let fixed_text = body
+        .strip_prefix(analysis.request.narrative.as_str())
+        .ok_or("la narrativa analizada no es el principio de task.md")?
+        .to_owned();
     let data: Value = match analysis.data_files.as_slice() {
         [single] => read_json(&input.join("data").join(single))?,
         _ => Value::Null,
@@ -448,12 +464,20 @@ fn select_phase(input: &Path, output: &Path) -> Res<()> {
         }
         write_json(
             &dir.join("build.json"),
-            &json!({ "unit": unit, "prelude": transform::PRELUDE, "files": build_files }),
+            &json!({
+                "compiler_version": COMPILER_VERSION,
+                "unit": unit,
+                "prelude": transform::PRELUDE,
+                "files": build_files,
+            }),
         )?;
         write_json(
             &dir.join("request.json"),
             &json!({
+                "compiler_version": COMPILER_VERSION,
+                "matching": MATCHING_RULE,
                 "template": analysis.template,
+                "fixed_text": fixed_text,
                 "slots": analysis.request.slots,
                 "outputs": analysis.outputs,
                 "data_files": analysis.data_files,
@@ -485,8 +509,14 @@ fn select_phase(input: &Path, output: &Path) -> Res<()> {
     }
     let run_seconds: f64 = results.values().map(|r| r.seconds).sum();
     let report = json!({
+        "compiler_version": COMPILER_VERSION,
         "variant": analysis.config.variant,
         "candidates": all_checks.len(),
+        // `verified` admite comprobaciones `skipped`: se separan las verificadas por completo.
+        "verified_complete": all_checks.iter().filter(|c| c.status == Status::Verified
+            && c.checks.iter().all(|k| k.outcome != Outcome::Skipped)).count(),
+        "verified_with_skipped_checks": all_checks.iter().filter(|c| c.status == Status::Verified
+            && c.checks.iter().any(|k| k.outcome == Outcome::Skipped)).count(),
         "parameterizable": all_checks.len() - count(Status::NotParameterizable),
         "verified": count(Status::Verified),
         "invalid": count(Status::Invalid),

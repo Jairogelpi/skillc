@@ -1,0 +1,20 @@
+{
+  "variant": "C1-S",
+  "llm_tokens": 0,
+  "llm_usd": 0.0,
+  "compiler_image": "sha256:2259956e24af01c46688bae997aa5dd399638096519ea38b5b5147284746add8",
+  "runtime_image": "sha256:10f60a6e99b5744c6378255ba0b15589569e48013a541a059457b355728b8ed7",
+  "image_build_seconds": 31.8,
+  "analyze_container_seconds": 5.3,
+  "plan_wall_seconds": 1.0,
+  "select_container_seconds": 3.5,
+  "total_wall_seconds": 11.4,
+  "runs": {
+    "executed": 0,
+    "cached": 52,
+    "skipped": 2,
+    "compute_seconds": 0.0
+  },
+  "workers": 3,
+  "note": "compute_seconds: suma de los tiempos de pared de las ejecuciones nuevas (1 CPU cada una); las tomadas de la cach\u00e9 no se cuentan otra vez"
+}
