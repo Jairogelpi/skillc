@@ -65,7 +65,7 @@ Reorganizada el 2026-12-07 para empezar por trazas reales antes de seguir diseñ
 | E1.08 | Síntesis de programas reutilizables | Pendiente |
 | E1.09 | Ejecución sobre entradas nuevas | Pendiente |
 | E1.10 | Benchmark experimental | Pendiente |
-| **E1.C1** | **Corte vertical: primera habilidad compilada de extremo a extremo** (`energy-market-pricing`) | **En curso (prioridad)**: .01 ✔, .02 ✔, .03 ✔ (aprobados); [.04](docs/research/E1.C1.04-evaluation-protocol.md): .04.01 casos congelados ✔, .04.02 verificador ampliado ✔, [reproducción](docs/research/E1.C1.04-reproduction.md) ✔, [.04.03 IR](docs/research/E1.C1.04.03-program-ir.md) ✔ (aprobados); **.05 compilador experimental** ✔: [prerregistro](docs/research/E1.C1.05-preregistration.md) y [resultados](docs/research/E1.C1.05-compiler.md) (aprobados, con 4 correcciones documentales); **.06 [runtime mínimo](docs/research/E1.C1.06-runtime.md)** ✔ (aprobado); **.07 [evaluación reservada](docs/research/E1.C1.07-holdout-evaluation.md)** ✔: **GO** (9/9 válidos, H10 contenido, 7/7 criterios del [prerregistro](docs/research/E1.C1.07-preregistration.md)); aprobado; **.08 benchmark y amortización** (autorizado): [prerregistro](docs/research/E1.C1.08-preregistration.md), parte 1 (piloto de coste de B1) |
+| **E1.C1** | **Corte vertical: primera habilidad compilada de extremo a extremo** (`energy-market-pricing`) | **En curso (prioridad)**: .01 ✔, .02 ✔, .03 ✔ (aprobados); [.04](docs/research/E1.C1.04-evaluation-protocol.md): .04.01 casos congelados ✔, .04.02 verificador ampliado ✔, [reproducción](docs/research/E1.C1.04-reproduction.md) ✔, [.04.03 IR](docs/research/E1.C1.04.03-program-ir.md) ✔ (aprobados); **.05 compilador experimental** ✔: [prerregistro](docs/research/E1.C1.05-preregistration.md) y [resultados](docs/research/E1.C1.05-compiler.md) (aprobados, con 4 correcciones documentales); **.06 [runtime mínimo](docs/research/E1.C1.06-runtime.md)** ✔ (aprobado); **.07 [evaluación reservada](docs/research/E1.C1.07-holdout-evaluation.md)** ✔: **GO** (9/9 válidos, H10 contenido, 7/7 criterios del [prerregistro](docs/research/E1.C1.07-preregistration.md)); aprobado; **.08 benchmark y amortización** (autorizado): [prerregistro](docs/research/E1.C1.08-preregistration.md), parte 1 (piloto de coste de B1) ✔: [3 ejecuciones](experiments/e1_c1/results/benchmark/pilot.md), 0,405 USD, ~0,135 USD y ~56 s por ejecución; **en pausa** hasta que el usuario fije la parte 2 |
 
 **Experimentos de E1.04:**
 
@@ -366,7 +366,8 @@ skillc/
 │                        # results/runtime/dev_check.{json,md}), holdout_eval.py (E1.C1.07: H01-H10, una vez ->
 │                        # results/holdout/holdout_eval.{json,md})
 │   └── benchmark/       # E1.C1.08: Dockerfile (skillc-e1c1-agent), protocol.json, run_agent.py (B0/B1 con
-│                        # registro de presupuesto; ejecuciones en data/raw/e1_c1/benchmark/)
+│                        # registro de presupuesto; ejecuciones en data/raw/e1_c1/benchmark/), pilot_summary.py
+│                        # (-> results/benchmark/pilot.{json,md})
 │   └── compiler/        # E1.C1.05: Dockerfile (skillc-e1c1-compiler: binario + pyfacts sobre el runtime) y
 │                        # compile.py [C1 C1-S C1-S0] (entrada mínima, analyze/select aislados, ejecutor del plan
 │                        # con caché por contenido) -> results/compile/<variante>/
@@ -842,3 +843,21 @@ Añade las entradas nuevas al final, con fecha (AAAA-MM-DD), qué se hizo y por 
   - **Corrección:** el verificador v2 sin `writes_authorized`; los efectos persistentes se cuentan aparte; también
     se informa el veredicto estricto.
   - **Piloto:** B1 sobre D01, D03 y D05, con un tope de 0,43 USD por sesión y 1,50 USD en total.
+- **2026-12-08 — E1.C1.08, parte 1: piloto de coste de B1 ejecutado** (`experiments/e1_c1/results/benchmark/pilot.{json,md}`,
+  generado por `experiments/e1_c1/benchmark/pilot_summary.py` a partir de `data/raw/e1_c1/benchmark/`, no versionado).
+  - 3 ejecuciones (D01, D03 y D05), una por caso, sin repeticiones ni incidencias de infraestructura: `success`,
+    modelo `claude-sonnet-5-5`, las 4 habilidades de la tarea invocadas y ningún tope de sesión agotado.
+  - **Coste cargado:** 0,1464 + 0,1187 + 0,1401 = **0,405 USD** de 1,50. Por ejecución: media 0,135 USD y máximo
+    0,146 USD. Lo comunicado por Claude Code es ~22 % menor, porque cobra las escrituras de caché a 5 min.
+  - **Latencia:** 50–59 s de pared (38–45 s de API), 8–9 turnos y 6–7 llamadas a herramientas.
+  - **Corrección:** 1/3 (D03). D01 tiene una formulación errónea (coste por debajo del óptimo). En D05 los costes son
+    correctos pero los LMP no pasan el certificado. Con n = 3 no es una estimación y no entra en la comparación.
+  - **v2 estricto:** 0/3, porque todas dejan un script auxiliar en `/root`, como se previó.
+  - La sesión ve también las 16 habilidades que trae Claude Code 2.1.339. Son iguales para todos los métodos con
+    agente y no se tocan.
+  - La clave no aparece en ningún fichero guardado (búsqueda exacta y por prefijo).
+  - **Proyección** con el coste máximo × 1,15:
+    - B1: 29 ejecuciones en 5 USD; 10 × 3 cuestan ~4,4 USD.
+    - B0, si cuesta lo mismo: 17 ejecuciones en 3 USD; 10 × 3 no caben.
+    - B2: el coste de generación está sin medir.
+  - Detenido aquí: la parte 2 (repeticiones, reparto y reglas de decisión) espera la decisión del usuario.

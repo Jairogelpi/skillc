@@ -98,6 +98,9 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 - E1.C1.08, parte 1: prerregistro del piloto de coste (`docs/research/E1.C1.08-preregistration.md`,
   `experiments/e1_c1/benchmark/protocol.json`), imagen de agente (`experiments/e1_c1/benchmark/Dockerfile`) y
   `run_agent.py`, con control de presupuesto antes de cada llamada.
+- E1.C1.08, parte 1: resultados del piloto de coste de B1 (`experiments/e1_c1/results/benchmark/pilot.{json,md}`,
+  `experiments/e1_c1/benchmark/pilot_summary.py`). Coste: 0,405 USD en 3 ejecuciones, con una media de 0,135 USD
+  por ejecución. Latencia de ~56 s. Correctas: 1/3.
 
 ### Changed
 
