@@ -1,0 +1,19 @@
+# E1.C1 runtime: paquetes que instalaron los agentes (sin versión en las trazas), resueltos el 2026-12-08
+# sobre ubuntu:24.04 / python3 del sistema y congelados aquí. setuptools y wheel vienen de apt.
+cffi==2.1.1
+clarabel==0.11.1
+cloudpickle==3.1.3
+cvxpy==1.9.4
+highspy==1.16.1
+Jinja2==3.1.6
+joblib==1.6.0
+MarkupSafe==3.0.4
+numpy==2.5.5
+osqp==1.1.3
+pycparser==3.12
+pyomo==6.11.0
+PYPOWER==5.1.21
+qdldl==0.1.9.post1
+scipy==1.18.1
+scs==3.3.2
+sparsediffpy==0.10.0

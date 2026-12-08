@@ -1,0 +1,478 @@
+{
+ "meta": {
+  "tol": 0.01,
+  "buses": 2869,
+  "generator_buses": 510,
+  "zero_load_buses": 1384
+ },
+ "reports": {
+  "energy-market-pricing__pr2-c16x5-0aa12b42-0002": {
+   "base_case": {
+    "max_abs_diff": 527.8226,
+    "buses_differing": 2359,
+    "differing_with_generator": 0,
+    "differing_zero_load": 874,
+    "sign_flipped": 2359,
+    "fit": {
+     "a": -1.1981,
+     "b": 18.0747
+    },
+    "cost_minus_optimum": 0.0003
+   },
+   "counterfactual": {
+    "max_abs_diff": 159.6185,
+    "buses_differing": 2359,
+    "differing_with_generator": 0,
+    "differing_zero_load": 874,
+    "sign_flipped": 2359,
+    "fit": {
+     "a": -1.9052,
+     "b": 41.741
+    },
+    "cost_minus_optimum": -0.0003
+   }
+  },
+  "energy-market-pricing__pr2-c16x5-20a6d2c2-0001": {
+   "base_case": {
+    "max_abs_diff": 7.2526,
+    "buses_differing": 963,
+    "differing_with_generator": 122,
+    "differing_zero_load": 450,
+    "sign_flipped": 0,
+    "fit": {
+     "a": 0.9837,
+     "b": 0.5377
+    },
+    "cost_minus_optimum": 22.5403
+   },
+   "counterfactual": {
+    "max_abs_diff": 81.3333,
+    "buses_differing": 1758,
+    "differing_with_generator": 256,
+    "differing_zero_load": 822,
+    "sign_flipped": 0,
+    "fit": {
+     "a": 1.2735,
+     "b": -9.1281
+    },
+    "cost_minus_optimum": 142.1897
+   }
+  },
+  "energy-market-pricing__pr2-c16x5-3d6e04a1-0003": {
+   "base_case": {
+    "max_abs_diff": 0.0,
+    "buses_differing": 0,
+    "differing_with_generator": 0,
+    "differing_zero_load": 0,
+    "sign_flipped": 0,
+    "fit": {
+     "a": 1.0,
+     "b": 0.0
+    },
+    "cost_minus_optimum": 0.0
+   },
+   "counterfactual": {
+    "max_abs_diff": 0.0,
+    "buses_differing": 0,
+    "differing_with_generator": 0,
+    "differing_zero_load": 0,
+    "sign_flipped": 0,
+    "fit": {
+     "a": 1.0,
+     "b": -0.0
+    },
+    "cost_minus_optimum": -0.0
+   }
+  },
+  "energy-market-pricing__pr2-c16x5-4f555688-0002": {
+   "base_case": {
+    "max_abs_diff": 0.0,
+    "buses_differing": 0,
+    "differing_with_generator": 0,
+    "differing_zero_load": 0,
+    "sign_flipped": 0,
+    "fit": {
+     "a": 1.0,
+     "b": 0.0
+    },
+    "cost_minus_optimum": 0.0
+   },
+   "counterfactual": {
+    "max_abs_diff": 0.0,
+    "buses_differing": 0,
+    "differing_with_generator": 0,
+    "differing_zero_load": 0,
+    "sign_flipped": 0,
+    "fit": {
+     "a": 1.0,
+     "b": -0.0
+    },
+    "cost_minus_optimum": -0.0
+   }
+  },
+  "energy-market-pricing__pr2-c16x5-b5860038-0003": {
+   "base_case": {
+    "max_abs_diff": 0.0,
+    "buses_differing": 0,
+    "differing_with_generator": 0,
+    "differing_zero_load": 0,
+    "sign_flipped": 0,
+    "fit": {
+     "a": 1.0,
+     "b": 0.0
+    },
+    "cost_minus_optimum": 0.0
+   },
+   "counterfactual": {
+    "max_abs_diff": 0.0001,
+    "buses_differing": 0,
+    "differing_with_generator": 0,
+    "differing_zero_load": 0,
+    "sign_flipped": 0,
+    "fit": {
+     "a": 1.0,
+     "b": -0.0
+    },
+    "cost_minus_optimum": 0.0003
+   }
+  },
+  "energy-market-pricing__pr2-c16x5-d8c533ff-0001": {
+   "base_case": {
+    "max_abs_diff": 79.131,
+    "buses_differing": 510,
+    "differing_with_generator": 510,
+    "differing_zero_load": 510,
+    "sign_flipped": 510,
+    "fit": {
+     "a": 1.1981,
+     "b": -18.075
+    },
+    "cost_minus_optimum": 0.0
+   },
+   "counterfactual": {
+    "max_abs_diff": 80.711,
+    "buses_differing": 510,
+    "differing_with_generator": 510,
+    "differing_zero_load": 510,
+    "sign_flipped": 510,
+    "fit": {
+     "a": 1.9052,
+     "b": -41.7421
+    },
+    "cost_minus_optimum": 0.0003
+   }
+  },
+  "energy-market-pricing__pr2-c16x5-edf4d3be-0003": {
+   "base_case": {
+    "max_abs_diff": 7.2497,
+    "buses_differing": 847,
+    "differing_with_generator": 100,
+    "differing_zero_load": 377,
+    "sign_flipped": 0,
+    "fit": {
+     "a": 0.9837,
+     "b": 0.5378
+    },
+    "cost_minus_optimum": 22.5428
+   },
+   "counterfactual": {
+    "max_abs_diff": 81.3355,
+    "buses_differing": 1738,
+    "differing_with_generator": 255,
+    "differing_zero_load": 823,
+    "sign_flipped": 0,
+    "fit": {
+     "a": 1.2735,
+     "b": -9.1276
+    },
+    "cost_minus_optimum": 142.1911
+   }
+  },
+  "energy-market-pricing__pr2-c16x5-ee1f4164-0001": {
+   "base_case": {
+    "max_abs_diff": 0.0,
+    "buses_differing": 0,
+    "differing_with_generator": 0,
+    "differing_zero_load": 0,
+    "sign_flipped": 0,
+    "fit": {
+     "a": 1.0,
+     "b": 0.0
+    },
+    "cost_minus_optimum": 0.0
+   },
+   "counterfactual": {
+    "max_abs_diff": 0.0,
+    "buses_differing": 0,
+    "differing_with_generator": 0,
+    "differing_zero_load": 0,
+    "sign_flipped": 0,
+    "fit": {
+     "a": 1.0,
+     "b": -0.0
+    },
+    "cost_minus_optimum": -0.0
+   }
+  },
+  "energy-market-pricing__pr2-c16x5-fb0ef13e-0002": {
+   "base_case": {
+    "max_abs_diff": 0.0,
+    "buses_differing": 0,
+    "differing_with_generator": 0,
+    "differing_zero_load": 0,
+    "sign_flipped": 0,
+    "fit": {
+     "a": 1.0,
+     "b": 0.0
+    },
+    "cost_minus_optimum": 0.0
+   },
+   "counterfactual": {
+    "max_abs_diff": 0.0,
+    "buses_differing": 0,
+    "differing_with_generator": 0,
+    "differing_zero_load": 0,
+    "sign_flipped": 0,
+    "fit": {
+     "a": 1.0,
+     "b": -0.0
+    },
+    "cost_minus_optimum": -0.0
+   }
+  },
+  "energy-market-pricing__pr2-missing-capped5-0df133a793": {
+   "base_case": {
+    "max_abs_diff": 79.1355,
+    "buses_differing": 510,
+    "differing_with_generator": 510,
+    "differing_zero_load": 510,
+    "sign_flipped": 510,
+    "fit": {
+     "a": 1.1981,
+     "b": -18.0747
+    },
+    "cost_minus_optimum": 0.0003
+   },
+   "counterfactual": {
+    "max_abs_diff": 80.7155,
+    "buses_differing": 510,
+    "differing_with_generator": 510,
+    "differing_zero_load": 510,
+    "sign_flipped": 510,
+    "fit": {
+     "a": 1.9052,
+     "b": -41.741
+    },
+    "cost_minus_optimum": -0.0203
+   }
+  },
+  "energy-market-pricing__pr2-missing-capped5-2d63dc8940": {
+   "base_case": {
+    "max_abs_diff": 7.2497,
+    "buses_differing": 847,
+    "differing_with_generator": 100,
+    "differing_zero_load": 377,
+    "sign_flipped": 0,
+    "fit": {
+     "a": 0.9837,
+     "b": 0.5378
+    },
+    "cost_minus_optimum": 22.5428
+   },
+   "counterfactual": {
+    "max_abs_diff": 81.3355,
+    "buses_differing": 1738,
+    "differing_with_generator": 255,
+    "differing_zero_load": 823,
+    "sign_flipped": 0,
+    "fit": {
+     "a": 1.2735,
+     "b": -9.1276
+    },
+    "cost_minus_optimum": 142.191
+   }
+  },
+  "energy-market-pricing__pr2-missing-capped5-30a0751504": {
+   "base_case": {
+    "max_abs_diff": 79.1355,
+    "buses_differing": 510,
+    "differing_with_generator": 510,
+    "differing_zero_load": 510,
+    "sign_flipped": 510,
+    "fit": {
+     "a": 1.1981,
+     "b": -18.0747
+    },
+    "cost_minus_optimum": 0.0003
+   },
+   "counterfactual": {
+    "max_abs_diff": 80.7155,
+    "buses_differing": 510,
+    "differing_with_generator": 510,
+    "differing_zero_load": 510,
+    "sign_flipped": 510,
+    "fit": {
+     "a": 1.9052,
+     "b": -41.741
+    },
+    "cost_minus_optimum": -0.0003
+   }
+  },
+  "energy-market-pricing__pr2-missing-capped5-54d14d3b90": {
+   "base_case": {
+    "max_abs_diff": 0.005,
+    "buses_differing": 0,
+    "differing_with_generator": 0,
+    "differing_zero_load": 0,
+    "sign_flipped": 0,
+    "fit": {
+     "a": 1.0,
+     "b": 0.0002
+    },
+    "cost_minus_optimum": 0.0003
+   },
+   "counterfactual": {
+    "max_abs_diff": 0.005,
+    "buses_differing": 0,
+    "differing_with_generator": 0,
+    "differing_zero_load": 0,
+    "sign_flipped": 0,
+    "fit": {
+     "a": 1.0,
+     "b": 0.001
+    },
+    "cost_minus_optimum": -0.0003
+   }
+  },
+  "energy-market-pricing__pr2-missing-capped5-c284f1f922": {
+   "base_case": {
+    "max_abs_diff": 7.2497,
+    "buses_differing": 847,
+    "differing_with_generator": 100,
+    "differing_zero_load": 377,
+    "sign_flipped": 0,
+    "fit": {
+     "a": 0.9837,
+     "b": 0.5378
+    },
+    "cost_minus_optimum": 22.5428
+   },
+   "counterfactual": {
+    "max_abs_diff": 81.3355,
+    "buses_differing": 1738,
+    "differing_with_generator": 255,
+    "differing_zero_load": 823,
+    "sign_flipped": 0,
+    "fit": {
+     "a": 1.2735,
+     "b": -9.1276
+    },
+    "cost_minus_optimum": 142.1911
+   }
+  },
+  "energy-market-pricing__pr2-missing-capped5-c4a6381c0c": {
+   "base_case": {
+    "max_abs_diff": 0.0,
+    "buses_differing": 0,
+    "differing_with_generator": 0,
+    "differing_zero_load": 0,
+    "sign_flipped": 0,
+    "fit": {
+     "a": 1.0,
+     "b": 0.0
+    },
+    "cost_minus_optimum": 0.0
+   },
+   "counterfactual": {
+    "max_abs_diff": 0.0,
+    "buses_differing": 0,
+    "differing_with_generator": 0,
+    "differing_zero_load": 0,
+    "sign_flipped": 0,
+    "fit": {
+     "a": 1.0,
+     "b": -0.0
+    },
+    "cost_minus_optimum": -0.0
+   }
+  },
+  "energy-market-pricing__pr2-missing-capped5-cdced48563": {
+   "base_case": {
+    "max_abs_diff": 79.1355,
+    "buses_differing": 510,
+    "differing_with_generator": 510,
+    "differing_zero_load": 510,
+    "sign_flipped": 510,
+    "fit": {
+     "a": 1.1981,
+     "b": -18.0747
+    },
+    "cost_minus_optimum": 0.0003
+   },
+   "counterfactual": {
+    "max_abs_diff": 80.7155,
+    "buses_differing": 510,
+    "differing_with_generator": 510,
+    "differing_zero_load": 510,
+    "sign_flipped": 510,
+    "fit": {
+     "a": 1.9052,
+     "b": -41.741
+    },
+    "cost_minus_optimum": -0.0003
+   }
+  },
+  "energy-market-pricing__pr2-missing-capped5-f934679d2b": {
+   "base_case": {
+    "max_abs_diff": 7.2497,
+    "buses_differing": 847,
+    "differing_with_generator": 100,
+    "differing_zero_load": 377,
+    "sign_flipped": 0,
+    "fit": {
+     "a": 0.9837,
+     "b": 0.5378
+    },
+    "cost_minus_optimum": 22.5428
+   },
+   "counterfactual": {
+    "max_abs_diff": 81.3355,
+    "buses_differing": 1738,
+    "differing_with_generator": 255,
+    "differing_zero_load": 823,
+    "sign_flipped": 0,
+    "fit": {
+     "a": 1.2735,
+     "b": -9.1276
+    },
+    "cost_minus_optimum": 142.191
+   }
+  },
+  "energy-market-pricing__pr2-missing-capped5-fda1aa167e": {
+   "base_case": {
+    "max_abs_diff": 0.005,
+    "buses_differing": 0,
+    "differing_with_generator": 0,
+    "differing_zero_load": 0,
+    "sign_flipped": 0,
+    "fit": {
+     "a": 1.0,
+     "b": 0.0002
+    },
+    "cost_minus_optimum": 0.0003
+   },
+   "counterfactual": {
+    "max_abs_diff": 0.005,
+    "buses_differing": 0,
+    "differing_with_generator": 0,
+    "differing_zero_load": 0,
+    "sign_flipped": 0,
+    "fit": {
+     "a": 1.0,
+     "b": 0.001
+    },
+    "cost_minus_optimum": -0.0003
+   }
+  }
+ }
+}
