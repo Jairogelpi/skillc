@@ -1,0 +1,464 @@
+{
+ "main": {
+  "threshold": 0.5,
+  "per_trace": {
+   "energy-market-pricing__codex": {
+    "core": {
+     "A": 12,
+     "B": 8,
+     "matched": 5,
+     "f1": 0.5
+    },
+    "support": {
+     "A": 6,
+     "B": 6,
+     "matched": 6,
+     "f1": 1.0
+    }
+   },
+   "energy-market-pricing__gemini-cli": {
+    "core": {
+     "A": 12,
+     "B": 8,
+     "matched": 8,
+     "f1": 0.8
+    },
+    "support": {
+     "A": 18,
+     "B": 6,
+     "matched": 6,
+     "f1": 0.5
+    }
+   },
+   "energy-market-pricing__openhands": {
+    "core": {
+     "A": 7,
+     "B": 8,
+     "matched": 6,
+     "f1": 0.8
+    },
+    "support": {
+     "A": 15,
+     "B": 13,
+     "matched": 12,
+     "f1": 0.857
+    }
+   },
+   "exoplanet-detection-period__codex": {
+    "core": {
+     "A": 9,
+     "B": 9,
+     "matched": 8,
+     "f1": 0.889
+    },
+    "support": {
+     "A": 8,
+     "B": 8,
+     "matched": 6,
+     "f1": 0.75
+    }
+   },
+   "exoplanet-detection-period__gemini-cli": {
+    "core": {
+     "A": 6,
+     "B": 6,
+     "matched": 6,
+     "f1": 1.0
+    },
+    "support": {
+     "A": 17,
+     "B": 16,
+     "matched": 15,
+     "f1": 0.909
+    }
+   },
+   "exoplanet-detection-period__openhands": {
+    "core": {
+     "A": 11,
+     "B": 9,
+     "matched": 9,
+     "f1": 0.9
+    },
+    "support": {
+     "A": 8,
+     "B": 6,
+     "matched": 4,
+     "f1": 0.571
+    }
+   },
+   "financial-modeling-qa__codex": {
+    "core": {
+     "A": 8,
+     "B": 7,
+     "matched": 7,
+     "f1": 0.933
+    },
+    "support": {
+     "A": 10,
+     "B": 10,
+     "matched": 9,
+     "f1": 0.9
+    }
+   },
+   "financial-modeling-qa__gemini-cli": {
+    "core": {
+     "A": 6,
+     "B": 6,
+     "matched": 6,
+     "f1": 1.0
+    },
+    "support": {
+     "A": 6,
+     "B": 6,
+     "matched": 6,
+     "f1": 1.0
+    }
+   },
+   "financial-modeling-qa__openhands": {
+    "core": {
+     "A": 7,
+     "B": 7,
+     "matched": 7,
+     "f1": 1.0
+    },
+    "support": {
+     "A": 10,
+     "B": 9,
+     "matched": 9,
+     "f1": 0.947
+    }
+   },
+   "mars-clouds-clustering__codex": {
+    "core": {
+     "A": 8,
+     "B": 9,
+     "matched": 7,
+     "f1": 0.824
+    },
+    "support": {
+     "A": 7,
+     "B": 7,
+     "matched": 7,
+     "f1": 1.0
+    }
+   },
+   "mars-clouds-clustering__gemini-cli": {
+    "core": {
+     "A": 8,
+     "B": 9,
+     "matched": 8,
+     "f1": 0.941
+    },
+    "support": {
+     "A": 5,
+     "B": 5,
+     "matched": 5,
+     "f1": 1.0
+    }
+   },
+   "mars-clouds-clustering__openhands": {
+    "core": {
+     "A": 8,
+     "B": 9,
+     "matched": 7,
+     "f1": 0.824
+    },
+    "support": {
+     "A": 8,
+     "B": 8,
+     "matched": 8,
+     "f1": 1.0
+    }
+   },
+   "organize-messy-files__codex": {
+    "core": {
+     "A": 6,
+     "B": 5,
+     "matched": 5,
+     "f1": 0.909
+    },
+    "support": {
+     "A": 7,
+     "B": 7,
+     "matched": 7,
+     "f1": 1.0
+    }
+   },
+   "organize-messy-files__gemini-cli": {
+    "core": {
+     "A": 6,
+     "B": 8,
+     "matched": 6,
+     "f1": 0.857
+    },
+    "support": {
+     "A": 11,
+     "B": 11,
+     "matched": 9,
+     "f1": 0.818
+    }
+   },
+   "organize-messy-files__openhands": {
+    "core": {
+     "A": 6,
+     "B": 6,
+     "matched": 5,
+     "f1": 0.833
+    },
+    "support": {
+     "A": 12,
+     "B": 6,
+     "matched": 5,
+     "f1": 0.556
+    }
+   }
+  },
+  "f1_core": 0.8547,
+  "units_core": {
+   "A": 120,
+   "B": 114,
+   "matched": 100
+  },
+  "f1_support": 0.8382,
+  "units_support": {
+   "A": 148,
+   "B": 124,
+   "matched": 114
+  },
+  "kappa_nature": 0.9216,
+  "raw_agreement_nature": 0.98,
+  "kappa_inference_need": 0.818,
+  "raw_agreement_inference_need": 0.97,
+  "kappa_observed_executor": 0.9572,
+  "raw_agreement_observed_executor": 0.99,
+  "kappa_effects_authorized": 0.8521,
+  "raw_agreement_effects_authorized": 0.99,
+  "effects_agreement": 0.8458,
+  "effects_agreement_core": 0.93
+ },
+ "bootstrap_95": {
+  "f1_core": [
+   0.779,
+   0.914
+  ],
+  "kappa_nature": [
+   0.796,
+   1.0
+  ],
+  "effects_agreement": [
+   0.794,
+   0.888
+  ]
+ },
+ "sensitivity": {
+  "0.3": {
+   "f1_core": 0.8974,
+   "f1_support": 0.8529,
+   "kappa_nature": 0.9263,
+   "effects_agreement": 0.8416
+  },
+  "1e-09": {
+   "f1_core": 0.9145,
+   "f1_support": 0.8824,
+   "kappa_nature": 0.9301,
+   "effects_agreement": 0.837
+  }
+ },
+ "criteria": {
+  "tasks": {
+   "energy-market-pricing": {
+    "agreed_inference_units": 0,
+    "agreed_deterministic_units": 19,
+    "mixed": false,
+    "verifiable": true,
+    "effects_observable": true
+   },
+   "exoplanet-detection-period": {
+    "agreed_inference_units": 0,
+    "agreed_deterministic_units": 21,
+    "mixed": false,
+    "verifiable": true,
+    "effects_observable": true
+   },
+   "financial-modeling-qa": {
+    "agreed_inference_units": 1,
+    "agreed_deterministic_units": 18,
+    "mixed": true,
+    "verifiable": true,
+    "effects_observable": true
+   },
+   "mars-clouds-clustering": {
+    "agreed_inference_units": 0,
+    "agreed_deterministic_units": 22,
+    "mixed": false,
+    "verifiable": true,
+    "effects_observable": true
+   },
+   "organize-messy-files": {
+    "agreed_inference_units": 6,
+    "agreed_deterministic_units": 10,
+    "mixed": true,
+    "verifiable": true,
+    "effects_observable": true
+   }
+  },
+  "mixed_verifiable_tasks": 2,
+  "worth_pairs": [
+   [
+    "exoplanet-detection-period__codex",
+    "U05",
+    "U05"
+   ],
+   [
+    "exoplanet-detection-period__codex",
+    "U14",
+    "U14"
+   ],
+   [
+    "exoplanet-detection-period__openhands",
+    "U06",
+    "U05"
+   ],
+   [
+    "exoplanet-detection-period__openhands",
+    "U14",
+    "U11"
+   ],
+   [
+    "exoplanet-detection-period__openhands",
+    "U17",
+    "U14"
+   ],
+   [
+    "financial-modeling-qa__codex",
+    "U15",
+    "U14"
+   ],
+   [
+    "financial-modeling-qa__codex",
+    "U16",
+    "U15"
+   ],
+   [
+    "financial-modeling-qa__gemini-cli",
+    "U10",
+    "U10"
+   ],
+   [
+    "financial-modeling-qa__openhands",
+    "U08",
+    "U07"
+   ],
+   [
+    "financial-modeling-qa__openhands",
+    "U15",
+    "U14"
+   ],
+   [
+    "organize-messy-files__codex",
+    "U07",
+    "U07"
+   ],
+   [
+    "organize-messy-files__gemini-cli",
+    "U09",
+    "U09"
+   ],
+   [
+    "organize-messy-files__openhands",
+    "U12",
+    "U09"
+   ]
+  ]
+ },
+ "distributions": {
+  "A": {
+   "nature": {
+    "EXECUTE": 103,
+    "DECIDE": 17
+   },
+   "observed_executor": {
+    "CODE": 107,
+    "LLM": 13
+   },
+   "inference_need": {
+    "NOT_REQUIRED": 110,
+    "POSSIBLY_REQUIRED": 9,
+    "UNKNOWN": 1
+   },
+   "equivalence_evidence": {
+    "OBSERVED": 96,
+    "ASSUMED": 16,
+    "SPECIFIED": 8
+   },
+   "effects_authorized": {
+    "YES": 116,
+    "UNCLEAR": 4
+   },
+   "llm_observed_not_required": 6,
+   "nature_x_need": {
+    "EXECUTE/NOT_REQUIRED": 103,
+    "DECIDE/NOT_REQUIRED": 7,
+    "DECIDE/POSSIBLY_REQUIRED": 9,
+    "DECIDE/UNKNOWN": 1
+   },
+   "support_kind": {
+    "harness": 24,
+    "exploration": 32,
+    "setup": 5,
+    "authoring": 24,
+    "self_check": 34,
+    "reporting": 15,
+    "repair": 14
+   },
+   "effects_observed_not_observable": 40
+  },
+  "B": {
+   "nature": {
+    "EXECUTE": 95,
+    "DECIDE": 19
+   },
+   "observed_executor": {
+    "CODE": 100,
+    "LLM": 14
+   },
+   "inference_need": {
+    "NOT_REQUIRED": 106,
+    "POSSIBLY_REQUIRED": 8
+   },
+   "equivalence_evidence": {
+    "OBSERVED": 83,
+    "ASSUMED": 17,
+    "SPECIFIED": 14
+   },
+   "effects_authorized": {
+    "YES": 110,
+    "UNCLEAR": 4
+   },
+   "llm_observed_not_required": 9,
+   "nature_x_need": {
+    "EXECUTE/NOT_REQUIRED": 95,
+    "DECIDE/NOT_REQUIRED": 11,
+    "DECIDE/POSSIBLY_REQUIRED": 8
+   },
+   "support_kind": {
+    "harness": 16,
+    "exploration": 26,
+    "setup": 6,
+    "authoring": 24,
+    "self_check": 26,
+    "reporting": 15,
+    "repair": 11
+   },
+   "effects_observed_not_observable": 30
+  }
+ },
+ "gates": {
+  "f1_core": true,
+  "kappa_nature": true,
+  "effects_agreement": false,
+  "mixed_tasks": true,
+  "worth_alternatives": true
+ },
+ "go": false
+}

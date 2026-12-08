@@ -129,6 +129,11 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
   - `render.py` (transcripciones);
   - `agreement.py` (validación, emparejamiento, F1, κ, acuerdo de efectos, puertas).
   C2.00 corregido tras su aprobación.
+- C2.01, resultados del diagnóstico de unidades de ejecución:
+  - 30 anotaciones válidas (15 trazas × 2 pasadas) en `experiments/c2_01/annotations/pass_{A,B}/`;
+  - métricas y desacuerdos en `experiments/c2_01/results/{agreement.json,disagreements.md}`;
+  - informe, inventario de ejecutores candidatos y propuesta de C2.02 en `docs/research/C2.01-execution-units.md`
+    (veredicto prerregistrado: NO-GO por `effects_agreement` global 84,6 % al incluir `support`, con 93,0 % en `core`).
 
 ### Changed
 

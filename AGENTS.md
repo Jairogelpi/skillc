@@ -87,7 +87,7 @@ Reorganizada el 2026-12-07 para empezar por trazas reales antes de seguir diseñ
 | **E1.C1** | **Corte vertical: primera habilidad compilada de extremo a extremo** (`energy-market-pricing`) | **En curso (prioridad)**: .01 ✔, .02 ✔, .03 ✔ (aprobados); [.04](docs/research/E1.C1.04-evaluation-protocol.md): .04.01 casos congelados ✔, .04.02 verificador ampliado ✔, [reproducción](docs/research/E1.C1.04-reproduction.md) ✔, [.04.03 IR](docs/research/E1.C1.04.03-program-ir.md) ✔ (aprobados); **.05 compilador experimental** ✔: [prerregistro](docs/research/E1.C1.05-preregistration.md) y [resultados](docs/research/E1.C1.05-compiler.md) (aprobados, con 4 correcciones documentales); **.06 [runtime mínimo](docs/research/E1.C1.06-runtime.md)** ✔ (aprobado); **.07 [evaluación reservada](docs/research/E1.C1.07-holdout-evaluation.md)** ✔: **GO** (9/9 válidos, H10 contenido, 7/7 criterios del [prerregistro](docs/research/E1.C1.07-preregistration.md)); aprobado; **.08 benchmark y amortización** (autorizado): [prerregistro](docs/research/E1.C1.08-preregistration.md), parte 1 (piloto de coste de B1) ✔: [3 ejecuciones](experiments/e1_c1/results/benchmark/pilot.md), 0,405 USD, ~0,135 USD y ~56 s por ejecución; aprobado; **parte 2 ejecutada** → [informe](docs/research/E1.C1.08-benchmark.md): utilidad frente al agente demostrada; diferenciación frente a B2 **débil** (B2 5/5 generaciones con 10/10). **Cerrado y congelado** (2026-12-08); los resultados negativos frente a B2 se conservan |
 | **C2.00** | **Visión, mapa de capacidades y propuesta de C2.01** ([documento](docs/research/C2.00-vision-capability-map.md)) | **Aprobado** (2026-12-08), con correcciones: 4 harnesses, evidencia de Odoo separada, 3 matizaciones del modelo formal. C2.01 = diagnóstico **sin API**: unidades de ejecución, clases EXECUTE/DECIDE/GENERATE, ejecutores candidatos, protocolo de perfiles, criterios de tareas mixtas |
 
-| **C2.01** | **Diagnóstico de unidades de ejecución** ([prerregistro](docs/research/C2.01-preregistration.md), [guía](docs/research/C2.01-annotation-guide.md)) | **En curso**: 5 tareas × 3 trazas; 2 pasadas de anotación separadas; puertas para C2.02: F1 ≥ 0,80, κ ≥ 0,70, efectos ≥ 90 %, ≥ 2 tareas mixtas, ≥ 3 alternativas. Sin API |
+| **C2.01** | **Diagnóstico de unidades de ejecución** ([prerregistro](docs/research/C2.01-preregistration.md), [guía](docs/research/C2.01-annotation-guide.md), [resultados](docs/research/C2.01-execution-units.md)) | **Ejecutado (pendiente de decisión)**: 15 trazas × 2 pasadas, 0 USD. Puertas: **NO-GO** (4/5 pasan: F1 `core` 0,855, κ `nature` 0,922, 2 tareas mixtas, 13 pares con alternativa más barata; falla `effects_agreement` global `core+support` 84,6 % < 90 %, aunque solo `core` es **93,0 %**). Espera decisión del usuario (Opción A: guía v1.1 + nueva selección; Opción B: dispensa sobre `support` y pasar a C2.02) |
 
 **Hoja de ruta posterior a E1** (propuesta, sujeta a los resultados de cada etapa):
 
@@ -992,3 +992,25 @@ Añade las entradas nuevas al final, con fecha (AAAA-MM-DD), qué se hizo y por 
   - **Pasadas:** subagentes separados del mismo modelo, uno por pasada y tarea; el agente principal no anota. Se
     llaman pasadas, no anotadores independientes.
   - Sin API ni trazas nuevas.
+- **2026-12-08 — C2.01 ejecutado: diagnóstico de unidades de ejecución** (`docs/research/C2.01-execution-units.md`,
+  `experiments/c2_01/annotations/`, `experiments/c2_01/results/{agreement.json,disagreements.md}`).
+  - **Desviación registrada:** 29/30 anotaciones procedían de los subagentes de Claude Opus 5.5; faltaba
+    `energy-market-pricing__openhands` (pasada A), completada por un subagente aislado de Antigravity bajo las mismas
+    reglas. Comprobación *leave-one-out* sobre las 14 trazas homogéneas: ninguna puerta ni conclusión cambia
+    (`f1_core = 0,8584`, `kappa_nature = 0,9592`, `effects_agreement = 0,8418`, `effects_agreement_core = 0,9255`).
+  - **Validación:** 30/30 anotaciones válidas (`agreement.py validate A|B`), 0 errores de esquema, 0 USD de API.
+  - **Puertas prerregistradas → NO-GO (4/5 pasan):**
+    - `f1_core = 0,8547` (IC 95 % `[0,779, 0,914]`, ≥ 0,80 ✔);
+    - `kappa_nature = 0,9216` (bruto 98 %, IC `[0,796, 1,000]`, ≥ 0,70 ✔);
+    - `effects_agreement` (`core+support`) = **84,58 %** (181/214, IC `[0,794, 0,888]`, < 90 % ✘);
+      **pero en `core` aisladas = 93,00 %** (93/100 ✔); en `support` cae a 77,19 % (26 de 33 desacuerdos:
+      `self_check` `READ`, `harness`, `authoring`+ejecución en el mismo evento);
+    - **2 tareas mixtas** (`organize-messy-files` con 6 pares de inferencia + 10 deterministas; `financial-modeling-qa`
+      con 1 + 18; ≥ 2 ✔);
+    - **13 pares con alternativa más barata** (≥ 3 ✔).
+  - **Hallazgos empíricos:** 0 unidades `core` con `GENERATE` o `REQUIRED`; 7–11 `DECIDE` son `NOT_REQUIRED`; 6–9
+    unidades ejecutadas por LLM no necesitaban inferencia; 26–33 % de unidades `core` con efectos no observables.
+    `organize-messy-files` es el candidato claro para C2.02 (cascada `X2 → X3/X4` sobre 103 documentos).
+  - **Detenido aquí** (sin reanotar ni ajustar la guía sobre estas trazas, sin API ni optimizador): espera decisión
+    del usuario entre Opción A (guía v1.1 + nueva selección con otra semilla) u Opción B (dispensa explícita de la
+    puerta en `support` y prerregistro de C2.02).
