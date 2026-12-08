@@ -51,6 +51,10 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
   construcciones observadas (`experiments/e1_04_02/ir_inventory.py`, `results/ir/`) e informe
   `docs/research/E1.04.02.03-syntactic-ir.md`.
 - Dependencias del núcleo: `serde` (con `derive`) y `serde_json` (solo para pruebas).
+- E1.C1.01, primera compilación de extremo a extremo (corrección de rumbo): `experiments/e1_c1/fetch_task.py`
+  (fuentes de una tarea de SkillsBench en un commit fijo, con manifiesto SHA-256 en `data/manifests/`),
+  `experiments/e1_c1/select_skill.py` (`results/selection.md`) e informe `docs/research/E1.C1-end-to-end-compilation.md`.
+  Habilidad elegida: `energy-market-pricing`.
 
 ### Changed
 

@@ -1,0 +1,69 @@
+{
+ "repo": "benchflow-ai/skillsbench",
+ "commit": "e92b502adf8b304b40fef0ef0471d32ba63be793",
+ "task": "energy-market-pricing",
+ "license": "Apache-2.0",
+ "note": "oracle/ y verifier/ son solo para evaluar: el compilador no debe leerlos (igual que los agentes, que los tienen bloqueados en /solution y /tests).",
+ "files": [
+  {
+   "path": "environment/Dockerfile",
+   "bytes": 289,
+   "sha256": "aeaa101f251ae62e378cac31515a502cd07bf4b4beb4f2ee4bb90f75cf4983d0"
+  },
+  {
+   "path": "environment/network.json",
+   "bytes": 1428536,
+   "sha256": "e2161afc51409365c72738918454a8819630f64ff0238e70ee1f7b30453b4bc9"
+  },
+  {
+   "path": "environment/skills/dc-power-flow/SKILL.md",
+   "bytes": 2882,
+   "sha256": "461a4a93c6baf5f84eaa16881b11d76d0542907c8bb50745eceeb21d217e480e"
+  },
+  {
+   "path": "environment/skills/dc-power-flow/scripts/build_b_matrix.py",
+   "bytes": 3161,
+   "sha256": "8ed65d06fe16b87b13eadf33397b3986de95afa515ec5dcb6f22df8201a44095"
+  },
+  {
+   "path": "environment/skills/economic-dispatch/SKILL.md",
+   "bytes": 4932,
+   "sha256": "907586a8ab5d697d20efaafb190809fbe737bcbac4082c0f94458c1e6489b82f"
+  },
+  {
+   "path": "environment/skills/economic-dispatch/references/cost-functions.md",
+   "bytes": 1597,
+   "sha256": "a9bf78f5dd90f559d50872d526c1c7bf6685f6c8147c95ec701d1628d318d0ee"
+  },
+  {
+   "path": "environment/skills/locational-marginal-prices/SKILL.md",
+   "bytes": 4746,
+   "sha256": "c48851e863afad9f416e52d57f5b065cc9a7a1ab2146b829abae4ac85412f2ac"
+  },
+  {
+   "path": "environment/skills/power-flow-data/SKILL.md",
+   "bytes": 4367,
+   "sha256": "7c6544423d4106746ca831e431e6725292015c768e7958a168c57db140051846"
+  },
+  {
+   "path": "oracle/solve.sh",
+   "bytes": 10528,
+   "sha256": "bbf9a78cbae80e8d5db7db9b52f6e812ff8b660174a47f88d8508c4c49a2e377"
+  },
+  {
+   "path": "task.md",
+   "bytes": 3738,
+   "sha256": "42b51ce40b3e09bf7db1b4b4fd5e335686b8608dad80591336491c033f640e5f"
+  },
+  {
+   "path": "verifier/test.sh",
+   "bytes": 609,
+   "sha256": "55a257735b8acd4fb23fdd06ebff92593842bb6dc8ee6ec67d60c06eb5382b1a"
+  },
+  {
+   "path": "verifier/test_outputs.py",
+   "bytes": 10877,
+   "sha256": "72049be44ff8228ce8380efe5ffcb89adef8629845b762b929570d122b428066"
+  }
+ ]
+}

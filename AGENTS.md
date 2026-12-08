@@ -41,18 +41,31 @@ a 1 (solo «interpretar resultados»).
 
 Reorganizada el 2026-12-07 para empezar por trazas reales antes de seguir diseñando estructuras de datos.
 
+> **Corrección de rumbo (2026-12-08).** E1.04.02 estaba derivando hacia un analizador estático multilenguaje.
+> Situación: compilador 0 %, runtime 0 %, ninguna reducción de tokens demostrada.
+>
+> **Prioridad actual:** [E1.C1](docs/research/E1.C1-end-to-end-compilation.md), compilar y ejecutar de extremo a
+> extremo **una** habilidad real (SKILL.md + trazas → programa reutilizable → entradas nuevas → verificador →
+> ahorro). Recorre E1.07-E1.10 para una habilidad.
+>
+> **Parsers congelados:** se mejoran solo cuando el compilador lo necesite. E1.04.02.03.02+ queda en pausa.
+>
+> **El SKILL.md es entrada de primera clase.** No construir infraestructura por anticipado: la arquitectura se
+> mejora a partir de problemas reales del compilador.
+
 | Fase | Objetivo | Estado |
 | :--- | :--- | :--- |
 | E1.01 | Entorno Rust y repositorio | Completado |
 | E1.02 | Modelo preliminar de trazas (`TraceStep`, `OperationKind`, `EffectKind`, `TraceValue`/`Fields`) | Completado parcialmente (congelado) |
 | E1.03 | Adquisición de trazas reales | **En curso**: [E1.03.01](docs/research/E1.03.01-adquisicion-de-trazas.md) ✔, [E1.03.02](docs/research/E1.03.02-ampliacion-y-codex.md) ✔ |
-| E1.04 | Análisis empírico de trazas reales (6 experimentos, ver abajo) | **En curso**: E1.04.01 (piloto), E1.04.02.01 ✔, E1.04.02.02 ✔, E1.04.02.03.01 ✔ |
+| E1.04 | Análisis empírico de trazas reales (6 experimentos, ver abajo) | **En pausa** (corrección de rumbo): E1.04.01 (piloto), E1.04.02.01 ✔, E1.04.02.02 ✔, E1.04.02.03.01 ✔; .03.02+ congelado |
 | E1.05 | Normalización de formatos (ACP, sesión nativa de Claude Code, stream-json, Codex JSONL) | Pendiente |
 | E1.06 | Inferencia de dependencias (proveniencia productor-consumidor) | Pendiente |
 | E1.07 | Detección de operaciones compilables | Pendiente |
 | E1.08 | Síntesis de programas reutilizables | Pendiente |
 | E1.09 | Ejecución sobre entradas nuevas | Pendiente |
 | E1.10 | Benchmark experimental | Pendiente |
+| **E1.C1** | **Corte vertical: primera habilidad compilada de extremo a extremo** (`energy-market-pricing`) | **En curso (prioridad)**: .01 selección ✔ |
 
 **Experimentos de E1.04:**
 
@@ -335,6 +348,8 @@ skillc/
 │   ├── review/manual_review.json  # Revisión manual estratificada (56; pendiente de validar)
 │   ├── ir_inventory.py        # E1.04.02.03.01: construcciones observadas -> conceptos de la IR; Windows vs Linux
 │   └── results/parsers/, results/ir/   # summary.md, stats.json; inventory.md, inventory.json
+├── experiments/e1_c1/   # E1.C1 corte vertical: fetch_task.py (fuentes de SkillsBench en commit fijo + manifiesto),
+│                        # select_skill.py -> results/selection.md
 ├── scripts/
 │   ├── requirements.txt                    # huggingface_hub==2.6.0
 │   ├── fetch_skillsbench_sample.py         # --sample v1|v2: descarga y escribe el manifiesto
@@ -513,3 +528,26 @@ Añade las entradas nuevas al final, con fecha (AAAA-MM-DD), qué se hizo y por 
   - El parser oficial de PowerShell detectó `"$MinGW:"` en `run_parsers.ps1` (corregido con `${MinGW}`).
 
   Siguiente: .03.02 (normalización estructural), tras la revisión del investigador.
+- **2026-12-08 — Corrección de rumbo y E1.C1.01 Selección de la habilidad.** El investigador detecta que E1.04.02
+  deriva hacia un analizador estático multilenguaje sin haber validado la hipótesis principal. Decide:
+  - congelar los parsers;
+  - recuperar el SKILL.md como entrada;
+  - priorizar un corte vertical (una habilidad real compilada y ejecutada de extremo a extremo).
+
+  **Selección.** Datos reproducibles (`experiments/e1_c1/select_skill.py`): `energy-market-pricing`.
+  - Mayor efecto de la habilidad (+20 %).
+  - El verificador es autocontenido y parametrizable: tres constantes y recalcula el óptimo, así que hay verdad
+    automática para entradas nuevas.
+  - 19/24 trials extraen LMP, con tres resolutores distintos.
+  - 7 trials exitosos tienen un programa completo y legible con las constantes visibles.
+
+  **Fuentes.** Descargadas en el commit `e92b502a` (`fetch_task.py`, manifiesto con SHA-256). Se comprobó que la
+  instrucción de los 30 trials coincide con `task.md` y que la red coincide con la que vieron los agentes.
+
+  **Hallazgos que condicionan el diseño:**
+  - SkillsBench **no registra tokens**: la línea base de coste exige ejecuciones propias.
+  - El verificador no comprueba los LMP: se medirán aparte frente al oráculo.
+  - Regla anticontaminación: el compilador no lee `oracle/` ni `verifier/`.
+  - Primera estrategia propuesta: elevar y parametrizar los programas de las trazas (enlaza con H7).
+
+  Siguiente: aprobación de la selección y del plan de los pasos 2-8.
