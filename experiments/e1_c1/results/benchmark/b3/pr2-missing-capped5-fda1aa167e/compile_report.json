@@ -1,0 +1,69 @@
+{
+  "candidates": 1,
+  "checks": {
+    "K1": {
+      "pass": 1
+    },
+    "K2": {
+      "pass": 1
+    },
+    "K3": {
+      "pass": 1
+    },
+    "K4": {
+      "pass": 1
+    },
+    "K5": {
+      "pass": 1
+    },
+    "K6": {
+      "pass": 1
+    }
+  },
+  "compiler_version": "e1.c1-1.1",
+  "cost": {
+    "analyze_seconds": 0.640449114,
+    "llm_tokens": 0,
+    "llm_usd": 0.0,
+    "run_seconds_total": 31.980000000000004,
+    "runs_planned": 10,
+    "runs_with_result": 10,
+    "select_seconds": 0.598213165
+  },
+  "invalid": 0,
+  "knowledge_missing": [],
+  "manual_interventions": 0,
+  "not_parameterizable": 0,
+  "parameterizable": 1,
+  "properties": [
+    "demand_price",
+    "reserve_price"
+  ],
+  "rules": {
+    "Generic": 5,
+    "TaskHeuristic": 13,
+    "edit:bind.value_match+bind.cooccurrence": 4,
+    "edit:bind.value_match+bind.percent_multiplier": 1
+  },
+  "selection": {
+    "clusters": [
+      {
+        "median_r1_seconds": 3.05,
+        "members": [
+          "energy-market-pricing__pr2-missing-capped5-fda1aa167e"
+        ]
+      }
+    ],
+    "decision": "selected",
+    "reason": "1 candidato(s) verificados en 1 grupo(s) de salidas equivalentes; grupo elegido: 1 miembro(s), mediana R1 3.0 s; dentro del grupo, el de menor tiempo de R1",
+    "underdetermined": false,
+    "unit": "energy-market-pricing__pr2-missing-capped5-fda1aa167e"
+  },
+  "statuses": {
+    "energy-market-pricing__pr2-missing-capped5-fda1aa167e": "verified"
+  },
+  "variant": "B3:energy-market-pricing__pr2-missing-capped5-fda1aa167e",
+  "verified": 1,
+  "verified_complete": 1,
+  "verified_with_skipped_checks": 0
+}

@@ -1,0 +1,460 @@
+[
+ {
+  "unit": "energy-market-pricing__pr2-c16x5-0aa12b42-0002",
+  "method": "B3-pr2-c16x5-0aa12b42-0002",
+  "decision": "abstained",
+  "reason": "ningún candidato suficientemente válido: 0 de 1 superan las comprobaciones propias",
+  "frozen": null,
+  "cost": {
+   "llm_tokens": 0,
+   "llm_usd": 0.0,
+   "analyze_container_seconds": 1.9,
+   "plan_wall_seconds": 0.4,
+   "select_container_seconds": 1.8,
+   "total_wall_seconds": 5.1,
+   "runs": {
+    "executed": 0,
+    "cached": 10,
+    "skipped": 0,
+    "compute_seconds": 0.0
+   }
+  },
+  "analyze": "analyze: 1 candidatos, 1 parametrizables, 10 ejecuciones planificadas (1.0 s)",
+  "select": "select: {\"decision\":\"abstained\",\"reason\":\"ningún candidato suficientemente válido: 0 de 1 superan las comprobaciones propias\"}"
+ },
+ {
+  "unit": "energy-market-pricing__pr2-c16x5-20a6d2c2-0001",
+  "method": "B3-pr2-c16x5-20a6d2c2-0001",
+  "decision": "selected",
+  "reason": "1 candidato(s) verificados en 1 grupo(s) de salidas equivalentes; grupo elegido: 1 miembro(s), mediana R1 2.7 s; dentro del grupo, el de menor tiempo de R1",
+  "frozen": {
+   "method": "B3-pr2-c16x5-20a6d2c2-0001",
+   "unit": "energy-market-pricing__pr2-c16x5-20a6d2c2-0001",
+   "manifest_sha256": "3b222fb98e2b1d8fdd1d8a3e0e303bf530680e26588b0901281b06ce27a4b66d"
+  },
+  "cost": {
+   "llm_tokens": 0,
+   "llm_usd": 0.0,
+   "analyze_container_seconds": 1.9,
+   "plan_wall_seconds": 0.4,
+   "select_container_seconds": 1.6,
+   "total_wall_seconds": 4.8,
+   "runs": {
+    "executed": 0,
+    "cached": 10,
+    "skipped": 0,
+    "compute_seconds": 0.0
+   }
+  },
+  "analyze": "analyze: 1 candidatos, 1 parametrizables, 10 ejecuciones planificadas (0.8 s)",
+  "select": "select: {\"decision\":\"selected\",\"unit\":\"energy-market-pricing__pr2-c16x5-20a6d2c2-0001\",\"underdetermined\":false,\"clusters\":[{\"members\":[\"energy-market-pricing__pr2-c16x5-20a6d2c2-0001\"],\"median_r1_seconds\":2.69}],\"reason\":\"1 candidato(s) verificados en 1 grupo(s) de salidas equivalentes; grupo elegido: 1 miembro(s), mediana R1 2.7 s; dentro del grupo, el de menor tiempo de R1\"}"
+ },
+ {
+  "unit": "energy-market-pricing__pr2-c16x5-3d6e04a1-0003",
+  "method": "B3-pr2-c16x5-3d6e04a1-0003",
+  "decision": "selected",
+  "reason": "1 candidato(s) verificados en 1 grupo(s) de salidas equivalentes; grupo elegido: 1 miembro(s), mediana R1 2.5 s; dentro del grupo, el de menor tiempo de R1",
+  "frozen": {
+   "method": "B3-pr2-c16x5-3d6e04a1-0003",
+   "unit": "energy-market-pricing__pr2-c16x5-3d6e04a1-0003",
+   "manifest_sha256": "691221aac0890d7e6fa6efb5520647df2ffded15319f38496c1f69156623af81"
+  },
+  "cost": {
+   "llm_tokens": 0,
+   "llm_usd": 0.0,
+   "analyze_container_seconds": 1.7,
+   "plan_wall_seconds": 0.4,
+   "select_container_seconds": 2.0,
+   "total_wall_seconds": 5.0,
+   "runs": {
+    "executed": 0,
+    "cached": 10,
+    "skipped": 0,
+    "compute_seconds": 0.0
+   }
+  },
+  "analyze": "analyze: 1 candidatos, 1 parametrizables, 10 ejecuciones planificadas (0.8 s)",
+  "select": "select: {\"decision\":\"selected\",\"unit\":\"energy-market-pricing__pr2-c16x5-3d6e04a1-0003\",\"underdetermined\":false,\"clusters\":[{\"members\":[\"energy-market-pricing__pr2-c16x5-3d6e04a1-0003\"],\"median_r1_seconds\":2.49}],\"reason\":\"1 candidato(s) verificados en 1 grupo(s) de salidas equivalentes; grupo elegido: 1 miembro(s), mediana R1 2.5 s; dentro del grupo, el de menor tiempo de R1\"}"
+ },
+ {
+  "unit": "energy-market-pricing__pr2-c16x5-4f555688-0002",
+  "method": "B3-pr2-c16x5-4f555688-0002",
+  "decision": "abstained",
+  "reason": "ningún candidato suficientemente válido: 0 de 1 superan las comprobaciones propias",
+  "frozen": null,
+  "cost": {
+   "llm_tokens": 0,
+   "llm_usd": 0.0,
+   "analyze_container_seconds": 1.6,
+   "plan_wall_seconds": 0.4,
+   "select_container_seconds": 1.4,
+   "total_wall_seconds": 4.3,
+   "runs": {
+    "executed": 0,
+    "cached": 10,
+    "skipped": 0,
+    "compute_seconds": 0.0
+   }
+  },
+  "analyze": "analyze: 1 candidatos, 1 parametrizables, 10 ejecuciones planificadas (0.8 s)",
+  "select": "select: {\"decision\":\"abstained\",\"reason\":\"ningún candidato suficientemente válido: 0 de 1 superan las comprobaciones propias\"}"
+ },
+ {
+  "unit": "energy-market-pricing__pr2-c16x5-b5860038-0003",
+  "method": "B3-pr2-c16x5-b5860038-0003",
+  "decision": "selected",
+  "reason": "1 candidato(s) verificados en 1 grupo(s) de salidas equivalentes; grupo elegido: 1 miembro(s), mediana R1 40.7 s; dentro del grupo, el de menor tiempo de R1",
+  "frozen": {
+   "method": "B3-pr2-c16x5-b5860038-0003",
+   "unit": "energy-market-pricing__pr2-c16x5-b5860038-0003",
+   "manifest_sha256": "9eea619edac28caea4eaac739c5c3bec276537b4de2a15f16b00bf5997e03298"
+  },
+  "cost": {
+   "llm_tokens": 0,
+   "llm_usd": 0.0,
+   "analyze_container_seconds": 1.8,
+   "plan_wall_seconds": 0.5,
+   "select_container_seconds": 1.6,
+   "total_wall_seconds": 4.8,
+   "runs": {
+    "executed": 0,
+    "cached": 10,
+    "skipped": 0,
+    "compute_seconds": 0.0
+   }
+  },
+  "analyze": "analyze: 1 candidatos, 1 parametrizables, 10 ejecuciones planificadas (0.7 s)",
+  "select": "select: {\"decision\":\"selected\",\"unit\":\"energy-market-pricing__pr2-c16x5-b5860038-0003\",\"underdetermined\":false,\"clusters\":[{\"members\":[\"energy-market-pricing__pr2-c16x5-b5860038-0003\"],\"median_r1_seconds\":40.68}],\"reason\":\"1 candidato(s) verificados en 1 grupo(s) de salidas equivalentes; grupo elegido: 1 miembro(s), mediana R1 40.7 s; dentro del grupo, el de menor tiempo de R1\"}"
+ },
+ {
+  "unit": "energy-market-pricing__pr2-c16x5-d8c533ff-0001",
+  "method": "B3-pr2-c16x5-d8c533ff-0001",
+  "decision": "abstained",
+  "reason": "ningún candidato suficientemente válido: 0 de 1 superan las comprobaciones propias",
+  "frozen": null,
+  "cost": {
+   "llm_tokens": 0,
+   "llm_usd": 0.0,
+   "analyze_container_seconds": 1.5,
+   "plan_wall_seconds": 0.4,
+   "select_container_seconds": 1.6,
+   "total_wall_seconds": 4.3,
+   "runs": {
+    "executed": 0,
+    "cached": 10,
+    "skipped": 0,
+    "compute_seconds": 0.0
+   }
+  },
+  "analyze": "analyze: 1 candidatos, 1 parametrizables, 10 ejecuciones planificadas (0.7 s)",
+  "select": "select: {\"decision\":\"abstained\",\"reason\":\"ningún candidato suficientemente válido: 0 de 1 superan las comprobaciones propias\"}"
+ },
+ {
+  "unit": "energy-market-pricing__pr2-c16x5-edf4d3be-0003",
+  "method": "B3-pr2-c16x5-edf4d3be-0003",
+  "decision": "selected",
+  "reason": "1 candidato(s) verificados en 1 grupo(s) de salidas equivalentes; grupo elegido: 1 miembro(s), mediana R1 2.5 s; dentro del grupo, el de menor tiempo de R1",
+  "frozen": {
+   "method": "B3-pr2-c16x5-edf4d3be-0003",
+   "unit": "energy-market-pricing__pr2-c16x5-edf4d3be-0003",
+   "manifest_sha256": "b4b2c464f2af63d9bd8366c3f2b4d06f9f7164b517571564e48f7a78645289e3"
+  },
+  "cost": {
+   "llm_tokens": 0,
+   "llm_usd": 0.0,
+   "analyze_container_seconds": 1.5,
+   "plan_wall_seconds": 0.4,
+   "select_container_seconds": 1.8,
+   "total_wall_seconds": 4.6,
+   "runs": {
+    "executed": 0,
+    "cached": 10,
+    "skipped": 0,
+    "compute_seconds": 0.0
+   }
+  },
+  "analyze": "analyze: 1 candidatos, 1 parametrizables, 10 ejecuciones planificadas (0.7 s)",
+  "select": "select: {\"decision\":\"selected\",\"unit\":\"energy-market-pricing__pr2-c16x5-edf4d3be-0003\",\"underdetermined\":false,\"clusters\":[{\"members\":[\"energy-market-pricing__pr2-c16x5-edf4d3be-0003\"],\"median_r1_seconds\":2.54}],\"reason\":\"1 candidato(s) verificados en 1 grupo(s) de salidas equivalentes; grupo elegido: 1 miembro(s), mediana R1 2.5 s; dentro del grupo, el de menor tiempo de R1\"}"
+ },
+ {
+  "unit": "energy-market-pricing__pr2-c16x5-ee1f4164-0001",
+  "method": "B3-pr2-c16x5-ee1f4164-0001",
+  "decision": "selected",
+  "reason": "1 candidato(s) verificados en 1 grupo(s) de salidas equivalentes; grupo elegido: 1 miembro(s), mediana R1 2.6 s; dentro del grupo, el de menor tiempo de R1",
+  "frozen": {
+   "method": "B3-pr2-c16x5-ee1f4164-0001",
+   "unit": "energy-market-pricing__pr2-c16x5-ee1f4164-0001",
+   "manifest_sha256": "270d494850af689719c07f82dd01a2ff10dde2464d790a40c5dd5bf61f6e995a"
+  },
+  "cost": {
+   "llm_tokens": 0,
+   "llm_usd": 0.0,
+   "analyze_container_seconds": 2.0,
+   "plan_wall_seconds": 0.5,
+   "select_container_seconds": 1.7,
+   "total_wall_seconds": 5.1,
+   "runs": {
+    "executed": 0,
+    "cached": 10,
+    "skipped": 0,
+    "compute_seconds": 0.0
+   }
+  },
+  "analyze": "analyze: 1 candidatos, 1 parametrizables, 10 ejecuciones planificadas (1.1 s)",
+  "select": "select: {\"decision\":\"selected\",\"unit\":\"energy-market-pricing__pr2-c16x5-ee1f4164-0001\",\"underdetermined\":false,\"clusters\":[{\"members\":[\"energy-market-pricing__pr2-c16x5-ee1f4164-0001\"],\"median_r1_seconds\":2.61}],\"reason\":\"1 candidato(s) verificados en 1 grupo(s) de salidas equivalentes; grupo elegido: 1 miembro(s), mediana R1 2.6 s; dentro del grupo, el de menor tiempo de R1\"}"
+ },
+ {
+  "unit": "energy-market-pricing__pr2-c16x5-fb0ef13e-0002",
+  "method": "B3-pr2-c16x5-fb0ef13e-0002",
+  "decision": "abstained",
+  "reason": "ningún candidato suficientemente válido: 0 de 1 superan las comprobaciones propias",
+  "frozen": null,
+  "cost": {
+   "llm_tokens": 0,
+   "llm_usd": 0.0,
+   "analyze_container_seconds": 1.9,
+   "plan_wall_seconds": 0.5,
+   "select_container_seconds": 1.1,
+   "total_wall_seconds": 4.6,
+   "runs": {
+    "executed": 0,
+    "cached": 1,
+    "skipped": 9,
+    "compute_seconds": 0.0
+   }
+  },
+  "analyze": "analyze: 1 candidatos, 1 parametrizables, 10 ejecuciones planificadas (0.8 s)",
+  "select": "select: {\"decision\":\"abstained\",\"reason\":\"ningún candidato suficientemente válido: 0 de 1 superan las comprobaciones propias\"}"
+ },
+ {
+  "unit": "energy-market-pricing__pr2-missing-capped5-0df133a793",
+  "method": "B3-pr2-missing-capped5-0df133a793",
+  "decision": "abstained",
+  "reason": "ningún candidato suficientemente válido: 0 de 1 superan las comprobaciones propias",
+  "frozen": null,
+  "cost": {
+   "llm_tokens": 0,
+   "llm_usd": 0.0,
+   "analyze_container_seconds": 1.5,
+   "plan_wall_seconds": 0.3,
+   "select_container_seconds": 1.7,
+   "total_wall_seconds": 4.3,
+   "runs": {
+    "executed": 0,
+    "cached": 10,
+    "skipped": 0,
+    "compute_seconds": 0.0
+   }
+  },
+  "analyze": "analyze: 1 candidatos, 1 parametrizables, 10 ejecuciones planificadas (0.7 s)",
+  "select": "select: {\"decision\":\"abstained\",\"reason\":\"ningún candidato suficientemente válido: 0 de 1 superan las comprobaciones propias\"}"
+ },
+ {
+  "unit": "energy-market-pricing__pr2-missing-capped5-2d63dc8940",
+  "method": "B3-pr2-missing-capped5-2d63dc8940",
+  "decision": "selected",
+  "reason": "1 candidato(s) verificados en 1 grupo(s) de salidas equivalentes; grupo elegido: 1 miembro(s), mediana R1 4.6 s; dentro del grupo, el de menor tiempo de R1",
+  "frozen": {
+   "method": "B3-pr2-missing-capped5-2d63dc8940",
+   "unit": "energy-market-pricing__pr2-missing-capped5-2d63dc8940",
+   "manifest_sha256": "bf1bf489dc44737833ef3d1143c1923f1d28e1d5eb72df1f9ee63db08b2d30ec"
+  },
+  "cost": {
+   "llm_tokens": 0,
+   "llm_usd": 0.0,
+   "analyze_container_seconds": 1.8,
+   "plan_wall_seconds": 0.4,
+   "select_container_seconds": 1.4,
+   "total_wall_seconds": 4.4,
+   "runs": {
+    "executed": 0,
+    "cached": 10,
+    "skipped": 0,
+    "compute_seconds": 0.0
+   }
+  },
+  "analyze": "analyze: 1 candidatos, 1 parametrizables, 10 ejecuciones planificadas (0.9 s)",
+  "select": "select: {\"decision\":\"selected\",\"unit\":\"energy-market-pricing__pr2-missing-capped5-2d63dc8940\",\"underdetermined\":false,\"clusters\":[{\"members\":[\"energy-market-pricing__pr2-missing-capped5-2d63dc8940\"],\"median_r1_seconds\":4.56}],\"reason\":\"1 candidato(s) verificados en 1 grupo(s) de salidas equivalentes; grupo elegido: 1 miembro(s), mediana R1 4.6 s; dentro del grupo, el de menor tiempo de R1\"}"
+ },
+ {
+  "unit": "energy-market-pricing__pr2-missing-capped5-30a0751504",
+  "method": "B3-pr2-missing-capped5-30a0751504",
+  "decision": "abstained",
+  "reason": "ningún candidato suficientemente válido: 0 de 1 superan las comprobaciones propias",
+  "frozen": null,
+  "cost": {
+   "llm_tokens": 0,
+   "llm_usd": 0.0,
+   "analyze_container_seconds": 1.4,
+   "plan_wall_seconds": 0.3,
+   "select_container_seconds": 1.5,
+   "total_wall_seconds": 4.2,
+   "runs": {
+    "executed": 0,
+    "cached": 10,
+    "skipped": 0,
+    "compute_seconds": 0.0
+   }
+  },
+  "analyze": "analyze: 1 candidatos, 1 parametrizables, 10 ejecuciones planificadas (0.6 s)",
+  "select": "select: {\"decision\":\"abstained\",\"reason\":\"ningún candidato suficientemente válido: 0 de 1 superan las comprobaciones propias\"}"
+ },
+ {
+  "unit": "energy-market-pricing__pr2-missing-capped5-54d14d3b90",
+  "method": "B3-pr2-missing-capped5-54d14d3b90",
+  "decision": "selected",
+  "reason": "1 candidato(s) verificados en 1 grupo(s) de salidas equivalentes; grupo elegido: 1 miembro(s), mediana R1 2.9 s; dentro del grupo, el de menor tiempo de R1",
+  "frozen": {
+   "method": "B3-pr2-missing-capped5-54d14d3b90",
+   "unit": "energy-market-pricing__pr2-missing-capped5-54d14d3b90",
+   "manifest_sha256": "11e587d97102a72d2ce8dd72198026e7ce6bb0dcb216df6a12dba1f7f98f85cc"
+  },
+  "cost": {
+   "llm_tokens": 0,
+   "llm_usd": 0.0,
+   "analyze_container_seconds": 1.8,
+   "plan_wall_seconds": 0.4,
+   "select_container_seconds": 1.5,
+   "total_wall_seconds": 4.6,
+   "runs": {
+    "executed": 0,
+    "cached": 10,
+    "skipped": 0,
+    "compute_seconds": 0.0
+   }
+  },
+  "analyze": "analyze: 1 candidatos, 1 parametrizables, 10 ejecuciones planificadas (0.9 s)",
+  "select": "select: {\"decision\":\"selected\",\"unit\":\"energy-market-pricing__pr2-missing-capped5-54d14d3b90\",\"underdetermined\":false,\"clusters\":[{\"members\":[\"energy-market-pricing__pr2-missing-capped5-54d14d3b90\"],\"median_r1_seconds\":2.91}],\"reason\":\"1 candidato(s) verificados en 1 grupo(s) de salidas equivalentes; grupo elegido: 1 miembro(s), mediana R1 2.9 s; dentro del grupo, el de menor tiempo de R1\"}"
+ },
+ {
+  "unit": "energy-market-pricing__pr2-missing-capped5-c284f1f922",
+  "method": "B3-pr2-missing-capped5-c284f1f922",
+  "decision": "selected",
+  "reason": "1 candidato(s) verificados en 1 grupo(s) de salidas equivalentes; grupo elegido: 1 miembro(s), mediana R1 2.7 s; dentro del grupo, el de menor tiempo de R1",
+  "frozen": {
+   "method": "B3-pr2-missing-capped5-c284f1f922",
+   "unit": "energy-market-pricing__pr2-missing-capped5-c284f1f922",
+   "manifest_sha256": "d09a209f17cad48305abb6406320e8d9305941c77f703199158076e1916bc17e"
+  },
+  "cost": {
+   "llm_tokens": 0,
+   "llm_usd": 0.0,
+   "analyze_container_seconds": 1.8,
+   "plan_wall_seconds": 0.4,
+   "select_container_seconds": 1.7,
+   "total_wall_seconds": 4.9,
+   "runs": {
+    "executed": 0,
+    "cached": 10,
+    "skipped": 0,
+    "compute_seconds": 0.0
+   }
+  },
+  "analyze": "analyze: 1 candidatos, 1 parametrizables, 10 ejecuciones planificadas (0.9 s)",
+  "select": "select: {\"decision\":\"selected\",\"unit\":\"energy-market-pricing__pr2-missing-capped5-c284f1f922\",\"underdetermined\":false,\"clusters\":[{\"members\":[\"energy-market-pricing__pr2-missing-capped5-c284f1f922\"],\"median_r1_seconds\":2.7}],\"reason\":\"1 candidato(s) verificados en 1 grupo(s) de salidas equivalentes; grupo elegido: 1 miembro(s), mediana R1 2.7 s; dentro del grupo, el de menor tiempo de R1\"}"
+ },
+ {
+  "unit": "energy-market-pricing__pr2-missing-capped5-c4a6381c0c",
+  "method": "B3-pr2-missing-capped5-c4a6381c0c",
+  "decision": "selected",
+  "reason": "1 candidato(s) verificados en 1 grupo(s) de salidas equivalentes; grupo elegido: 1 miembro(s), mediana R1 2.4 s; dentro del grupo, el de menor tiempo de R1",
+  "frozen": {
+   "method": "B3-pr2-missing-capped5-c4a6381c0c",
+   "unit": "energy-market-pricing__pr2-missing-capped5-c4a6381c0c",
+   "manifest_sha256": "3ff13c3944cf277d49a9c0bc7e8f708c0a7a2c0789fca2b27b41bc14be500e53"
+  },
+  "cost": {
+   "llm_tokens": 0,
+   "llm_usd": 0.0,
+   "analyze_container_seconds": 1.8,
+   "plan_wall_seconds": 0.4,
+   "select_container_seconds": 1.5,
+   "total_wall_seconds": 4.5,
+   "runs": {
+    "executed": 0,
+    "cached": 10,
+    "skipped": 0,
+    "compute_seconds": 0.0
+   }
+  },
+  "analyze": "analyze: 1 candidatos, 1 parametrizables, 10 ejecuciones planificadas (0.8 s)",
+  "select": "select: {\"decision\":\"selected\",\"unit\":\"energy-market-pricing__pr2-missing-capped5-c4a6381c0c\",\"underdetermined\":false,\"clusters\":[{\"members\":[\"energy-market-pricing__pr2-missing-capped5-c4a6381c0c\"],\"median_r1_seconds\":2.44}],\"reason\":\"1 candidato(s) verificados en 1 grupo(s) de salidas equivalentes; grupo elegido: 1 miembro(s), mediana R1 2.4 s; dentro del grupo, el de menor tiempo de R1\"}"
+ },
+ {
+  "unit": "energy-market-pricing__pr2-missing-capped5-cdced48563",
+  "method": "B3-pr2-missing-capped5-cdced48563",
+  "decision": "abstained",
+  "reason": "ningún candidato suficientemente válido: 0 de 1 superan las comprobaciones propias",
+  "frozen": null,
+  "cost": {
+   "llm_tokens": 0,
+   "llm_usd": 0.0,
+   "analyze_container_seconds": 1.5,
+   "plan_wall_seconds": 0.4,
+   "select_container_seconds": 1.4,
+   "total_wall_seconds": 4.3,
+   "runs": {
+    "executed": 0,
+    "cached": 10,
+    "skipped": 0,
+    "compute_seconds": 0.0
+   }
+  },
+  "analyze": "analyze: 1 candidatos, 1 parametrizables, 10 ejecuciones planificadas (0.7 s)",
+  "select": "select: {\"decision\":\"abstained\",\"reason\":\"ningún candidato suficientemente válido: 0 de 1 superan las comprobaciones propias\"}"
+ },
+ {
+  "unit": "energy-market-pricing__pr2-missing-capped5-f934679d2b",
+  "method": "B3-pr2-missing-capped5-f934679d2b",
+  "decision": "selected",
+  "reason": "1 candidato(s) verificados en 1 grupo(s) de salidas equivalentes; grupo elegido: 1 miembro(s), mediana R1 129.5 s; dentro del grupo, el de menor tiempo de R1",
+  "frozen": {
+   "method": "B3-pr2-missing-capped5-f934679d2b",
+   "unit": "energy-market-pricing__pr2-missing-capped5-f934679d2b",
+   "manifest_sha256": "dd66992103ab669d4314b8c5b2e03897a63f9fb346750fcf29ead191f1dafd80"
+  },
+  "cost": {
+   "llm_tokens": 0,
+   "llm_usd": 0.0,
+   "analyze_container_seconds": 1.8,
+   "plan_wall_seconds": 0.4,
+   "select_container_seconds": 1.7,
+   "total_wall_seconds": 4.8,
+   "runs": {
+    "executed": 0,
+    "cached": 10,
+    "skipped": 0,
+    "compute_seconds": 0.0
+   }
+  },
+  "analyze": "analyze: 1 candidatos, 1 parametrizables, 10 ejecuciones planificadas (0.7 s)",
+  "select": "select: {\"decision\":\"selected\",\"unit\":\"energy-market-pricing__pr2-missing-capped5-f934679d2b\",\"underdetermined\":false,\"clusters\":[{\"members\":[\"energy-market-pricing__pr2-missing-capped5-f934679d2b\"],\"median_r1_seconds\":129.54}],\"reason\":\"1 candidato(s) verificados en 1 grupo(s) de salidas equivalentes; grupo elegido: 1 miembro(s), mediana R1 129.5 s; dentro del grupo, el de menor tiempo de R1\"}"
+ },
+ {
+  "unit": "energy-market-pricing__pr2-missing-capped5-fda1aa167e",
+  "method": "B3-pr2-missing-capped5-fda1aa167e",
+  "decision": "selected",
+  "reason": "1 candidato(s) verificados en 1 grupo(s) de salidas equivalentes; grupo elegido: 1 miembro(s), mediana R1 3.0 s; dentro del grupo, el de menor tiempo de R1",
+  "frozen": {
+   "method": "B3-pr2-missing-capped5-fda1aa167e",
+   "unit": "energy-market-pricing__pr2-missing-capped5-fda1aa167e",
+   "manifest_sha256": "781d49174d082b94562c15ad373598e3e2e454cea180b0647257bfe376cb3b98"
+  },
+  "cost": {
+   "llm_tokens": 0,
+   "llm_usd": 0.0,
+   "analyze_container_seconds": 1.6,
+   "plan_wall_seconds": 0.4,
+   "select_container_seconds": 1.6,
+   "total_wall_seconds": 4.6,
+   "runs": {
+    "executed": 0,
+    "cached": 10,
+    "skipped": 0,
+    "compute_seconds": 0.0
+   }
+  },
+  "analyze": "analyze: 1 candidatos, 1 parametrizables, 10 ejecuciones planificadas (0.6 s)",
+  "select": "select: {\"decision\":\"selected\",\"unit\":\"energy-market-pricing__pr2-missing-capped5-fda1aa167e\",\"underdetermined\":false,\"clusters\":[{\"members\":[\"energy-market-pricing__pr2-missing-capped5-fda1aa167e\"],\"median_r1_seconds\":3.05}],\"reason\":\"1 candidato(s) verificados en 1 grupo(s) de salidas equivalentes; grupo elegido: 1 miembro(s), mediana R1 3.0 s; dentro del grupo, el de menor tiempo de R1\"}"
+ }
+]

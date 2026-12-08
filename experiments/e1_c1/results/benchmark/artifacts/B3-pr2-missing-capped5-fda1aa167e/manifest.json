@@ -1,0 +1,139 @@
+{
+  "artifact": "energy-market-pricing / B3-pr2-missing-capped5-fda1aa167e",
+  "selected_unit": "energy-market-pricing__pr2-missing-capped5-fda1aa167e",
+  "selection": {
+    "decision": "selected",
+    "underdetermined": false,
+    "clusters": [
+      {
+        "members": [
+          "energy-market-pricing__pr2-missing-capped5-fda1aa167e"
+        ],
+        "median_r1_seconds": 3.05
+      }
+    ],
+    "reason": "1 candidato(s) verificados en 1 grupo(s) de salidas equivalentes; grupo elegido: 1 miembro(s), mediana R1 3.0 s; dentro del grupo, el de menor tiempo de R1"
+  },
+  "compiler": {
+    "version": "e1.c1-1.1",
+    "commit": "f7fc5bd546beb5351f24dc5983eed4981186e6be",
+    "image_id": "sha256:2259956e24af01c46688bae997aa5dd399638096519ea38b5b5147284746add8"
+  },
+  "runtime_image": {
+    "tag": "skillc-e1c1-runtime:1",
+    "id": "sha256:10f60a6e99b5744c6378255ba0b15589569e48013a541a059457b355728b8ed7"
+  },
+  "compile_config": {
+    "variant": "B3:energy-market-pricing__pr2-missing-capped5-fda1aa167e",
+    "skill_id": "energy-market-pricing",
+    "seed": 20261208,
+    "run_timeout_s": 3600,
+    "workdir": "/root",
+    "base_image": "skillc-e1c1-runtime:1",
+    "interpreter_version": "3.12.3",
+    "packages": [
+      {
+        "name": "cffi",
+        "version": "2.1.1"
+      },
+      {
+        "name": "clarabel",
+        "version": "0.11.1"
+      },
+      {
+        "name": "cloudpickle",
+        "version": "3.1.3"
+      },
+      {
+        "name": "cvxpy",
+        "version": "1.9.4"
+      },
+      {
+        "name": "highspy",
+        "version": "1.16.1"
+      },
+      {
+        "name": "Jinja2",
+        "version": "3.1.6"
+      },
+      {
+        "name": "joblib",
+        "version": "1.6.0"
+      },
+      {
+        "name": "MarkupSafe",
+        "version": "3.0.4"
+      },
+      {
+        "name": "numpy",
+        "version": "2.5.5"
+      },
+      {
+        "name": "osqp",
+        "version": "1.1.3"
+      },
+      {
+        "name": "pycparser",
+        "version": "3.12"
+      },
+      {
+        "name": "pyomo",
+        "version": "6.11.0"
+      },
+      {
+        "name": "PYPOWER",
+        "version": "5.1.21"
+      },
+      {
+        "name": "qdldl",
+        "version": "0.1.9.post1"
+      },
+      {
+        "name": "scipy",
+        "version": "1.18.1"
+      },
+      {
+        "name": "scs",
+        "version": "3.3.2"
+      },
+      {
+        "name": "sparsediffpy",
+        "version": "0.10.0"
+      }
+    ]
+  },
+  "compile_config_sha256": "e8e7a2f4190b06b637803d5768aa59dfcf6c388818e1f525afa58108d9dfdc1f",
+  "compile_inputs_sha256": {
+    "candidates.json": "0d6e24dc75ebc7430d7054cb884845355757592b17c96c8f68676da0d09b10da",
+    "config.json": "e8e7a2f4190b06b637803d5768aa59dfcf6c388818e1f525afa58108d9dfdc1f",
+    "data/network.json": "e2161afc51409365c72738918454a8819630f64ff0238e70ee1f7b30453b4bc9",
+    "skills/dc-power-flow/SKILL.md": "461a4a93c6baf5f84eaa16881b11d76d0542907c8bb50745eceeb21d217e480e",
+    "skills/economic-dispatch/SKILL.md": "907586a8ab5d697d20efaafb190809fbe737bcbac4082c0f94458c1e6489b82f",
+    "skills/locational-marginal-prices/SKILL.md": "c48851e863afad9f416e52d57f5b065cc9a7a1ab2146b829abae4ac85412f2ac",
+    "skills/power-flow-data/SKILL.md": "7c6544423d4106746ca831e431e6725292015c768e7958a168c57db140051846",
+    "task.md": "1cbae9c9c4cc8596c789c189aeb2d0f00a30ead8e9ee74a34237530753f1a333"
+  },
+  "compile_cost": {
+    "llm_tokens": 0,
+    "llm_usd": 0.0,
+    "analyze_container_seconds": 1.6,
+    "plan_wall_seconds": 0.4,
+    "select_container_seconds": 1.6,
+    "total_wall_seconds": 4.6,
+    "runs": {
+      "executed": 0,
+      "cached": 10,
+      "skipped": 0,
+      "compute_seconds": 0.0
+    }
+  },
+  "files": {
+    "build.json": "e3d4dea2c8408fe0ae2c32990c9f9719afdaa48a338ff30766f70e0b8ce3e5a4",
+    "checks.json": "d017ae6241043c08b6ae18aba14ee956eb49dbf2582f10d689351d94bafab2d8",
+    "code/compiled/run_analysis.py": "7914985e96293055439592976c09f54f80d552915bd1d16c718803ebace7785a",
+    "code/original/run_analysis.py": "54fd740fc9baaef6420e841838ba222bafe9ab3e4a661714547193d33302cad4",
+    "program.json": "ff39b13e42bba68a2fa8df44e81ccdb13320d2bad09ab9f90c2be887e137d135",
+    "request.json": "062cdc7304012654d90dbc5752bd7ca64ae8c59c19ce330605a6481f67d7c5a2",
+    "selection.json": "2050463fc868feb78302b401c7019be262f2c20d9832538d37d39da1d959fc21"
+  }
+}

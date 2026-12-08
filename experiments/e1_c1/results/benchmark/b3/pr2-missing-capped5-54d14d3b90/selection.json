@@ -1,0 +1,14 @@
+{
+  "decision": "selected",
+  "unit": "energy-market-pricing__pr2-missing-capped5-54d14d3b90",
+  "underdetermined": false,
+  "clusters": [
+    {
+      "members": [
+        "energy-market-pricing__pr2-missing-capped5-54d14d3b90"
+      ],
+      "median_r1_seconds": 2.91
+    }
+  ],
+  "reason": "1 candidato(s) verificados en 1 grupo(s) de salidas equivalentes; grupo elegido: 1 miembro(s), mediana R1 2.9 s; dentro del grupo, el de menor tiempo de R1"
+}

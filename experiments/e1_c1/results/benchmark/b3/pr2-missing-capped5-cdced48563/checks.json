@@ -1,0 +1,49 @@
+[
+  {
+    "unit": "energy-market-pricing__pr2-missing-capped5-cdced48563",
+    "status": "invalid",
+    "checks": [
+      {
+        "id": "K1",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K2",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K3",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K4",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K5",
+        "outcome": "pass",
+        "details": [
+          "energy-market-pricing__pr2-missing-capped5-cdced48563__S1: cambiar [\"percent\"] cambia la salida (sensitivity.percent_zero)",
+          "energy-market-pricing__pr2-missing-capped5-cdced48563__S2: cambiar [\"bus_1\", \"bus_2\"] cambia la salida (sensitivity.alternative_branch)"
+        ]
+      },
+      {
+        "id": "K6",
+        "outcome": "fail",
+        "details": [
+          "demand_price: peor razón violación/tolerancia = 222.796",
+          "/base_case/total_cost_dollars_per_hour, ε=-0.5: ΔC = -835.5600 < gᵀδ = -471.7300 − tol 6.2454 (holgura -363.8300)",
+          "/base_case/total_cost_dollars_per_hour, ε=-2: ΔC = -3341.8700 < gᵀδ = -1886.9200 − tol 7.1579 (holgura -1454.9500)",
+          "/counterfactual/total_cost_dollars_per_hour, ε=-0.5: ΔC = -838.1900 < gᵀδ = -475.0200 − tol 6.0802 (holgura -363.1700)",
+          "/counterfactual/total_cost_dollars_per_hour, ε=-2: ΔC = -3352.7500 < gᵀδ = -1900.0800 − tol 6.5202 (holgura -1452.6700)",
+          "reserve_price: peor razón violación/tolerancia = 0.000"
+        ]
+      }
+    ],
+    "r1_seconds": 55.13
+  }
+]

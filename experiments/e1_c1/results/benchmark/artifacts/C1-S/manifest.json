@@ -1,0 +1,188 @@
+{
+  "artifact": "energy-market-pricing / C1-S",
+  "selected_unit": "energy-market-pricing__pr2-missing-capped5-c4a6381c0c",
+  "selection": {
+    "decision": "selected",
+    "underdetermined": true,
+    "clusters": [
+      {
+        "members": [
+          "energy-market-pricing__pr2-c16x5-0aa12b42-0002"
+        ],
+        "median_r1_seconds": 46.89
+      },
+      {
+        "members": [
+          "energy-market-pricing__pr2-c16x5-20a6d2c2-0001",
+          "energy-market-pricing__pr2-c16x5-edf4d3be-0003",
+          "energy-market-pricing__pr2-missing-capped5-c284f1f922"
+        ],
+        "median_r1_seconds": 2.69
+      },
+      {
+        "members": [
+          "energy-market-pricing__pr2-c16x5-3d6e04a1-0003",
+          "energy-market-pricing__pr2-c16x5-b5860038-0003",
+          "energy-market-pricing__pr2-c16x5-ee1f4164-0001",
+          "energy-market-pricing__pr2-missing-capped5-54d14d3b90",
+          "energy-market-pricing__pr2-missing-capped5-c4a6381c0c",
+          "energy-market-pricing__pr2-missing-capped5-fda1aa167e"
+        ],
+        "median_r1_seconds": 2.76
+      },
+      {
+        "members": [
+          "energy-market-pricing__pr2-c16x5-d8c533ff-0001"
+        ],
+        "median_r1_seconds": 39.64
+      },
+      {
+        "members": [
+          "energy-market-pricing__pr2-missing-capped5-0df133a793"
+        ],
+        "median_r1_seconds": 41.79
+      },
+      {
+        "members": [
+          "energy-market-pricing__pr2-missing-capped5-2d63dc8940",
+          "energy-market-pricing__pr2-missing-capped5-f934679d2b"
+        ],
+        "median_r1_seconds": 67.05
+      },
+      {
+        "members": [
+          "energy-market-pricing__pr2-missing-capped5-30a0751504",
+          "energy-market-pricing__pr2-missing-capped5-cdced48563"
+        ],
+        "median_r1_seconds": 54.55
+      }
+    ],
+    "reason": "16 candidato(s) verificados en 7 grupo(s) de salidas equivalentes; grupo elegido: 6 miembro(s), mediana R1 2.8 s; dentro del grupo, el de menor tiempo de R1"
+  },
+  "compiler": {
+    "version": "e1.c1-1.1",
+    "commit": "f7fc5bd546beb5351f24dc5983eed4981186e6be",
+    "image_id": "sha256:2259956e24af01c46688bae997aa5dd399638096519ea38b5b5147284746add8"
+  },
+  "runtime_image": {
+    "tag": "skillc-e1c1-runtime:1",
+    "id": "sha256:10f60a6e99b5744c6378255ba0b15589569e48013a541a059457b355728b8ed7"
+  },
+  "compile_config": {
+    "variant": "C1-S",
+    "skill_id": "energy-market-pricing",
+    "seed": 20261208,
+    "run_timeout_s": 3600,
+    "workdir": "/root",
+    "base_image": "skillc-e1c1-runtime:1",
+    "interpreter_version": "3.12.3",
+    "packages": [
+      {
+        "name": "cffi",
+        "version": "2.1.1"
+      },
+      {
+        "name": "clarabel",
+        "version": "0.11.1"
+      },
+      {
+        "name": "cloudpickle",
+        "version": "3.1.3"
+      },
+      {
+        "name": "cvxpy",
+        "version": "1.9.4"
+      },
+      {
+        "name": "highspy",
+        "version": "1.16.1"
+      },
+      {
+        "name": "Jinja2",
+        "version": "3.1.6"
+      },
+      {
+        "name": "joblib",
+        "version": "1.6.0"
+      },
+      {
+        "name": "MarkupSafe",
+        "version": "3.0.4"
+      },
+      {
+        "name": "numpy",
+        "version": "2.5.5"
+      },
+      {
+        "name": "osqp",
+        "version": "1.1.3"
+      },
+      {
+        "name": "pycparser",
+        "version": "3.12"
+      },
+      {
+        "name": "pyomo",
+        "version": "6.11.0"
+      },
+      {
+        "name": "PYPOWER",
+        "version": "5.1.21"
+      },
+      {
+        "name": "qdldl",
+        "version": "0.1.9.post1"
+      },
+      {
+        "name": "scipy",
+        "version": "1.18.1"
+      },
+      {
+        "name": "scs",
+        "version": "3.3.2"
+      },
+      {
+        "name": "sparsediffpy",
+        "version": "0.10.0"
+      }
+    ]
+  },
+  "compile_config_sha256": "5f40875dbc3e9a51ae818749f0ea361d5786fcf1d82874170ca56601da66a2a2",
+  "compile_inputs_sha256": {
+    "candidates.json": "d780438b050c81a268802f9967a92f723c7112b80a59977df2f373aede52a2c5",
+    "config.json": "5f40875dbc3e9a51ae818749f0ea361d5786fcf1d82874170ca56601da66a2a2",
+    "data/network.json": "e2161afc51409365c72738918454a8819630f64ff0238e70ee1f7b30453b4bc9",
+    "task.md": "1cbae9c9c4cc8596c789c189aeb2d0f00a30ead8e9ee74a34237530753f1a333"
+  },
+  "compile_cost": {
+    "variant": "C1-S",
+    "llm_tokens": 0,
+    "llm_usd": 0.0,
+    "compiler_image": "sha256:2259956e24af01c46688bae997aa5dd399638096519ea38b5b5147284746add8",
+    "runtime_image": "sha256:10f60a6e99b5744c6378255ba0b15589569e48013a541a059457b355728b8ed7",
+    "image_build_seconds": 31.8,
+    "analyze_container_seconds": 5.3,
+    "plan_wall_seconds": 1.0,
+    "select_container_seconds": 3.5,
+    "total_wall_seconds": 11.4,
+    "runs": {
+      "executed": 0,
+      "cached": 52,
+      "skipped": 2,
+      "compute_seconds": 0.0
+    },
+    "workers": 3,
+    "note": "compute_seconds: suma de los tiempos de pared de las ejecuciones nuevas (1 CPU cada una); las tomadas de la caché no se cuentan otra vez"
+  },
+  "files": {
+    "build.json": "31b59345272b5d2ea8994f256e81cc36324791cac752dd5700f3d3f7cf1c3d8b",
+    "checks.json": "f54a77a50665c96973dd1c8d0cd40b8be3337ad1df2bb95412154396c50d6d99",
+    "code/compiled/build_report.py": "feca00a900c4f64dc467764a35107e421fc6843ff6c60104283af3e9ff986805",
+    "code/compiled/solve.py": "aeb4e1dd53986e367314126019cc6b0fad4943fa6aa32f3e34ea71258fc2baa9",
+    "code/original/build_report.py": "6a050f8bac354df2d6e1e59f7a12c70eefd15a5780efb2427ddfcb3776389a3c",
+    "code/original/solve.py": "a4f3e2f9aa61b6e7a2425545327bd67dd4bd15602addb47bf939810999730d49",
+    "program.json": "69ec375811727710afd9d7dfd4cc7aa52154e564e57c1f5800bb1bd7c2233b7b",
+    "request.json": "062cdc7304012654d90dbc5752bd7ca64ae8c59c19ce330605a6481f67d7c5a2",
+    "selection.json": "f21dfc8108a4ac4179fcddf365ed957f08a0d272cba1f92d3000d5fcd70d6268"
+  }
+}

@@ -1,0 +1,48 @@
+[
+  {
+    "unit": "energy-market-pricing__pr2-c16x5-4f555688-0002",
+    "status": "invalid",
+    "checks": [
+      {
+        "id": "K1",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K2",
+        "outcome": "fail",
+        "details": [
+          "step1_dcopf_final.py: escritura no permitida por el contrato: results.pkl"
+        ]
+      },
+      {
+        "id": "K3",
+        "outcome": "fail",
+        "details": [
+          "energy-market-pricing__pr2-c16x5-4f555688-0002__R0: escribe [\"report.json\", \"results.pkl\"]; la petición pide [\"report.json\"]",
+          "energy-market-pricing__pr2-c16x5-4f555688-0002__R1: escribe [\"report.json\", \"results.pkl\"]; la petición pide [\"report.json\"]"
+        ]
+      },
+      {
+        "id": "K4",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K5",
+        "outcome": "fail",
+        "details": [
+          "no evaluada: falla K3"
+        ]
+      },
+      {
+        "id": "K6",
+        "outcome": "fail",
+        "details": [
+          "no evaluada: falla K3"
+        ]
+      }
+    ],
+    "r1_seconds": 4.62
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "llm_tokens": 0,
+  "llm_usd": 0.0,
+  "analyze_container_seconds": 1.9,
+  "plan_wall_seconds": 0.5,
+  "select_container_seconds": 1.1,
+  "total_wall_seconds": 4.6,
+  "runs": {
+    "executed": 0,
+    "cached": 1,
+    "skipped": 9,
+    "compute_seconds": 0.0
+  }
+}

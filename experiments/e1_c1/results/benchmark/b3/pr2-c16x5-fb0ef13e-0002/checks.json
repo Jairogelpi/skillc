@@ -1,0 +1,48 @@
+[
+  {
+    "unit": "energy-market-pricing__pr2-c16x5-fb0ef13e-0002",
+    "status": "invalid",
+    "checks": [
+      {
+        "id": "K1",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K2",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K3",
+        "outcome": "fail",
+        "details": [
+          "energy-market-pricing__pr2-c16x5-fb0ef13e-0002__R0: estado failed (código Some(1)):   File \"/usr/lib/python3.12/json/encoder.py\", line 180, in default |     raise TypeError(f'Object of type {o.__class__.__name__} ' | TypeError: Object of type bool is not JSON serializable",
+          "energy-market-pricing__pr2-c16x5-fb0ef13e-0002__R1: estado skipped (código None): dependencia fallida"
+        ]
+      },
+      {
+        "id": "K4",
+        "outcome": "fail",
+        "details": [
+          "R1 no produjo salida"
+        ]
+      },
+      {
+        "id": "K5",
+        "outcome": "fail",
+        "details": [
+          "no evaluada: falla K3"
+        ]
+      },
+      {
+        "id": "K6",
+        "outcome": "fail",
+        "details": [
+          "no evaluada: falla K3"
+        ]
+      }
+    ],
+    "r1_seconds": 0.0
+  }
+]

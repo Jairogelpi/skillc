@@ -1,0 +1,45 @@
+[
+  {
+    "unit": "energy-market-pricing__pr2-c16x5-3d6e04a1-0003",
+    "status": "verified",
+    "checks": [
+      {
+        "id": "K1",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K2",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K3",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K4",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K5",
+        "outcome": "pass",
+        "details": [
+          "energy-market-pricing__pr2-c16x5-3d6e04a1-0003__S1: cambiar [\"percent\"] cambia la salida (sensitivity.percent_zero)",
+          "energy-market-pricing__pr2-c16x5-3d6e04a1-0003__S2: cambiar [\"bus_1\", \"bus_2\"] cambia la salida (sensitivity.alternative_branch)"
+        ]
+      },
+      {
+        "id": "K6",
+        "outcome": "pass",
+        "details": [
+          "demand_price: peor razón violación/tolerancia = 0.000",
+          "reserve_price: peor razón violación/tolerancia = 0.000"
+        ]
+      }
+    ],
+    "r1_seconds": 2.49
+  }
+]
