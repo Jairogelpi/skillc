@@ -65,7 +65,7 @@ Reorganizada el 2026-12-07 para empezar por trazas reales antes de seguir diseñ
 | E1.08 | Síntesis de programas reutilizables | Pendiente |
 | E1.09 | Ejecución sobre entradas nuevas | Pendiente |
 | E1.10 | Benchmark experimental | Pendiente |
-| **E1.C1** | **Corte vertical: primera habilidad compilada de extremo a extremo** (`energy-market-pricing`) | **En curso (prioridad)**: .01 ✔, .02 ✔, .03 ✔ (aprobados); [.04](docs/research/E1.C1.04-evaluation-protocol.md): .04.01 casos congelados ✔, .04.02 verificador ampliado ✔, [reproducción](docs/research/E1.C1.04-reproduction.md) ✔, [.04.03 IR](docs/research/E1.C1.04.03-program-ir.md) ✔ (aprobados); **.05 compilador experimental** ✔: [prerregistro](docs/research/E1.C1.05-preregistration.md) y [resultados](docs/research/E1.C1.05-compiler.md) (aprobados, con 4 correcciones documentales); **.06 [runtime mínimo](docs/research/E1.C1.06-runtime.md)** ✔ (aprobado); **.07 [evaluación reservada](docs/research/E1.C1.07-holdout-evaluation.md)** ✔: **GO** (9/9 válidos, H10 contenido, 7/7 criterios del [prerregistro](docs/research/E1.C1.07-preregistration.md)); **pendiente de revisión conjunta**; .08 benchmark y amortización: sin empezar |
+| **E1.C1** | **Corte vertical: primera habilidad compilada de extremo a extremo** (`energy-market-pricing`) | **En curso (prioridad)**: .01 ✔, .02 ✔, .03 ✔ (aprobados); [.04](docs/research/E1.C1.04-evaluation-protocol.md): .04.01 casos congelados ✔, .04.02 verificador ampliado ✔, [reproducción](docs/research/E1.C1.04-reproduction.md) ✔, [.04.03 IR](docs/research/E1.C1.04.03-program-ir.md) ✔ (aprobados); **.05 compilador experimental** ✔: [prerregistro](docs/research/E1.C1.05-preregistration.md) y [resultados](docs/research/E1.C1.05-compiler.md) (aprobados, con 4 correcciones documentales); **.06 [runtime mínimo](docs/research/E1.C1.06-runtime.md)** ✔ (aprobado); **.07 [evaluación reservada](docs/research/E1.C1.07-holdout-evaluation.md)** ✔: **GO** (9/9 válidos, H10 contenido, 7/7 criterios del [prerregistro](docs/research/E1.C1.07-preregistration.md)); aprobado; **.08 benchmark y amortización** (autorizado): [prerregistro](docs/research/E1.C1.08-preregistration.md), parte 1 (piloto de coste de B1) |
 
 **Experimentos de E1.04:**
 
@@ -365,6 +365,8 @@ skillc/
 │                        # results/artifact/C1/manifest.json), dev_check.py (D01-D06 con skillc-run ->
 │                        # results/runtime/dev_check.{json,md}), holdout_eval.py (E1.C1.07: H01-H10, una vez ->
 │                        # results/holdout/holdout_eval.{json,md})
+│   └── benchmark/       # E1.C1.08: Dockerfile (skillc-e1c1-agent), protocol.json, run_agent.py (B0/B1 con
+│                        # registro de presupuesto; ejecuciones en data/raw/e1_c1/benchmark/)
 │   └── compiler/        # E1.C1.05: Dockerfile (skillc-e1c1-compiler: binario + pyfacts sobre el runtime) y
 │                        # compile.py [C1 C1-S C1-S0] (entrada mínima, analyze/select aislados, ejecutor del plan
 │                        # con caché por contenido) -> results/compile/<variante>/
@@ -822,3 +824,21 @@ Añade las entradas nuevas al final, con fecha (AAAA-MM-DD), qué se hizo y por 
 
   Siguiente, tras la revisión conjunta: E1.C1.08 (benchmark frente a B0–B3 y amortización), solo con
   autorización.
+
+- **2026-12-08 — E1.C1.08, parte 1: prerregistro del piloto de coste** (`docs/research/E1.C1.08-preregistration.md`,
+  `experiments/e1_c1/benchmark/protocol.json`).
+  - E1.C1.07 aprobado; GO para E1.C1.08. El usuario fija el modelo `claude-sonnet-5-5` y un saldo de API de 15 €:
+    piloto 1,50 €, B1 5 €, B2 4 €, B0 3 € y reserva 1,50 €.
+  - **Imagen `skillc-e1c1-agent:1`:** el runtime, con dependencias preinstaladas, más Node 22 y Claude Code 2.1.339.
+    `HOME` aislado; esfuerzo `high`; sin WebSearch, WebFetch ni MCP; 1 CPU, 4 GB y 1 800 s.
+  - **Presupuesto:**
+    - registro local con reserva antes de cada llamada;
+    - rechazo si se supera el tope de la fase o el global;
+    - se contabiliza el mayor entre el coste comunicado y el calculado con tokens;
+    - 1 € = 1 USD, conservador.
+  - **La clave de la API:** solo en el entorno del proceso, fuera del repositorio
+    (`%LOCALAPPDATA%\skillc-exp\secrets`), y borrada de todo lo que se guarda. El usuario la pegó en el chat:
+    recomendado rotarla al terminar.
+  - **Corrección:** el verificador v2 sin `writes_authorized`; los efectos persistentes se cuentan aparte; también
+    se informa el veredicto estricto.
+  - **Piloto:** B1 sobre D01, D03 y D05, con un tope de 0,43 USD por sesión y 1,50 USD en total.

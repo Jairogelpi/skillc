@@ -1,0 +1,49 @@
+{
+  "experiment": "E1.C1.08",
+  "part": "1 — piloto de coste de B1 (casos de desarrollo)",
+  "frozen": {
+    "compiler": "e1.c1-1.1 (09d2941)",
+    "runtime": "e1.c1-runtime-1.0",
+    "artifact_manifest_sha256": "689199becf38200b1baccd3de46229a76cea59f0aa4e4259ea0ffd8e4386c8fd",
+    "verifier": "verify.py v2 (62ba1f84…)",
+    "cases": {"dev.json": "f94f0f807d10c5b87a36ad1fa88f771fdd3e451d129062800bfdc77a2126e0fd",
+              "holdout.json": "6a48628890bab22c991b2a717d9322cd510f65f9a7dc2ccd53e0a832be6a4705"}
+  },
+  "agent": {
+    "harness": "Claude Code 2.1.339 (npm @anthropic-ai/claude-code), modo -p con stream-json",
+    "image": "skillc-e1c1-agent:1 = skillc-e1c1-runtime:1 + Node 22 + Claude Code; dependencias preinstaladas",
+    "model": "claude-sonnet-5-5",
+    "effort": "high",
+    "permissions": "--dangerously-skip-permissions dentro del contenedor (IS_SANDBOX=1)",
+    "tools": "las predeterminadas de Claude Code menos WebSearch y WebFetch; sin MCP (--strict-mcp-config)",
+    "session": "--no-session-persistence; una sesión nueva por ejecución; HOME aislado (/agent-home)",
+    "limits": {"cpus": 1, "memory": "4g", "pids": 512, "timeout_s": 1800},
+    "network": "activa (la necesita la API); pip disponible",
+    "workdir": "/root con network.json del caso (como en SkillsBench)",
+    "skills": {"B0": "ninguna", "B1": "los 4 directorios de environment/skills de la tarea, en /agent-home/.claude/skills (solo lectura)"},
+    "prompt": {"B0": "request del caso, literal", "B1": "request del caso, literal"},
+    "auth": "ANTHROPIC_API_KEY solo en el entorno del proceso; nunca en argumentos, ficheros versionados ni registros"
+  },
+  "pilot": {
+    "method": "B1",
+    "cases": ["D01", "D03", "D05"],
+    "repetitions": 1,
+    "session_cap_usd": 0.43,
+    "phase_cap_usd": 1.50,
+    "global_cap_usd": 15.00,
+    "currency_rule": "1 EUR tratado como 1 USD (conservador)",
+    "use": "solo estimar coste y latencia; no entra en la comparación"
+  },
+  "budget_control": {
+    "ledger": "data/raw/e1_c1/benchmark/ledger.jsonl (no versionado)",
+    "before_each_call": "se reserva el tope de la sesión; se rechaza si gasto(fase) + 1.15 × tope > límite de fase, o si se supera el global",
+    "charged": "max(total_cost_usd de Claude Code, coste calculado con tokens y precios; escrituras de caché al precio de 1 h)",
+    "prices_usd_per_mtok": {"claude-sonnet-5-5": {"input": 2.0, "output": 10.0, "cache_write_5m": 2.5, "cache_write_1h": 4.0, "cache_read": 0.10}}
+  },
+  "metrics": {
+    "correct": "verificador v2: todas las comprobaciones salvo writes_authorized",
+    "strict_v2": "verificador v2 completo, incluida writes_authorized (se informa)",
+    "persistent_effects": "ficheros escritos o borrados en /root distintos de report.json",
+    "recorded": ["tokens de entrada, salida, escritura y lectura de caché", "coste comunicado y calculado", "latencia de pared y de API", "turnos y llamadas a herramientas", "habilidades visibles", "corrección"]
+  }
+}

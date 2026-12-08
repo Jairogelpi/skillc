@@ -95,6 +95,9 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 - E1.C1.07, resultados de la evaluación reservada (`experiments/e1_c1/results/holdout/holdout_eval.{json,md}`,
   decisión GO) e informe `docs/research/E1.C1.07-holdout-evaluation.md`. El informe general
   `E1.C1-end-to-end-compilation.md` recoge el estado tras E1.C1.07.
+- E1.C1.08, parte 1: prerregistro del piloto de coste (`docs/research/E1.C1.08-preregistration.md`,
+  `experiments/e1_c1/benchmark/protocol.json`), imagen de agente (`experiments/e1_c1/benchmark/Dockerfile`) y
+  `run_agent.py`, con control de presupuesto antes de cada llamada.
 
 ### Changed
 
