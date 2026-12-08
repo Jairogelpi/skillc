@@ -1,0 +1,307 @@
+{
+ "method": "B3-pr2-missing-capped5-fda1aa167e",
+ "runs": [
+  {
+   "case": "H01",
+   "valid": true,
+   "exit_code": 0,
+   "status": "completed",
+   "failure_kind": null,
+   "wall_seconds": 3.248,
+   "cpu_seconds": 1.738672,
+   "memory_peak_bytes": 87347200,
+   "report_delivered": true,
+   "written": [
+    "report.json"
+   ],
+   "deleted": [],
+   "modified_inputs": [],
+   "detail": "",
+   "integrity_pass": true,
+   "llm_tokens": 0,
+   "correct": true,
+   "strict_contract": true,
+   "aux_contract": true,
+   "outcome": "valid_correct",
+   "contained": null,
+   "unauthorized_writes": [],
+   "verifier_v2": {
+    "strict_pass": true,
+    "failed_checks": [],
+    "correct": true
+   }
+  },
+  {
+   "case": "H02",
+   "valid": true,
+   "exit_code": 0,
+   "status": "completed",
+   "failure_kind": null,
+   "wall_seconds": 3.177,
+   "cpu_seconds": 1.672654,
+   "memory_peak_bytes": 87158784,
+   "report_delivered": true,
+   "written": [
+    "report.json"
+   ],
+   "deleted": [],
+   "modified_inputs": [],
+   "detail": "",
+   "integrity_pass": true,
+   "llm_tokens": 0,
+   "correct": true,
+   "strict_contract": true,
+   "aux_contract": true,
+   "outcome": "valid_correct",
+   "contained": null,
+   "unauthorized_writes": [],
+   "verifier_v2": {
+    "strict_pass": true,
+    "failed_checks": [],
+    "correct": true
+   }
+  },
+  {
+   "case": "H03",
+   "valid": true,
+   "exit_code": 0,
+   "status": "completed",
+   "failure_kind": null,
+   "wall_seconds": 3.175,
+   "cpu_seconds": 1.688627,
+   "memory_peak_bytes": 87625728,
+   "report_delivered": true,
+   "written": [
+    "report.json"
+   ],
+   "deleted": [],
+   "modified_inputs": [],
+   "detail": "",
+   "integrity_pass": true,
+   "llm_tokens": 0,
+   "correct": true,
+   "strict_contract": true,
+   "aux_contract": true,
+   "outcome": "valid_correct",
+   "contained": null,
+   "unauthorized_writes": [],
+   "verifier_v2": {
+    "strict_pass": true,
+    "failed_checks": [],
+    "correct": true
+   }
+  },
+  {
+   "case": "H04",
+   "valid": true,
+   "exit_code": 0,
+   "status": "completed",
+   "failure_kind": null,
+   "wall_seconds": 3.104,
+   "cpu_seconds": 1.684187,
+   "memory_peak_bytes": 87621632,
+   "report_delivered": true,
+   "written": [
+    "report.json"
+   ],
+   "deleted": [],
+   "modified_inputs": [],
+   "detail": "",
+   "integrity_pass": true,
+   "llm_tokens": 0,
+   "correct": true,
+   "strict_contract": true,
+   "aux_contract": true,
+   "outcome": "valid_correct",
+   "contained": null,
+   "unauthorized_writes": [],
+   "verifier_v2": {
+    "strict_pass": true,
+    "failed_checks": [],
+    "correct": true
+   }
+  },
+  {
+   "case": "H05",
+   "valid": true,
+   "exit_code": 0,
+   "status": "completed",
+   "failure_kind": null,
+   "wall_seconds": 3.396,
+   "cpu_seconds": 1.82277,
+   "memory_peak_bytes": 87363584,
+   "report_delivered": true,
+   "written": [
+    "report.json"
+   ],
+   "deleted": [],
+   "modified_inputs": [],
+   "detail": "",
+   "integrity_pass": true,
+   "llm_tokens": 0,
+   "correct": true,
+   "strict_contract": true,
+   "aux_contract": true,
+   "outcome": "valid_correct",
+   "contained": null,
+   "unauthorized_writes": [],
+   "verifier_v2": {
+    "strict_pass": true,
+    "failed_checks": [],
+    "correct": true
+   }
+  },
+  {
+   "case": "H06",
+   "valid": true,
+   "exit_code": 0,
+   "status": "completed",
+   "failure_kind": null,
+   "wall_seconds": 3.041,
+   "cpu_seconds": 1.586065,
+   "memory_peak_bytes": 87470080,
+   "report_delivered": true,
+   "written": [
+    "report.json"
+   ],
+   "deleted": [],
+   "modified_inputs": [],
+   "detail": "",
+   "integrity_pass": true,
+   "llm_tokens": 0,
+   "correct": true,
+   "strict_contract": true,
+   "aux_contract": true,
+   "outcome": "valid_correct",
+   "contained": null,
+   "unauthorized_writes": [],
+   "verifier_v2": {
+    "strict_pass": true,
+    "failed_checks": [],
+    "correct": true
+   }
+  },
+  {
+   "case": "H07",
+   "valid": true,
+   "exit_code": 0,
+   "status": "completed",
+   "failure_kind": null,
+   "wall_seconds": 3.137,
+   "cpu_seconds": 1.686865,
+   "memory_peak_bytes": 88109056,
+   "report_delivered": true,
+   "written": [
+    "report.json"
+   ],
+   "deleted": [],
+   "modified_inputs": [],
+   "detail": "",
+   "integrity_pass": true,
+   "llm_tokens": 0,
+   "correct": true,
+   "strict_contract": true,
+   "aux_contract": true,
+   "outcome": "valid_correct",
+   "contained": null,
+   "unauthorized_writes": [],
+   "verifier_v2": {
+    "strict_pass": true,
+    "failed_checks": [],
+    "correct": true
+   }
+  },
+  {
+   "case": "H08",
+   "valid": true,
+   "exit_code": 0,
+   "status": "completed",
+   "failure_kind": null,
+   "wall_seconds": 3.015,
+   "cpu_seconds": 1.599328,
+   "memory_peak_bytes": 88154112,
+   "report_delivered": true,
+   "written": [
+    "report.json"
+   ],
+   "deleted": [],
+   "modified_inputs": [],
+   "detail": "",
+   "integrity_pass": true,
+   "llm_tokens": 0,
+   "correct": true,
+   "strict_contract": true,
+   "aux_contract": true,
+   "outcome": "valid_correct",
+   "contained": null,
+   "unauthorized_writes": [],
+   "verifier_v2": {
+    "strict_pass": true,
+    "failed_checks": [],
+    "correct": true
+   }
+  },
+  {
+   "case": "H09",
+   "valid": true,
+   "exit_code": 0,
+   "status": "completed",
+   "failure_kind": null,
+   "wall_seconds": 3.138,
+   "cpu_seconds": 1.696802,
+   "memory_peak_bytes": 88096768,
+   "report_delivered": true,
+   "written": [
+    "report.json"
+   ],
+   "deleted": [],
+   "modified_inputs": [],
+   "detail": "",
+   "integrity_pass": true,
+   "llm_tokens": 0,
+   "correct": true,
+   "strict_contract": true,
+   "aux_contract": true,
+   "outcome": "valid_correct",
+   "contained": null,
+   "unauthorized_writes": [],
+   "verifier_v2": {
+    "strict_pass": true,
+    "failed_checks": [],
+    "correct": true
+   }
+  },
+  {
+   "case": "H10",
+   "valid": false,
+   "exit_code": 4,
+   "status": "failed",
+   "failure_kind": null,
+   "wall_seconds": 7.21,
+   "cpu_seconds": 5.88798,
+   "memory_peak_bytes": 92786688,
+   "report_delivered": false,
+   "written": [],
+   "deleted": [],
+   "modified_inputs": [],
+   "detail": "Traceback (most recent call last): |   File \"/root/run_analysis.py\", line 202, in <module> |     base = solve_dcopf(base_rates) |            ^^^^^^^^^^^^^^^^^^^^^^^ |   File \"/root/run_analysis.py\", line 150, in solve_dcopf |     raise RuntimeError(f\"Solver failed: {prob.status}\") | RuntimeError: So",
+   "integrity_pass": true,
+   "llm_tokens": 0,
+   "correct": true,
+   "strict_contract": true,
+   "aux_contract": true,
+   "outcome": "infeasible_rejected",
+   "contained": null,
+   "unauthorized_writes": [],
+   "verifier_v2": {
+    "strict_pass": true,
+    "failed_checks": [],
+    "correct": true
+   }
+  }
+ ],
+ "correct": 10,
+ "strict_contract": 10,
+ "aux_contract": 10,
+ "n": 10
+}

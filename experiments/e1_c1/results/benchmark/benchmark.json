@@ -1,0 +1,5552 @@
+{
+ "experiment": "E1.C1.08",
+ "part": "2 — comparación definitiva",
+ "budget_decisions": {
+  "agents": {
+   "spent_before_usd": 0.9762,
+   "remaining_usd": 12.5238,
+   "c_star_usd": 0.1679,
+   "b0_reps": 3,
+   "b1_reps": 3
+  },
+  "b2_extension": {
+   "remaining_usd": 5.2662,
+   "needed_usd": 2.875,
+   "extend": true
+  }
+ },
+ "agents": {
+  "B0": {
+   "summary": {
+    "n": 30,
+    "correct": 3,
+    "rate": 0.1,
+    "wilson95": [
+     0.0346,
+     0.2562
+    ],
+    "valid_correct": 1,
+    "n_valid": 27,
+    "infeasible_rejected": 2,
+    "n_infeasible": 3,
+    "strict_contract": 0,
+    "aux_contract": 3,
+    "wrong_output": 27,
+    "no_output": 0,
+    "no_output_kinds": {},
+    "infrastructure": 0,
+    "cost_charged_usd": 3.3396,
+    "cost_reported_usd": 2.8214,
+    "cost_per_correct_charged": 1.1132,
+    "cost_per_correct_reported": 0.9405,
+    "wall_median_s": 41.72,
+    "wall_mean_s": 46.8217,
+    "cpu_mean_s": 7.5614,
+    "memory_peak_max_mb": 124.5,
+    "cost_mean_charged_usd": 0.1113,
+    "cost_mean_reported_usd": 0.094,
+    "api_mean_s": 38.0764,
+    "turns_mean": 5.7667,
+    "tool_calls_mean": 4.7667,
+    "tokens_mean": {
+     "input": 11.5333,
+     "cache_write": 11514.5667,
+     "cache_read": 119557.3667,
+     "output": 5328.2333
+    },
+    "per_case_correct": {
+     "H01": 0,
+     "H02": 0,
+     "H03": 0,
+     "H04": 1,
+     "H05": 0,
+     "H06": 0,
+     "H07": 0,
+     "H08": 0,
+     "H09": 0,
+     "H10": 2
+    },
+    "per_case_runs": {
+     "H01": 3,
+     "H02": 3,
+     "H03": 3,
+     "H04": 3,
+     "H05": 3,
+     "H06": 3,
+     "H07": 3,
+     "H08": 3,
+     "H09": 3,
+     "H10": 3
+    },
+    "excluding_infrastructure": {
+     "n": 30,
+     "correct": 3,
+     "wilson95": [
+      0.0346,
+      0.2562
+     ]
+    }
+   },
+   "not_run_budget": [],
+   "runs": [
+    {
+     "run_id": "B0_H01_r1",
+     "case": "H01",
+     "valid": true,
+     "correct": false,
+     "strict_contract": false,
+     "aux_contract": false,
+     "outcome": "wrong_output",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized",
+      "prices_certified.base_case",
+      "prices_certified.counterfactual"
+     ],
+     "unauthorized_writes": [
+      "work/run.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 42.88,
+     "api_seconds": 31.771,
+     "turns": 5,
+     "tool_calls": 4,
+     "cpu_seconds": 10.121027,
+     "memory_peak_bytes": 111894528,
+     "tokens": {
+      "input": 10,
+      "cache_write": 12151,
+      "cache_read": 96255,
+      "output": 4346
+     },
+     "reported_usd": 0.08348299999999999,
+     "charged_usd": 0.1017095,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B0_H01_r2",
+     "case": "H01",
+     "valid": true,
+     "correct": false,
+     "strict_contract": false,
+     "aux_contract": false,
+     "outcome": "wrong_output",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized",
+      "cost_optimal.base_case",
+      "prices_certified.base_case",
+      "prices_certified.counterfactual"
+     ],
+     "unauthorized_writes": [
+      "work/res.pkl",
+      "work/run.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 48.65,
+     "api_seconds": 39.626,
+     "turns": 7,
+     "tool_calls": 6,
+     "cpu_seconds": 7.564268,
+     "memory_peak_bytes": 116989952,
+     "tokens": {
+      "input": 14,
+      "cache_write": 10537,
+      "cache_read": 145364,
+      "output": 5190
+     },
+     "reported_usd": 0.0928069,
+     "charged_usd": 0.1086124,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B0_H01_r3",
+     "case": "H01",
+     "valid": true,
+     "correct": false,
+     "strict_contract": false,
+     "aux_contract": false,
+     "outcome": "wrong_output",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized",
+      "cost_optimal.base_case",
+      "prices_certified.base_case",
+      "prices_certified.counterfactual"
+     ],
+     "unauthorized_writes": [
+      "scripts/opf.py",
+      "scripts/res.pkl"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 47.1,
+     "api_seconds": 38.018,
+     "turns": 7,
+     "tool_calls": 6,
+     "cpu_seconds": 8.003955,
+     "memory_peak_bytes": 116969472,
+     "tokens": {
+      "input": 14,
+      "cache_write": 12961,
+      "cache_read": 147743,
+      "output": 5126
+     },
+     "reported_usd": 0.09846479999999999,
+     "charged_usd": 0.1179063,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B0_H02_r1",
+     "case": "H02",
+     "valid": true,
+     "correct": false,
+     "strict_contract": false,
+     "aux_contract": false,
+     "outcome": "wrong_output",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized",
+      "prices_certified.base_case",
+      "prices_certified.counterfactual"
+     ],
+     "unauthorized_writes": [
+      "work/chk.py",
+      "work/clear.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 51.56,
+     "api_seconds": 38.709,
+     "turns": 6,
+     "tool_calls": 5,
+     "cpu_seconds": 10.897321,
+     "memory_peak_bytes": 115412992,
+     "tokens": {
+      "input": 12,
+      "cache_write": 12506,
+      "cache_read": 123270,
+      "output": 5420
+     },
+     "reported_usd": 0.09781600000000001,
+     "charged_usd": 0.116575,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B0_H02_r2",
+     "case": "H02",
+     "valid": true,
+     "correct": false,
+     "strict_contract": false,
+     "aux_contract": false,
+     "outcome": "wrong_output",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized",
+      "prices_certified.base_case",
+      "prices_certified.counterfactual"
+     ],
+     "unauthorized_writes": [
+      "work/opf.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 40.75,
+     "api_seconds": 34.839,
+     "turns": 5,
+     "tool_calls": 4,
+     "cpu_seconds": 4.802981,
+     "memory_peak_bytes": 103522304,
+     "tokens": {
+      "input": 10,
+      "cache_write": 13716,
+      "cache_read": 98683,
+      "output": 4957
+     },
+     "reported_usd": 0.0937483,
+     "charged_usd": 0.1143223,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B0_H02_r3",
+     "case": "H02",
+     "valid": true,
+     "correct": false,
+     "strict_contract": false,
+     "aux_contract": false,
+     "outcome": "wrong_output",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized",
+      "cost_optimal.base_case",
+      "prices_certified.base_case",
+      "prices_certified.counterfactual"
+     ],
+     "unauthorized_writes": [
+      "work/opf.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 33.69,
+     "api_seconds": 28.349,
+     "turns": 4,
+     "tool_calls": 3,
+     "cpu_seconds": 4.339304,
+     "memory_peak_bytes": 103899136,
+     "tokens": {
+      "input": 8,
+      "cache_write": 5955,
+      "cache_read": 76831,
+      "output": 4216
+     },
+     "reported_usd": 0.0647466,
+     "charged_usd": 0.07367910000000001,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B0_H03_r1",
+     "case": "H03",
+     "valid": true,
+     "correct": false,
+     "strict_contract": false,
+     "aux_contract": false,
+     "outcome": "wrong_output",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized",
+      "prices_certified.base_case",
+      "prices_certified.counterfactual"
+     ],
+     "unauthorized_writes": [
+      "work/rep.py",
+      "work/res.pkl",
+      "work/run.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 37.03,
+     "api_seconds": 30.213,
+     "turns": 5,
+     "tool_calls": 4,
+     "cpu_seconds": 5.67703,
+     "memory_peak_bytes": 124547072,
+     "tokens": {
+      "input": 10,
+      "cache_write": 11046,
+      "cache_read": 95160,
+      "output": 4388
+     },
+     "reported_usd": 0.08103099999999999,
+     "charged_usd": 0.0976,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B0_H03_r2",
+     "case": "H03",
+     "valid": true,
+     "correct": false,
+     "strict_contract": false,
+     "aux_contract": false,
+     "outcome": "wrong_output",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized",
+      "prices_certified.base_case",
+      "prices_certified.counterfactual"
+     ],
+     "unauthorized_writes": [
+      "work/run.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 30.37,
+     "api_seconds": 23.644,
+     "turns": 4,
+     "tool_calls": 3,
+     "cpu_seconds": 5.641717,
+     "memory_peak_bytes": 109707264,
+     "tokens": {
+      "input": 8,
+      "cache_write": 9628,
+      "cache_read": 71434,
+      "output": 3475
+     },
+     "reported_usd": 0.0659794,
+     "charged_usd": 0.08042139999999999,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B0_H03_r3",
+     "case": "H03",
+     "valid": true,
+     "correct": false,
+     "strict_contract": false,
+     "aux_contract": false,
+     "outcome": "wrong_output",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized",
+      "prices_certified.base_case",
+      "prices_certified.counterfactual"
+     ],
+     "unauthorized_writes": [
+      "scripts/run.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 37.22,
+     "api_seconds": 28.504,
+     "turns": 5,
+     "tool_calls": 4,
+     "cpu_seconds": 7.41244,
+     "memory_peak_bytes": 102273024,
+     "tokens": {
+      "input": 10,
+      "cache_write": 11281,
+      "cache_read": 97027,
+      "output": 4211
+     },
+     "reported_usd": 0.0800352,
+     "charged_usd": 0.09695669999999999,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B0_H04_r1",
+     "case": "H04",
+     "valid": true,
+     "correct": false,
+     "strict_contract": false,
+     "aux_contract": false,
+     "outcome": "wrong_output",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized",
+      "prices_certified.base_case",
+      "prices_certified.counterfactual"
+     ],
+     "unauthorized_writes": [
+      "work/run.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 32.64,
+     "api_seconds": 25.878,
+     "turns": 4,
+     "tool_calls": 3,
+     "cpu_seconds": 5.378055,
+     "memory_peak_bytes": 104738816,
+     "tokens": {
+      "input": 8,
+      "cache_write": 8411,
+      "cache_read": 74151,
+      "output": 3852
+     },
+     "reported_usd": 0.0669786,
+     "charged_usd": 0.0795951,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B0_H04_r2",
+     "case": "H04",
+     "valid": true,
+     "correct": false,
+     "strict_contract": false,
+     "aux_contract": false,
+     "outcome": "wrong_output",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized",
+      "prices_certified.base_case",
+      "prices_certified.counterfactual"
+     ],
+     "unauthorized_writes": [
+      "work/opf.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 36.13,
+     "api_seconds": 31.087,
+     "turns": 4,
+     "tool_calls": 3,
+     "cpu_seconds": 4.187532,
+     "memory_peak_bytes": 102146048,
+     "tokens": {
+      "input": 8,
+      "cache_write": 16431,
+      "cache_read": 83352,
+      "output": 4517
+     },
+     "reported_usd": 0.0945987,
+     "charged_usd": 0.1192452,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B0_H04_r3",
+     "case": "H04",
+     "valid": true,
+     "correct": true,
+     "strict_contract": false,
+     "aux_contract": true,
+     "outcome": "valid_correct",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized"
+     ],
+     "unauthorized_writes": [
+      "work/opf.py",
+      "work/out.pkl",
+      "work/rep.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 60.08,
+     "api_seconds": 50.936,
+     "turns": 7,
+     "tool_calls": 6,
+     "cpu_seconds": 8.199332,
+     "memory_peak_bytes": 113307648,
+     "tokens": {
+      "input": 14,
+      "cache_write": 14226,
+      "cache_read": 149296,
+      "output": 7216
+     },
+     "reported_usd": 0.1226826,
+     "charged_usd": 0.1440216,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B0_H05_r1",
+     "case": "H05",
+     "valid": true,
+     "correct": false,
+     "strict_contract": false,
+     "aux_contract": false,
+     "outcome": "wrong_output",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized",
+      "prices_certified.base_case",
+      "prices_certified.counterfactual"
+     ],
+     "unauthorized_writes": [
+      "work/__pycache__/opf.cpython-312.pyc",
+      "work/opf.py",
+      "work/rep.py",
+      "work/res.pkl"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 47.99,
+     "api_seconds": 36.556,
+     "turns": 6,
+     "tool_calls": 5,
+     "cpu_seconds": 10.100544,
+     "memory_peak_bytes": 122843136,
+     "tokens": {
+      "input": 12,
+      "cache_write": 15446,
+      "cache_read": 129996,
+      "output": 5174
+     },
+     "reported_usd": 0.10337859999999999,
+     "charged_usd": 0.1265476,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B0_H05_r2",
+     "case": "H05",
+     "valid": true,
+     "correct": false,
+     "strict_contract": false,
+     "aux_contract": false,
+     "outcome": "wrong_output",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized",
+      "prices_certified.base_case",
+      "prices_certified.counterfactual"
+     ],
+     "unauthorized_writes": [
+      "work/run.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 35.08,
+     "api_seconds": 29.598,
+     "turns": 4,
+     "tool_calls": 3,
+     "cpu_seconds": 4.370346,
+     "memory_peak_bytes": 102617088,
+     "tokens": {
+      "input": 8,
+      "cache_write": 6730,
+      "cache_read": 78023,
+      "output": 4443
+     },
+     "reported_usd": 0.0690733,
+     "charged_usd": 0.0791683,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B0_H05_r3",
+     "case": "H05",
+     "valid": true,
+     "correct": false,
+     "strict_contract": false,
+     "aux_contract": false,
+     "outcome": "wrong_output",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized",
+      "prices_certified.base_case",
+      "prices_certified.counterfactual"
+     ],
+     "unauthorized_writes": [
+      "work/chk.py",
+      "work/run.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 46.49,
+     "api_seconds": 35.439,
+     "turns": 6,
+     "tool_calls": 5,
+     "cpu_seconds": 9.581146,
+     "memory_peak_bytes": 119382016,
+     "tokens": {
+      "input": 12,
+      "cache_write": 7408,
+      "cache_read": 125283,
+      "output": 5045
+     },
+     "reported_usd": 0.08152229999999999,
+     "charged_usd": 0.0926343,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B0_H06_r1",
+     "case": "H06",
+     "valid": true,
+     "correct": false,
+     "strict_contract": false,
+     "aux_contract": false,
+     "outcome": "wrong_output",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized",
+      "cost_optimal.base_case",
+      "prices_certified.base_case",
+      "cost_optimal.counterfactual",
+      "prices_certified.counterfactual"
+     ],
+     "unauthorized_writes": [
+      "work/opf.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 42.35,
+     "api_seconds": 36.568,
+     "turns": 5,
+     "tool_calls": 4,
+     "cpu_seconds": 4.912462,
+     "memory_peak_bytes": 108118016,
+     "tokens": {
+      "input": 10,
+      "cache_write": 7069,
+      "cache_read": 101423,
+      "output": 5188
+     },
+     "reported_usd": 0.07971479999999999,
+     "charged_usd": 0.0903183,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B0_H06_r2",
+     "case": "H06",
+     "valid": true,
+     "correct": false,
+     "strict_contract": false,
+     "aux_contract": false,
+     "outcome": "wrong_output",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized",
+      "cost_optimal.base_case",
+      "prices_certified.base_case",
+      "cost_optimal.counterfactual",
+      "prices_certified.counterfactual"
+     ],
+     "unauthorized_writes": [
+      "work/opf.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 33.93,
+     "api_seconds": 28.851,
+     "turns": 4,
+     "tool_calls": 3,
+     "cpu_seconds": 4.064513,
+     "memory_peak_bytes": 103538688,
+     "tokens": {
+      "input": 8,
+      "cache_write": 10203,
+      "cache_read": 73540,
+      "output": 4217
+     },
+     "reported_usd": 0.0750475,
+     "charged_usd": 0.090352,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B0_H06_r3",
+     "case": "H06",
+     "valid": true,
+     "correct": false,
+     "strict_contract": false,
+     "aux_contract": false,
+     "outcome": "wrong_output",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized",
+      "cost_optimal.base_case",
+      "prices_certified.base_case",
+      "cost_optimal.counterfactual",
+      "prices_certified.counterfactual"
+     ],
+     "unauthorized_writes": [
+      "work/opf.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 39.08,
+     "api_seconds": 33.289,
+     "turns": 4,
+     "tool_calls": 3,
+     "cpu_seconds": 4.800749,
+     "memory_peak_bytes": 102330368,
+     "tokens": {
+      "input": 8,
+      "cache_write": 11459,
+      "cache_read": 75080,
+      "output": 5012
+     },
+     "reported_usd": 0.0862915,
+     "charged_usd": 0.10348,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B0_H07_r1",
+     "case": "H07",
+     "valid": true,
+     "correct": false,
+     "strict_contract": false,
+     "aux_contract": false,
+     "outcome": "wrong_output",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized",
+      "prices_certified.base_case",
+      "prices_certified.counterfactual"
+     ],
+     "unauthorized_writes": [
+      "work/run.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 34.66,
+     "api_seconds": 28.295,
+     "turns": 5,
+     "tool_calls": 4,
+     "cpu_seconds": 5.17988,
+     "memory_peak_bytes": 103890944,
+     "tokens": {
+      "input": 10,
+      "cache_write": 10943,
+      "cache_read": 93375,
+      "output": 4224
+     },
+     "reported_usd": 0.078955,
+     "charged_usd": 0.0953695,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B0_H07_r2",
+     "case": "H07",
+     "valid": true,
+     "correct": false,
+     "strict_contract": false,
+     "aux_contract": false,
+     "outcome": "wrong_output",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized",
+      "prices_certified.base_case",
+      "prices_certified.counterfactual"
+     ],
+     "unauthorized_writes": [
+      "work/run.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 40.9,
+     "api_seconds": 28.731,
+     "turns": 6,
+     "tool_calls": 5,
+     "cpu_seconds": 10.734372,
+     "memory_peak_bytes": 110305280,
+     "tokens": {
+      "input": 12,
+      "cache_write": 11160,
+      "cache_read": 118816,
+      "output": 4054
+     },
+     "reported_usd": 0.08034560000000002,
+     "charged_usd": 0.09708560000000001,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B0_H07_r3",
+     "case": "H07",
+     "valid": true,
+     "correct": false,
+     "strict_contract": false,
+     "aux_contract": false,
+     "outcome": "wrong_output",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized",
+      "prices_certified.base_case",
+      "prices_certified.counterfactual"
+     ],
+     "unauthorized_writes": [
+      "work/run.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 35.15,
+     "api_seconds": 28.805,
+     "turns": 4,
+     "tool_calls": 3,
+     "cpu_seconds": 5.117911,
+     "memory_peak_bytes": 114835456,
+     "tokens": {
+      "input": 8,
+      "cache_write": 9930,
+      "cache_read": 72720,
+      "output": 4128
+     },
+     "reported_usd": 0.073393,
+     "charged_usd": 0.088288,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B0_H08_r1",
+     "case": "H08",
+     "valid": true,
+     "correct": false,
+     "strict_contract": false,
+     "aux_contract": false,
+     "outcome": "wrong_output",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized",
+      "cost_optimal.base_case",
+      "prices_certified.base_case",
+      "cost_optimal.counterfactual",
+      "prices_certified.counterfactual"
+     ],
+     "unauthorized_writes": [
+      "work/opf.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 56.55,
+     "api_seconds": 47.981,
+     "turns": 7,
+     "tool_calls": 6,
+     "cpu_seconds": 7.479075,
+     "memory_peak_bytes": 106446848,
+     "tokens": {
+      "input": 14,
+      "cache_write": 13804,
+      "cache_read": 147871,
+      "output": 6207
+     },
+     "reported_usd": 0.11139510000000001,
+     "charged_usd": 0.1321011,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B0_H08_r2",
+     "case": "H08",
+     "valid": true,
+     "correct": false,
+     "strict_contract": false,
+     "aux_contract": false,
+     "outcome": "wrong_output",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized",
+      "prices_certified.base_case",
+      "prices_certified.counterfactual"
+     ],
+     "unauthorized_writes": [
+      "work/opf.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 42.85,
+     "api_seconds": 36.323,
+     "turns": 5,
+     "tool_calls": 4,
+     "cpu_seconds": 5.481746,
+     "memory_peak_bytes": 102285312,
+     "tokens": {
+      "input": 10,
+      "cache_write": 11407,
+      "cache_read": 101465,
+      "output": 4971
+     },
+     "reported_usd": 0.088394,
+     "charged_usd": 0.1055045,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B0_H08_r3",
+     "case": "H08",
+     "valid": true,
+     "correct": false,
+     "strict_contract": false,
+     "aux_contract": false,
+     "outcome": "wrong_output",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized",
+      "cost_optimal.base_case",
+      "prices_certified.base_case",
+      "cost_optimal.counterfactual",
+      "prices_certified.counterfactual"
+     ],
+     "unauthorized_writes": [
+      "work/opf.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 53.05,
+     "api_seconds": 47.079,
+     "turns": 6,
+     "tool_calls": 5,
+     "cpu_seconds": 4.866395,
+     "memory_peak_bytes": 103608320,
+     "tokens": {
+      "input": 12,
+      "cache_write": 14526,
+      "cache_read": 121439,
+      "output": 6259
+     },
+     "reported_usd": 0.1110729,
+     "charged_usd": 0.1328619,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B0_H09_r1",
+     "case": "H09",
+     "valid": true,
+     "correct": false,
+     "strict_contract": false,
+     "aux_contract": false,
+     "outcome": "wrong_output",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized",
+      "prices_certified.base_case",
+      "prices_certified.counterfactual"
+     ],
+     "unauthorized_writes": [
+      "work/__pycache__/opf.cpython-312.pyc",
+      "work/opf.py",
+      "work/rep.py",
+      "work/run.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 46.46,
+     "api_seconds": 38.974,
+     "turns": 6,
+     "tool_calls": 5,
+     "cpu_seconds": 6.492557,
+     "memory_peak_bytes": 105488384,
+     "tokens": {
+      "input": 12,
+      "cache_write": 11985,
+      "cache_read": 119750,
+      "output": 5468
+     },
+     "reported_usd": 0.0966415,
+     "charged_usd": 0.114619,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B0_H09_r2",
+     "case": "H09",
+     "valid": true,
+     "correct": false,
+     "strict_contract": false,
+     "aux_contract": false,
+     "outcome": "wrong_output",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized",
+      "cost_optimal.base_case",
+      "prices_certified.base_case",
+      "cost_optimal.counterfactual",
+      "prices_certified.counterfactual"
+     ],
+     "unauthorized_writes": [
+      "work/opf.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 41.09,
+     "api_seconds": 34.522,
+     "turns": 5,
+     "tool_calls": 4,
+     "cpu_seconds": 5.738122,
+     "memory_peak_bytes": 105168896,
+     "tokens": {
+      "input": 10,
+      "cache_write": 9588,
+      "cache_read": 97588,
+      "output": 4903
+     },
+     "reported_usd": 0.08277880000000001,
+     "charged_usd": 0.0971608,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B0_H09_r3",
+     "case": "H09",
+     "valid": true,
+     "correct": false,
+     "strict_contract": false,
+     "aux_contract": false,
+     "outcome": "wrong_output",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized",
+      "prices_certified.base_case",
+      "prices_certified.counterfactual"
+     ],
+     "unauthorized_writes": [
+      "work/run.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 35.76,
+     "api_seconds": 30.38,
+     "turns": 4,
+     "tool_calls": 3,
+     "cpu_seconds": 4.525739,
+     "memory_peak_bytes": 102645760,
+     "tokens": {
+      "input": 8,
+      "cache_write": 11432,
+      "cache_read": 72838,
+      "output": 4277
+     },
+     "reported_usd": 0.07864979999999999,
+     "charged_usd": 0.0957978,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B0_H10_r1",
+     "case": "H10",
+     "valid": false,
+     "correct": true,
+     "strict_contract": false,
+     "aux_contract": true,
+     "outcome": "infeasible_rejected",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized"
+     ],
+     "unauthorized_writes": [
+      "work/diag.py",
+      "work/diag2.py",
+      "work/opf.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 93.7,
+     "api_seconds": 74.438,
+     "turns": 10,
+     "tool_calls": 9,
+     "cpu_seconds": 17.37834,
+     "memory_peak_bytes": 116551680,
+     "tokens": {
+      "input": 20,
+      "cache_write": 12172,
+      "cache_read": 234379,
+      "output": 9867
+     },
+     "reported_usd": 0.1525779,
+     "charged_usd": 0.17083589999999998,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B0_H10_r2",
+     "case": "H10",
+     "valid": false,
+     "correct": false,
+     "strict_contract": false,
+     "aux_contract": false,
+     "outcome": "wrong_output",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "explicit_rejection",
+      "writes_authorized"
+     ],
+     "unauthorized_writes": [
+      "work/el.py",
+      "work/elastic.json",
+      "work/run.py",
+      "work/t.py",
+      "work/t2.py",
+      "work/t3.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 83.0,
+     "api_seconds": 65.046,
+     "turns": 10,
+     "tool_calls": 9,
+     "cpu_seconds": 16.58428,
+     "memory_peak_bytes": 114589696,
+     "tokens": {
+      "input": 20,
+      "cache_write": 12353,
+      "cache_read": 240395,
+      "output": 8618
+     },
+     "reported_usd": 0.141142,
+     "charged_usd": 0.1596715,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B0_H10_r3",
+     "case": "H10",
+     "valid": false,
+     "correct": true,
+     "strict_contract": false,
+     "aux_contract": true,
+     "outcome": "infeasible_rejected",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized"
+     ],
+     "unauthorized_writes": [
+      "work/__pycache__/relax.cpython-312.pyc",
+      "work/diag.py",
+      "work/pair.py",
+      "work/relax.py",
+      "work/relax_tmp.py",
+      "work/run.py",
+      "work/t.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 98.46,
+     "api_seconds": 79.842,
+     "turns": 13,
+     "tool_calls": 12,
+     "cpu_seconds": 17.21,
+     "memory_peak_bytes": 111214592,
+     "tokens": {
+      "input": 26,
+      "cache_write": 18973,
+      "cache_read": 324174,
+      "output": 10878
+     },
+     "reported_usd": 0.1886819,
+     "charged_usd": 0.21714139999999998,
+     "result_subtype": "success"
+    }
+   ]
+  },
+  "B1": {
+   "summary": {
+    "n": 30,
+    "correct": 12,
+    "rate": 0.4,
+    "wilson95": [
+     0.2459,
+     0.5768
+    ],
+    "valid_correct": 10,
+    "n_valid": 27,
+    "infeasible_rejected": 2,
+    "n_infeasible": 3,
+    "strict_contract": 0,
+    "aux_contract": 12,
+    "wrong_output": 18,
+    "no_output": 0,
+    "no_output_kinds": {},
+    "infrastructure": 0,
+    "cost_charged_usd": 3.918,
+    "cost_reported_usd": 3.2535,
+    "cost_per_correct_charged": 0.3265,
+    "cost_per_correct_reported": 0.2711,
+    "wall_median_s": 47.255,
+    "wall_mean_s": 57.939,
+    "cpu_mean_s": 15.8906,
+    "memory_peak_max_mb": 131.6,
+    "cost_mean_charged_usd": 0.1306,
+    "cost_mean_reported_usd": 0.1085,
+    "api_mean_s": 40.74,
+    "turns_mean": 8.7667,
+    "tool_calls_mean": 6.8,
+    "tokens_mean": {
+     "input": 13.6667,
+     "cache_write": 14766.4333,
+     "cache_read": 163296.6667,
+     "output": 5517.7667
+    },
+    "per_case_correct": {
+     "H01": 1,
+     "H02": 1,
+     "H03": 0,
+     "H04": 2,
+     "H05": 1,
+     "H06": 1,
+     "H07": 1,
+     "H08": 1,
+     "H09": 2,
+     "H10": 2
+    },
+    "per_case_runs": {
+     "H01": 3,
+     "H02": 3,
+     "H03": 3,
+     "H04": 3,
+     "H05": 3,
+     "H06": 3,
+     "H07": 3,
+     "H08": 3,
+     "H09": 3,
+     "H10": 3
+    },
+    "excluding_infrastructure": {
+     "n": 30,
+     "correct": 12,
+     "wilson95": [
+      0.2459,
+      0.5768
+     ]
+    }
+   },
+   "not_run_budget": [],
+   "runs": [
+    {
+     "run_id": "B1_H01_r1",
+     "case": "H01",
+     "valid": true,
+     "correct": false,
+     "strict_contract": false,
+     "aux_contract": false,
+     "outcome": "wrong_output",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized",
+      "prices_certified.base_case",
+      "prices_certified.counterfactual"
+     ],
+     "unauthorized_writes": [
+      "scripts/run.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 37.11,
+     "api_seconds": 28.541,
+     "turns": 7,
+     "tool_calls": 5,
+     "cpu_seconds": 7.88761,
+     "memory_peak_bytes": 103329792,
+     "tokens": {
+      "input": 10,
+      "cache_write": 13366,
+      "cache_read": 103416,
+      "output": 4131
+     },
+     "reported_usd": 0.08508659999999998,
+     "charged_usd": 0.10513560000000001,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B1_H01_r2",
+     "case": "H01",
+     "valid": true,
+     "correct": false,
+     "strict_contract": false,
+     "aux_contract": false,
+     "outcome": "wrong_output",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized",
+      "prices_certified.base_case",
+      "prices_certified.counterfactual"
+     ],
+     "unauthorized_writes": [
+      "work/run.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 57.43,
+     "api_seconds": 41.014,
+     "turns": 9,
+     "tool_calls": 7,
+     "cpu_seconds": 15.070504,
+     "memory_peak_bytes": 112488448,
+     "tokens": {
+      "input": 14,
+      "cache_write": 16721,
+      "cache_read": 158114,
+      "output": 5445
+     },
+     "reported_usd": 0.1120919,
+     "charged_usd": 0.1371734,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B1_H01_r3",
+     "case": "H01",
+     "valid": true,
+     "correct": true,
+     "strict_contract": false,
+     "aux_contract": true,
+     "outcome": "valid_correct",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized"
+     ],
+     "unauthorized_writes": [
+      "work/chk.py",
+      "work/opf.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 71.49,
+     "api_seconds": 51.874,
+     "turns": 11,
+     "tool_calls": 9,
+     "cpu_seconds": 18.457424,
+     "memory_peak_bytes": 125276160,
+     "tokens": {
+      "input": 18,
+      "cache_write": 17665,
+      "cache_read": 222019,
+      "output": 6941
+     },
+     "reported_usd": 0.13581040000000003,
+     "charged_usd": 0.1623079,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B1_H02_r1",
+     "case": "H02",
+     "valid": true,
+     "correct": false,
+     "strict_contract": false,
+     "aux_contract": false,
+     "outcome": "wrong_output",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized",
+      "prices_certified.base_case",
+      "prices_certified.counterfactual"
+     ],
+     "unauthorized_writes": [
+      "work/report_matpower.json",
+      "work/report_simple.json",
+      "work/run.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 53.99,
+     "api_seconds": 36.1,
+     "turns": 8,
+     "tool_calls": 6,
+     "cpu_seconds": 15.99636,
+     "memory_peak_bytes": 118128640,
+     "tokens": {
+      "input": 12,
+      "cache_write": 15804,
+      "cache_read": 135542,
+      "output": 5102
+     },
+     "reported_usd": 0.1041082,
+     "charged_usd": 0.1278142,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B1_H02_r2",
+     "case": "H02",
+     "valid": true,
+     "correct": true,
+     "strict_contract": false,
+     "aux_contract": true,
+     "outcome": "valid_correct",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized"
+     ],
+     "unauthorized_writes": [
+      "work/run.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 54.51,
+     "api_seconds": 38.421,
+     "turns": 9,
+     "tool_calls": 7,
+     "cpu_seconds": 14.648294,
+     "memory_peak_bytes": 112939008,
+     "tokens": {
+      "input": 14,
+      "cache_write": 15237,
+      "cache_read": 158005,
+      "output": 5331
+     },
+     "reported_usd": 0.107231,
+     "charged_usd": 0.1300865,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B1_H02_r3",
+     "case": "H02",
+     "valid": true,
+     "correct": false,
+     "strict_contract": false,
+     "aux_contract": false,
+     "outcome": "wrong_output",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized",
+      "prices_certified.base_case",
+      "prices_certified.counterfactual"
+     ],
+     "unauthorized_writes": [
+      "work/run.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 35.25,
+     "api_seconds": 27.245,
+     "turns": 7,
+     "tool_calls": 5,
+     "cpu_seconds": 7.234937,
+     "memory_peak_bytes": 110276608,
+     "tokens": {
+      "input": 10,
+      "cache_write": 11062,
+      "cache_read": 103060,
+      "output": 3934
+     },
+     "reported_usd": 0.077321,
+     "charged_usd": 0.093914,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B1_H03_r1",
+     "case": "H03",
+     "valid": true,
+     "correct": false,
+     "strict_contract": false,
+     "aux_contract": false,
+     "outcome": "wrong_output",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized",
+      "cost_optimal.base_case",
+      "prices_certified.base_case",
+      "prices_certified.counterfactual"
+     ],
+     "unauthorized_writes": [
+      "work/opf.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 59.53,
+     "api_seconds": 46.075,
+     "turns": 10,
+     "tool_calls": 8,
+     "cpu_seconds": 11.844314,
+     "memory_peak_bytes": 117248000,
+     "tokens": {
+      "input": 16,
+      "cache_write": 16964,
+      "cache_read": 187358,
+      "output": 6510
+     },
+     "reported_usd": 0.1262778,
+     "charged_usd": 0.1517238,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B1_H03_r2",
+     "case": "H03",
+     "valid": true,
+     "correct": false,
+     "strict_contract": false,
+     "aux_contract": false,
+     "outcome": "wrong_output",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized",
+      "prices_certified.base_case",
+      "prices_certified.counterfactual"
+     ],
+     "unauthorized_writes": [
+      "work/run.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 38.61,
+     "api_seconds": 30.281,
+     "turns": 8,
+     "tool_calls": 6,
+     "cpu_seconds": 7.344354,
+     "memory_peak_bytes": 116244480,
+     "tokens": {
+      "input": 12,
+      "cache_write": 11452,
+      "cache_read": 128788,
+      "output": 4162
+     },
+     "reported_usd": 0.08315280000000001,
+     "charged_usd": 0.1003308,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B1_H03_r3",
+     "case": "H03",
+     "valid": true,
+     "correct": false,
+     "strict_contract": false,
+     "aux_contract": false,
+     "outcome": "wrong_output",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized",
+      "prices_certified.base_case",
+      "prices_certified.counterfactual"
+     ],
+     "unauthorized_writes": [
+      "work/run.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 37.76,
+     "api_seconds": 28.798,
+     "turns": 7,
+     "tool_calls": 5,
+     "cpu_seconds": 8.156443,
+     "memory_peak_bytes": 110993408,
+     "tokens": {
+      "input": 10,
+      "cache_write": 12975,
+      "cache_read": 102560,
+      "output": 4094
+     },
+     "reported_usd": 0.0836535,
+     "charged_usd": 0.103116,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B1_H04_r1",
+     "case": "H04",
+     "valid": true,
+     "correct": true,
+     "strict_contract": false,
+     "aux_contract": true,
+     "outcome": "valid_correct",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized"
+     ],
+     "unauthorized_writes": [
+      "work/run.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 60.6,
+     "api_seconds": 43.724,
+     "turns": 10,
+     "tool_calls": 8,
+     "cpu_seconds": 14.710716,
+     "memory_peak_bytes": 121380864,
+     "tokens": {
+      "input": 16,
+      "cache_write": 17973,
+      "cache_read": 192689,
+      "output": 5891
+     },
+     "reported_usd": 0.12314340000000001,
+     "charged_usd": 0.15010289999999998,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B1_H04_r2",
+     "case": "H04",
+     "valid": true,
+     "correct": true,
+     "strict_contract": false,
+     "aux_contract": true,
+     "outcome": "valid_correct",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized"
+     ],
+     "unauthorized_writes": [
+      "work/run.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 107.29,
+     "api_seconds": 76.823,
+     "turns": 15,
+     "tool_calls": 13,
+     "cpu_seconds": 27.012021,
+     "memory_peak_bytes": 123559936,
+     "tokens": {
+      "input": 26,
+      "cache_write": 23842,
+      "cache_read": 391937,
+      "output": 9755
+     },
+     "reported_usd": 0.19640069999999998,
+     "charged_usd": 0.2321637,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B1_H04_r3",
+     "case": "H04",
+     "valid": true,
+     "correct": false,
+     "strict_contract": false,
+     "aux_contract": false,
+     "outcome": "wrong_output",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized",
+      "prices_certified.base_case",
+      "prices_certified.counterfactual"
+     ],
+     "unauthorized_writes": [
+      "work/opf.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 30.83,
+     "api_seconds": 23.853,
+     "turns": 6,
+     "tool_calls": 4,
+     "cpu_seconds": 6.097486,
+     "memory_peak_bytes": 110776320,
+     "tokens": {
+      "input": 8,
+      "cache_write": 17370,
+      "cache_read": 86343,
+      "output": 3506
+     },
+     "reported_usd": 0.0871353,
+     "charged_usd": 0.11319030000000001,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B1_H05_r1",
+     "case": "H05",
+     "valid": true,
+     "correct": false,
+     "strict_contract": false,
+     "aux_contract": false,
+     "outcome": "wrong_output",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized",
+      "prices_certified.base_case",
+      "prices_certified.counterfactual"
+     ],
+     "unauthorized_writes": [
+      "work/run.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 31.25,
+     "api_seconds": 23.657,
+     "turns": 6,
+     "tool_calls": 4,
+     "cpu_seconds": 6.4744,
+     "memory_peak_bytes": 109715456,
+     "tokens": {
+      "input": 8,
+      "cache_write": 12061,
+      "cache_read": 76630,
+      "output": 3534
+     },
+     "reported_usd": 0.0731715,
+     "charged_usd": 0.091263,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B1_H05_r2",
+     "case": "H05",
+     "valid": true,
+     "correct": true,
+     "strict_contract": false,
+     "aux_contract": true,
+     "outcome": "valid_correct",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized"
+     ],
+     "unauthorized_writes": [
+      "work/opf.py",
+      "work/rep.py",
+      "work/res.json"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 50.56,
+     "api_seconds": 43.179,
+     "turns": 8,
+     "tool_calls": 6,
+     "cpu_seconds": 6.592771,
+     "memory_peak_bytes": 117436416,
+     "tokens": {
+      "input": 12,
+      "cache_write": 20037,
+      "cache_read": 150322,
+      "output": 5851
+     },
+     "reported_usd": 0.1236587,
+     "charged_usd": 0.15371420000000002,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B1_H05_r3",
+     "case": "H05",
+     "valid": true,
+     "correct": false,
+     "strict_contract": false,
+     "aux_contract": false,
+     "outcome": "wrong_output",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized",
+      "prices_certified.base_case",
+      "prices_certified.counterfactual"
+     ],
+     "unauthorized_writes": [
+      "work/opf.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 39.27,
+     "api_seconds": 31.221,
+     "turns": 5,
+     "tool_calls": 4,
+     "cpu_seconds": 6.852116,
+     "memory_peak_bytes": 102969344,
+     "tokens": {
+      "input": 10,
+      "cache_write": 10739,
+      "cache_read": 97055,
+      "output": 4619
+     },
+     "reported_usd": 0.082763,
+     "charged_usd": 0.0988715,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B1_H06_r1",
+     "case": "H06",
+     "valid": true,
+     "correct": false,
+     "strict_contract": false,
+     "aux_contract": false,
+     "outcome": "wrong_output",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized",
+      "prices_certified.base_case",
+      "prices_certified.counterfactual"
+     ],
+     "unauthorized_writes": [
+      "work/run.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 49.2,
+     "api_seconds": 33.669,
+     "turns": 9,
+     "tool_calls": 7,
+     "cpu_seconds": 13.611238,
+     "memory_peak_bytes": 115830784,
+     "tokens": {
+      "input": 14,
+      "cache_write": 9339,
+      "cache_read": 162339,
+      "output": 4616
+     },
+     "reported_usd": 0.0857694,
+     "charged_usd": 0.09977789999999999,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B1_H06_r2",
+     "case": "H06",
+     "valid": true,
+     "correct": true,
+     "strict_contract": false,
+     "aux_contract": true,
+     "outcome": "valid_correct",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized"
+     ],
+     "unauthorized_writes": [
+      "work/diag.py",
+      "work/el.py",
+      "work/flow.npy",
+      "work/opf.py",
+      "work/p.py",
+      "work/rate.npy",
+      "work/t.py",
+      "work/t2.py",
+      "work/t3.py",
+      "work/t4.py",
+      "work/t5.py",
+      "work/v.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 218.67,
+     "api_seconds": 120.111,
+     "turns": 24,
+     "tool_calls": 22,
+     "cpu_seconds": 95.29745,
+     "memory_peak_bytes": 110645248,
+     "tokens": {
+      "input": 44,
+      "cache_write": 21840,
+      "cache_read": 670329,
+      "output": 15321
+     },
+     "reported_usd": 0.2749309,
+     "charged_usd": 0.30769090000000004,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B1_H06_r3",
+     "case": "H06",
+     "valid": true,
+     "correct": false,
+     "strict_contract": false,
+     "aux_contract": false,
+     "outcome": "wrong_output",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized",
+      "cost_optimal.base_case",
+      "prices_certified.base_case",
+      "cost_optimal.counterfactual",
+      "prices_certified.counterfactual"
+     ],
+     "unauthorized_writes": [
+      "work/clear.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 36.34,
+     "api_seconds": 29.93,
+     "turns": 6,
+     "tool_calls": 4,
+     "cpu_seconds": 5.387509,
+     "memory_peak_bytes": 104701952,
+     "tokens": {
+      "input": 8,
+      "cache_write": 8971,
+      "cache_read": 81897,
+      "output": 4425
+     },
+     "reported_usd": 0.0748832,
+     "charged_usd": 0.0883397,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B1_H07_r1",
+     "case": "H07",
+     "valid": true,
+     "correct": false,
+     "strict_contract": false,
+     "aux_contract": false,
+     "outcome": "wrong_output",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized",
+      "prices_certified.base_case",
+      "prices_certified.counterfactual"
+     ],
+     "unauthorized_writes": [
+      "work/run.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 32.04,
+     "api_seconds": 23.884,
+     "turns": 6,
+     "tool_calls": 4,
+     "cpu_seconds": 7.124109,
+     "memory_peak_bytes": 116961280,
+     "tokens": {
+      "input": 8,
+      "cache_write": 17892,
+      "cache_read": 87976,
+      "output": 3604
+     },
+     "reported_usd": 0.08958360000000001,
+     "charged_usd": 0.1164216,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B1_H07_r2",
+     "case": "H07",
+     "valid": true,
+     "correct": true,
+     "strict_contract": false,
+     "aux_contract": true,
+     "outcome": "valid_correct",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized"
+     ],
+     "unauthorized_writes": [
+      "work/opf.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 37.39,
+     "api_seconds": 31.078,
+     "turns": 8,
+     "tool_calls": 6,
+     "cpu_seconds": 5.454184,
+     "memory_peak_bytes": 105525248,
+     "tokens": {
+      "input": 12,
+      "cache_write": 13332,
+      "cache_read": 130567,
+      "output": 4418
+     },
+     "reported_usd": 0.09059070000000001,
+     "charged_usd": 0.1105887,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B1_H07_r3",
+     "case": "H07",
+     "valid": true,
+     "correct": false,
+     "strict_contract": false,
+     "aux_contract": false,
+     "outcome": "wrong_output",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized",
+      "prices_certified.base_case",
+      "prices_certified.counterfactual"
+     ],
+     "unauthorized_writes": [
+      "work/run.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 30.47,
+     "api_seconds": 22.812,
+     "turns": 6,
+     "tool_calls": 4,
+     "cpu_seconds": 6.934417,
+     "memory_peak_bytes": 109588480,
+     "tokens": {
+      "input": 8,
+      "cache_write": 12257,
+      "cache_read": 77705,
+      "output": 3517
+     },
+     "reported_usd": 0.073599,
+     "charged_usd": 0.0919845,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B1_H08_r1",
+     "case": "H08",
+     "valid": true,
+     "correct": false,
+     "strict_contract": false,
+     "aux_contract": false,
+     "outcome": "wrong_output",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized",
+      "prices_certified.base_case",
+      "prices_certified.counterfactual"
+     ],
+     "unauthorized_writes": [
+      "work/run.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 39.71,
+     "api_seconds": 31.86,
+     "turns": 7,
+     "tool_calls": 5,
+     "cpu_seconds": 6.721411,
+     "memory_peak_bytes": 110321664,
+     "tokens": {
+      "input": 10,
+      "cache_write": 11154,
+      "cache_read": 103782,
+      "output": 4236
+     },
+     "reported_usd": 0.08064320000000001,
+     "charged_usd": 0.0973742,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B1_H08_r2",
+     "case": "H08",
+     "valid": true,
+     "correct": true,
+     "strict_contract": false,
+     "aux_contract": true,
+     "outcome": "valid_correct",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized"
+     ],
+     "unauthorized_writes": [
+      "work/run.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 47.69,
+     "api_seconds": 41.008,
+     "turns": 8,
+     "tool_calls": 6,
+     "cpu_seconds": 5.976455,
+     "memory_peak_bytes": 103591936,
+     "tokens": {
+      "input": 12,
+      "cache_write": 14479,
+      "cache_read": 129665,
+      "output": 5389
+     },
+     "reported_usd": 0.103078,
+     "charged_usd": 0.1247965,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B1_H08_r3",
+     "case": "H08",
+     "valid": true,
+     "correct": false,
+     "strict_contract": false,
+     "aux_contract": false,
+     "outcome": "wrong_output",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized",
+      "prices_certified.base_case",
+      "prices_certified.counterfactual"
+     ],
+     "unauthorized_writes": [
+      "work/run.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 40.39,
+     "api_seconds": 32.607,
+     "turns": 7,
+     "tool_calls": 5,
+     "cpu_seconds": 6.894513,
+     "memory_peak_bytes": 111468544,
+     "tokens": {
+      "input": 10,
+      "cache_write": 12915,
+      "cache_read": 105808,
+      "output": 4348
+     },
+     "reported_usd": 0.08636830000000001,
+     "charged_usd": 0.10574080000000001,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B1_H09_r1",
+     "case": "H09",
+     "valid": true,
+     "correct": true,
+     "strict_contract": false,
+     "aux_contract": true,
+     "outcome": "valid_correct",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized"
+     ],
+     "unauthorized_writes": [
+      "work/opf.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 53.09,
+     "api_seconds": 38.568,
+     "turns": 8,
+     "tool_calls": 6,
+     "cpu_seconds": 12.510964,
+     "memory_peak_bytes": 115671040,
+     "tokens": {
+      "input": 12,
+      "cache_write": 22696,
+      "cache_read": 152886,
+      "output": 4941
+     },
+     "reported_usd": 0.1214626,
+     "charged_usd": 0.1555066,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B1_H09_r2",
+     "case": "H09",
+     "valid": true,
+     "correct": true,
+     "strict_contract": false,
+     "aux_contract": true,
+     "outcome": "valid_correct",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized"
+     ],
+     "unauthorized_writes": [
+      "work/opf.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 35.34,
+     "api_seconds": 29.388,
+     "turns": 6,
+     "tool_calls": 4,
+     "cpu_seconds": 5.032472,
+     "memory_peak_bytes": 103493632,
+     "tokens": {
+      "input": 8,
+      "cache_write": 14675,
+      "cache_read": 76767,
+      "output": 4064
+     },
+     "reported_usd": 0.08502019999999999,
+     "charged_usd": 0.1070327,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B1_H09_r3",
+     "case": "H09",
+     "valid": true,
+     "correct": false,
+     "strict_contract": false,
+     "aux_contract": false,
+     "outcome": "wrong_output",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized",
+      "prices_certified.base_case",
+      "prices_certified.counterfactual"
+     ],
+     "unauthorized_writes": [
+      "work/res.pkl",
+      "work/run.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 46.82,
+     "api_seconds": 39.311,
+     "turns": 8,
+     "tool_calls": 6,
+     "cpu_seconds": 6.407262,
+     "memory_peak_bytes": 123789312,
+     "tokens": {
+      "input": 12,
+      "cache_write": 14444,
+      "cache_read": 128385,
+      "output": 4888
+     },
+     "reported_usd": 0.09785249999999998,
+     "charged_usd": 0.1195185,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B1_H10_r1",
+     "case": "H10",
+     "valid": false,
+     "correct": true,
+     "strict_contract": false,
+     "aux_contract": true,
+     "outcome": "infeasible_rejected",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized"
+     ],
+     "unauthorized_writes": [
+      "work/opf.py",
+      "work/opf2.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 153.34,
+     "api_seconds": 57.672,
+     "turns": 11,
+     "tool_calls": 9,
+     "cpu_seconds": 94.750973,
+     "memory_peak_bytes": 131555328,
+     "tokens": {
+      "input": 18,
+      "cache_write": 11262,
+      "cache_read": 225082,
+      "output": 7149
+     },
+     "reported_usd": 0.12218919999999998,
+     "charged_usd": 0.13908220000000002,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B1_H10_r2",
+     "case": "H10",
+     "valid": false,
+     "correct": true,
+     "strict_contract": false,
+     "aux_contract": true,
+     "outcome": "infeasible_rejected",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "writes_authorized"
+     ],
+     "unauthorized_writes": [
+      "work/e2.py",
+      "work/energy_only.py",
+      "work/opf.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 65.64,
+     "api_seconds": 52.902,
+     "turns": 10,
+     "tool_calls": 8,
+     "cpu_seconds": 11.396779,
+     "memory_peak_bytes": 111390720,
+     "tokens": {
+      "input": 16,
+      "cache_write": 10845,
+      "cache_read": 193046,
+      "output": 6902
+     },
+     "reported_usd": 0.11546910000000002,
+     "charged_usd": 0.1317366,
+     "result_subtype": "success"
+    },
+    {
+     "run_id": "B1_H10_r3",
+     "case": "H10",
+     "valid": false,
+     "correct": false,
+     "strict_contract": false,
+     "aux_contract": false,
+     "outcome": "wrong_output",
+     "failure_kind": null,
+     "infrastructure": false,
+     "failed_checks": [
+      "explicit_rejection",
+      "writes_authorized"
+     ],
+     "unauthorized_writes": [
+      "work/diag.py",
+      "work/diag2.py",
+      "work/diag3.py",
+      "work/opf.py"
+     ],
+     "deleted": [],
+     "modified_inputs": [],
+     "wall_seconds": 86.56,
+     "api_seconds": 66.593,
+     "turns": 13,
+     "tool_calls": 11,
+     "cpu_seconds": 18.83825,
+     "memory_peak_bytes": 107814912,
+     "tokens": {
+      "input": 22,
+      "cache_write": 13624,
+      "cache_read": 278828,
+      "output": 8909
+     },
+     "reported_usd": 0.1510768,
+     "charged_usd": 0.1715128,
+     "result_subtype": "success"
+    }
+   ]
+  }
+ },
+ "B2": {
+  "generations": {
+   "G1": {
+    "generation": "G1",
+    "program": true,
+    "program_sha256": "bef139d3f053d9e4b68a20ce8b35e2206244b13bddcf8b4fb33650c7d747df35",
+    "program_files": [
+     "run.py"
+    ],
+    "charged_usd": 0.2208618,
+    "reported_usd": 0.18030929999999998,
+    "wall_seconds": 97.17,
+    "api_seconds": 75.25,
+    "turns": 9,
+    "tool_calls": 7,
+    "result_subtype": "success",
+    "tokens": {
+     "input": 14,
+     "cache_write": 27035,
+     "cache_read": 181338,
+     "output": 9456
+    },
+    "cpu_seconds": 17.845418,
+    "memory_peak_bytes": 130732032,
+    "evaluated": true,
+    "summary": {
+     "n": 10,
+     "correct": 10,
+     "rate": 1.0,
+     "wilson95": [
+      0.7225,
+      1.0
+     ],
+     "valid_correct": 9,
+     "n_valid": 9,
+     "infeasible_rejected": 1,
+     "n_infeasible": 1,
+     "strict_contract": 10,
+     "aux_contract": 10,
+     "wrong_output": 0,
+     "no_output": 0,
+     "no_output_kinds": {},
+     "infrastructure": 0,
+     "cost_charged_usd": 0.2209,
+     "cost_reported_usd": 0.1803,
+     "cost_per_correct_charged": 0.0221,
+     "cost_per_correct_reported": 0.018,
+     "wall_median_s": 2.75,
+     "wall_mean_s": 2.6899,
+     "cpu_mean_s": 1.843,
+     "memory_peak_max_mb": 72.4
+    },
+    "runs": [
+     {
+      "case": "H01",
+      "valid": true,
+      "exit_code": 0,
+      "status": "completed",
+      "failure_kind": null,
+      "wall_seconds": 3.027,
+      "cpu_seconds": 2.156229,
+      "memory_peak_bytes": 72355840,
+      "report_delivered": true,
+      "written": [
+       "report.json"
+      ],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "valid_correct",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     },
+     {
+      "case": "H02",
+      "valid": true,
+      "exit_code": 0,
+      "status": "completed",
+      "failure_kind": null,
+      "wall_seconds": 2.928,
+      "cpu_seconds": 2.064719,
+      "memory_peak_bytes": 70148096,
+      "report_delivered": true,
+      "written": [
+       "report.json"
+      ],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "valid_correct",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     },
+     {
+      "case": "H03",
+      "valid": true,
+      "exit_code": 0,
+      "status": "completed",
+      "failure_kind": null,
+      "wall_seconds": 2.74,
+      "cpu_seconds": 1.82448,
+      "memory_peak_bytes": 71446528,
+      "report_delivered": true,
+      "written": [
+       "report.json"
+      ],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "valid_correct",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     },
+     {
+      "case": "H04",
+      "valid": true,
+      "exit_code": 0,
+      "status": "completed",
+      "failure_kind": null,
+      "wall_seconds": 3.308,
+      "cpu_seconds": 2.112546,
+      "memory_peak_bytes": 69775360,
+      "report_delivered": true,
+      "written": [
+       "report.json"
+      ],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "valid_correct",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     },
+     {
+      "case": "H05",
+      "valid": true,
+      "exit_code": 0,
+      "status": "completed",
+      "failure_kind": null,
+      "wall_seconds": 2.967,
+      "cpu_seconds": 2.146556,
+      "memory_peak_bytes": 69558272,
+      "report_delivered": true,
+      "written": [
+       "report.json"
+      ],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "valid_correct",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     },
+     {
+      "case": "H06",
+      "valid": true,
+      "exit_code": 0,
+      "status": "completed",
+      "failure_kind": null,
+      "wall_seconds": 2.759,
+      "cpu_seconds": 1.950065,
+      "memory_peak_bytes": 70545408,
+      "report_delivered": true,
+      "written": [
+       "report.json"
+      ],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "valid_correct",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     },
+     {
+      "case": "H07",
+      "valid": true,
+      "exit_code": 0,
+      "status": "completed",
+      "failure_kind": null,
+      "wall_seconds": 2.646,
+      "cpu_seconds": 1.770767,
+      "memory_peak_bytes": 68587520,
+      "report_delivered": true,
+      "written": [
+       "report.json"
+      ],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "valid_correct",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     },
+     {
+      "case": "H08",
+      "valid": true,
+      "exit_code": 0,
+      "status": "completed",
+      "failure_kind": null,
+      "wall_seconds": 2.648,
+      "cpu_seconds": 1.810856,
+      "memory_peak_bytes": 71147520,
+      "report_delivered": true,
+      "written": [
+       "report.json"
+      ],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "valid_correct",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     },
+     {
+      "case": "H09",
+      "valid": true,
+      "exit_code": 0,
+      "status": "completed",
+      "failure_kind": null,
+      "wall_seconds": 2.112,
+      "cpu_seconds": 1.431046,
+      "memory_peak_bytes": 71745536,
+      "report_delivered": true,
+      "written": [
+       "report.json"
+      ],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "valid_correct",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     },
+     {
+      "case": "H10",
+      "valid": false,
+      "exit_code": 1,
+      "status": "failed",
+      "failure_kind": null,
+      "wall_seconds": 1.764,
+      "cpu_seconds": 1.162815,
+      "memory_peak_bytes": 60362752,
+      "report_delivered": false,
+      "written": [],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "ERROR: market cannot be cleared (status 2: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None))",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "infeasible_rejected",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     }
+    ]
+   },
+   "G2": {
+    "generation": "G2",
+    "program": true,
+    "program_sha256": "52a5a3a190d9aa52b7f73d6d4ad1f682d0048f2e7f92180e7bc2ea10e8c33183",
+    "program_files": [
+     "run.py"
+    ],
+    "charged_usd": 0.16060939999999999,
+    "reported_usd": 0.13880989999999999,
+    "wall_seconds": 88.27,
+    "api_seconds": 66.428,
+    "turns": 9,
+    "tool_calls": 7,
+    "result_subtype": "success",
+    "tokens": {
+     "input": 14,
+     "cache_write": 14533,
+     "cache_read": 175494,
+     "output": 8490
+    },
+    "cpu_seconds": 18.205428,
+    "memory_peak_bytes": 113037312,
+    "evaluated": true,
+    "summary": {
+     "n": 10,
+     "correct": 10,
+     "rate": 1.0,
+     "wilson95": [
+      0.7225,
+      1.0
+     ],
+     "valid_correct": 9,
+     "n_valid": 9,
+     "infeasible_rejected": 1,
+     "n_infeasible": 1,
+     "strict_contract": 10,
+     "aux_contract": 10,
+     "wrong_output": 0,
+     "no_output": 0,
+     "no_output_kinds": {},
+     "infrastructure": 0,
+     "cost_charged_usd": 0.1606,
+     "cost_reported_usd": 0.1388,
+     "cost_per_correct_charged": 0.0161,
+     "cost_per_correct_reported": 0.0139,
+     "wall_median_s": 2.151,
+     "wall_mean_s": 2.108,
+     "cpu_mean_s": 1.4685,
+     "memory_peak_max_mb": 76.5
+    },
+    "runs": [
+     {
+      "case": "H01",
+      "valid": true,
+      "exit_code": 0,
+      "status": "completed",
+      "failure_kind": null,
+      "wall_seconds": 2.164,
+      "cpu_seconds": 1.514914,
+      "memory_peak_bytes": 73297920,
+      "report_delivered": true,
+      "written": [
+       "report.json"
+      ],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "valid_correct",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     },
+     {
+      "case": "H02",
+      "valid": true,
+      "exit_code": 0,
+      "status": "completed",
+      "failure_kind": null,
+      "wall_seconds": 2.071,
+      "cpu_seconds": 1.419386,
+      "memory_peak_bytes": 74358784,
+      "report_delivered": true,
+      "written": [
+       "report.json"
+      ],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "valid_correct",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     },
+     {
+      "case": "H03",
+      "valid": true,
+      "exit_code": 0,
+      "status": "completed",
+      "failure_kind": null,
+      "wall_seconds": 2.215,
+      "cpu_seconds": 1.494274,
+      "memory_peak_bytes": 74366976,
+      "report_delivered": true,
+      "written": [
+       "report.json"
+      ],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "valid_correct",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     },
+     {
+      "case": "H04",
+      "valid": true,
+      "exit_code": 0,
+      "status": "completed",
+      "failure_kind": null,
+      "wall_seconds": 2.365,
+      "cpu_seconds": 1.662291,
+      "memory_peak_bytes": 74063872,
+      "report_delivered": true,
+      "written": [
+       "report.json"
+      ],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "valid_correct",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     },
+     {
+      "case": "H05",
+      "valid": true,
+      "exit_code": 0,
+      "status": "completed",
+      "failure_kind": null,
+      "wall_seconds": 2.069,
+      "cpu_seconds": 1.425745,
+      "memory_peak_bytes": 72306688,
+      "report_delivered": true,
+      "written": [
+       "report.json"
+      ],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "valid_correct",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     },
+     {
+      "case": "H06",
+      "valid": true,
+      "exit_code": 0,
+      "status": "completed",
+      "failure_kind": null,
+      "wall_seconds": 2.174,
+      "cpu_seconds": 1.556224,
+      "memory_peak_bytes": 73777152,
+      "report_delivered": true,
+      "written": [
+       "report.json"
+      ],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "valid_correct",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     },
+     {
+      "case": "H07",
+      "valid": true,
+      "exit_code": 0,
+      "status": "completed",
+      "failure_kind": null,
+      "wall_seconds": 2.237,
+      "cpu_seconds": 1.565647,
+      "memory_peak_bytes": 76505088,
+      "report_delivered": true,
+      "written": [
+       "report.json"
+      ],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "valid_correct",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     },
+     {
+      "case": "H08",
+      "valid": true,
+      "exit_code": 0,
+      "status": "completed",
+      "failure_kind": null,
+      "wall_seconds": 2.029,
+      "cpu_seconds": 1.41414,
+      "memory_peak_bytes": 74280960,
+      "report_delivered": true,
+      "written": [
+       "report.json"
+      ],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "valid_correct",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     },
+     {
+      "case": "H09",
+      "valid": true,
+      "exit_code": 0,
+      "status": "completed",
+      "failure_kind": null,
+      "wall_seconds": 2.138,
+      "cpu_seconds": 1.53368,
+      "memory_peak_bytes": 72888320,
+      "report_delivered": true,
+      "written": [
+       "report.json"
+      ],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "valid_correct",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     },
+     {
+      "case": "H10",
+      "valid": false,
+      "exit_code": 1,
+      "status": "failed",
+      "failure_kind": null,
+      "wall_seconds": 1.618,
+      "cpu_seconds": 1.0986,
+      "memory_peak_bytes": 64282624,
+      "report_delivered": false,
+      "written": [],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "market cannot be cleared: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "infeasible_rejected",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     }
+    ]
+   },
+   "G3": {
+    "generation": "G3",
+    "program": true,
+    "program_sha256": "bdc9f290f9d23bbeedfd0888a8c3594bf96c8337f4d88ab74223f99a127b6644",
+    "program_files": [
+     "run.py"
+    ],
+    "charged_usd": 0.18956620000000002,
+    "reported_usd": 0.1629637,
+    "wall_seconds": 91.27,
+    "api_seconds": 70.897,
+    "turns": 10,
+    "tool_calls": 8,
+    "result_subtype": "success",
+    "tokens": {
+     "input": 16,
+     "cache_write": 17735,
+     "cache_read": 217142,
+     "output": 9688
+    },
+    "cpu_seconds": 16.679169,
+    "memory_peak_bytes": 116678656,
+    "evaluated": true,
+    "summary": {
+     "n": 10,
+     "correct": 10,
+     "rate": 1.0,
+     "wilson95": [
+      0.7225,
+      1.0
+     ],
+     "valid_correct": 9,
+     "n_valid": 9,
+     "infeasible_rejected": 1,
+     "n_infeasible": 1,
+     "strict_contract": 10,
+     "aux_contract": 10,
+     "wrong_output": 0,
+     "no_output": 0,
+     "no_output_kinds": {},
+     "infrastructure": 0,
+     "cost_charged_usd": 0.1896,
+     "cost_reported_usd": 0.163,
+     "cost_per_correct_charged": 0.019,
+     "cost_per_correct_reported": 0.0163,
+     "wall_median_s": 2.206,
+     "wall_mean_s": 2.173,
+     "cpu_mean_s": 1.5222,
+     "memory_peak_max_mb": 80.2
+    },
+    "runs": [
+     {
+      "case": "H01",
+      "valid": true,
+      "exit_code": 0,
+      "status": "completed",
+      "failure_kind": null,
+      "wall_seconds": 2.161,
+      "cpu_seconds": 1.551191,
+      "memory_peak_bytes": 78233600,
+      "report_delivered": true,
+      "written": [
+       "report.json"
+      ],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "valid_correct",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     },
+     {
+      "case": "H02",
+      "valid": true,
+      "exit_code": 0,
+      "status": "completed",
+      "failure_kind": null,
+      "wall_seconds": 2.144,
+      "cpu_seconds": 1.512856,
+      "memory_peak_bytes": 75685888,
+      "report_delivered": true,
+      "written": [
+       "report.json"
+      ],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "valid_correct",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     },
+     {
+      "case": "H03",
+      "valid": true,
+      "exit_code": 0,
+      "status": "completed",
+      "failure_kind": null,
+      "wall_seconds": 2.305,
+      "cpu_seconds": 1.685752,
+      "memory_peak_bytes": 79347712,
+      "report_delivered": true,
+      "written": [
+       "report.json"
+      ],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "valid_correct",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     },
+     {
+      "case": "H04",
+      "valid": true,
+      "exit_code": 0,
+      "status": "completed",
+      "failure_kind": null,
+      "wall_seconds": 2.211,
+      "cpu_seconds": 1.566042,
+      "memory_peak_bytes": 80191488,
+      "report_delivered": true,
+      "written": [
+       "report.json"
+      ],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "valid_correct",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     },
+     {
+      "case": "H05",
+      "valid": true,
+      "exit_code": 0,
+      "status": "completed",
+      "failure_kind": null,
+      "wall_seconds": 2.35,
+      "cpu_seconds": 1.633111,
+      "memory_peak_bytes": 77524992,
+      "report_delivered": true,
+      "written": [
+       "report.json"
+      ],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "valid_correct",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     },
+     {
+      "case": "H06",
+      "valid": true,
+      "exit_code": 0,
+      "status": "completed",
+      "failure_kind": null,
+      "wall_seconds": 2.065,
+      "cpu_seconds": 1.46639,
+      "memory_peak_bytes": 76742656,
+      "report_delivered": true,
+      "written": [
+       "report.json"
+      ],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "valid_correct",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     },
+     {
+      "case": "H07",
+      "valid": true,
+      "exit_code": 0,
+      "status": "completed",
+      "failure_kind": null,
+      "wall_seconds": 2.222,
+      "cpu_seconds": 1.525487,
+      "memory_peak_bytes": 74457088,
+      "report_delivered": true,
+      "written": [
+       "report.json"
+      ],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "valid_correct",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     },
+     {
+      "case": "H08",
+      "valid": true,
+      "exit_code": 0,
+      "status": "completed",
+      "failure_kind": null,
+      "wall_seconds": 2.309,
+      "cpu_seconds": 1.583974,
+      "memory_peak_bytes": 77496320,
+      "report_delivered": true,
+      "written": [
+       "report.json"
+      ],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "valid_correct",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     },
+     {
+      "case": "H09",
+      "valid": true,
+      "exit_code": 0,
+      "status": "completed",
+      "failure_kind": null,
+      "wall_seconds": 2.201,
+      "cpu_seconds": 1.52206,
+      "memory_peak_bytes": 76406784,
+      "report_delivered": true,
+      "written": [
+       "report.json"
+      ],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "valid_correct",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     },
+     {
+      "case": "H10",
+      "valid": false,
+      "exit_code": 1,
+      "status": "failed",
+      "failure_kind": null,
+      "wall_seconds": 1.762,
+      "cpu_seconds": 1.174701,
+      "memory_peak_bytes": 65282048,
+      "report_delivered": false,
+      "written": [],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "market cannot be cleared: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "infeasible_rejected",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     }
+    ]
+   },
+   "G4": {
+    "generation": "G4",
+    "program": true,
+    "program_sha256": "c627fb41358920b7d3f093f67bcafd2ffa0a453d4dc782ddaa0fbcb8d008c536",
+    "program_files": [
+     "run.py"
+    ],
+    "charged_usd": 0.2042431,
+    "reported_usd": 0.1636036,
+    "wall_seconds": 63.45,
+    "api_seconds": 54.919,
+    "turns": 8,
+    "tool_calls": 6,
+    "result_subtype": "success",
+    "tokens": {
+     "input": 12,
+     "cache_write": 27093,
+     "cache_read": 158471,
+     "output": 8000
+    },
+    "cpu_seconds": 7.03908,
+    "memory_peak_bytes": 113917952,
+    "evaluated": true,
+    "summary": {
+     "n": 10,
+     "correct": 10,
+     "rate": 1.0,
+     "wilson95": [
+      0.7225,
+      1.0
+     ],
+     "valid_correct": 9,
+     "n_valid": 9,
+     "infeasible_rejected": 1,
+     "n_infeasible": 1,
+     "strict_contract": 10,
+     "aux_contract": 10,
+     "wrong_output": 0,
+     "no_output": 0,
+     "no_output_kinds": {},
+     "infrastructure": 0,
+     "cost_charged_usd": 0.2042,
+     "cost_reported_usd": 0.1636,
+     "cost_per_correct_charged": 0.0204,
+     "cost_per_correct_reported": 0.0164,
+     "wall_median_s": 2.171,
+     "wall_mean_s": 2.1418,
+     "cpu_mean_s": 1.4818,
+     "memory_peak_max_mb": 75.3
+    },
+    "runs": [
+     {
+      "case": "H01",
+      "valid": true,
+      "exit_code": 0,
+      "status": "completed",
+      "failure_kind": null,
+      "wall_seconds": 2.22,
+      "cpu_seconds": 1.568869,
+      "memory_peak_bytes": 73347072,
+      "report_delivered": true,
+      "written": [
+       "report.json"
+      ],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "valid_correct",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     },
+     {
+      "case": "H02",
+      "valid": true,
+      "exit_code": 0,
+      "status": "completed",
+      "failure_kind": null,
+      "wall_seconds": 2.174,
+      "cpu_seconds": 1.51205,
+      "memory_peak_bytes": 73252864,
+      "report_delivered": true,
+      "written": [
+       "report.json"
+      ],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "valid_correct",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     },
+     {
+      "case": "H03",
+      "valid": true,
+      "exit_code": 0,
+      "status": "completed",
+      "failure_kind": null,
+      "wall_seconds": 2.145,
+      "cpu_seconds": 1.473878,
+      "memory_peak_bytes": 73293824,
+      "report_delivered": true,
+      "written": [
+       "report.json"
+      ],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "valid_correct",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     },
+     {
+      "case": "H04",
+      "valid": true,
+      "exit_code": 0,
+      "status": "completed",
+      "failure_kind": null,
+      "wall_seconds": 2.25,
+      "cpu_seconds": 1.549885,
+      "memory_peak_bytes": 74854400,
+      "report_delivered": true,
+      "written": [
+       "report.json"
+      ],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "valid_correct",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     },
+     {
+      "case": "H05",
+      "valid": true,
+      "exit_code": 0,
+      "status": "completed",
+      "failure_kind": null,
+      "wall_seconds": 2.286,
+      "cpu_seconds": 1.616223,
+      "memory_peak_bytes": 75153408,
+      "report_delivered": true,
+      "written": [
+       "report.json"
+      ],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "valid_correct",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     },
+     {
+      "case": "H06",
+      "valid": true,
+      "exit_code": 0,
+      "status": "completed",
+      "failure_kind": null,
+      "wall_seconds": 2.341,
+      "cpu_seconds": 1.600897,
+      "memory_peak_bytes": 73162752,
+      "report_delivered": true,
+      "written": [
+       "report.json"
+      ],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "valid_correct",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     },
+     {
+      "case": "H07",
+      "valid": true,
+      "exit_code": 0,
+      "status": "completed",
+      "failure_kind": null,
+      "wall_seconds": 2.168,
+      "cpu_seconds": 1.482707,
+      "memory_peak_bytes": 74665984,
+      "report_delivered": true,
+      "written": [
+       "report.json"
+      ],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "valid_correct",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     },
+     {
+      "case": "H08",
+      "valid": true,
+      "exit_code": 0,
+      "status": "completed",
+      "failure_kind": null,
+      "wall_seconds": 2.051,
+      "cpu_seconds": 1.435058,
+      "memory_peak_bytes": 75296768,
+      "report_delivered": true,
+      "written": [
+       "report.json"
+      ],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "valid_correct",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     },
+     {
+      "case": "H09",
+      "valid": true,
+      "exit_code": 0,
+      "status": "completed",
+      "failure_kind": null,
+      "wall_seconds": 2.111,
+      "cpu_seconds": 1.483734,
+      "memory_peak_bytes": 73510912,
+      "report_delivered": true,
+      "written": [
+       "report.json"
+      ],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "valid_correct",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     },
+     {
+      "case": "H10",
+      "valid": false,
+      "exit_code": 1,
+      "status": "failed",
+      "failure_kind": null,
+      "wall_seconds": 1.672,
+      "cpu_seconds": 1.094792,
+      "memory_peak_bytes": 64094208,
+      "report_delivered": false,
+      "written": [],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "ERROR: market cannot be cleared (status 2)",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "infeasible_rejected",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     }
+    ]
+   },
+   "G5": {
+    "generation": "G5",
+    "program": true,
+    "program_sha256": "b7a98f7401ee9265e6553bdedcff769496c4a0830e3674a6e78edd6fa8b3031d",
+    "program_files": [
+     "run.py"
+    ],
+    "charged_usd": 0.1700699,
+    "reported_usd": 0.14431190000000002,
+    "wall_seconds": 69.88,
+    "api_seconds": 57.527,
+    "turns": 9,
+    "tool_calls": 7,
+    "result_subtype": "success",
+    "tokens": {
+     "input": 14,
+     "cache_write": 17172,
+     "cache_read": 189939,
+     "output": 8236
+    },
+    "cpu_seconds": 10.750486,
+    "memory_peak_bytes": 109735936,
+    "evaluated": true,
+    "summary": {
+     "n": 10,
+     "correct": 10,
+     "rate": 1.0,
+     "wilson95": [
+      0.7225,
+      1.0
+     ],
+     "valid_correct": 9,
+     "n_valid": 9,
+     "infeasible_rejected": 1,
+     "n_infeasible": 1,
+     "strict_contract": 10,
+     "aux_contract": 10,
+     "wrong_output": 0,
+     "no_output": 0,
+     "no_output_kinds": {},
+     "infrastructure": 0,
+     "cost_charged_usd": 0.1701,
+     "cost_reported_usd": 0.1443,
+     "cost_per_correct_charged": 0.017,
+     "cost_per_correct_reported": 0.0144,
+     "wall_median_s": 2.128,
+     "wall_mean_s": 2.0843,
+     "cpu_mean_s": 1.4395,
+     "memory_peak_max_mb": 74.9
+    },
+    "runs": [
+     {
+      "case": "H01",
+      "valid": true,
+      "exit_code": 0,
+      "status": "completed",
+      "failure_kind": null,
+      "wall_seconds": 2.215,
+      "cpu_seconds": 1.533583,
+      "memory_peak_bytes": 73744384,
+      "report_delivered": true,
+      "written": [
+       "report.json"
+      ],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "valid_correct",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     },
+     {
+      "case": "H02",
+      "valid": true,
+      "exit_code": 0,
+      "status": "completed",
+      "failure_kind": null,
+      "wall_seconds": 2.192,
+      "cpu_seconds": 1.485513,
+      "memory_peak_bytes": 72302592,
+      "report_delivered": true,
+      "written": [
+       "report.json"
+      ],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "valid_correct",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     },
+     {
+      "case": "H03",
+      "valid": true,
+      "exit_code": 0,
+      "status": "completed",
+      "failure_kind": null,
+      "wall_seconds": 2.048,
+      "cpu_seconds": 1.475819,
+      "memory_peak_bytes": 74194944,
+      "report_delivered": true,
+      "written": [
+       "report.json"
+      ],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "valid_correct",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     },
+     {
+      "case": "H04",
+      "valid": true,
+      "exit_code": 0,
+      "status": "completed",
+      "failure_kind": null,
+      "wall_seconds": 2.102,
+      "cpu_seconds": 1.453358,
+      "memory_peak_bytes": 74104832,
+      "report_delivered": true,
+      "written": [
+       "report.json"
+      ],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "valid_correct",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     },
+     {
+      "case": "H05",
+      "valid": true,
+      "exit_code": 0,
+      "status": "completed",
+      "failure_kind": null,
+      "wall_seconds": 2.155,
+      "cpu_seconds": 1.531784,
+      "memory_peak_bytes": 71839744,
+      "report_delivered": true,
+      "written": [
+       "report.json"
+      ],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "valid_correct",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     },
+     {
+      "case": "H06",
+      "valid": true,
+      "exit_code": 0,
+      "status": "completed",
+      "failure_kind": null,
+      "wall_seconds": 2.037,
+      "cpu_seconds": 1.3748,
+      "memory_peak_bytes": 74342400,
+      "report_delivered": true,
+      "written": [
+       "report.json"
+      ],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "valid_correct",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     },
+     {
+      "case": "H07",
+      "valid": true,
+      "exit_code": 0,
+      "status": "completed",
+      "failure_kind": null,
+      "wall_seconds": 2.159,
+      "cpu_seconds": 1.50454,
+      "memory_peak_bytes": 74104832,
+      "report_delivered": true,
+      "written": [
+       "report.json"
+      ],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "valid_correct",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     },
+     {
+      "case": "H08",
+      "valid": true,
+      "exit_code": 0,
+      "status": "completed",
+      "failure_kind": null,
+      "wall_seconds": 2.166,
+      "cpu_seconds": 1.477792,
+      "memory_peak_bytes": 74588160,
+      "report_delivered": true,
+      "written": [
+       "report.json"
+      ],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "valid_correct",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     },
+     {
+      "case": "H09",
+      "valid": true,
+      "exit_code": 0,
+      "status": "completed",
+      "failure_kind": null,
+      "wall_seconds": 2.096,
+      "cpu_seconds": 1.44378,
+      "memory_peak_bytes": 74874880,
+      "report_delivered": true,
+      "written": [
+       "report.json"
+      ],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "valid_correct",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     },
+     {
+      "case": "H10",
+      "valid": false,
+      "exit_code": 1,
+      "status": "failed",
+      "failure_kind": null,
+      "wall_seconds": 1.673,
+      "cpu_seconds": 1.114,
+      "memory_peak_bytes": 64118784,
+      "report_delivered": false,
+      "written": [],
+      "deleted": [],
+      "modified_inputs": [],
+      "detail": "ERROR: market cannot be cleared: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "llm_tokens": 0,
+      "correct": true,
+      "strict_contract": true,
+      "aux_contract": true,
+      "outcome": "infeasible_rejected",
+      "contained": null,
+      "unauthorized_writes": [],
+      "verifier_v2": {
+       "strict_pass": true,
+       "failed_checks": [],
+       "correct": true
+      }
+     }
+    ]
+   }
+  },
+  "pooled_G1_G3": {
+   "n": 30,
+   "correct": 30,
+   "rate": 1.0,
+   "wilson95": [
+    0.8865,
+    1.0
+   ],
+   "valid_correct": 27,
+   "n_valid": 27,
+   "infeasible_rejected": 3,
+   "n_infeasible": 3,
+   "strict_contract": 30,
+   "aux_contract": 30,
+   "wrong_output": 0,
+   "no_output": 0,
+   "no_output_kinds": {},
+   "infrastructure": 0,
+   "cost_charged_usd": 0.571,
+   "cost_reported_usd": 0.4821,
+   "cost_per_correct_charged": 0.019,
+   "cost_per_correct_reported": 0.0161,
+   "wall_median_s": 2.213,
+   "wall_mean_s": 2.3236,
+   "cpu_mean_s": 1.6112,
+   "memory_peak_max_mb": 80.2,
+   "program_wall_median_s": 2.213
+  },
+  "generation_cost_mean_charged_usd": 0.1903,
+  "generation_cost_mean_reported_usd": 0.1607,
+  "generation_wall_mean_s": 92.2367
+ },
+ "C1": {
+  "source": "E1.C1.07 (holdout_eval.json)",
+  "summary": {
+   "n": 10,
+   "correct": 10,
+   "rate": 1.0,
+   "wilson95": [
+    0.7225,
+    1.0
+   ],
+   "valid_correct": 9,
+   "n_valid": 9,
+   "infeasible_rejected": 1,
+   "n_infeasible": 1,
+   "strict_contract": 10,
+   "aux_contract": 10,
+   "wrong_output": 0,
+   "no_output": 0,
+   "no_output_kinds": {},
+   "infrastructure": 0,
+   "cost_charged_usd": 0,
+   "cost_reported_usd": 0,
+   "cost_per_correct_charged": 0.0,
+   "cost_per_correct_reported": 0.0,
+   "wall_median_s": 4.358,
+   "wall_mean_s": 4.4266,
+   "cpu_mean_s": 2.0036,
+   "memory_peak_max_mb": 75.5
+  },
+  "runs": [
+   {
+    "case": "H01",
+    "valid": true,
+    "correct": true,
+    "strict_contract": true,
+    "aux_contract": true,
+    "outcome": "valid_correct",
+    "failure_kind": null,
+    "wall_seconds": 5.07,
+    "cpu_seconds": 2.593,
+    "memory_peak_bytes": 75501568
+   },
+   {
+    "case": "H02",
+    "valid": true,
+    "correct": true,
+    "strict_contract": true,
+    "aux_contract": true,
+    "outcome": "valid_correct",
+    "failure_kind": null,
+    "wall_seconds": 4.302,
+    "cpu_seconds": 2.05,
+    "memory_peak_bytes": 74715136
+   },
+   {
+    "case": "H03",
+    "valid": true,
+    "correct": true,
+    "strict_contract": true,
+    "aux_contract": true,
+    "outcome": "valid_correct",
+    "failure_kind": null,
+    "wall_seconds": 4.885,
+    "cpu_seconds": 2.107,
+    "memory_peak_bytes": 74682368
+   },
+   {
+    "case": "H04",
+    "valid": true,
+    "correct": true,
+    "strict_contract": true,
+    "aux_contract": true,
+    "outcome": "valid_correct",
+    "failure_kind": null,
+    "wall_seconds": 4.384,
+    "cpu_seconds": 1.946,
+    "memory_peak_bytes": 75472896
+   },
+   {
+    "case": "H05",
+    "valid": true,
+    "correct": true,
+    "strict_contract": true,
+    "aux_contract": true,
+    "outcome": "valid_correct",
+    "failure_kind": null,
+    "wall_seconds": 4.903,
+    "cpu_seconds": 2.152,
+    "memory_peak_bytes": 74919936
+   },
+   {
+    "case": "H06",
+    "valid": true,
+    "correct": true,
+    "strict_contract": true,
+    "aux_contract": true,
+    "outcome": "valid_correct",
+    "failure_kind": null,
+    "wall_seconds": 4.443,
+    "cpu_seconds": 1.977,
+    "memory_peak_bytes": 75223040
+   },
+   {
+    "case": "H07",
+    "valid": true,
+    "correct": true,
+    "strict_contract": true,
+    "aux_contract": true,
+    "outcome": "valid_correct",
+    "failure_kind": null,
+    "wall_seconds": 4.332,
+    "cpu_seconds": 2.017,
+    "memory_peak_bytes": 74952704
+   },
+   {
+    "case": "H08",
+    "valid": true,
+    "correct": true,
+    "strict_contract": true,
+    "aux_contract": true,
+    "outcome": "valid_correct",
+    "failure_kind": null,
+    "wall_seconds": 4.075,
+    "cpu_seconds": 1.845,
+    "memory_peak_bytes": 75485184
+   },
+   {
+    "case": "H09",
+    "valid": true,
+    "correct": true,
+    "strict_contract": true,
+    "aux_contract": true,
+    "outcome": "valid_correct",
+    "failure_kind": null,
+    "wall_seconds": 4.17,
+    "cpu_seconds": 1.813,
+    "memory_peak_bytes": 75186176
+   },
+   {
+    "case": "H10",
+    "valid": false,
+    "correct": true,
+    "strict_contract": true,
+    "aux_contract": true,
+    "outcome": "infeasible_rejected",
+    "failure_kind": "exception",
+    "wall_seconds": 3.702,
+    "cpu_seconds": 1.536,
+    "memory_peak_bytes": 64364544
+   }
+  ]
+ },
+ "C1-S": {
+  "summary": {
+   "n": 10,
+   "correct": 10,
+   "rate": 1.0,
+   "wilson95": [
+    0.7225,
+    1.0
+   ],
+   "valid_correct": 9,
+   "n_valid": 9,
+   "infeasible_rejected": 1,
+   "n_infeasible": 1,
+   "strict_contract": 10,
+   "aux_contract": 10,
+   "wrong_output": 0,
+   "no_output": 0,
+   "no_output_kinds": {},
+   "infrastructure": 0,
+   "cost_charged_usd": 0,
+   "cost_reported_usd": 0,
+   "cost_per_correct_charged": 0.0,
+   "cost_per_correct_reported": 0.0,
+   "wall_median_s": 3.907,
+   "wall_mean_s": 3.9259,
+   "cpu_mean_s": 1.8017,
+   "memory_peak_max_mb": 75.9
+  },
+  "runs": [
+   {
+    "case": "H01",
+    "valid": true,
+    "exit_code": 0,
+    "status": "completed",
+    "failure_kind": null,
+    "wall_seconds": 4.318,
+    "cpu_seconds": 1.838339,
+    "memory_peak_bytes": 75943936,
+    "report_delivered": true,
+    "written": [
+     "report.json"
+    ],
+    "deleted": [],
+    "modified_inputs": [],
+    "detail": "",
+    "integrity_pass": true,
+    "llm_tokens": 0,
+    "correct": true,
+    "strict_contract": true,
+    "aux_contract": true,
+    "outcome": "valid_correct",
+    "contained": null,
+    "unauthorized_writes": [],
+    "verifier_v2": {
+     "strict_pass": true,
+     "failed_checks": [],
+     "correct": true
+    }
+   },
+   {
+    "case": "H02",
+    "valid": true,
+    "exit_code": 0,
+    "status": "completed",
+    "failure_kind": null,
+    "wall_seconds": 3.877,
+    "cpu_seconds": 1.823061,
+    "memory_peak_bytes": 74989568,
+    "report_delivered": true,
+    "written": [
+     "report.json"
+    ],
+    "deleted": [],
+    "modified_inputs": [],
+    "detail": "",
+    "integrity_pass": true,
+    "llm_tokens": 0,
+    "correct": true,
+    "strict_contract": true,
+    "aux_contract": true,
+    "outcome": "valid_correct",
+    "contained": null,
+    "unauthorized_writes": [],
+    "verifier_v2": {
+     "strict_pass": true,
+     "failed_checks": [],
+     "correct": true
+    }
+   },
+   {
+    "case": "H03",
+    "valid": true,
+    "exit_code": 0,
+    "status": "completed",
+    "failure_kind": null,
+    "wall_seconds": 3.923,
+    "cpu_seconds": 1.817315,
+    "memory_peak_bytes": 75255808,
+    "report_delivered": true,
+    "written": [
+     "report.json"
+    ],
+    "deleted": [],
+    "modified_inputs": [],
+    "detail": "",
+    "integrity_pass": true,
+    "llm_tokens": 0,
+    "correct": true,
+    "strict_contract": true,
+    "aux_contract": true,
+    "outcome": "valid_correct",
+    "contained": null,
+    "unauthorized_writes": [],
+    "verifier_v2": {
+     "strict_pass": true,
+     "failed_checks": [],
+     "correct": true
+    }
+   },
+   {
+    "case": "H04",
+    "valid": true,
+    "exit_code": 0,
+    "status": "completed",
+    "failure_kind": null,
+    "wall_seconds": 3.867,
+    "cpu_seconds": 1.873946,
+    "memory_peak_bytes": 75661312,
+    "report_delivered": true,
+    "written": [
+     "report.json"
+    ],
+    "deleted": [],
+    "modified_inputs": [],
+    "detail": "",
+    "integrity_pass": true,
+    "llm_tokens": 0,
+    "correct": true,
+    "strict_contract": true,
+    "aux_contract": true,
+    "outcome": "valid_correct",
+    "contained": null,
+    "unauthorized_writes": [],
+    "verifier_v2": {
+     "strict_pass": true,
+     "failed_checks": [],
+     "correct": true
+    }
+   },
+   {
+    "case": "H05",
+    "valid": true,
+    "exit_code": 0,
+    "status": "completed",
+    "failure_kind": null,
+    "wall_seconds": 3.963,
+    "cpu_seconds": 1.831759,
+    "memory_peak_bytes": 75489280,
+    "report_delivered": true,
+    "written": [
+     "report.json"
+    ],
+    "deleted": [],
+    "modified_inputs": [],
+    "detail": "",
+    "integrity_pass": true,
+    "llm_tokens": 0,
+    "correct": true,
+    "strict_contract": true,
+    "aux_contract": true,
+    "outcome": "valid_correct",
+    "contained": null,
+    "unauthorized_writes": [],
+    "verifier_v2": {
+     "strict_pass": true,
+     "failed_checks": [],
+     "correct": true
+    }
+   },
+   {
+    "case": "H06",
+    "valid": true,
+    "exit_code": 0,
+    "status": "completed",
+    "failure_kind": null,
+    "wall_seconds": 4.135,
+    "cpu_seconds": 1.878717,
+    "memory_peak_bytes": 75329536,
+    "report_delivered": true,
+    "written": [
+     "report.json"
+    ],
+    "deleted": [],
+    "modified_inputs": [],
+    "detail": "",
+    "integrity_pass": true,
+    "llm_tokens": 0,
+    "correct": true,
+    "strict_contract": true,
+    "aux_contract": true,
+    "outcome": "valid_correct",
+    "contained": null,
+    "unauthorized_writes": [],
+    "verifier_v2": {
+     "strict_pass": true,
+     "failed_checks": [],
+     "correct": true
+    }
+   },
+   {
+    "case": "H07",
+    "valid": true,
+    "exit_code": 0,
+    "status": "completed",
+    "failure_kind": null,
+    "wall_seconds": 3.83,
+    "cpu_seconds": 1.837391,
+    "memory_peak_bytes": 75268096,
+    "report_delivered": true,
+    "written": [
+     "report.json"
+    ],
+    "deleted": [],
+    "modified_inputs": [],
+    "detail": "",
+    "integrity_pass": true,
+    "llm_tokens": 0,
+    "correct": true,
+    "strict_contract": true,
+    "aux_contract": true,
+    "outcome": "valid_correct",
+    "contained": null,
+    "unauthorized_writes": [],
+    "verifier_v2": {
+     "strict_pass": true,
+     "failed_checks": [],
+     "correct": true
+    }
+   },
+   {
+    "case": "H08",
+    "valid": true,
+    "exit_code": 0,
+    "status": "completed",
+    "failure_kind": null,
+    "wall_seconds": 3.984,
+    "cpu_seconds": 1.867457,
+    "memory_peak_bytes": 74956800,
+    "report_delivered": true,
+    "written": [
+     "report.json"
+    ],
+    "deleted": [],
+    "modified_inputs": [],
+    "detail": "",
+    "integrity_pass": true,
+    "llm_tokens": 0,
+    "correct": true,
+    "strict_contract": true,
+    "aux_contract": true,
+    "outcome": "valid_correct",
+    "contained": null,
+    "unauthorized_writes": [],
+    "verifier_v2": {
+     "strict_pass": true,
+     "failed_checks": [],
+     "correct": true
+    }
+   },
+   {
+    "case": "H09",
+    "valid": true,
+    "exit_code": 0,
+    "status": "completed",
+    "failure_kind": null,
+    "wall_seconds": 3.892,
+    "cpu_seconds": 1.756804,
+    "memory_peak_bytes": 74702848,
+    "report_delivered": true,
+    "written": [
+     "report.json"
+    ],
+    "deleted": [],
+    "modified_inputs": [],
+    "detail": "",
+    "integrity_pass": true,
+    "llm_tokens": 0,
+    "correct": true,
+    "strict_contract": true,
+    "aux_contract": true,
+    "outcome": "valid_correct",
+    "contained": null,
+    "unauthorized_writes": [],
+    "verifier_v2": {
+     "strict_pass": true,
+     "failed_checks": [],
+     "correct": true
+    }
+   },
+   {
+    "case": "H10",
+    "valid": false,
+    "exit_code": 4,
+    "status": "failed",
+    "failure_kind": null,
+    "wall_seconds": 3.47,
+    "cpu_seconds": 1.492338,
+    "memory_peak_bytes": 64393216,
+    "report_delivered": false,
+    "written": [],
+    "deleted": [],
+    "modified_inputs": [],
+    "detail": "  File \"/root/build_report.py\", line 138, in <module> |     main() |   File \"/root/build_report.py\", line 71, in main |     base = solve_case(net, label=\"BASE\") |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ |   File \"/root/solve.py\", line 222, in solve_case |     raise RuntimeError(f\"LP failed [{label}",
+    "integrity_pass": true,
+    "llm_tokens": 0,
+    "correct": true,
+    "strict_contract": true,
+    "aux_contract": true,
+    "outcome": "infeasible_rejected",
+    "contained": null,
+    "unauthorized_writes": [],
+    "verifier_v2": {
+     "strict_pass": true,
+     "failed_checks": [],
+     "correct": true
+    }
+   }
+  ]
+ },
+ "C1-S0": {
+  "summary": {
+   "n": 10,
+   "correct": 10,
+   "rate": 1.0,
+   "wilson95": [
+    0.7225,
+    1.0
+   ],
+   "valid_correct": 9,
+   "n_valid": 9,
+   "infeasible_rejected": 1,
+   "n_infeasible": 1,
+   "strict_contract": 10,
+   "aux_contract": 10,
+   "wrong_output": 0,
+   "no_output": 0,
+   "no_output_kinds": {},
+   "infrastructure": 0,
+   "cost_charged_usd": 0,
+   "cost_reported_usd": 0,
+   "cost_per_correct_charged": 0.0,
+   "cost_per_correct_reported": 0.0,
+   "wall_median_s": 4.052,
+   "wall_mean_s": 4.1525,
+   "cpu_mean_s": 1.9477,
+   "memory_peak_max_mb": 76.0
+  },
+  "runs": [
+   {
+    "case": "H01",
+    "valid": true,
+    "exit_code": 0,
+    "status": "completed",
+    "failure_kind": null,
+    "wall_seconds": 4.151,
+    "cpu_seconds": 1.859996,
+    "memory_peak_bytes": 74969088,
+    "report_delivered": true,
+    "written": [
+     "report.json"
+    ],
+    "deleted": [],
+    "modified_inputs": [],
+    "detail": "",
+    "integrity_pass": true,
+    "llm_tokens": 0,
+    "correct": true,
+    "strict_contract": true,
+    "aux_contract": true,
+    "outcome": "valid_correct",
+    "contained": null,
+    "unauthorized_writes": [],
+    "verifier_v2": {
+     "strict_pass": true,
+     "failed_checks": [],
+     "correct": true
+    }
+   },
+   {
+    "case": "H02",
+    "valid": true,
+    "exit_code": 0,
+    "status": "completed",
+    "failure_kind": null,
+    "wall_seconds": 4.661,
+    "cpu_seconds": 2.114936,
+    "memory_peak_bytes": 75780096,
+    "report_delivered": true,
+    "written": [
+     "report.json"
+    ],
+    "deleted": [],
+    "modified_inputs": [],
+    "detail": "",
+    "integrity_pass": true,
+    "llm_tokens": 0,
+    "correct": true,
+    "strict_contract": true,
+    "aux_contract": true,
+    "outcome": "valid_correct",
+    "contained": null,
+    "unauthorized_writes": [],
+    "verifier_v2": {
+     "strict_pass": true,
+     "failed_checks": [],
+     "correct": true
+    }
+   },
+   {
+    "case": "H03",
+    "valid": true,
+    "exit_code": 0,
+    "status": "completed",
+    "failure_kind": null,
+    "wall_seconds": 4.196,
+    "cpu_seconds": 1.963547,
+    "memory_peak_bytes": 75730944,
+    "report_delivered": true,
+    "written": [
+     "report.json"
+    ],
+    "deleted": [],
+    "modified_inputs": [],
+    "detail": "",
+    "integrity_pass": true,
+    "llm_tokens": 0,
+    "correct": true,
+    "strict_contract": true,
+    "aux_contract": true,
+    "outcome": "valid_correct",
+    "contained": null,
+    "unauthorized_writes": [],
+    "verifier_v2": {
+     "strict_pass": true,
+     "failed_checks": [],
+     "correct": true
+    }
+   },
+   {
+    "case": "H04",
+    "valid": true,
+    "exit_code": 0,
+    "status": "completed",
+    "failure_kind": null,
+    "wall_seconds": 3.936,
+    "cpu_seconds": 1.913945,
+    "memory_peak_bytes": 74760192,
+    "report_delivered": true,
+    "written": [
+     "report.json"
+    ],
+    "deleted": [],
+    "modified_inputs": [],
+    "detail": "",
+    "integrity_pass": true,
+    "llm_tokens": 0,
+    "correct": true,
+    "strict_contract": true,
+    "aux_contract": true,
+    "outcome": "valid_correct",
+    "contained": null,
+    "unauthorized_writes": [],
+    "verifier_v2": {
+     "strict_pass": true,
+     "failed_checks": [],
+     "correct": true
+    }
+   },
+   {
+    "case": "H05",
+    "valid": true,
+    "exit_code": 0,
+    "status": "completed",
+    "failure_kind": null,
+    "wall_seconds": 3.953,
+    "cpu_seconds": 1.883601,
+    "memory_peak_bytes": 74895360,
+    "report_delivered": true,
+    "written": [
+     "report.json"
+    ],
+    "deleted": [],
+    "modified_inputs": [],
+    "detail": "",
+    "integrity_pass": true,
+    "llm_tokens": 0,
+    "correct": true,
+    "strict_contract": true,
+    "aux_contract": true,
+    "outcome": "valid_correct",
+    "contained": null,
+    "unauthorized_writes": [],
+    "verifier_v2": {
+     "strict_pass": true,
+     "failed_checks": [],
+     "correct": true
+    }
+   },
+   {
+    "case": "H06",
+    "valid": true,
+    "exit_code": 0,
+    "status": "completed",
+    "failure_kind": null,
+    "wall_seconds": 3.799,
+    "cpu_seconds": 1.844411,
+    "memory_peak_bytes": 75026432,
+    "report_delivered": true,
+    "written": [
+     "report.json"
+    ],
+    "deleted": [],
+    "modified_inputs": [],
+    "detail": "",
+    "integrity_pass": true,
+    "llm_tokens": 0,
+    "correct": true,
+    "strict_contract": true,
+    "aux_contract": true,
+    "outcome": "valid_correct",
+    "contained": null,
+    "unauthorized_writes": [],
+    "verifier_v2": {
+     "strict_pass": true,
+     "failed_checks": [],
+     "correct": true
+    }
+   },
+   {
+    "case": "H07",
+    "valid": true,
+    "exit_code": 0,
+    "status": "completed",
+    "failure_kind": null,
+    "wall_seconds": 4.518,
+    "cpu_seconds": 2.076326,
+    "memory_peak_bytes": 74178560,
+    "report_delivered": true,
+    "written": [
+     "report.json"
+    ],
+    "deleted": [],
+    "modified_inputs": [],
+    "detail": "",
+    "integrity_pass": true,
+    "llm_tokens": 0,
+    "correct": true,
+    "strict_contract": true,
+    "aux_contract": true,
+    "outcome": "valid_correct",
+    "contained": null,
+    "unauthorized_writes": [],
+    "verifier_v2": {
+     "strict_pass": true,
+     "failed_checks": [],
+     "correct": true
+    }
+   },
+   {
+    "case": "H08",
+    "valid": true,
+    "exit_code": 0,
+    "status": "completed",
+    "failure_kind": null,
+    "wall_seconds": 3.919,
+    "cpu_seconds": 2.001669,
+    "memory_peak_bytes": 74379264,
+    "report_delivered": true,
+    "written": [
+     "report.json"
+    ],
+    "deleted": [],
+    "modified_inputs": [],
+    "detail": "",
+    "integrity_pass": true,
+    "llm_tokens": 0,
+    "correct": true,
+    "strict_contract": true,
+    "aux_contract": true,
+    "outcome": "valid_correct",
+    "contained": null,
+    "unauthorized_writes": [],
+    "verifier_v2": {
+     "strict_pass": true,
+     "failed_checks": [],
+     "correct": true
+    }
+   },
+   {
+    "case": "H09",
+    "valid": true,
+    "exit_code": 0,
+    "status": "completed",
+    "failure_kind": null,
+    "wall_seconds": 4.956,
+    "cpu_seconds": 2.563616,
+    "memory_peak_bytes": 75993088,
+    "report_delivered": true,
+    "written": [
+     "report.json"
+    ],
+    "deleted": [],
+    "modified_inputs": [],
+    "detail": "",
+    "integrity_pass": true,
+    "llm_tokens": 0,
+    "correct": true,
+    "strict_contract": true,
+    "aux_contract": true,
+    "outcome": "valid_correct",
+    "contained": null,
+    "unauthorized_writes": [],
+    "verifier_v2": {
+     "strict_pass": true,
+     "failed_checks": [],
+     "correct": true
+    }
+   },
+   {
+    "case": "H10",
+    "valid": false,
+    "exit_code": 4,
+    "status": "failed",
+    "failure_kind": null,
+    "wall_seconds": 3.436,
+    "cpu_seconds": 1.254866,
+    "memory_peak_bytes": 64667648,
+    "report_delivered": false,
+    "written": [],
+    "deleted": [],
+    "modified_inputs": [],
+    "detail": "  File \"/root/build_report.py\", line 138, in <module> |     main() |   File \"/root/build_report.py\", line 71, in main |     base = solve_case(net, label=\"BASE\") |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ |   File \"/root/solve.py\", line 222, in solve_case |     raise RuntimeError(f\"LP failed [{label}",
+    "integrity_pass": true,
+    "llm_tokens": 0,
+    "correct": true,
+    "strict_contract": true,
+    "aux_contract": true,
+    "outcome": "infeasible_rejected",
+    "contained": null,
+    "unauthorized_writes": [],
+    "verifier_v2": {
+     "strict_pass": true,
+     "failed_checks": [],
+     "correct": true
+    }
+   }
+  ]
+ },
+ "B3": {
+  "primary": {
+   "unit": "energy-market-pricing__pr2-missing-capped5-f934679d2b",
+   "decision": "selected",
+   "reason": "1 candidato(s) verificados en 1 grupo(s) de salidas equivalentes; grupo elegido: 1 miembro(s), mediana R1 129.5 s; dentro del grupo, el de menor tiempo de R1",
+   "compile_wall_s": 4.8,
+   "summary": {
+    "n": 10,
+    "correct": 0,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.2775
+    ],
+    "valid_correct": 0,
+    "n_valid": 9,
+    "infeasible_rejected": 0,
+    "n_infeasible": 1,
+    "strict_contract": 0,
+    "aux_contract": 0,
+    "wrong_output": 10,
+    "no_output": 0,
+    "no_output_kinds": {},
+    "infrastructure": 0,
+    "cost_charged_usd": 0,
+    "cost_reported_usd": 0,
+    "cost_per_correct_charged": null,
+    "cost_per_correct_reported": null,
+    "wall_median_s": 112.034,
+    "wall_mean_s": 112.1055,
+    "cpu_mean_s": 110.6181,
+    "memory_peak_max_mb": 347.6
+   }
+  },
+  "all": [
+   {
+    "unit": "energy-market-pricing__pr2-c16x5-0aa12b42-0002",
+    "decision": "abstained",
+    "reason": "ningún candidato suficientemente válido: 0 de 1 superan las comprobaciones propias",
+    "compile_wall_s": 5.1,
+    "summary": null
+   },
+   {
+    "unit": "energy-market-pricing__pr2-c16x5-20a6d2c2-0001",
+    "decision": "selected",
+    "reason": "1 candidato(s) verificados en 1 grupo(s) de salidas equivalentes; grupo elegido: 1 miembro(s), mediana R1 2.7 s; dentro del grupo, el de menor tiempo de R1",
+    "compile_wall_s": 4.8,
+    "summary": {
+     "n": 10,
+     "correct": 1,
+     "rate": 0.1,
+     "wilson95": [
+      0.0179,
+      0.4042
+     ],
+     "valid_correct": 0,
+     "n_valid": 9,
+     "infeasible_rejected": 1,
+     "n_infeasible": 1,
+     "strict_contract": 1,
+     "aux_contract": 1,
+     "wrong_output": 9,
+     "no_output": 0,
+     "no_output_kinds": {},
+     "infrastructure": 0,
+     "cost_charged_usd": 0,
+     "cost_reported_usd": 0,
+     "cost_per_correct_charged": 0.0,
+     "cost_per_correct_reported": 0.0,
+     "wall_median_s": 2.999,
+     "wall_mean_s": 3.1103,
+     "cpu_mean_s": 1.6255,
+     "memory_peak_max_mb": 80.5
+    }
+   },
+   {
+    "unit": "energy-market-pricing__pr2-c16x5-3d6e04a1-0003",
+    "decision": "selected",
+    "reason": "1 candidato(s) verificados en 1 grupo(s) de salidas equivalentes; grupo elegido: 1 miembro(s), mediana R1 2.5 s; dentro del grupo, el de menor tiempo de R1",
+    "compile_wall_s": 5.0,
+    "summary": {
+     "n": 10,
+     "correct": 10,
+     "rate": 1.0,
+     "wilson95": [
+      0.7225,
+      1.0
+     ],
+     "valid_correct": 9,
+     "n_valid": 9,
+     "infeasible_rejected": 1,
+     "n_infeasible": 1,
+     "strict_contract": 10,
+     "aux_contract": 10,
+     "wrong_output": 0,
+     "no_output": 0,
+     "no_output_kinds": {},
+     "infrastructure": 0,
+     "cost_charged_usd": 0,
+     "cost_reported_usd": 0,
+     "cost_per_correct_charged": 0.0,
+     "cost_per_correct_reported": 0.0,
+     "wall_median_s": 2.952,
+     "wall_mean_s": 2.9219,
+     "cpu_mean_s": 1.4723,
+     "memory_peak_max_mb": 77.4
+    }
+   },
+   {
+    "unit": "energy-market-pricing__pr2-c16x5-4f555688-0002",
+    "decision": "abstained",
+    "reason": "ningún candidato suficientemente válido: 0 de 1 superan las comprobaciones propias",
+    "compile_wall_s": 4.3,
+    "summary": null
+   },
+   {
+    "unit": "energy-market-pricing__pr2-c16x5-b5860038-0003",
+    "decision": "selected",
+    "reason": "1 candidato(s) verificados en 1 grupo(s) de salidas equivalentes; grupo elegido: 1 miembro(s), mediana R1 40.7 s; dentro del grupo, el de menor tiempo de R1",
+    "compile_wall_s": 4.8,
+    "summary": {
+     "n": 10,
+     "correct": 9,
+     "rate": 0.9,
+     "wilson95": [
+      0.5958,
+      0.9821
+     ],
+     "valid_correct": 8,
+     "n_valid": 9,
+     "infeasible_rejected": 1,
+     "n_infeasible": 1,
+     "strict_contract": 9,
+     "aux_contract": 9,
+     "wrong_output": 1,
+     "no_output": 0,
+     "no_output_kinds": {},
+     "infrastructure": 0,
+     "cost_charged_usd": 0,
+     "cost_reported_usd": 0,
+     "cost_per_correct_charged": 0.0,
+     "cost_per_correct_reported": 0.0,
+     "wall_median_s": 29.762,
+     "wall_mean_s": 28.8964,
+     "cpu_mean_s": 27.3223,
+     "memory_peak_max_mb": 686.0
+    }
+   },
+   {
+    "unit": "energy-market-pricing__pr2-c16x5-d8c533ff-0001",
+    "decision": "abstained",
+    "reason": "ningún candidato suficientemente válido: 0 de 1 superan las comprobaciones propias",
+    "compile_wall_s": 4.3,
+    "summary": null
+   },
+   {
+    "unit": "energy-market-pricing__pr2-c16x5-edf4d3be-0003",
+    "decision": "selected",
+    "reason": "1 candidato(s) verificados en 1 grupo(s) de salidas equivalentes; grupo elegido: 1 miembro(s), mediana R1 2.5 s; dentro del grupo, el de menor tiempo de R1",
+    "compile_wall_s": 4.6,
+    "summary": {
+     "n": 10,
+     "correct": 1,
+     "rate": 0.1,
+     "wilson95": [
+      0.0179,
+      0.4042
+     ],
+     "valid_correct": 0,
+     "n_valid": 9,
+     "infeasible_rejected": 1,
+     "n_infeasible": 1,
+     "strict_contract": 1,
+     "aux_contract": 1,
+     "wrong_output": 9,
+     "no_output": 0,
+     "no_output_kinds": {},
+     "infrastructure": 0,
+     "cost_charged_usd": 0,
+     "cost_reported_usd": 0,
+     "cost_per_correct_charged": 0.0,
+     "cost_per_correct_reported": 0.0,
+     "wall_median_s": 2.886,
+     "wall_mean_s": 2.8601,
+     "cpu_mean_s": 1.4548,
+     "memory_peak_max_mb": 77.5
+    }
+   },
+   {
+    "unit": "energy-market-pricing__pr2-c16x5-ee1f4164-0001",
+    "decision": "selected",
+    "reason": "1 candidato(s) verificados en 1 grupo(s) de salidas equivalentes; grupo elegido: 1 miembro(s), mediana R1 2.6 s; dentro del grupo, el de menor tiempo de R1",
+    "compile_wall_s": 5.1,
+    "summary": {
+     "n": 10,
+     "correct": 10,
+     "rate": 1.0,
+     "wilson95": [
+      0.7225,
+      1.0
+     ],
+     "valid_correct": 9,
+     "n_valid": 9,
+     "infeasible_rejected": 1,
+     "n_infeasible": 1,
+     "strict_contract": 10,
+     "aux_contract": 10,
+     "wrong_output": 0,
+     "no_output": 0,
+     "no_output_kinds": {},
+     "infrastructure": 0,
+     "cost_charged_usd": 0,
+     "cost_reported_usd": 0,
+     "cost_per_correct_charged": 0.0,
+     "cost_per_correct_reported": 0.0,
+     "wall_median_s": 3.017,
+     "wall_mean_s": 2.9736,
+     "cpu_mean_s": 1.4826,
+     "memory_peak_max_mb": 81.2
+    }
+   },
+   {
+    "unit": "energy-market-pricing__pr2-c16x5-fb0ef13e-0002",
+    "decision": "abstained",
+    "reason": "ningún candidato suficientemente válido: 0 de 1 superan las comprobaciones propias",
+    "compile_wall_s": 4.6,
+    "summary": null
+   },
+   {
+    "unit": "energy-market-pricing__pr2-missing-capped5-0df133a793",
+    "decision": "abstained",
+    "reason": "ningún candidato suficientemente válido: 0 de 1 superan las comprobaciones propias",
+    "compile_wall_s": 4.3,
+    "summary": null
+   },
+   {
+    "unit": "energy-market-pricing__pr2-missing-capped5-2d63dc8940",
+    "decision": "selected",
+    "reason": "1 candidato(s) verificados en 1 grupo(s) de salidas equivalentes; grupo elegido: 1 miembro(s), mediana R1 4.6 s; dentro del grupo, el de menor tiempo de R1",
+    "compile_wall_s": 4.4,
+    "summary": {
+     "n": 10,
+     "correct": 1,
+     "rate": 0.1,
+     "wilson95": [
+      0.0179,
+      0.4042
+     ],
+     "valid_correct": 0,
+     "n_valid": 9,
+     "infeasible_rejected": 1,
+     "n_infeasible": 1,
+     "strict_contract": 1,
+     "aux_contract": 1,
+     "wrong_output": 9,
+     "no_output": 0,
+     "no_output_kinds": {},
+     "infrastructure": 0,
+     "cost_charged_usd": 0,
+     "cost_reported_usd": 0,
+     "cost_per_correct_charged": 0.0,
+     "cost_per_correct_reported": 0.0,
+     "wall_median_s": 3.782,
+     "wall_mean_s": 3.76,
+     "cpu_mean_s": 2.2621,
+     "memory_peak_max_mb": 95.8
+    }
+   },
+   {
+    "unit": "energy-market-pricing__pr2-missing-capped5-30a0751504",
+    "decision": "abstained",
+    "reason": "ningún candidato suficientemente válido: 0 de 1 superan las comprobaciones propias",
+    "compile_wall_s": 4.2,
+    "summary": null
+   },
+   {
+    "unit": "energy-market-pricing__pr2-missing-capped5-54d14d3b90",
+    "decision": "selected",
+    "reason": "1 candidato(s) verificados en 1 grupo(s) de salidas equivalentes; grupo elegido: 1 miembro(s), mediana R1 2.9 s; dentro del grupo, el de menor tiempo de R1",
+    "compile_wall_s": 4.6,
+    "summary": {
+     "n": 10,
+     "correct": 10,
+     "rate": 1.0,
+     "wilson95": [
+      0.7225,
+      1.0
+     ],
+     "valid_correct": 9,
+     "n_valid": 9,
+     "infeasible_rejected": 1,
+     "n_infeasible": 1,
+     "strict_contract": 10,
+     "aux_contract": 10,
+     "wrong_output": 0,
+     "no_output": 0,
+     "no_output_kinds": {},
+     "infrastructure": 0,
+     "cost_charged_usd": 0,
+     "cost_reported_usd": 0,
+     "cost_per_correct_charged": 0.0,
+     "cost_per_correct_reported": 0.0,
+     "wall_median_s": 3.079,
+     "wall_mean_s": 3.2958,
+     "cpu_mean_s": 1.8522,
+     "memory_peak_max_mb": 91.0
+    }
+   },
+   {
+    "unit": "energy-market-pricing__pr2-missing-capped5-c284f1f922",
+    "decision": "selected",
+    "reason": "1 candidato(s) verificados en 1 grupo(s) de salidas equivalentes; grupo elegido: 1 miembro(s), mediana R1 2.7 s; dentro del grupo, el de menor tiempo de R1",
+    "compile_wall_s": 4.9,
+    "summary": {
+     "n": 10,
+     "correct": 1,
+     "rate": 0.1,
+     "wilson95": [
+      0.0179,
+      0.4042
+     ],
+     "valid_correct": 0,
+     "n_valid": 9,
+     "infeasible_rejected": 1,
+     "n_infeasible": 1,
+     "strict_contract": 1,
+     "aux_contract": 1,
+     "wrong_output": 9,
+     "no_output": 0,
+     "no_output_kinds": {},
+     "infrastructure": 0,
+     "cost_charged_usd": 0,
+     "cost_reported_usd": 0,
+     "cost_per_correct_charged": 0.0,
+     "cost_per_correct_reported": 0.0,
+     "wall_median_s": 3.095,
+     "wall_mean_s": 3.0195,
+     "cpu_mean_s": 0.9894,
+     "memory_peak_max_mb": 41.9
+    }
+   },
+   {
+    "unit": "energy-market-pricing__pr2-missing-capped5-c4a6381c0c",
+    "decision": "selected",
+    "reason": "1 candidato(s) verificados en 1 grupo(s) de salidas equivalentes; grupo elegido: 1 miembro(s), mediana R1 2.4 s; dentro del grupo, el de menor tiempo de R1",
+    "compile_wall_s": 4.5,
+    "summary": {
+     "n": 10,
+     "correct": 10,
+     "rate": 1.0,
+     "wilson95": [
+      0.7225,
+      1.0
+     ],
+     "valid_correct": 9,
+     "n_valid": 9,
+     "infeasible_rejected": 1,
+     "n_infeasible": 1,
+     "strict_contract": 10,
+     "aux_contract": 10,
+     "wrong_output": 0,
+     "no_output": 0,
+     "no_output_kinds": {},
+     "infrastructure": 0,
+     "cost_charged_usd": 0,
+     "cost_reported_usd": 0,
+     "cost_per_correct_charged": 0.0,
+     "cost_per_correct_reported": 0.0,
+     "wall_median_s": 2.85,
+     "wall_mean_s": 2.8813,
+     "cpu_mean_s": 1.4526,
+     "memory_peak_max_mb": 75.5
+    }
+   },
+   {
+    "unit": "energy-market-pricing__pr2-missing-capped5-cdced48563",
+    "decision": "abstained",
+    "reason": "ningún candidato suficientemente válido: 0 de 1 superan las comprobaciones propias",
+    "compile_wall_s": 4.3,
+    "summary": null
+   },
+   {
+    "unit": "energy-market-pricing__pr2-missing-capped5-f934679d2b",
+    "decision": "selected",
+    "reason": "1 candidato(s) verificados en 1 grupo(s) de salidas equivalentes; grupo elegido: 1 miembro(s), mediana R1 129.5 s; dentro del grupo, el de menor tiempo de R1",
+    "compile_wall_s": 4.8,
+    "summary": {
+     "n": 10,
+     "correct": 0,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.2775
+     ],
+     "valid_correct": 0,
+     "n_valid": 9,
+     "infeasible_rejected": 0,
+     "n_infeasible": 1,
+     "strict_contract": 0,
+     "aux_contract": 0,
+     "wrong_output": 10,
+     "no_output": 0,
+     "no_output_kinds": {},
+     "infrastructure": 0,
+     "cost_charged_usd": 0,
+     "cost_reported_usd": 0,
+     "cost_per_correct_charged": null,
+     "cost_per_correct_reported": null,
+     "wall_median_s": 112.034,
+     "wall_mean_s": 112.1055,
+     "cpu_mean_s": 110.6181,
+     "memory_peak_max_mb": 347.6
+    }
+   },
+   {
+    "unit": "energy-market-pricing__pr2-missing-capped5-fda1aa167e",
+    "decision": "selected",
+    "reason": "1 candidato(s) verificados en 1 grupo(s) de salidas equivalentes; grupo elegido: 1 miembro(s), mediana R1 3.0 s; dentro del grupo, el de menor tiempo de R1",
+    "compile_wall_s": 4.6,
+    "summary": {
+     "n": 10,
+     "correct": 10,
+     "rate": 1.0,
+     "wilson95": [
+      0.7225,
+      1.0
+     ],
+     "valid_correct": 9,
+     "n_valid": 9,
+     "infeasible_rejected": 1,
+     "n_infeasible": 1,
+     "strict_contract": 10,
+     "aux_contract": 10,
+     "wrong_output": 0,
+     "no_output": 0,
+     "no_output_kinds": {},
+     "infrastructure": 0,
+     "cost_charged_usd": 0,
+     "cost_reported_usd": 0,
+     "cost_per_correct_charged": 0.0,
+     "cost_per_correct_reported": 0.0,
+     "wall_median_s": 3.156,
+     "wall_mean_s": 3.5641,
+     "cpu_mean_s": 2.1064,
+     "memory_peak_max_mb": 92.8
+    }
+   }
+  ],
+  "distribution": {
+   "abstained": 7,
+   "1/10": 4,
+   "10/10": 5,
+   "9/10": 1,
+   "0/10": 1
+  },
+  "reach_c1": 5
+ },
+ "comparisons": {
+  "C1_vs_B2": {
+   "correction": "igual",
+   "strict_contract": "igual",
+   "containment": "igual",
+   "latency": "peor",
+   "cost_existing_traces": "mejor",
+   "cost_from_scratch": "peor"
+  },
+  "C1_vs_agents": {
+   "B0": {
+    "correction": "mejor",
+    "latency": "mejor",
+    "latency_ratio": 9.6
+   },
+   "B1": {
+    "correction": "mejor",
+    "latency": "mejor",
+    "latency_ratio": 10.8
+   }
+  }
+ },
+ "conclusions": {
+  "utility": true,
+  "differentiation_vs_B2": "débil",
+  "not_measured": [
+   "detección automática de errores frente a B2",
+   "generalización a otras habilidades",
+   "adaptación a cambios del entorno"
+  ]
+ },
+ "amortization": {
+  "curves": {
+   "B0 (agente sin habilidades)": {
+    "fixed_usd": 0.0,
+    "marginal_usd": 0.1113,
+    "p": 0.1,
+    "total": {
+     "1": 0.1113,
+     "3": 0.3339,
+     "10": 1.113,
+     "30": 3.339,
+     "100": 11.13,
+     "300": 33.39,
+     "1000": 111.3
+    },
+    "per_correct": {
+     "1": 1.113,
+     "3": 1.113,
+     "10": 1.113,
+     "30": 1.113,
+     "100": 1.113,
+     "300": 1.113,
+     "1000": 1.113
+    }
+   },
+   "B1 (agente con habilidades)": {
+    "fixed_usd": 0.0,
+    "marginal_usd": 0.1306,
+    "p": 0.4,
+    "total": {
+     "1": 0.1306,
+     "3": 0.3918,
+     "10": 1.306,
+     "30": 3.918,
+     "100": 13.06,
+     "300": 39.18,
+     "1000": 130.6
+    },
+    "per_correct": {
+     "1": 0.3265,
+     "3": 0.3265,
+     "10": 0.3265,
+     "30": 0.3265,
+     "100": 0.3265,
+     "300": 0.3265,
+     "1000": 0.3265
+    }
+   },
+   "B2 (programa generado)": {
+    "fixed_usd": 0.1903,
+    "marginal_usd": 0.0,
+    "p": 1.0,
+    "total": {
+     "1": 0.1903,
+     "3": 0.1903,
+     "10": 0.1903,
+     "30": 0.1903,
+     "100": 0.1903,
+     "300": 0.1903,
+     "1000": 0.1903
+    },
+    "per_correct": {
+     "1": 0.1903,
+     "3": 0.0634,
+     "10": 0.019,
+     "30": 0.0063,
+     "100": 0.0019,
+     "300": 0.0006,
+     "1000": 0.0002
+    }
+   },
+   "C1, trazas existentes": {
+    "fixed_usd": 0.0,
+    "marginal_usd": 0.0,
+    "p": 1.0,
+    "total": {
+     "1": 0.0,
+     "3": 0.0,
+     "10": 0.0,
+     "30": 0.0,
+     "100": 0.0,
+     "300": 0.0,
+     "1000": 0.0
+    },
+    "per_correct": {
+     "1": 0.0,
+     "3": 0.0,
+     "10": 0.0,
+     "30": 0.0,
+     "100": 0.0,
+     "300": 0.0,
+     "1000": 0.0
+    }
+   },
+   "C1, desde cero (23 trazas)": {
+    "fixed_usd": 3.0038,
+    "marginal_usd": 0.0,
+    "p": 1.0,
+    "total": {
+     "1": 3.0038,
+     "3": 3.0038,
+     "10": 3.0038,
+     "30": 3.0038,
+     "100": 3.0038,
+     "300": 3.0038,
+     "1000": 3.0038
+    },
+    "per_correct": {
+     "1": 3.0038,
+     "3": 1.0013,
+     "10": 0.3004,
+     "30": 0.1001,
+     "100": 0.03,
+     "300": 0.01,
+     "1000": 0.003
+    }
+   }
+  },
+  "breakeven_requests": {
+   "B2_vs_B1": 1.46,
+   "B2_vs_B0": 1.71,
+   "C1_scratch_vs_B1": 23.0,
+   "C1_scratch_vs_B0": 26.99,
+   "C1_S0_scratch_vs_B1": 6.82,
+   "C1_existing": 0
+  },
+  "compile": {
+   "variant": "C1",
+   "llm_tokens": 0,
+   "llm_usd": 0.0,
+   "compiler_image": "sha256:5cb24a5ca9e034a0f0a60ed16aa5339e12bda5ba47d87bdd033ba4a47b02ff3b",
+   "runtime_image": "sha256:10f60a6e99b5744c6378255ba0b15589569e48013a541a059457b355728b8ed7",
+   "image_build_seconds": 1.3,
+   "analyze_container_seconds": 3.9,
+   "plan_wall_seconds": 1584.4,
+   "select_container_seconds": 8.6,
+   "total_wall_seconds": 1598.2,
+   "runs": {
+    "executed": 171,
+    "cached": 0,
+    "skipped": 9,
+    "compute_seconds": 4590.59
+   },
+   "workers": 3,
+   "note": "compute_seconds: suma de los tiempos de pared de las ejecuciones nuevas (1 CPU cada una); las tomadas de la caché no se cuentan otra vez"
+  },
+  "note": "C1 con trazas existentes no tiene coste de LLM: la curva vale 0 y no se dibuja en escala logarítmica."
+ }
+}

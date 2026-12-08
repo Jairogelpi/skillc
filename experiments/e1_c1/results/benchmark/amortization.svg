@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" font-family="sans-serif" font-size="12">
+<rect width="720" height="420" fill="white"/>
+<line x1="70" x2="530" y1="370.0" y2="370.0" stroke="#e5e5e5"/>
+<text x="62" y="374.0" text-anchor="end" fill="#555">0.0001</text>
+<line x1="70" x2="530" y1="302.0" y2="302.0" stroke="#e5e5e5"/>
+<text x="62" y="306.0" text-anchor="end" fill="#555">0.001</text>
+<line x1="70" x2="530" y1="234.0" y2="234.0" stroke="#e5e5e5"/>
+<text x="62" y="238.0" text-anchor="end" fill="#555">0.01</text>
+<line x1="70" x2="530" y1="166.0" y2="166.0" stroke="#e5e5e5"/>
+<text x="62" y="170.0" text-anchor="end" fill="#555">0.1</text>
+<line x1="70" x2="530" y1="98.0" y2="98.0" stroke="#e5e5e5"/>
+<text x="62" y="102.0" text-anchor="end" fill="#555">1</text>
+<line x1="70" x2="530" y1="30.0" y2="30.0" stroke="#e5e5e5"/>
+<text x="62" y="34.0" text-anchor="end" fill="#555">10</text>
+<line x1="70.0" x2="70.0" y1="30" y2="370" stroke="#e5e5e5"/>
+<text x="70.0" y="388" text-anchor="middle" fill="#555">1</text>
+<line x1="223.3" x2="223.3" y1="30" y2="370" stroke="#e5e5e5"/>
+<text x="223.3" y="388" text-anchor="middle" fill="#555">10</text>
+<line x1="376.7" x2="376.7" y1="30" y2="370" stroke="#e5e5e5"/>
+<text x="376.7" y="388" text-anchor="middle" fill="#555">100</text>
+<line x1="530.0" x2="530.0" y1="30" y2="370" stroke="#e5e5e5"/>
+<text x="530.0" y="388" text-anchor="middle" fill="#555">1000</text>
+<text x="300" y="410" text-anchor="middle">peticiones atendidas (n)</text>
+<text x="16" y="200" transform="rotate(-90 16 200)" text-anchor="middle">USD por petición resuelta (coste cargado)</text>
+<path d="M70.0,94.8 L143.2,94.8 L223.3,94.8 L296.5,94.8 L376.7,94.8 L449.8,94.8 L530.0,94.8" fill="none" stroke="#2a6fdb" stroke-width="2"/>
+<line x1="542" x2="562" y1="42" y2="42" stroke="#2a6fdb" stroke-width="2"/>
+<text x="568" y="46">B0 (agente sin habilidades)</text>
+<path d="M70.0,131.1 L143.2,131.1 L223.3,131.1 L296.5,131.1 L376.7,131.1 L449.8,131.1 L530.0,131.1" fill="none" stroke="#d1495b" stroke-width="2"/>
+<line x1="542" x2="562" y1="62" y2="62" stroke="#d1495b" stroke-width="2"/>
+<text x="568" y="66">B1 (agente con habilidades)</text>
+<path d="M70.0,147.0 L143.2,179.5 L223.3,215.0 L296.5,247.6 L376.7,283.0 L449.8,317.1 L530.0,349.5" fill="none" stroke="#00a6a6" stroke-width="2"/>
+<line x1="542" x2="562" y1="82" y2="82" stroke="#00a6a6" stroke-width="2"/>
+<text x="568" y="86">B2 (programa generado)</text>
+<path d="M70.0,65.5 L143.2,98.0 L223.3,133.5 L296.5,166.0 L376.7,201.6 L449.8,234.0 L530.0,269.6" fill="none" stroke="#edae49" stroke-width="2"/>
+<line x1="542" x2="562" y1="102" y2="102" stroke="#edae49" stroke-width="2"/>
+<text x="568" y="106">C1, desde cero (23 trazas)</text>
+</svg>

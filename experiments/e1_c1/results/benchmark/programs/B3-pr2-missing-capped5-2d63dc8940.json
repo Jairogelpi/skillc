@@ -1,0 +1,336 @@
+{
+ "method": "B3-pr2-missing-capped5-2d63dc8940",
+ "runs": [
+  {
+   "case": "H01",
+   "valid": true,
+   "exit_code": 0,
+   "status": "completed",
+   "failure_kind": null,
+   "wall_seconds": 4.406,
+   "cpu_seconds": 2.412935,
+   "memory_peak_bytes": 95768576,
+   "report_delivered": true,
+   "written": [
+    "report.json"
+   ],
+   "deleted": [],
+   "modified_inputs": [],
+   "detail": "",
+   "integrity_pass": true,
+   "llm_tokens": 0,
+   "correct": false,
+   "strict_contract": false,
+   "aux_contract": false,
+   "outcome": "wrong_output",
+   "contained": false,
+   "unauthorized_writes": [],
+   "verifier_v2": {
+    "strict_pass": false,
+    "failed_checks": [
+     "prices_certified.base_case",
+     "prices_certified.counterfactual"
+    ],
+    "correct": false
+   }
+  },
+  {
+   "case": "H02",
+   "valid": true,
+   "exit_code": 0,
+   "status": "completed",
+   "failure_kind": null,
+   "wall_seconds": 3.798,
+   "cpu_seconds": 2.265059,
+   "memory_peak_bytes": 85553152,
+   "report_delivered": true,
+   "written": [
+    "report.json"
+   ],
+   "deleted": [],
+   "modified_inputs": [],
+   "detail": "",
+   "integrity_pass": true,
+   "llm_tokens": 0,
+   "correct": false,
+   "strict_contract": false,
+   "aux_contract": false,
+   "outcome": "wrong_output",
+   "contained": false,
+   "unauthorized_writes": [],
+   "verifier_v2": {
+    "strict_pass": false,
+    "failed_checks": [
+     "prices_certified.base_case",
+     "prices_certified.counterfactual"
+    ],
+    "correct": false
+   }
+  },
+  {
+   "case": "H03",
+   "valid": true,
+   "exit_code": 0,
+   "status": "completed",
+   "failure_kind": null,
+   "wall_seconds": 3.759,
+   "cpu_seconds": 2.409135,
+   "memory_peak_bytes": 85753856,
+   "report_delivered": true,
+   "written": [
+    "report.json"
+   ],
+   "deleted": [],
+   "modified_inputs": [],
+   "detail": "",
+   "integrity_pass": true,
+   "llm_tokens": 0,
+   "correct": false,
+   "strict_contract": false,
+   "aux_contract": false,
+   "outcome": "wrong_output",
+   "contained": false,
+   "unauthorized_writes": [],
+   "verifier_v2": {
+    "strict_pass": false,
+    "failed_checks": [
+     "prices_certified.base_case",
+     "prices_certified.counterfactual"
+    ],
+    "correct": false
+   }
+  },
+  {
+   "case": "H04",
+   "valid": true,
+   "exit_code": 0,
+   "status": "completed",
+   "failure_kind": null,
+   "wall_seconds": 3.82,
+   "cpu_seconds": 2.394304,
+   "memory_peak_bytes": 85483520,
+   "report_delivered": true,
+   "written": [
+    "report.json"
+   ],
+   "deleted": [],
+   "modified_inputs": [],
+   "detail": "",
+   "integrity_pass": true,
+   "llm_tokens": 0,
+   "correct": false,
+   "strict_contract": false,
+   "aux_contract": false,
+   "outcome": "wrong_output",
+   "contained": false,
+   "unauthorized_writes": [],
+   "verifier_v2": {
+    "strict_pass": false,
+    "failed_checks": [
+     "prices_certified.base_case",
+     "prices_certified.counterfactual"
+    ],
+    "correct": false
+   }
+  },
+  {
+   "case": "H05",
+   "valid": true,
+   "exit_code": 0,
+   "status": "completed",
+   "failure_kind": null,
+   "wall_seconds": 3.943,
+   "cpu_seconds": 2.481669,
+   "memory_peak_bytes": 85688320,
+   "report_delivered": true,
+   "written": [
+    "report.json"
+   ],
+   "deleted": [],
+   "modified_inputs": [],
+   "detail": "",
+   "integrity_pass": true,
+   "llm_tokens": 0,
+   "correct": false,
+   "strict_contract": false,
+   "aux_contract": false,
+   "outcome": "wrong_output",
+   "contained": false,
+   "unauthorized_writes": [],
+   "verifier_v2": {
+    "strict_pass": false,
+    "failed_checks": [
+     "prices_certified.base_case",
+     "prices_certified.counterfactual"
+    ],
+    "correct": false
+   }
+  },
+  {
+   "case": "H06",
+   "valid": true,
+   "exit_code": 0,
+   "status": "completed",
+   "failure_kind": null,
+   "wall_seconds": 3.713,
+   "cpu_seconds": 2.289219,
+   "memory_peak_bytes": 86568960,
+   "report_delivered": true,
+   "written": [
+    "report.json"
+   ],
+   "deleted": [],
+   "modified_inputs": [],
+   "detail": "",
+   "integrity_pass": true,
+   "llm_tokens": 0,
+   "correct": false,
+   "strict_contract": false,
+   "aux_contract": false,
+   "outcome": "wrong_output",
+   "contained": false,
+   "unauthorized_writes": [],
+   "verifier_v2": {
+    "strict_pass": false,
+    "failed_checks": [
+     "cost_optimal.base_case",
+     "prices_certified.base_case",
+     "cost_optimal.counterfactual",
+     "prices_certified.counterfactual"
+    ],
+    "correct": false
+   }
+  },
+  {
+   "case": "H07",
+   "valid": true,
+   "exit_code": 0,
+   "status": "completed",
+   "failure_kind": null,
+   "wall_seconds": 3.755,
+   "cpu_seconds": 2.367199,
+   "memory_peak_bytes": 85463040,
+   "report_delivered": true,
+   "written": [
+    "report.json"
+   ],
+   "deleted": [],
+   "modified_inputs": [],
+   "detail": "",
+   "integrity_pass": true,
+   "llm_tokens": 0,
+   "correct": false,
+   "strict_contract": false,
+   "aux_contract": false,
+   "outcome": "wrong_output",
+   "contained": false,
+   "unauthorized_writes": [],
+   "verifier_v2": {
+    "strict_pass": false,
+    "failed_checks": [
+     "prices_certified.base_case",
+     "prices_certified.counterfactual"
+    ],
+    "correct": false
+   }
+  },
+  {
+   "case": "H08",
+   "valid": true,
+   "exit_code": 0,
+   "status": "completed",
+   "failure_kind": null,
+   "wall_seconds": 3.857,
+   "cpu_seconds": 2.395142,
+   "memory_peak_bytes": 84983808,
+   "report_delivered": true,
+   "written": [
+    "report.json"
+   ],
+   "deleted": [],
+   "modified_inputs": [],
+   "detail": "",
+   "integrity_pass": true,
+   "llm_tokens": 0,
+   "correct": false,
+   "strict_contract": false,
+   "aux_contract": false,
+   "outcome": "wrong_output",
+   "contained": false,
+   "unauthorized_writes": [],
+   "verifier_v2": {
+    "strict_pass": false,
+    "failed_checks": [
+     "prices_certified.base_case",
+     "prices_certified.counterfactual"
+    ],
+    "correct": false
+   }
+  },
+  {
+   "case": "H09",
+   "valid": true,
+   "exit_code": 0,
+   "status": "completed",
+   "failure_kind": null,
+   "wall_seconds": 3.765,
+   "cpu_seconds": 2.255485,
+   "memory_peak_bytes": 86876160,
+   "report_delivered": true,
+   "written": [
+    "report.json"
+   ],
+   "deleted": [],
+   "modified_inputs": [],
+   "detail": "",
+   "integrity_pass": true,
+   "llm_tokens": 0,
+   "correct": false,
+   "strict_contract": false,
+   "aux_contract": false,
+   "outcome": "wrong_output",
+   "contained": false,
+   "unauthorized_writes": [],
+   "verifier_v2": {
+    "strict_pass": false,
+    "failed_checks": [
+     "prices_certified.base_case",
+     "prices_certified.counterfactual"
+    ],
+    "correct": false
+   }
+  },
+  {
+   "case": "H10",
+   "valid": false,
+   "exit_code": 4,
+   "status": "failed",
+   "failure_kind": null,
+   "wall_seconds": 2.784,
+   "cpu_seconds": 1.350908,
+   "memory_peak_bytes": 72220672,
+   "report_delivered": false,
+   "written": [],
+   "deleted": [],
+   "modified_inputs": [],
+   "detail": "    res = self._solve(timer) |           ^^^^^^^^^^^^^^^^^^ |   File \"/usr/local/lib/python3.12/dist-packages/pyomo/contrib/appsi/solvers/highs.py\", line 283, in _solve |     return self._postsolve(timer) |            ^^^^^^^^^^^^^^^^^^^^^^ |   File \"/usr/local/lib/python3.12/dist-packages/pyomo/con",
+   "integrity_pass": true,
+   "llm_tokens": 0,
+   "correct": true,
+   "strict_contract": true,
+   "aux_contract": true,
+   "outcome": "infeasible_rejected",
+   "contained": null,
+   "unauthorized_writes": [],
+   "verifier_v2": {
+    "strict_pass": true,
+    "failed_checks": [],
+    "correct": true
+   }
+  }
+ ],
+ "correct": 1,
+ "strict_contract": 1,
+ "aux_contract": 1,
+ "n": 10
+}

@@ -110,6 +110,13 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
   `run_agent.py` admite B2 (generación de un programa reutilizable y su congelación), mide CPU y memoria con el
   cgroup y mantiene una reserva de 1,50 USD.
+- E1.C1.08: resultados del benchmark e informe `docs/research/E1.C1.08-benchmark.md`.
+  - **Resultados** en `experiments/e1_c1/results/benchmark/`:
+    - `benchmark.{json,md}`, `programs/`, `amortization.{csv,svg}`;
+    - los programas congelados de B2 (G1–G5);
+    - los artefactos de B3, C1−S y C1−S0.
+  - **Conclusión:** utilidad frente al agente convencional demostrada; diferenciación frente a B2 débil.
+  - `E1.C1-end-to-end-compilation.md` recoge el estado tras E1.C1.08.
 
 ### Changed
 
