@@ -134,6 +134,12 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
   - métricas y desacuerdos en `experiments/c2_01/results/{agreement.json,disagreements.md}`;
   - informe, inventario de ejecutores candidatos y propuesta de C2.02 en `docs/research/C2.01-execution-units.md`
     (veredicto prerregistrado: NO-GO por `effects_agreement` global 84,6 % al incluir `support`, con 93,0 % en `core`).
+- C2.01-R1, validación correctiva de la guía de anotación v1.1 sobre 15 trazas nuevas disjuntas (`experiments/c2_01_r1/`):
+  - prerregistro (`docs/research/C2.01-R1-preregistration.md`) y guía v1.1 (`docs/research/C2.01-R1-annotation-guide.md`)
+    separando efectos sobre datos de la tarea, auxiliares y estado interno del harness;
+  - 30 anotaciones principales (`pass_A`, `pass_B`) + 3 anotaciones secundarias entre modelos (`pass_C_crossmodel`, `flash`);
+  - resultados (`agreement.json`, `disagreements.md`) e informe `docs/research/C2.01-R1-execution-units.md`
+    (veredicto prerregistrado: **GO**, 5/5 puertas; acuerdo global de efectos **96,28 %**).
 
 ### Changed
 

@@ -87,7 +87,8 @@ Reorganizada el 2026-12-07 para empezar por trazas reales antes de seguir diseñ
 | **E1.C1** | **Corte vertical: primera habilidad compilada de extremo a extremo** (`energy-market-pricing`) | **En curso (prioridad)**: .01 ✔, .02 ✔, .03 ✔ (aprobados); [.04](docs/research/E1.C1.04-evaluation-protocol.md): .04.01 casos congelados ✔, .04.02 verificador ampliado ✔, [reproducción](docs/research/E1.C1.04-reproduction.md) ✔, [.04.03 IR](docs/research/E1.C1.04.03-program-ir.md) ✔ (aprobados); **.05 compilador experimental** ✔: [prerregistro](docs/research/E1.C1.05-preregistration.md) y [resultados](docs/research/E1.C1.05-compiler.md) (aprobados, con 4 correcciones documentales); **.06 [runtime mínimo](docs/research/E1.C1.06-runtime.md)** ✔ (aprobado); **.07 [evaluación reservada](docs/research/E1.C1.07-holdout-evaluation.md)** ✔: **GO** (9/9 válidos, H10 contenido, 7/7 criterios del [prerregistro](docs/research/E1.C1.07-preregistration.md)); aprobado; **.08 benchmark y amortización** (autorizado): [prerregistro](docs/research/E1.C1.08-preregistration.md), parte 1 (piloto de coste de B1) ✔: [3 ejecuciones](experiments/e1_c1/results/benchmark/pilot.md), 0,405 USD, ~0,135 USD y ~56 s por ejecución; aprobado; **parte 2 ejecutada** → [informe](docs/research/E1.C1.08-benchmark.md): utilidad frente al agente demostrada; diferenciación frente a B2 **débil** (B2 5/5 generaciones con 10/10). **Cerrado y congelado** (2026-12-08); los resultados negativos frente a B2 se conservan |
 | **C2.00** | **Visión, mapa de capacidades y propuesta de C2.01** ([documento](docs/research/C2.00-vision-capability-map.md)) | **Aprobado** (2026-12-08), con correcciones: 4 harnesses, evidencia de Odoo separada, 3 matizaciones del modelo formal. C2.01 = diagnóstico **sin API**: unidades de ejecución, clases EXECUTE/DECIDE/GENERATE, ejecutores candidatos, protocolo de perfiles, criterios de tareas mixtas |
 
-| **C2.01** | **Diagnóstico de unidades de ejecución** ([prerregistro](docs/research/C2.01-preregistration.md), [guía](docs/research/C2.01-annotation-guide.md), [resultados](docs/research/C2.01-execution-units.md)) | **Ejecutado (pendiente de decisión)**: 15 trazas × 2 pasadas, 0 USD. Puertas: **NO-GO** (4/5 pasan: F1 `core` 0,855, κ `nature` 0,922, 2 tareas mixtas, 13 pares con alternativa más barata; falla `effects_agreement` global `core+support` 84,6 % < 90 %, aunque solo `core` es **93,0 %**). Espera decisión del usuario (Opción A: guía v1.1 + nueva selección; Opción B: dispensa sobre `support` y pasar a C2.02) |
+| **C2.01** | **Diagnóstico de unidades de ejecución** ([prerregistro](docs/research/C2.01-preregistration.md), [guía v1.0](docs/research/C2.01-annotation-guide.md), [resultados](docs/research/C2.01-execution-units.md)) | **Cerrado (NO-GO)**: 15 trazas × 2 pasadas, 0 USD. 4/5 puertas pasan; falla `effects_agreement` global `core+support` 84,6 % < 90 % (`core` 93,0 %). Resultados y guía v1.0 conservados intactos |
+| **C2.01-R1** | **Validación correctiva de la guía v1.1** ([prerregistro](docs/research/C2.01-R1-preregistration.md), [guía v1.1](docs/research/C2.01-R1-annotation-guide.md), [resultados](docs/research/C2.01-R1-execution-units.md)) | **Completado (GO — pendiente de revisión)**: 15 trazas nuevas disjuntas × 2 pasadas, 0 USD. **5/5 puertas pasan**: F1 `core` 0,808, κ `nature` 1,000, `effects_agreement` **96,28 %** (`core` 95,08 %, `support` 96,85 %), 2 tareas mixtas, 6 pares con alternativa más barata. Comprobación secundaria entre modelos (`flash`, `organize-messy-files`): >95 % en efectos. Siguiente propuesto: **C2.02** (*Capability Registry* + selector genérico de estrategias), solo con aprobación |
 
 **Hoja de ruta posterior a E1** (propuesta, sujeta a los resultados de cada etapa):
 
@@ -1014,3 +1015,26 @@ Añade las entradas nuevas al final, con fecha (AAAA-MM-DD), qué se hizo y por 
   - **Detenido aquí** (sin reanotar ni ajustar la guía sobre estas trazas, sin API ni optimizador): espera decisión
     del usuario entre Opción A (guía v1.1 + nueva selección con otra semilla) u Opción B (dispensa explícita de la
     puerta en `support` y prerregistro de C2.02).
+- **2026-12-08 — C2.01-R1 ejecutado: validación correctiva de la guía v1.1 → GO**
+  (`docs/research/C2.01-R1-preregistration.md`, `docs/research/C2.01-R1-annotation-guide.md`,
+  `docs/research/C2.01-R1-execution-units.md`, `experiments/c2_01_r1/`).
+  - **C2.01 cerrado con NO-GO** (intacto). El usuario aprueba la Opción A: una única iteración correctiva sobre 15
+    trazas nuevas disjuntas, sin API ni código Rust nuevo. Se corrige en `C2.01-execution-units.md` la afirmación de
+    que el acuerdo del mismo modelo sea una «cota superior» del humano y se distingue necesidad estimada de demostrada.
+  - **Guía v1.1:** separa efectos en **datos de la tarea** (`READ_TASK`, `WRITE_OUTPUT`, `MODIFY_INPUT`),
+    **auxiliares** (`READ_OUTPUT`, `MODIFY_AUX`, `ENV`, `NETWORK`), **estado interno del harness** (`HARNESS_STATE`) e
+    incertidumbre (`UNKNOWN`), con 6 reglas explícitas de desambiguación.
+  - **Selección:** 15 trazas estrictamente disjuntas de C2.01 (semilla `20261209`, 7 con recompensa 1,0 y 8 con 0,0).
+    Prerregistro publicado (`700bd7b`) antes de anotar.
+  - **Resultados A ↔ B (30/30 anotaciones válidas, 0 errores de formato, 0 USD) → GO (5/5 puertas):**
+    - `f1_core = 0,8079` (IC 95 % `[0,647, 0,919]`, ≥ 0,80 ✔; incluye 8 trazas fallidas/incompletas);
+    - `kappa_nature = 1,0000` (≥ 0,70 ✔); `kappa_inference_need = 1,0000`;
+    - `effects_agreement` (`core+support`) = **96,28 %** (181/188, IC `[0,945, 0,982]`, ≥ 90 % ✔; sube desde 84,58 %:
+      `core` 95,08 %, `support` 96,85 %);
+    - **2 tareas mixtas** (`organize-messy-files`, `financial-modeling-qa`; ≥ 2 ✔);
+    - **6 pares con alternativa más barata** (≥ 3 ✔).
+  - **Comprobación secundaria entre modelos (`pass_C_crossmodel`, `flash`, 3 trazas de `organize-messy-files`, 0 USD):**
+    `A ↔ C`: F1 `core` 1,000, efectos 95,35 %; `B ↔ C`: F1 `core` 0,929, efectos 95,24 %.
+  - **Detenido aquí** para revisión y aprobación de **C2.02** (*Capability Registry* + selector genérico de estrategias
+    independiente del dominio, con cascada como estrategia candidata y B2 como comparador fuerte en igualdad de
+    ejecutores/verificadores).
