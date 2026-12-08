@@ -2,13 +2,13 @@
 
 Generado por `experiments/e1_c1/select_skill.py`.
 
-| Tarea | Éxito con habilidades | Éxito sin habilidades | Efecto de la habilidad | Llamadas (con) | Tiempo del agente (con) |
+| Tarea | Éxito con habilidades | Éxito sin habilidades | Efecto de la habilidad (pp) | Llamadas (con) | Tiempo del agente (con) |
 | :--- | --: | --: | --: | --: | --: |
-| `energy-market-pricing` | 13/15 | 10/15 | +20% | 25 | 388 s |
-| `exoplanet-detection-period` | 14/15 | 12/15 | +13% | 33 | 1146 s |
-| `financial-modeling-qa` | 6/15 | 8/15 | -13% | 23 | 272 s |
-| `mars-clouds-clustering` | 11/15 | 13/15 | -13% | 13 | 232 s |
-| `organize-messy-files` | 6/15 | 4/15 | +13% | 26 | 250 s |
+| `energy-market-pricing` | 13/15 | 10/15 | +20 pp | 25 | 388 s |
+| `exoplanet-detection-period` | 14/15 | 12/15 | +13 pp | 33 | 1146 s |
+| `financial-modeling-qa` | 6/15 | 8/15 | -13 pp | 23 | 272 s |
+| `mars-clouds-clustering` | 11/15 | 13/15 | -13 pp | 13 | 232 s |
+| `organize-messy-files` | 6/15 | 4/15 | +13 pp | 26 | 250 s |
 
 ## Convergencia de operaciones en `energy-market-pricing`
 

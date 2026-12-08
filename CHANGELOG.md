@@ -55,9 +55,15 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
   (fuentes de una tarea de SkillsBench en un commit fijo, con manifiesto SHA-256 en `data/manifests/`),
   `experiments/e1_c1/select_skill.py` (`results/selection.md`) e informe `docs/research/E1.C1-end-to-end-compilation.md`.
   Habilidad elegida: `energy-market-pricing`.
+- E1.C1.02-.03: `experiments/e1_c1/extract_programs.py` recupera los programas finales de las trazas, incluidos
+  los escritos con herramientas de edición (Claude Code `Write`/`Edit`, OpenHands `file_editor`), con
+  reconstrucción verificada, procedencia y habilidades cargadas (`results/programs.json`).
+  `experiments/e1_c1/analyze_programs.py` los compara con los SKILL.md mediante el AST: operaciones comunes,
+  parámetros candidatos, escalado de duales e influencia de las habilidades (`results/operations.{md,json}`).
 
 ### Changed
 
+- `select_skill.py` expresa el efecto de la habilidad en puntos porcentuales (pp).
 - El crate se separa en biblioteca (`src/lib.rs`, `skillc::trace`) y binario de demo (`src/main.rs`).
 - `TraceStep::input` y `TraceStep::output` pasan de `String` a `Fields` (datos con nombre, tipo y valor).
   Las magnitudes monetarias van en céntimos y el margen en puntos básicos.

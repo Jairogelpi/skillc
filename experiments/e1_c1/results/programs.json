@@ -1,0 +1,1344 @@
+[
+ {
+  "unit": "energy-market-pricing__pr2-c16x5-0aa12b42-0002",
+  "harness": "claude-code",
+  "configuration": "claude-code-with-skills__anthropic-claude-opus-4-7",
+  "skills": true,
+  "model": "claude-opus-4-7",
+  "reward": 1.0,
+  "tool_calls": 24,
+  "agent_seconds": 360.1,
+  "skills_loaded": [
+   "dc-power-flow",
+   "economic-dispatch",
+   "locational-marginal-prices",
+   "power-flow-data"
+  ],
+  "edit_events": 3,
+  "python_executions": 0,
+  "executions_observable": false,
+  "solver_executions": 0,
+  "files_written": {
+   "solve.py": {
+    "writes": 3,
+    "via": "tool",
+    "provenance": "reconstructed"
+   }
+  },
+  "final_program": {
+   "entry": "solve.py",
+   "kind": "file",
+   "invocation": null,
+   "execution": "unobserved",
+   "status": null,
+   "provenance": "reconstructed",
+   "calls_solver": true,
+   "later_report_writers": 0,
+   "parts": [
+    {
+     "name": "solve.py",
+     "role": "entry",
+     "provenance": "reconstructed",
+     "file": "solve.py",
+     "lines": 239,
+     "sha256": "74e1b918d204b3ba14c7ba40c639fd814d1de90bb1bb8e68371657ead039a6bf"
+    }
+   ]
+  }
+ },
+ {
+  "unit": "energy-market-pricing__pr2-c16x5-20a6d2c2-0001",
+  "harness": "codex",
+  "configuration": "codex-with-skills__openai-gpt-5.5",
+  "skills": true,
+  "model": "gpt-5.5",
+  "reward": 1.0,
+  "tool_calls": 23,
+  "agent_seconds": 330.3,
+  "skills_loaded": [],
+  "skill_reads_failed": 4,
+  "skill_reads_unattributed": 4,
+  "visible_commands": 13,
+  "python_executions": 8,
+  "executions_observable": true,
+  "solver_executions": 4,
+  "files_written": {},
+  "final_program": {
+   "entry": "<stdin_heredoc@c428>",
+   "kind": "stdin_heredoc",
+   "invocation": "c428",
+   "execution": "observed",
+   "status": "completed",
+   "provenance": "recorded",
+   "calls_solver": true,
+   "later_report_writers": 0,
+   "parts": [
+    {
+     "name": "<stdin_heredoc@c428>",
+     "role": "entry",
+     "provenance": "recorded",
+     "file": "entry.py",
+     "lines": 256,
+     "sha256": "8fcf7256b108c7055cb3160a61851d75d396d835849a94362b97b1326ca812d7"
+    }
+   ]
+  }
+ },
+ {
+  "unit": "energy-market-pricing__pr2-c16x5-2b9068a8-0003",
+  "harness": "codex",
+  "configuration": "codex-with-skills__openai-gpt-5.5",
+  "skills": true,
+  "model": "gpt-5.5",
+  "reward": 0.0,
+  "tool_calls": 23,
+  "agent_seconds": 330.0,
+  "skills_loaded": [
+   "dc-power-flow",
+   "economic-dispatch",
+   "locational-marginal-prices",
+   "power-flow-data"
+  ],
+  "skill_reads_failed": 4,
+  "visible_commands": 18,
+  "python_executions": 15,
+  "executions_observable": true,
+  "solver_executions": 9,
+  "files_written": {},
+  "final_program": null
+ },
+ {
+  "unit": "energy-market-pricing__pr2-c16x5-3d6e04a1-0003",
+  "harness": "claude-code",
+  "configuration": "claude-code-no-skills__anthropic-claude-opus-4-7",
+  "skills": false,
+  "model": "claude-opus-4-7",
+  "reward": 1.0,
+  "tool_calls": 13,
+  "agent_seconds": 240.0,
+  "skills_loaded": [],
+  "edit_events": 1,
+  "python_executions": 0,
+  "executions_observable": false,
+  "solver_executions": 0,
+  "files_written": {
+   "solve.py": {
+    "writes": 1,
+    "via": "tool",
+    "provenance": "recorded"
+   }
+  },
+  "final_program": {
+   "entry": "solve.py",
+   "kind": "file",
+   "invocation": null,
+   "execution": "unobserved",
+   "status": null,
+   "provenance": "recorded",
+   "calls_solver": true,
+   "later_report_writers": 0,
+   "parts": [
+    {
+     "name": "solve.py",
+     "role": "entry",
+     "provenance": "recorded",
+     "file": "solve.py",
+     "lines": 313,
+     "sha256": "0e754a63667f93d41d0c4640996631cd565024d573f58feb3f68e6055e653b40"
+    }
+   ]
+  }
+ },
+ {
+  "unit": "energy-market-pricing__pr2-c16x5-4f555688-0002",
+  "harness": "claude-code",
+  "configuration": "claude-code-no-skills__anthropic-claude-opus-4-7",
+  "skills": false,
+  "model": "claude-opus-4-7",
+  "reward": 1.0,
+  "tool_calls": 47,
+  "agent_seconds": 900.0,
+  "skills_loaded": [],
+  "edit_events": 7,
+  "python_executions": 0,
+  "executions_observable": false,
+  "solver_executions": 0,
+  "files_written": {
+   "dcopf.py": {
+    "writes": 1,
+    "via": "tool",
+    "provenance": "recorded"
+   },
+   "dcopf_final.py": {
+    "writes": 1,
+    "via": "tool",
+    "provenance": "recorded"
+   },
+   "dcopf_v2.py": {
+    "writes": 1,
+    "via": "tool",
+    "provenance": "recorded"
+   },
+   "inspect.py": {
+    "writes": 1,
+    "via": "tool",
+    "provenance": "recorded"
+   },
+   "make_report.py": {
+    "writes": 1,
+    "via": "tool",
+    "provenance": "recorded"
+   },
+   "test_feasibility.py": {
+    "writes": 1,
+    "via": "tool",
+    "provenance": "recorded"
+   },
+   "test_feasibility2.py": {
+    "writes": 1,
+    "via": "tool",
+    "provenance": "recorded"
+   }
+  },
+  "final_program": {
+   "entry": "make_report.py",
+   "kind": "file",
+   "invocation": null,
+   "execution": "unobserved",
+   "status": null,
+   "provenance": "probable",
+   "calls_solver": false,
+   "later_report_writers": 0,
+   "parts": [
+    {
+     "name": "make_report.py",
+     "role": "entry",
+     "provenance": "recorded",
+     "file": "make_report.py",
+     "lines": 102,
+     "sha256": "864b5ac96a72a379e31047fc5311e9eb22dbc1406454276a1d129c12ec39c0dc"
+    },
+    {
+     "name": "dcopf_final.py",
+     "role": "produces results.pkl",
+     "provenance": "probable",
+     "file": "dcopf_final.py",
+     "lines": 211,
+     "sha256": "b71850206f46e80b4fdea5a5d516df47006414fb92b01597a3cc5d0c212352ba"
+    }
+   ]
+  }
+ },
+ {
+  "unit": "energy-market-pricing__pr2-c16x5-5f988e9c-0001",
+  "harness": "codex",
+  "configuration": "codex-no-skills__openai-gpt-5.5",
+  "skills": false,
+  "model": "gpt-5.5",
+  "reward": 0.0,
+  "tool_calls": 14,
+  "agent_seconds": 390.0,
+  "skills_loaded": [],
+  "visible_commands": 12,
+  "python_executions": 6,
+  "executions_observable": true,
+  "solver_executions": 2,
+  "files_written": {},
+  "final_program": null
+ },
+ {
+  "unit": "energy-market-pricing__pr2-c16x5-b5860038-0003",
+  "harness": "claude-code",
+  "configuration": "claude-code-with-skills__anthropic-claude-opus-4-7",
+  "skills": true,
+  "model": "claude-opus-4-7",
+  "reward": 1.0,
+  "tool_calls": 22,
+  "agent_seconds": 360.0,
+  "skills_loaded": [
+   "dc-power-flow",
+   "economic-dispatch",
+   "locational-marginal-prices",
+   "power-flow-data"
+  ],
+  "edit_events": 3,
+  "python_executions": 0,
+  "executions_observable": false,
+  "solver_executions": 0,
+  "files_written": {
+   "analysis.py": {
+    "writes": 3,
+    "via": "tool",
+    "provenance": "reconstructed"
+   }
+  },
+  "final_program": {
+   "entry": "analysis.py",
+   "kind": "file",
+   "invocation": null,
+   "execution": "unobserved",
+   "status": null,
+   "provenance": "reconstructed",
+   "calls_solver": true,
+   "later_report_writers": 0,
+   "parts": [
+    {
+     "name": "analysis.py",
+     "role": "entry",
+     "provenance": "reconstructed",
+     "file": "analysis.py",
+     "lines": 246,
+     "sha256": "3993807e17db83cd13afe4fbde14f0b23a5eca6830105ef4739cbdb87a13c606"
+    }
+   ]
+  }
+ },
+ {
+  "unit": "energy-market-pricing__pr2-c16x5-d8c533ff-0001",
+  "harness": "claude-code",
+  "configuration": "claude-code-with-skills__anthropic-claude-opus-4-7",
+  "skills": true,
+  "model": "claude-opus-4-7",
+  "reward": 1.0,
+  "tool_calls": 16,
+  "agent_seconds": 270.0,
+  "skills_loaded": [
+   "dc-power-flow",
+   "economic-dispatch",
+   "locational-marginal-prices",
+   "power-flow-data"
+  ],
+  "edit_events": 2,
+  "python_executions": 0,
+  "executions_observable": false,
+  "solver_executions": 0,
+  "files_written": {
+   "solve.py": {
+    "writes": 2,
+    "via": "tool",
+    "provenance": "reconstructed"
+   }
+  },
+  "final_program": {
+   "entry": "solve.py",
+   "kind": "file",
+   "invocation": null,
+   "execution": "unobserved",
+   "status": null,
+   "provenance": "reconstructed",
+   "calls_solver": true,
+   "later_report_writers": 0,
+   "parts": [
+    {
+     "name": "solve.py",
+     "role": "entry",
+     "provenance": "reconstructed",
+     "file": "solve.py",
+     "lines": 277,
+     "sha256": "bbfdaccf92721863ae7d30a2d63a26c77b6bc0772915f4d8f541e3ab2719830e"
+    }
+   ]
+  }
+ },
+ {
+  "unit": "energy-market-pricing__pr2-c16x5-db47e169-0002",
+  "harness": "codex",
+  "configuration": "codex-no-skills__openai-gpt-5.5",
+  "skills": false,
+  "model": "gpt-5.5",
+  "reward": 0.0,
+  "tool_calls": 30,
+  "agent_seconds": 390.0,
+  "skills_loaded": [],
+  "visible_commands": 26,
+  "python_executions": 10,
+  "executions_observable": true,
+  "solver_executions": 3,
+  "files_written": {},
+  "final_program": null
+ },
+ {
+  "unit": "energy-market-pricing__pr2-c16x5-edf4d3be-0003",
+  "harness": "codex",
+  "configuration": "codex-no-skills__openai-gpt-5.5",
+  "skills": false,
+  "model": "gpt-5.5",
+  "reward": 1.0,
+  "tool_calls": 20,
+  "agent_seconds": 270.0,
+  "skills_loaded": [],
+  "visible_commands": 18,
+  "python_executions": 11,
+  "executions_observable": true,
+  "solver_executions": 4,
+  "files_written": {},
+  "final_program": {
+   "entry": "<stdin_heredoc@c665>",
+   "kind": "stdin_heredoc",
+   "invocation": "c665",
+   "execution": "observed",
+   "status": "completed",
+   "provenance": "recorded",
+   "calls_solver": true,
+   "later_report_writers": 0,
+   "parts": [
+    {
+     "name": "<stdin_heredoc@c665>",
+     "role": "entry",
+     "provenance": "recorded",
+     "file": "entry.py",
+     "lines": 160,
+     "sha256": "1269ebff8c9e1c3421d486677b2e517979fc095bcd22a7764d292caff4a07423"
+    }
+   ]
+  }
+ },
+ {
+  "unit": "energy-market-pricing__pr2-c16x5-ee1f4164-0001",
+  "harness": "claude-code",
+  "configuration": "claude-code-no-skills__anthropic-claude-opus-4-7",
+  "skills": false,
+  "model": "claude-opus-4-7",
+  "reward": 1.0,
+  "tool_calls": 16,
+  "agent_seconds": 300.0,
+  "skills_loaded": [],
+  "edit_events": 2,
+  "python_executions": 0,
+  "executions_observable": false,
+  "solver_executions": 0,
+  "files_written": {
+   "dcopf.py": {
+    "writes": 1,
+    "via": "tool",
+    "provenance": "recorded"
+   },
+   "run_analysis.py": {
+    "writes": 1,
+    "via": "tool",
+    "provenance": "recorded"
+   }
+  },
+  "final_program": {
+   "entry": "run_analysis.py",
+   "kind": "file",
+   "invocation": null,
+   "execution": "unobserved",
+   "status": null,
+   "provenance": "recorded",
+   "calls_solver": false,
+   "later_report_writers": 0,
+   "parts": [
+    {
+     "name": "run_analysis.py",
+     "role": "entry",
+     "provenance": "recorded",
+     "file": "run_analysis.py",
+     "lines": 146,
+     "sha256": "304f1713824c69924a1896803116edeb760cee588052d8a4110a53c025ad1a4f"
+    },
+    {
+     "name": "dcopf.py",
+     "role": "module",
+     "provenance": "recorded",
+     "file": "dcopf.py",
+     "lines": 290,
+     "sha256": "babc4b896b4e96861f6ef45ecbd3f4e9a27d9d4563afe8303212c16cf88195d8"
+    }
+   ]
+  }
+ },
+ {
+  "unit": "energy-market-pricing__pr2-c16x5-fb0ef13e-0002",
+  "harness": "codex",
+  "configuration": "codex-with-skills__openai-gpt-5.5",
+  "skills": true,
+  "model": "gpt-5.5",
+  "reward": 1.0,
+  "tool_calls": 22,
+  "agent_seconds": 240.0,
+  "skills_loaded": [],
+  "skill_reads_failed": 4,
+  "skill_reads_unattributed": 4,
+  "visible_commands": 13,
+  "python_executions": 8,
+  "executions_observable": true,
+  "solver_executions": 3,
+  "files_written": {},
+  "final_program": {
+   "entry": "<stdin_heredoc@c457>",
+   "kind": "stdin_heredoc",
+   "invocation": "c457",
+   "execution": "observed",
+   "status": "failed",
+   "provenance": "recorded",
+   "calls_solver": true,
+   "later_report_writers": 0,
+   "parts": [
+    {
+     "name": "<stdin_heredoc@c457>",
+     "role": "entry",
+     "provenance": "recorded",
+     "file": "entry.py",
+     "lines": 303,
+     "sha256": "c605f0a19abba90b59ac9a33a631df9586b9421465b9108b0a9fc5efe977d8ea"
+    }
+   ]
+  }
+ },
+ {
+  "unit": "energy-market-pricing__pr2-missing-capped5-0df133a793",
+  "harness": "gemini-cli",
+  "configuration": "gemini-cli-with-skills__google-gemini-3.1-pro",
+  "skills": true,
+  "model": "gemini-3.1-pro-preview",
+  "reward": 1.0,
+  "tool_calls": 50,
+  "agent_seconds": 630.0,
+  "skills_loaded": [
+   "dc-power-flow",
+   "economic-dispatch",
+   "locational-marginal-prices"
+  ],
+  "edit_events": 1,
+  "visible_commands": 43,
+  "python_executions": 32,
+  "executions_observable": true,
+  "solver_executions": 15,
+  "files_written": {
+   "print_duals.py": {
+    "writes": 1,
+    "via": "shell",
+    "provenance": "recorded"
+   },
+   "print_expr.py": {
+    "writes": 1,
+    "via": "shell",
+    "provenance": "recorded"
+   },
+   "print_raw_duals.py": {
+    "writes": 1,
+    "via": "shell",
+    "provenance": "recorded"
+   },
+   "print_reserve_mcp.py": {
+    "writes": 1,
+    "via": "shell",
+    "provenance": "recorded"
+   },
+   "solve_dcopf.py": {
+    "writes": 1,
+    "via": "shell",
+    "provenance": "recorded"
+   },
+   "test_dual.py": {
+    "writes": 1,
+    "via": "shell",
+    "provenance": "recorded"
+   },
+   "test_dual2.py": {
+    "writes": 1,
+    "via": "shell",
+    "provenance": "recorded"
+   },
+   "test_dual3.py": {
+    "writes": 1,
+    "via": "shell",
+    "provenance": "recorded"
+   },
+   "test_dual4.py": {
+    "writes": 1,
+    "via": "shell",
+    "provenance": "recorded"
+   },
+   "test_dual_form.py": {
+    "writes": 2,
+    "via": "shell",
+    "provenance": "recorded"
+   },
+   "test_dual_script.py": {
+    "writes": 1,
+    "via": "shell",
+    "provenance": "recorded"
+   },
+   "test_dual_solver.py": {
+    "writes": 1,
+    "via": "shell",
+    "provenance": "recorded"
+   },
+   "test_dual_structure.py": {
+    "writes": 1,
+    "via": "shell",
+    "provenance": "recorded"
+   },
+   "test_pd_increase.py": {
+    "writes": 1,
+    "via": "shell",
+    "provenance": "recorded"
+   }
+  },
+  "final_program": {
+   "entry": "solve_dcopf.py",
+   "kind": "script_ref",
+   "invocation": "c848",
+   "execution": "observed",
+   "status": "completed",
+   "provenance": "probable",
+   "calls_solver": true,
+   "later_report_writers": 0,
+   "parts": [
+    {
+     "name": "solve_dcopf.py",
+     "role": "entry",
+     "provenance": "probable",
+     "file": "solve_dcopf.py",
+     "lines": 206,
+     "sha256": "bb6b6057e0e3f701f9297ab845543dbf843c3255d59cb7faff3599fee62583f6"
+    }
+   ]
+  }
+ },
+ {
+  "unit": "energy-market-pricing__pr2-missing-capped5-10f057bda3",
+  "harness": "openhands",
+  "configuration": "openhands-with-skills__openai-gpt-5.5",
+  "skills": true,
+  "model": "openai/gpt-5.5",
+  "reward": 1.0,
+  "tool_calls": 16,
+  "agent_seconds": 300.0,
+  "skills_loaded": [
+   "dc-power-flow",
+   "economic-dispatch",
+   "locational-marginal-prices",
+   "power-flow-data"
+  ],
+  "lossy_program_writes": 1,
+  "visible_commands": 8,
+  "python_executions": 5,
+  "executions_observable": true,
+  "solver_executions": 2,
+  "files_written": {},
+  "final_program": null
+ },
+ {
+  "unit": "energy-market-pricing__pr2-missing-capped5-1b5810d667",
+  "harness": "openhands",
+  "configuration": "openhands-no-skills__openai-gpt-5.5",
+  "skills": false,
+  "model": "openai/gpt-5.5",
+  "reward": 1.0,
+  "tool_calls": 15,
+  "agent_seconds": 300.0,
+  "skills_loaded": [],
+  "lossy_program_writes": 1,
+  "visible_commands": 10,
+  "python_executions": 6,
+  "executions_observable": true,
+  "solver_executions": 2,
+  "files_written": {},
+  "final_program": null
+ },
+ {
+  "unit": "energy-market-pricing__pr2-missing-capped5-2d63dc8940",
+  "harness": "gemini-cli",
+  "configuration": "gemini-cli-no-skills__google-gemini-3.1-pro",
+  "skills": false,
+  "model": "gemini-3.1-pro-preview",
+  "reward": 1.0,
+  "tool_calls": 63,
+  "agent_seconds": 420.0,
+  "skills_loaded": [],
+  "visible_commands": 63,
+  "python_executions": 53,
+  "executions_observable": true,
+  "solver_executions": 6,
+  "files_written": {
+   "check_dcopf.py": {
+    "writes": 1,
+    "via": "shell",
+    "provenance": "recorded"
+   },
+   "check_gen.py": {
+    "writes": 1,
+    "via": "shell",
+    "provenance": "recorded"
+   },
+   "generate_report.py": {
+    "writes": 1,
+    "via": "shell",
+    "provenance": "recorded"
+   },
+   "get_flow.py": {
+    "writes": 1,
+    "via": "shell",
+    "provenance": "recorded"
+   },
+   "solve_market.py": {
+    "writes": 2,
+    "via": "shell",
+    "provenance": "recorded"
+   },
+   "test_eq.py": {
+    "writes": 1,
+    "via": "shell",
+    "provenance": "recorded"
+   },
+   "test_lmp.py": {
+    "writes": 1,
+    "via": "shell",
+    "provenance": "recorded"
+   },
+   "test_lmp2.py": {
+    "writes": 1,
+    "via": "shell",
+    "provenance": "recorded"
+   },
+   "test_lmp3.py": {
+    "writes": 1,
+    "via": "shell",
+    "provenance": "recorded"
+   },
+   "test_lmp4.py": {
+    "writes": 1,
+    "via": "shell",
+    "provenance": "recorded"
+   },
+   "test_lmp5.py": {
+    "writes": 1,
+    "via": "shell",
+    "provenance": "recorded"
+   },
+   "test_lmp6.py": {
+    "writes": 1,
+    "via": "shell",
+    "provenance": "recorded"
+   },
+   "verify_report.py": {
+    "writes": 1,
+    "via": "shell",
+    "provenance": "recorded"
+   }
+  },
+  "final_program": {
+   "entry": "generate_report.py",
+   "kind": "script_ref",
+   "invocation": "c1275",
+   "execution": "observed",
+   "status": "completed",
+   "provenance": "probable",
+   "calls_solver": false,
+   "later_report_writers": 0,
+   "parts": [
+    {
+     "name": "generate_report.py",
+     "role": "entry",
+     "provenance": "probable",
+     "file": "generate_report.py",
+     "lines": 60,
+     "sha256": "d6401954c1461e33003b767f69468529b09e1ae5f9cde72c182549d922415ffb"
+    },
+    {
+     "name": "solve_market.py",
+     "role": "module",
+     "provenance": "recorded",
+     "file": "solve_market.py",
+     "lines": 141,
+     "sha256": "a3e412685092e159863b749c32905d68bbf3d8cbad0a6102669e6b0dc8ed449d"
+    }
+   ]
+  }
+ },
+ {
+  "unit": "energy-market-pricing__pr2-missing-capped5-30a0751504",
+  "harness": "gemini-cli",
+  "configuration": "gemini-cli-with-skills__google-gemini-3.1-pro",
+  "skills": true,
+  "model": "gemini-3.1-pro-preview",
+  "reward": 1.0,
+  "tool_calls": 26,
+  "agent_seconds": 330.0,
+  "skills_loaded": [
+   "dc-power-flow",
+   "economic-dispatch",
+   "locational-marginal-prices",
+   "power-flow-data"
+  ],
+  "edit_events": 2,
+  "visible_commands": 18,
+  "python_executions": 9,
+  "executions_observable": true,
+  "solver_executions": 9,
+  "files_written": {
+   "run_opf.py": {
+    "writes": 2,
+    "via": "shell",
+    "provenance": "recorded"
+   },
+   "test_cvxpy.py": {
+    "writes": 1,
+    "via": "shell",
+    "provenance": "recorded"
+   },
+   "test_cvxpy2.py": {
+    "writes": 1,
+    "via": "shell",
+    "provenance": "recorded"
+   },
+   "test_cvxpy3.py": {
+    "writes": 1,
+    "via": "shell",
+    "provenance": "recorded"
+   },
+   "test_cvxpy4.py": {
+    "writes": 1,
+    "via": "shell",
+    "provenance": "recorded"
+   }
+  },
+  "final_program": {
+   "entry": "run_opf.py",
+   "kind": "script_ref",
+   "invocation": "c899",
+   "execution": "observed",
+   "status": "completed",
+   "provenance": "probable",
+   "calls_solver": true,
+   "later_report_writers": 0,
+   "parts": [
+    {
+     "name": "run_opf.py",
+     "role": "entry",
+     "provenance": "probable",
+     "file": "run_opf.py",
+     "lines": 203,
+     "sha256": "2d08fc1bf3b34fab5a92448c4ee5cc1090de08f78b718067ee00e7e1a304d350"
+    }
+   ]
+  }
+ },
+ {
+  "unit": "energy-market-pricing__pr2-missing-capped5-49ae2a6179",
+  "harness": "gemini-cli",
+  "configuration": "gemini-cli-no-skills__google-gemini-3.1-pro",
+  "skills": false,
+  "model": "gemini-3.1-pro-preview",
+  "reward": 0.0,
+  "tool_calls": 36,
+  "agent_seconds": 510.0,
+  "skills_loaded": [],
+  "visible_commands": 34,
+  "python_executions": 30,
+  "executions_observable": true,
+  "solver_executions": 9,
+  "files_written": {
+   "generate_report.py": {
+    "writes": 1,
+    "via": "shell",
+    "provenance": "recorded"
+   },
+   "solve_dc_opf.py": {
+    "writes": 2,
+    "via": "shell",
+    "provenance": "recorded"
+   },
+   "test_dual.py": {
+    "writes": 1,
+    "via": "shell",
+    "provenance": "recorded"
+   },
+   "test_dual_2.py": {
+    "writes": 1,
+    "via": "shell",
+    "provenance": "recorded"
+   },
+   "test_dual_3.py": {
+    "writes": 1,
+    "via": "shell",
+    "provenance": "recorded"
+   }
+  },
+  "final_program": null
+ },
+ {
+  "unit": "energy-market-pricing__pr2-missing-capped5-54d14d3b90",
+  "harness": "openhands",
+  "configuration": "openhands-with-skills__anthropic-claude-opus-4-7",
+  "skills": true,
+  "model": "anthropic/claude-opus-4-7",
+  "reward": 1.0,
+  "tool_calls": 31,
+  "agent_seconds": 570.0,
+  "skills_loaded": [
+   "dc-power-flow",
+   "economic-dispatch",
+   "locational-marginal-prices",
+   "power-flow-data"
+  ],
+  "edit_events": 2,
+  "visible_commands": 20,
+  "python_executions": 17,
+  "executions_observable": true,
+  "solver_executions": 10,
+  "files_written": {
+   "run_analysis.py": {
+    "writes": 2,
+    "via": "tool",
+    "provenance": "reconstructed"
+   }
+  },
+  "final_program": {
+   "entry": "run_analysis.py",
+   "kind": "script_ref",
+   "invocation": "c1690",
+   "execution": "observed",
+   "status": "completed",
+   "provenance": "probable",
+   "calls_solver": true,
+   "later_report_writers": 0,
+   "parts": [
+    {
+     "name": "run_analysis.py",
+     "role": "entry",
+     "provenance": "probable",
+     "file": "run_analysis.py",
+     "lines": 361,
+     "sha256": "3677f4e4f34ce2dece238444ea09eabb11d5e3ad4557720c99590bd92096ccf9"
+    }
+   ]
+  }
+ },
+ {
+  "unit": "energy-market-pricing__pr2-missing-capped5-7efa74ad2e",
+  "harness": "openhands",
+  "configuration": "openhands-no-skills__openai-gpt-5.5",
+  "skills": false,
+  "model": "openai/gpt-5.5",
+  "reward": 1.0,
+  "tool_calls": 22,
+  "agent_seconds": 360.0,
+  "skills_loaded": [],
+  "lossy_program_writes": 1,
+  "visible_commands": 17,
+  "python_executions": 13,
+  "executions_observable": true,
+  "solver_executions": 3,
+  "files_written": {},
+  "final_program": null
+ },
+ {
+  "unit": "energy-market-pricing__pr2-missing-capped5-817f70aeb4",
+  "harness": "openhands",
+  "configuration": "openhands-with-skills__anthropic-claude-opus-4-7",
+  "skills": true,
+  "model": "anthropic/claude-opus-4-7",
+  "reward": 0.0,
+  "tool_calls": 23,
+  "agent_seconds": 570.0,
+  "skills_loaded": [
+   "dc-power-flow",
+   "economic-dispatch",
+   "locational-marginal-prices"
+  ],
+  "edit_events": 1,
+  "visible_commands": 15,
+  "python_executions": 12,
+  "executions_observable": true,
+  "solver_executions": 6,
+  "files_written": {
+   "run_analysis.py": {
+    "writes": 1,
+    "via": "tool",
+    "provenance": "recorded"
+   }
+  },
+  "final_program": null
+ },
+ {
+  "unit": "energy-market-pricing__pr2-missing-capped5-825749b5d2",
+  "harness": "openhands",
+  "configuration": "openhands-no-skills__anthropic-claude-opus-4-7",
+  "skills": false,
+  "model": "anthropic/claude-opus-4-7",
+  "reward": 0.0,
+  "tool_calls": 26,
+  "agent_seconds": 630.0,
+  "skills_loaded": [],
+  "edit_events": 2,
+  "visible_commands": 20,
+  "python_executions": 14,
+  "executions_observable": true,
+  "solver_executions": 5,
+  "files_written": {
+   "dcopf_analysis.py": {
+    "writes": 2,
+    "via": "tool",
+    "provenance": "reconstructed"
+   }
+  },
+  "final_program": null
+ },
+ {
+  "unit": "energy-market-pricing__pr2-missing-capped5-c284f1f922",
+  "harness": "openhands",
+  "configuration": "openhands-no-skills__openai-gpt-5.5",
+  "skills": false,
+  "model": "openai/gpt-5.5",
+  "reward": 1.0,
+  "tool_calls": 24,
+  "agent_seconds": 360.0,
+  "skills_loaded": [],
+  "visible_commands": 20,
+  "python_executions": 16,
+  "executions_observable": true,
+  "solver_executions": 8,
+  "files_written": {
+   "solve_market.py": {
+    "writes": 1,
+    "via": "shell",
+    "provenance": "reconstructed"
+   }
+  },
+  "final_program": {
+   "entry": "solve_market.py",
+   "kind": "script_ref",
+   "invocation": "c2409",
+   "execution": "observed",
+   "status": "completed",
+   "provenance": "probable",
+   "calls_solver": true,
+   "later_report_writers": 1,
+   "parts": [
+    {
+     "name": "solve_market.py",
+     "role": "entry",
+     "provenance": "probable",
+     "file": "solve_market.py",
+     "lines": 235,
+     "sha256": "8ef3b55f3c0000b88475adc9506cb000d39654338d5439dfa661fa38433696e8"
+    },
+    {
+     "name": "<stdin_heredoc@c2412>",
+     "role": "postprocess",
+     "provenance": "reconstructed",
+     "file": "post_1.py",
+     "lines": 29,
+     "sha256": "7c02aa0e8948b73844cba5d7f8d9cf537bdc2c05f35872d36f43da042bc5d18b"
+    }
+   ]
+  }
+ },
+ {
+  "unit": "energy-market-pricing__pr2-missing-capped5-c4a6381c0c",
+  "harness": "openhands",
+  "configuration": "openhands-no-skills__anthropic-claude-opus-4-7",
+  "skills": false,
+  "model": "anthropic/claude-opus-4-7",
+  "reward": 1.0,
+  "tool_calls": 24,
+  "agent_seconds": 540.0,
+  "skills_loaded": [],
+  "edit_events": 3,
+  "visible_commands": 17,
+  "python_executions": 12,
+  "executions_observable": true,
+  "solver_executions": 2,
+  "files_written": {
+   "build_report.py": {
+    "writes": 1,
+    "via": "tool",
+    "provenance": "recorded"
+   },
+   "solve.py": {
+    "writes": 2,
+    "via": "tool",
+    "provenance": "reconstructed"
+   }
+  },
+  "final_program": {
+   "entry": "build_report.py",
+   "kind": "script_ref",
+   "invocation": "c1976",
+   "execution": "observed",
+   "status": "completed",
+   "provenance": "probable",
+   "calls_solver": false,
+   "later_report_writers": 0,
+   "parts": [
+    {
+     "name": "build_report.py",
+     "role": "entry",
+     "provenance": "probable",
+     "file": "build_report.py",
+     "lines": 119,
+     "sha256": "6a050f8bac354df2d6e1e59f7a12c70eefd15a5780efb2427ddfcb3776389a3c"
+    },
+    {
+     "name": "solve.py",
+     "role": "module",
+     "provenance": "reconstructed",
+     "file": "solve.py",
+     "lines": 340,
+     "sha256": "a4f3e2f9aa61b6e7a2425545327bd67dd4bd15602addb47bf939810999730d49"
+    }
+   ]
+  }
+ },
+ {
+  "unit": "energy-market-pricing__pr2-missing-capped5-cdced48563",
+  "harness": "gemini-cli",
+  "configuration": "gemini-cli-with-skills__google-gemini-3.1-pro",
+  "skills": true,
+  "model": "gemini-3.1-pro-preview",
+  "reward": 1.0,
+  "tool_calls": 31,
+  "agent_seconds": 360.0,
+  "skills_loaded": [
+   "dc-power-flow",
+   "economic-dispatch",
+   "locational-marginal-prices",
+   "power-flow-data"
+  ],
+  "visible_commands": 27,
+  "python_executions": 14,
+  "executions_observable": true,
+  "solver_executions": 10,
+  "files_written": {
+   "generate_report.py": {
+    "writes": 1,
+    "via": "shell",
+    "provenance": "recorded"
+   },
+   "solve_opf.py": {
+    "writes": 1,
+    "via": "shell",
+    "provenance": "recorded"
+   },
+   "test_dual.py": {
+    "writes": 1,
+    "via": "shell",
+    "provenance": "recorded"
+   },
+   "test_dual_2.py": {
+    "writes": 1,
+    "via": "shell",
+    "provenance": "recorded"
+   },
+   "test_dual_3.py": {
+    "writes": 1,
+    "via": "shell",
+    "provenance": "recorded"
+   },
+   "test_dual_4.py": {
+    "writes": 1,
+    "via": "shell",
+    "provenance": "recorded"
+   },
+   "test_dual_5.py": {
+    "writes": 1,
+    "via": "shell",
+    "provenance": "recorded"
+   },
+   "test_dual_perturb.py": {
+    "writes": 1,
+    "via": "shell",
+    "provenance": "recorded"
+   },
+   "test_dual_signs.py": {
+    "writes": 1,
+    "via": "shell",
+    "provenance": "recorded"
+   }
+  },
+  "final_program": {
+   "entry": "generate_report.py",
+   "kind": "script_ref",
+   "invocation": "c909",
+   "execution": "observed",
+   "status": "completed",
+   "provenance": "probable",
+   "calls_solver": true,
+   "later_report_writers": 0,
+   "parts": [
+    {
+     "name": "generate_report.py",
+     "role": "entry",
+     "provenance": "probable",
+     "file": "generate_report.py",
+     "lines": 201,
+     "sha256": "bf41edcc131a225ec65a07eb6812a1f8c8eea9130e52e691dd8944f6007761b6"
+    }
+   ]
+  }
+ },
+ {
+  "unit": "energy-market-pricing__pr2-missing-capped5-e98b4e3522",
+  "harness": "openhands",
+  "configuration": "openhands-with-skills__openai-gpt-5.5",
+  "skills": true,
+  "model": "openai/gpt-5.5",
+  "reward": 1.0,
+  "tool_calls": 22,
+  "agent_seconds": 390.0,
+  "skills_loaded": [
+   "dc-power-flow",
+   "economic-dispatch",
+   "locational-marginal-prices",
+   "power-flow-data"
+  ],
+  "lossy_program_writes": 1,
+  "visible_commands": 10,
+  "python_executions": 7,
+  "executions_observable": true,
+  "solver_executions": 0,
+  "files_written": {},
+  "final_program": null
+ },
+ {
+  "unit": "energy-market-pricing__pr2-missing-capped5-f14b93c74b",
+  "harness": "openhands",
+  "configuration": "openhands-no-skills__anthropic-claude-opus-4-7",
+  "skills": false,
+  "model": "anthropic/claude-opus-4-7",
+  "reward": 0.0,
+  "tool_calls": 18,
+  "agent_seconds": 420.0,
+  "skills_loaded": [],
+  "edit_events": 2,
+  "visible_commands": 13,
+  "python_executions": 10,
+  "executions_observable": true,
+  "solver_executions": 3,
+  "files_written": {
+   "sanity_check.py": {
+    "writes": 1,
+    "via": "tool",
+    "provenance": "recorded"
+   },
+   "solve_dcopf.py": {
+    "writes": 1,
+    "via": "tool",
+    "provenance": "recorded"
+   }
+  },
+  "final_program": null
+ },
+ {
+  "unit": "energy-market-pricing__pr2-missing-capped5-f934679d2b",
+  "harness": "gemini-cli",
+  "configuration": "gemini-cli-no-skills__google-gemini-3.1-pro",
+  "skills": false,
+  "model": "gemini-3.1-pro-preview",
+  "reward": 1.0,
+  "tool_calls": 35,
+  "agent_seconds": 810.1,
+  "skills_loaded": [],
+  "visible_commands": 33,
+  "python_executions": 22,
+  "executions_observable": true,
+  "solver_executions": 2,
+  "files_written": {
+   "run_market.py": {
+    "writes": 3,
+    "via": "shell",
+    "provenance": "recorded"
+   }
+  },
+  "final_program": {
+   "entry": "run_market.py",
+   "kind": "script_ref",
+   "invocation": "c1348",
+   "execution": "observed",
+   "status": "completed",
+   "provenance": "probable",
+   "calls_solver": false,
+   "later_report_writers": 0,
+   "parts": [
+    {
+     "name": "run_market.py",
+     "role": "entry",
+     "provenance": "probable",
+     "file": "run_market.py",
+     "lines": 120,
+     "sha256": "c29830d0be70e892336d9c0c32daa3df543eea05b88ac37deae7d416536ea24a"
+    }
+   ]
+  }
+ },
+ {
+  "unit": "energy-market-pricing__pr2-missing-capped5-fb2c881782",
+  "harness": "openhands",
+  "configuration": "openhands-with-skills__openai-gpt-5.5",
+  "skills": true,
+  "model": "openai/gpt-5.5",
+  "reward": 1.0,
+  "tool_calls": 20,
+  "agent_seconds": 210.0,
+  "skills_loaded": [
+   "dc-power-flow",
+   "economic-dispatch",
+   "locational-marginal-prices",
+   "power-flow-data"
+  ],
+  "lossy_program_writes": 1,
+  "visible_commands": 9,
+  "python_executions": 5,
+  "executions_observable": true,
+  "solver_executions": 2,
+  "files_written": {},
+  "final_program": null
+ },
+ {
+  "unit": "energy-market-pricing__pr2-missing-capped5-fda1aa167e",
+  "harness": "openhands",
+  "configuration": "openhands-with-skills__anthropic-claude-opus-4-7",
+  "skills": true,
+  "model": "anthropic/claude-opus-4-7",
+  "reward": 1.0,
+  "tool_calls": 26,
+  "agent_seconds": 570.0,
+  "skills_loaded": [
+   "dc-power-flow",
+   "economic-dispatch",
+   "locational-marginal-prices",
+   "power-flow-data"
+  ],
+  "edit_events": 3,
+  "visible_commands": 14,
+  "python_executions": 10,
+  "executions_observable": true,
+  "solver_executions": 5,
+  "files_written": {
+   "AGENTS.md": {
+    "writes": 1,
+    "via": "tool",
+    "provenance": "recorded"
+   },
+   "run_analysis.py": {
+    "writes": 2,
+    "via": "tool",
+    "provenance": "reconstructed"
+   }
+  },
+  "final_program": {
+   "entry": "run_analysis.py",
+   "kind": "script_ref",
+   "invocation": "c1721",
+   "execution": "observed",
+   "status": "completed",
+   "provenance": "probable",
+   "calls_solver": true,
+   "later_report_writers": 0,
+   "parts": [
+    {
+     "name": "run_analysis.py",
+     "role": "entry",
+     "provenance": "probable",
+     "file": "run_analysis.py",
+     "lines": 267,
+     "sha256": "54fd740fc9baaef6420e841838ba222bafe9ab3e4a661714547193d33302cad4"
+    }
+   ]
+  }
+ }
+]

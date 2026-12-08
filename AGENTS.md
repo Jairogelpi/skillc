@@ -65,7 +65,7 @@ Reorganizada el 2026-12-07 para empezar por trazas reales antes de seguir diseñ
 | E1.08 | Síntesis de programas reutilizables | Pendiente |
 | E1.09 | Ejecución sobre entradas nuevas | Pendiente |
 | E1.10 | Benchmark experimental | Pendiente |
-| **E1.C1** | **Corte vertical: primera habilidad compilada de extremo a extremo** (`energy-market-pricing`) | **En curso (prioridad)**: .01 selección ✔ |
+| **E1.C1** | **Corte vertical: primera habilidad compilada de extremo a extremo** (`energy-market-pricing`) | **En curso (prioridad)**: .01 selección ✔ (aprobada con condiciones), .02 recuperación ✔, .03 operaciones ✔ (pendientes de revisión) |
 
 **Experimentos de E1.04:**
 
@@ -349,7 +349,10 @@ skillc/
 │   ├── ir_inventory.py        # E1.04.02.03.01: construcciones observadas -> conceptos de la IR; Windows vs Linux
 │   └── results/parsers/, results/ir/   # summary.md, stats.json; inventory.md, inventory.json
 ├── experiments/e1_c1/   # E1.C1 corte vertical: fetch_task.py (fuentes de SkillsBench en commit fijo + manifiesto),
-│                        # select_skill.py -> results/selection.md
+│                        # select_skill.py -> results/selection.md,
+│                        # extract_programs.py -> results/programs.json (programas finales con procedencia;
+│                        #   código en data/raw/e1_c1/programs/, no versionado),
+│                        # analyze_programs.py -> results/operations.{md,json} (AST; nunca lee oracle/ ni verifier/)
 ├── scripts/
 │   ├── requirements.txt                    # huggingface_hub==2.6.0
 │   ├── fetch_skillsbench_sample.py         # --sample v1|v2: descarga y escribe el manifiesto
@@ -535,11 +538,12 @@ Añade las entradas nuevas al final, con fecha (AAAA-MM-DD), qué se hizo y por 
   - priorizar un corte vertical (una habilidad real compilada y ejecutada de extremo a extremo).
 
   **Selección.** Datos reproducibles (`experiments/e1_c1/select_skill.py`): `energy-market-pricing`.
-  - Mayor efecto de la habilidad (+20 %).
+  - Mayor efecto de la habilidad (+20 pp; corregido: puntos porcentuales, no un 20 % relativo).
   - El verificador es autocontenido y parametrizable: tres constantes y recalcula el óptimo, así que hay verdad
     automática para entradas nuevas.
   - 19/24 trials extraen LMP, con tres resolutores distintos.
-  - 7 trials exitosos tienen un programa completo y legible con las constantes visibles.
+  - 7 trials exitosos tienen un programa completo y legible con las constantes visibles (cifra incompleta: en
+    E1.C1.02 son 18 de 23).
 
   **Fuentes.** Descargadas en el commit `e92b502a` (`fetch_task.py`, manifiesto con SHA-256). Se comprobó que la
   instrucción de los 30 trials coincide con `task.md` y que la red coincide con la que vieron los agentes.
@@ -551,3 +555,43 @@ Añade las entradas nuevas al final, con fecha (AAAA-MM-DD), qué se hizo y por 
   - Primera estrategia propuesta: elevar y parametrizar los programas de las trazas (enlaza con H7).
 
   Siguiente: aprobación de la selección y del plan de los pasos 2-8.
+- **2026-12-08 — E1.C1 aprobado con condiciones; E1.C1.02 Recuperación y E1.C1.03 Operaciones.**
+
+  **Condiciones del investigador** (detalle en el informe de E1.C1):
+  - C1 es una prueba de viabilidad, no de novedad científica.
+  - Sin reglas manuales del dominio eléctrico en el compilador; registrar toda intervención humana.
+  - Separar compilación, oráculo y evaluación.
+  - Líneas base B0-B3, C1 y la ablación C1−S (sin SKILL.md); niveles de generalización G0-G5.
+  - Diez casos congelados antes de compilar, incluidos un caso sin congestión y uno infactible (rechazo
+    explícito).
+  - Verificación ampliada: invariantes físicos, optimalidad, coherencia primal-dual de los LMP sin exigir igualdad
+    exacta, y efectos externos.
+  - Objetivos de aceptación; 25 USD con tres pilotos de coste; contabilizar la compilación y su amortización.
+  - Correcciones: el efecto se mide en pp; una habilidad que empeora al agente puede servir al compilador; la
+    selección tiene sesgo (caso más favorable).
+
+  **.02 Recuperación** (`extract_programs.py`).
+  - La cifra de «7 programas» era incompleta: los agentes también escriben con herramientas de edición
+    (`Write`/`Edit` de Claude Code, `file_editor` de OpenHands), invisibles en el shell.
+  - Se reconstruyen con verificación línea a línea; si un parche no encaja, se marca `unrecoverable`.
+  - Resultado: **18 de 23** trials exitosos (10 con habilidades y 8 sin ellas), cada uno con procedencia
+    (5 `recorded`, 3 `reconstructed`, 10 `probable`), sus módulos, productores y posprocesos.
+  - Los 5 irrecuperables son de OpenHands con GPT-5.5: título ACP aplanado sin eco.
+  - La condición «con habilidades» no garantiza su uso: Codex con habilidades no muestra ninguna carga
+    atribuible.
+
+  **.03 Operaciones** (`analyze_programs.py`, solo AST + `task.md` + `column_info` + SKILL.md).
+  - La forma común es `resolver(red, escenario)` llamada 2 veces (17/18): el límite de parametrización ya está en
+    los programas.
+  - 64, 1501, 20 (siempre como `1.2`), 99 y las rutas aparecen como literales en 18/18. «three» es ambiguo (el
+    literal 3 también es un código de nudo).
+  - Las habilidades eligen el resolutor (cvxpy en 8/10 programas con habilidades y en 0/8 sin ellas).
+  - Hay tres modos de uso: copiar, leer y escribir código propio, o ninguno.
+  - **El SKILL.md de LMP prescribe `dual × baseMVA`, que es un error de 10⁴**: ningún programa exitoso lo
+    conserva y el signo varía entre programas. El verificador original no lo detectaría, así que la
+    verificación primal-dual es imprescindible.
+
+  **Error corregido:** `python -I` ignora `PYTHONIOENCODING`; se usa `sys.stdout.reconfigure`.
+
+  Siguiente: revisión del investigador; después el paso 4 (IR mínima), con los diez casos congelados y la
+  verificación ampliada antes de compilar.

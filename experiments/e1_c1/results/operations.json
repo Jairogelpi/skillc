@@ -1,0 +1,4351 @@
+{
+ "request": {
+  "schema_keys": [
+   "base_case",
+   "base_lmp",
+   "binding_lines",
+   "bus",
+   "buses_with_largest_lmp_drop",
+   "cf_lmp",
+   "congestion_relieved",
+   "cost_reduction_dollars_per_hour",
+   "counterfactual",
+   "delta",
+   "flow_MW",
+   "from",
+   "impact_analysis",
+   "limit_MW",
+   "lmp_by_bus",
+   "lmp_dollars_per_MWh",
+   "reserve_mcp_dollars_per_MWh",
+   "to",
+   "total_cost_dollars_per_hour"
+  ],
+  "numbers": [
+   1.0,
+   3.0,
+   20.0,
+   64.0,
+   99.0,
+   1501.0
+  ],
+  "files": [
+   "network.json",
+   "report.json"
+  ]
+ },
+ "network": {
+  "keys": [
+   "baseMVA",
+   "branch",
+   "bus",
+   "column_info",
+   "description",
+   "gen",
+   "gencost",
+   "name",
+   "reserve_capacity",
+   "reserve_requirement"
+  ],
+  "columns": {
+   "bus": {
+    "0": "BUS_I",
+    "1": "BUS_TYPE",
+    "2": "PD",
+    "3": "QD",
+    "4": "GS",
+    "5": "BS",
+    "6": "BUS_AREA",
+    "7": "VM",
+    "8": "VA",
+    "9": "BASE_KV",
+    "10": "ZONE",
+    "11": "VMAX",
+    "12": "VMIN"
+   },
+   "gen": {
+    "0": "GEN_BUS",
+    "1": "PG",
+    "2": "QG",
+    "3": "QMAX",
+    "4": "QMIN",
+    "5": "VG",
+    "6": "MBASE",
+    "7": "GEN_STATUS",
+    "8": "PMAX",
+    "9": "PMIN"
+   },
+   "branch": {
+    "0": "F_BUS",
+    "1": "T_BUS",
+    "2": "BR_R",
+    "3": "BR_X",
+    "4": "BR_B",
+    "5": "RATE_A",
+    "6": "RATE_B",
+    "7": "RATE_C",
+    "8": "TAP",
+    "9": "SHIFT",
+    "10": "BR_STATUS",
+    "11": "ANGMIN",
+    "12": "ANGMAX"
+   },
+   "gencost": {
+    "0": "MODEL",
+    "1": "STARTUP",
+    "2": "SHUTDOWN",
+    "3": "NCOST"
+   },
+   "reserve": {}
+  }
+ },
+ "programs": [
+  {
+   "unit": "energy-market-pricing__pr2-c16x5-0aa12b42-0002",
+   "harness": "claude-code",
+   "model": "claude-opus-4-7",
+   "skills": true,
+   "skills_loaded": [
+    "dc-power-flow",
+    "economic-dispatch",
+    "locational-marginal-prices",
+    "power-flow-data"
+   ],
+   "provenance": "reconstructed",
+   "execution": "unobserved",
+   "parts": [
+    "entry"
+   ],
+   "python_executions": 0,
+   "solver_executions": 0,
+   "files_written": 1,
+   "rewrites": 2,
+   "lines": 239,
+   "imports": [
+    "cvxpy",
+    "json",
+    "numpy"
+   ],
+   "solver_libs": [
+    "cvxpy"
+   ],
+   "solve": {
+    "solve_call_sites": 1,
+    "backends": {
+     "HIGHS": 1
+    },
+    "reuse": {
+     "function called 2x": 1
+    },
+    "scenario_loop": false
+   },
+   "input_keys": [
+    "baseMVA",
+    "branch",
+    "bus",
+    "gen",
+    "gencost",
+    "reserve_capacity",
+    "reserve_requirement"
+   ],
+   "columns": {
+    "branch.F_BUS": 2,
+    "branch.RATE_A": 3,
+    "branch.T_BUS": 2,
+    "bus.BUS_I": 2,
+    "bus.BUS_TYPE": 1,
+    "bus.PD": 1,
+    "gen.PMAX": 2,
+    "gen.PMIN": 1,
+    "gencost.NCOST": 1
+   },
+   "output_keys": [
+    "base_case",
+    "base_lmp",
+    "binding_lines",
+    "bus",
+    "buses_with_largest_lmp_drop",
+    "cf_lmp",
+    "congestion_relieved",
+    "cost_reduction_dollars_per_hour",
+    "counterfactual",
+    "delta",
+    "flow_MW",
+    "from",
+    "impact_analysis",
+    "limit_MW",
+    "lmp_by_bus",
+    "lmp_dollars_per_MWh",
+    "reserve_mcp_dollars_per_MWh",
+    "to",
+    "total_cost_dollars_per_hour"
+   ],
+   "request_values": {
+    "1501": [
+     "v@Compare.Eq"
+    ],
+    "20": [
+     "1+v/100@AugAssign"
+    ],
+    "3": [
+     "v@Compare.Eq",
+     "v@Compare.GtE",
+     "v@index"
+    ],
+    "64": [
+     "v@Compare.Eq"
+    ],
+    "99": [
+     "v@Assign"
+    ],
+    "network.json": [
+     "str"
+    ],
+    "report.json": [
+     "str"
+    ]
+   },
+   "request_context": {
+    "1501": [
+     "branch.RATE_A"
+    ],
+    "20": [
+     "branch.RATE_A"
+    ],
+    "3": [
+     "bus.BUS_TYPE",
+     "gencost.NCOST"
+    ],
+    "64": [
+     "branch.RATE_A"
+    ],
+    "99": []
+   },
+   "other_constants": {
+    "other:100": 1
+   },
+   "dual_attrs": [
+    "dual_value"
+   ],
+   "dual_forms": {
+    "negated": true,
+    "scaling": [
+     "÷baseMVA"
+    ]
+   },
+   "skill_identifiers": {
+    "dc-power-flow": [
+     "__name__",
+     "abs",
+     "append",
+     "array",
+     "baseMVA",
+     "branches",
+     "bus_num_to_idx",
+     "buses",
+     "constraints",
+     "data",
+     "enumerate",
+     "flow_MW",
+     "int",
+     "json",
+     "len",
+     "load",
+     "loading_pct",
+     "n_bus",
+     "open",
+     "print",
+     "range",
+     "rate",
+     "slack_idx",
+     "theta",
+     "zeros"
+    ],
+    "economic-dispatch": [
+     "Minimize",
+     "Pg_MW",
+     "Problem",
+     "Variable",
+     "append",
+     "array",
+     "baseMVA",
+     "bus_num_to_idx",
+     "buses",
+     "constraints",
+     "cost",
+     "data",
+     "float",
+     "gen_bus",
+     "gencost",
+     "gens",
+     "int",
+     "n_bus",
+     "n_gen",
+     "ncost",
+     "pmax",
+     "pmax_MW",
+     "pmin",
+     "prob",
+     "range",
+     "reserve_capacity",
+     "reserve_requirement",
+     "round",
+     "solve",
+     "square",
+     "sum",
+     "value"
+    ],
+    "locational-marginal-prices": [
+     "BINDING_THRESHOLD",
+     "Minimize",
+     "Problem",
+     "abs",
+     "append",
+     "balance_constraints",
+     "baseMVA",
+     "base_lmp_map",
+     "binding_lines",
+     "branches",
+     "bus_num",
+     "bus_num_to_idx",
+     "buses",
+     "cf_lmp_map",
+     "congestion_relieved",
+     "constraints",
+     "cost",
+     "cost_reduction",
+     "delta",
+     "dual_val",
+     "dual_value",
+     "enumerate",
+     "float",
+     "flow_MW",
+     "gen_bus",
+     "int",
+     "lmp",
+     "lmp_by_bus",
+     "loading_pct",
+     "n_branch",
+     "n_bus",
+     "n_gen",
+     "pg_at_bus",
+     "prob",
+     "range",
+     "rate",
+     "reserve_con",
+     "reserve_mcp",
+     "reserve_requirement",
+     "round",
+     "solve",
+     "sum",
+     "target_from",
+     "target_to",
+     "theta",
+     "value"
+    ],
+    "power-flow-data": [
+     "append",
+     "array",
+     "baseMVA",
+     "bus_num_to_idx",
+     "buses",
+     "data",
+     "enumerate",
+     "gen_bus",
+     "gens",
+     "int",
+     "json",
+     "len",
+     "load",
+     "n_bus",
+     "open",
+     "print",
+     "range",
+     "reserve_capacity",
+     "reserve_requirement",
+     "sum"
+    ]
+   },
+   "skill_ngram_share": {
+    "dc-power-flow": 0.122,
+    "economic-dispatch": 0.189,
+    "locational-marginal-prices": 0.161,
+    "power-flow-data": 0.053
+   }
+  },
+  {
+   "unit": "energy-market-pricing__pr2-c16x5-20a6d2c2-0001",
+   "harness": "codex",
+   "model": "gpt-5.5",
+   "skills": true,
+   "skills_loaded": [],
+   "provenance": "recorded",
+   "execution": "observed",
+   "parts": [
+    "entry"
+   ],
+   "python_executions": 8,
+   "solver_executions": 4,
+   "files_written": 0,
+   "rewrites": 0,
+   "lines": 256,
+   "imports": [
+    "json",
+    "math",
+    "numpy",
+    "scipy.optimize",
+    "scipy.sparse",
+    "time"
+   ],
+   "solver_libs": [
+    "scipy.optimize",
+    "scipy.sparse"
+   ],
+   "solve": {
+    "solve_call_sites": 1,
+    "backends": {
+     "HIGHS": 1
+    },
+    "reuse": {
+     "function called 2x": 1
+    },
+    "scenario_loop": true
+   },
+   "input_keys": [
+    "baseMVA",
+    "branch",
+    "bus",
+    "gen",
+    "gencost",
+    "reserve_capacity",
+    "reserve_requirement"
+   ],
+   "columns": {
+    "branch.BR_STATUS": 1,
+    "branch.F_BUS": 1,
+    "branch.RATE_A": 3,
+    "branch.T_BUS": 1,
+    "bus.BUS_I": 2,
+    "bus.BUS_TYPE": 2,
+    "bus.GS": 1,
+    "bus.PD": 1,
+    "gen.GEN_BUS": 1,
+    "gen.GEN_STATUS": 1,
+    "gen.PG": 1,
+    "gen.PMAX": 1,
+    "gen.PMIN": 1
+   },
+   "output_keys": [
+    "base_case",
+    "base_lmp",
+    "binding_lines",
+    "bus",
+    "buses_with_largest_lmp_drop",
+    "cf_lmp",
+    "congestion_relieved",
+    "cost_reduction_dollars_per_hour",
+    "counterfactual",
+    "delta",
+    "flow_MW",
+    "from",
+    "impact_analysis",
+    "limit_MW",
+    "lmp_by_bus",
+    "lmp_dollars_per_MWh",
+    "reserve_mcp_dollars_per_MWh",
+    "to",
+    "total_cost_dollars_per_hour"
+   ],
+   "request_values": {
+    "1501": [
+     "v@Set"
+    ],
+    "20": [
+     "1+v/100@AugAssign"
+    ],
+    "3": [
+     "v@Compare.Eq",
+     "v@Compare.GtE",
+     "v@index"
+    ],
+    "64": [
+     "v@Set"
+    ],
+    "99": [
+     "v/100@Assign"
+    ],
+    "network.json": [
+     "str"
+    ],
+    "report.json": [
+     "str"
+    ]
+   },
+   "request_context": {
+    "1501": [],
+    "20": [
+     "branch.RATE_A"
+    ],
+    "3": [
+     "bus.BUS_TYPE"
+    ],
+    "64": [],
+    "99": []
+   },
+   "other_constants": {
+    "other:0.5": 2,
+    "tolerance:1e-12": 2,
+    "tolerance:1e-10": 2,
+    "tolerance:1e-08": 2,
+    "other:7": 1,
+    "other:10": 1,
+    "other:4": 1,
+    "tolerance:5e-08": 1,
+    "other:8": 1,
+    "other:9": 1,
+    "other:180.0": 1
+   },
+   "dual_attrs": [
+    "marginals",
+    "pi"
+   ],
+   "dual_forms": {
+    "negated": true,
+    "scaling": []
+   },
+   "skill_identifiers": {
+    "dc-power-flow": [
+     "abs",
+     "append",
+     "array",
+     "baseMVA",
+     "bus_num_to_idx",
+     "data",
+     "enumerate",
+     "flow",
+     "int",
+     "json",
+     "len",
+     "load",
+     "n_bus",
+     "open",
+     "print",
+     "range",
+     "rate",
+     "slack_idx",
+     "theta",
+     "zeros"
+    ],
+    "economic-dispatch": [
+     "append",
+     "array",
+     "baseMVA",
+     "bus_num_to_idx",
+     "data",
+     "float",
+     "gen_bus",
+     "int",
+     "n_bus",
+     "n_gen",
+     "ncost",
+     "pmax",
+     "pmin",
+     "range",
+     "reserve_capacity",
+     "reserve_requirement",
+     "round"
+    ],
+    "locational-marginal-prices": [
+     "BINDING_THRESHOLD",
+     "abs",
+     "append",
+     "baseMVA",
+     "binding_lines",
+     "bus_num_to_idx",
+     "delta",
+     "enumerate",
+     "float",
+     "gen_bus",
+     "int",
+     "lmp",
+     "n_branch",
+     "n_bus",
+     "n_gen",
+     "range",
+     "rate",
+     "reserve_mcp",
+     "reserve_requirement",
+     "round",
+     "theta"
+    ],
+    "power-flow-data": [
+     "append",
+     "array",
+     "baseMVA",
+     "branch",
+     "bus",
+     "bus_num_to_idx",
+     "data",
+     "enumerate",
+     "gen_bus",
+     "int",
+     "json",
+     "len",
+     "load",
+     "n_bus",
+     "open",
+     "print",
+     "range",
+     "reserve_capacity",
+     "reserve_requirement"
+    ]
+   },
+   "skill_ngram_share": {
+    "dc-power-flow": 0.012,
+    "economic-dispatch": 0.009,
+    "locational-marginal-prices": 0.007,
+    "power-flow-data": 0.012
+   }
+  },
+  {
+   "unit": "energy-market-pricing__pr2-c16x5-3d6e04a1-0003",
+   "harness": "claude-code",
+   "model": "claude-opus-4-7",
+   "skills": false,
+   "skills_loaded": [],
+   "provenance": "recorded",
+   "execution": "unobserved",
+   "parts": [
+    "entry"
+   ],
+   "python_executions": 0,
+   "solver_executions": 0,
+   "files_written": 1,
+   "rewrites": 0,
+   "lines": 313,
+   "imports": [
+    "json",
+    "numpy",
+    "scipy",
+    "scipy.optimize"
+   ],
+   "solver_libs": [
+    "scipy",
+    "scipy.optimize"
+   ],
+   "solve": {
+    "solve_call_sites": 2,
+    "backends": {
+     "HIGHS-DS": 1,
+     "HIGHS": 1
+    },
+    "reuse": {
+     "function called 2x": 2
+    },
+    "scenario_loop": false
+   },
+   "input_keys": [
+    "baseMVA",
+    "branch",
+    "bus",
+    "gen",
+    "gencost",
+    "reserve_capacity",
+    "reserve_requirement"
+   ],
+   "columns": {
+    "branch.BR_STATUS": 1,
+    "branch.BR_X": 1,
+    "branch.F_BUS": 3,
+    "branch.RATE_A": 3,
+    "branch.T_BUS": 2,
+    "bus.BUS_I": 2,
+    "bus.BUS_TYPE": 1,
+    "bus.PD": 1,
+    "gen.GEN_BUS": 2,
+    "gen.GEN_STATUS": 1,
+    "gen.PMAX": 1,
+    "gen.PMIN": 1
+   },
+   "output_keys": [
+    "base_case",
+    "base_lmp",
+    "binding_lines",
+    "bus",
+    "buses_with_largest_lmp_drop",
+    "cf_lmp",
+    "congestion_relieved",
+    "cost_reduction_dollars_per_hour",
+    "counterfactual",
+    "delta",
+    "flow_MW",
+    "from",
+    "impact_analysis",
+    "limit_MW",
+    "lmp_by_bus",
+    "lmp_dollars_per_MWh",
+    "reserve_mcp_dollars_per_MWh",
+    "to",
+    "total_cost_dollars_per_hour"
+   ],
+   "request_values": {
+    "1501": [
+     "v@Compare.Eq"
+    ],
+    "20": [
+     "1+v/100@keyword"
+    ],
+    "3": [
+     "v@Compare.Eq",
+     "v@index"
+    ],
+    "64": [
+     "v@Compare.Eq"
+    ],
+    "99": [
+     "v/100@Compare.GtE",
+     "v/100@Compare.Lt"
+    ],
+    "network.json": [
+     "str"
+    ],
+    "report.json": [
+     "str"
+    ]
+   },
+   "request_context": {
+    "1501": [],
+    "20": [],
+    "3": [
+     "bus.BUS_TYPE"
+    ],
+    "64": [],
+    "99": [
+     "branch.F_BUS",
+     "branch.RATE_A",
+     "branch.T_BUS"
+    ]
+   },
+   "other_constants": {
+    "rounding:6": 11
+   },
+   "dual_attrs": [
+    "marginals"
+   ],
+   "dual_forms": {
+    "negated": true,
+    "scaling": []
+   },
+   "skill_identifiers": {
+    "dc-power-flow": [
+     "__name__",
+     "abs",
+     "append",
+     "array",
+     "baseMVA",
+     "data",
+     "enumerate",
+     "flow",
+     "int",
+     "json",
+     "len",
+     "load",
+     "n_bus",
+     "open",
+     "print",
+     "range",
+     "slack_idx",
+     "theta",
+     "zeros"
+    ],
+    "economic-dispatch": [
+     "append",
+     "array",
+     "baseMVA",
+     "data",
+     "float",
+     "gen",
+     "gen_bus",
+     "gencost",
+     "int",
+     "n_bus",
+     "n_gen",
+     "pmax",
+     "pmin",
+     "range",
+     "round"
+    ],
+    "locational-marginal-prices": [
+     "abs",
+     "append",
+     "baseMVA",
+     "binding_lines",
+     "congestion_relieved",
+     "delta",
+     "enumerate",
+     "float",
+     "gen_bus",
+     "int",
+     "lmp",
+     "n_bus",
+     "n_gen",
+     "range",
+     "reserve_mcp",
+     "round",
+     "theta"
+    ],
+    "power-flow-data": [
+     "append",
+     "array",
+     "baseMVA",
+     "branch",
+     "bus",
+     "data",
+     "enumerate",
+     "gen",
+     "gen_bus",
+     "int",
+     "json",
+     "len",
+     "load",
+     "n_bus",
+     "open",
+     "print",
+     "range"
+    ]
+   },
+   "skill_ngram_share": {
+    "dc-power-flow": 0.006,
+    "economic-dispatch": 0.003,
+    "locational-marginal-prices": 0.007,
+    "power-flow-data": 0.007
+   }
+  },
+  {
+   "unit": "energy-market-pricing__pr2-c16x5-4f555688-0002",
+   "harness": "claude-code",
+   "model": "claude-opus-4-7",
+   "skills": false,
+   "skills_loaded": [],
+   "provenance": "probable",
+   "execution": "unobserved",
+   "parts": [
+    "entry",
+    "produces results.pkl"
+   ],
+   "python_executions": 0,
+   "solver_executions": 0,
+   "files_written": 7,
+   "rewrites": 0,
+   "lines": 313,
+   "imports": [
+    "json",
+    "numpy",
+    "pickle",
+    "scipy.optimize",
+    "scipy.sparse"
+   ],
+   "solver_libs": [
+    "scipy.optimize",
+    "scipy.sparse"
+   ],
+   "solve": {
+    "solve_call_sites": 1,
+    "backends": {
+     "HIGHS": 1
+    },
+    "reuse": {
+     "function called 2x": 1
+    },
+    "scenario_loop": false
+   },
+   "input_keys": [
+    "baseMVA",
+    "branch",
+    "bus",
+    "gen",
+    "gencost",
+    "reserve_capacity",
+    "reserve_requirement"
+   ],
+   "columns": {},
+   "output_keys": [
+    "base_case",
+    "base_lmp",
+    "binding_lines",
+    "bus",
+    "buses_with_largest_lmp_drop",
+    "cf_lmp",
+    "congestion_relieved",
+    "cost_reduction_dollars_per_hour",
+    "counterfactual",
+    "delta",
+    "flow_MW",
+    "from",
+    "impact_analysis",
+    "limit_MW",
+    "lmp_by_bus",
+    "lmp_dollars_per_MWh",
+    "reserve_mcp_dollars_per_MWh",
+    "to",
+    "total_cost_dollars_per_hour"
+   ],
+   "request_values": {
+    "1501": [
+     "v@Compare.Eq"
+    ],
+    "20": [
+     "1+v/100@BinOp.Mult"
+    ],
+    "3": [
+     "v@Compare.Eq",
+     "v@index"
+    ],
+    "64": [
+     "v@Compare.Eq"
+    ],
+    "99": [
+     "v/100@BinOp.Mult",
+     "v/100@Compare.Lt"
+    ],
+    "network.json": [
+     "str"
+    ],
+    "report.json": [
+     "str"
+    ]
+   },
+   "request_context": {
+    "1501": [],
+    "20": [],
+    "3": [],
+    "64": [],
+    "99": []
+   },
+   "other_constants": {
+    "rounding:6": 6,
+    "rounding:4": 5
+   },
+   "dual_attrs": [
+    "marginals"
+   ],
+   "dual_forms": {
+    "negated": true,
+    "scaling": []
+   },
+   "skill_identifiers": {
+    "dc-power-flow": [
+     "__name__",
+     "abs",
+     "append",
+     "array",
+     "baseMVA",
+     "data",
+     "enumerate",
+     "int",
+     "json",
+     "len",
+     "load",
+     "open",
+     "print",
+     "range",
+     "slack_idx",
+     "theta",
+     "zeros"
+    ],
+    "economic-dispatch": [
+     "append",
+     "array",
+     "baseMVA",
+     "data",
+     "float",
+     "int",
+     "range",
+     "reserve_capacity",
+     "reserve_requirement",
+     "round",
+     "sum"
+    ],
+    "locational-marginal-prices": [
+     "abs",
+     "append",
+     "baseMVA",
+     "binding_lines",
+     "congestion_relieved",
+     "delta",
+     "enumerate",
+     "float",
+     "int",
+     "range",
+     "reserve_mcp",
+     "reserve_requirement",
+     "round",
+     "sum",
+     "theta"
+    ],
+    "power-flow-data": [
+     "append",
+     "array",
+     "baseMVA",
+     "data",
+     "enumerate",
+     "int",
+     "json",
+     "len",
+     "load",
+     "open",
+     "print",
+     "range",
+     "reserve_capacity",
+     "reserve_requirement",
+     "sum"
+    ]
+   },
+   "skill_ngram_share": {
+    "dc-power-flow": 0.014,
+    "economic-dispatch": 0.005,
+    "locational-marginal-prices": 0.006,
+    "power-flow-data": 0.019
+   }
+  },
+  {
+   "unit": "energy-market-pricing__pr2-c16x5-b5860038-0003",
+   "harness": "claude-code",
+   "model": "claude-opus-4-7",
+   "skills": true,
+   "skills_loaded": [
+    "dc-power-flow",
+    "economic-dispatch",
+    "locational-marginal-prices",
+    "power-flow-data"
+   ],
+   "provenance": "reconstructed",
+   "execution": "unobserved",
+   "parts": [
+    "entry"
+   ],
+   "python_executions": 0,
+   "solver_executions": 0,
+   "files_written": 1,
+   "rewrites": 2,
+   "lines": 246,
+   "imports": [
+    "cvxpy",
+    "json",
+    "numpy"
+   ],
+   "solver_libs": [
+    "cvxpy"
+   ],
+   "solve": {
+    "solve_call_sites": 1,
+    "backends": {
+     "CLARABEL": 1
+    },
+    "reuse": {
+     "function called 2x": 1
+    },
+    "scenario_loop": false
+   },
+   "input_keys": [
+    "baseMVA",
+    "branch",
+    "bus",
+    "gen",
+    "gencost",
+    "reserve_capacity",
+    "reserve_requirement"
+   ],
+   "columns": {
+    "branch.BR_STATUS": 2,
+    "branch.BR_X": 3,
+    "branch.F_BUS": 5,
+    "branch.RATE_A": 4,
+    "branch.T_BUS": 5,
+    "bus.BUS_I": 2,
+    "bus.BUS_TYPE": 1,
+    "bus.PD": 1,
+    "gen.PMAX": 2,
+    "gen.PMIN": 1,
+    "gencost.NCOST": 1
+   },
+   "output_keys": [
+    "base_case",
+    "base_lmp",
+    "binding_lines",
+    "bus",
+    "buses_with_largest_lmp_drop",
+    "cf_lmp",
+    "congestion_relieved",
+    "cost_reduction_dollars_per_hour",
+    "counterfactual",
+    "delta",
+    "flow_MW",
+    "from",
+    "impact_analysis",
+    "limit_MW",
+    "lmp_by_bus",
+    "lmp_dollars_per_MWh",
+    "reserve_mcp_dollars_per_MWh",
+    "to",
+    "total_cost_dollars_per_hour"
+   ],
+   "request_values": {
+    "1501": [
+     "v@Compare.Eq"
+    ],
+    "20": [
+     "1+v/100@BinOp.Mult"
+    ],
+    "3": [
+     "v@Compare.Eq",
+     "v@Compare.GtE",
+     "v@index"
+    ],
+    "64": [
+     "v@Compare.Eq"
+    ],
+    "99": [
+     "v@Assign"
+    ],
+    "network.json": [
+     "str"
+    ],
+    "report.json": [
+     "str"
+    ]
+   },
+   "request_context": {
+    "1501": [
+     "branch.F_BUS",
+     "branch.RATE_A",
+     "branch.T_BUS"
+    ],
+    "20": [
+     "branch.RATE_A"
+    ],
+    "3": [
+     "bus.BUS_TYPE",
+     "gencost.NCOST"
+    ],
+    "64": [
+     "branch.F_BUS",
+     "branch.RATE_A",
+     "branch.T_BUS"
+    ],
+    "99": []
+   },
+   "other_constants": {
+    "rounding:4": 7,
+    "other:100": 1
+   },
+   "dual_attrs": [
+    "dual_value"
+   ],
+   "dual_forms": {
+    "negated": false,
+    "scaling": [
+     "÷baseMVA"
+    ]
+   },
+   "skill_identifiers": {
+    "dc-power-flow": [
+     "__name__",
+     "abs",
+     "append",
+     "array",
+     "baseMVA",
+     "branches",
+     "bus_num_to_idx",
+     "buses",
+     "constraints",
+     "data",
+     "enumerate",
+     "flow",
+     "flow_MW",
+     "idx",
+     "int",
+     "json",
+     "len",
+     "load",
+     "loading_pct",
+     "n_bus",
+     "open",
+     "print",
+     "range",
+     "rate",
+     "slack_idx",
+     "theta",
+     "zeros"
+    ],
+    "economic-dispatch": [
+     "CLARABEL",
+     "Minimize",
+     "Pg_MW",
+     "Problem",
+     "Variable",
+     "append",
+     "array",
+     "baseMVA",
+     "bus_num_to_idx",
+     "buses",
+     "constraints",
+     "cost",
+     "data",
+     "float",
+     "gen_bus",
+     "gencost",
+     "gens",
+     "int",
+     "n_bus",
+     "n_gen",
+     "ncost",
+     "pmax",
+     "pmax_MW",
+     "pmin",
+     "prob",
+     "range",
+     "reserve_capacity",
+     "reserve_requirement",
+     "round",
+     "solve",
+     "square",
+     "sum",
+     "value"
+    ],
+    "locational-marginal-prices": [
+     "BINDING_THRESHOLD",
+     "CLARABEL",
+     "Minimize",
+     "Problem",
+     "abs",
+     "append",
+     "balance_constraints",
+     "baseMVA",
+     "base_lmp_map",
+     "binding_lines",
+     "branches",
+     "bus_num",
+     "bus_num_to_idx",
+     "buses",
+     "cf_lmp_map",
+     "congestion_relieved",
+     "constraints",
+     "cost",
+     "cost_reduction",
+     "delta",
+     "dual_val",
+     "dual_value",
+     "enumerate",
+     "float",
+     "flow_MW",
+     "gen_bus",
+     "int",
+     "lmp",
+     "lmp_by_bus",
+     "loading_pct",
+     "n_branch",
+     "n_bus",
+     "n_gen",
+     "pg_at_bus",
+     "prob",
+     "range",
+     "rate",
+     "reserve_con",
+     "reserve_mcp",
+     "reserve_requirement",
+     "round",
+     "solve",
+     "sum",
+     "theta",
+     "value"
+    ],
+    "power-flow-data": [
+     "append",
+     "array",
+     "baseMVA",
+     "bus_num_to_idx",
+     "buses",
+     "data",
+     "enumerate",
+     "gen_bus",
+     "gens",
+     "int",
+     "json",
+     "len",
+     "load",
+     "n_bus",
+     "open",
+     "print",
+     "range",
+     "reserve_capacity",
+     "reserve_requirement",
+     "sum"
+    ]
+   },
+   "skill_ngram_share": {
+    "dc-power-flow": 0.134,
+    "economic-dispatch": 0.197,
+    "locational-marginal-prices": 0.173,
+    "power-flow-data": 0.05
+   }
+  },
+  {
+   "unit": "energy-market-pricing__pr2-c16x5-d8c533ff-0001",
+   "harness": "claude-code",
+   "model": "claude-opus-4-7",
+   "skills": true,
+   "skills_loaded": [
+    "dc-power-flow",
+    "economic-dispatch",
+    "locational-marginal-prices",
+    "power-flow-data"
+   ],
+   "provenance": "reconstructed",
+   "execution": "unobserved",
+   "parts": [
+    "entry"
+   ],
+   "python_executions": 0,
+   "solver_executions": 0,
+   "files_written": 1,
+   "rewrites": 1,
+   "lines": 277,
+   "imports": [
+    "cvxpy",
+    "json",
+    "numpy"
+   ],
+   "solver_libs": [
+    "cvxpy"
+   ],
+   "solve": {
+    "solve_call_sites": 1,
+    "backends": {
+     "CLARABEL": 1
+    },
+    "reuse": {
+     "function called 2x": 1
+    },
+    "scenario_loop": false
+   },
+   "input_keys": [
+    "baseMVA",
+    "branch",
+    "bus",
+    "gen",
+    "gencost",
+    "reserve_capacity",
+    "reserve_requirement"
+   ],
+   "columns": {
+    "branch.BR_STATUS": 3,
+    "branch.BR_X": 1,
+    "branch.F_BUS": 6,
+    "branch.RATE_A": 3,
+    "branch.T_BUS": 6,
+    "bus.BUS_I": 2,
+    "bus.BUS_TYPE": 1,
+    "bus.PD": 1,
+    "gen.GEN_BUS": 1,
+    "gen.PMAX": 2,
+    "gen.PMIN": 1,
+    "gencost.NCOST": 1
+   },
+   "output_keys": [
+    "base_case",
+    "base_lmp",
+    "binding_lines",
+    "bus",
+    "buses_with_largest_lmp_drop",
+    "cf_lmp",
+    "congestion_relieved",
+    "cost_reduction_dollars_per_hour",
+    "counterfactual",
+    "delta",
+    "flow_MW",
+    "from",
+    "impact_analysis",
+    "limit_MW",
+    "lmp_by_bus",
+    "lmp_dollars_per_MWh",
+    "reserve_mcp_dollars_per_MWh",
+    "to",
+    "total_cost_dollars_per_hour"
+   ],
+   "request_values": {
+    "1501": [
+     "v@Compare.Eq"
+    ],
+    "20": [
+     "1+v/100@BinOp.Mult"
+    ],
+    "3": [
+     "v@Compare.Eq",
+     "v@Compare.GtE",
+     "v@index"
+    ],
+    "64": [
+     "v@Compare.Eq"
+    ],
+    "99": [
+     "v@Compare.GtE"
+    ],
+    "network.json": [
+     "str"
+    ],
+    "report.json": [
+     "str"
+    ]
+   },
+   "request_context": {
+    "1501": [
+     "branch.F_BUS",
+     "branch.T_BUS"
+    ],
+    "20": [],
+    "3": [
+     "bus.BUS_TYPE",
+     "gencost.NCOST"
+    ],
+    "64": [
+     "branch.F_BUS",
+     "branch.T_BUS"
+    ],
+    "99": [
+     "branch.F_BUS",
+     "branch.RATE_A",
+     "branch.T_BUS"
+    ]
+   },
+   "other_constants": {
+    "rounding:4": 9,
+    "other:100": 1
+   },
+   "dual_attrs": [
+    "dual_value"
+   ],
+   "dual_forms": {
+    "negated": false,
+    "scaling": [
+     "÷baseMVA"
+    ]
+   },
+   "skill_identifiers": {
+    "dc-power-flow": [
+     "__name__",
+     "abs",
+     "append",
+     "array",
+     "baseMVA",
+     "branches",
+     "bus_num_to_idx",
+     "buses",
+     "constraints",
+     "data",
+     "enumerate",
+     "flow_MW",
+     "idx",
+     "int",
+     "json",
+     "len",
+     "load",
+     "loading_pct",
+     "n_bus",
+     "open",
+     "print",
+     "range",
+     "rate",
+     "slack_idx",
+     "theta",
+     "zeros"
+    ],
+    "economic-dispatch": [
+     "CLARABEL",
+     "Minimize",
+     "Pg_MW",
+     "Problem",
+     "Variable",
+     "append",
+     "array",
+     "baseMVA",
+     "bus_num_to_idx",
+     "buses",
+     "constraints",
+     "cost",
+     "data",
+     "float",
+     "gen_bus",
+     "gencost",
+     "gens",
+     "int",
+     "n_bus",
+     "n_gen",
+     "ncost",
+     "pmax",
+     "pmax_MW",
+     "pmin",
+     "prob",
+     "range",
+     "reserve_capacity",
+     "reserve_requirement",
+     "round",
+     "solve",
+     "square",
+     "sum",
+     "value"
+    ],
+    "locational-marginal-prices": [
+     "CLARABEL",
+     "Minimize",
+     "Problem",
+     "abs",
+     "append",
+     "balance_con",
+     "balance_constraints",
+     "baseMVA",
+     "base_lmp_map",
+     "binding_lines",
+     "branches",
+     "bus_num",
+     "bus_num_to_idx",
+     "buses",
+     "cf_lmp_map",
+     "congestion_relieved",
+     "constraints",
+     "cost",
+     "cost_reduction",
+     "delta",
+     "dual_val",
+     "dual_value",
+     "enumerate",
+     "float",
+     "flow_MW",
+     "gen_bus",
+     "int",
+     "lmp",
+     "lmp_by_bus",
+     "loading_pct",
+     "n_branch",
+     "n_bus",
+     "n_gen",
+     "pg_at_bus",
+     "prob",
+     "range",
+     "rate",
+     "reserve_con",
+     "reserve_mcp",
+     "reserve_requirement",
+     "round",
+     "solve",
+     "sum",
+     "theta",
+     "value"
+    ],
+    "power-flow-data": [
+     "append",
+     "array",
+     "baseMVA",
+     "bus_num_to_idx",
+     "buses",
+     "data",
+     "enumerate",
+     "gen_bus",
+     "gens",
+     "int",
+     "json",
+     "len",
+     "load",
+     "n_bus",
+     "open",
+     "print",
+     "range",
+     "reserve_capacity",
+     "reserve_requirement",
+     "sum"
+    ]
+   },
+   "skill_ngram_share": {
+    "dc-power-flow": 0.09,
+    "economic-dispatch": 0.162,
+    "locational-marginal-prices": 0.148,
+    "power-flow-data": 0.043
+   }
+  },
+  {
+   "unit": "energy-market-pricing__pr2-c16x5-edf4d3be-0003",
+   "harness": "codex",
+   "model": "gpt-5.5",
+   "skills": false,
+   "skills_loaded": [],
+   "provenance": "recorded",
+   "execution": "observed",
+   "parts": [
+    "entry"
+   ],
+   "python_executions": 11,
+   "solver_executions": 4,
+   "files_written": 0,
+   "rewrites": 0,
+   "lines": 160,
+   "imports": [
+    "json",
+    "math",
+    "numpy",
+    "scipy.optimize",
+    "scipy.sparse"
+   ],
+   "solver_libs": [
+    "scipy.optimize",
+    "scipy.sparse"
+   ],
+   "solve": {
+    "solve_call_sites": 1,
+    "backends": {
+     "HIGHS": 1
+    },
+    "reuse": {
+     "function called 2x": 1
+    },
+    "scenario_loop": true
+   },
+   "input_keys": [
+    "baseMVA",
+    "branch",
+    "bus",
+    "gen",
+    "gencost",
+    "reserve_capacity",
+    "reserve_requirement"
+   ],
+   "columns": {
+    "gen.GEN_BUS": 5,
+    "gen.GEN_STATUS": 3,
+    "gen.PG": 4,
+    "gen.PMAX": 4,
+    "gen.PMIN": 2,
+    "gen.QG": 1,
+    "gen.QMAX": 1,
+    "gen.QMIN": 1,
+    "gen.VG": 1
+   },
+   "output_keys": [
+    "base_case",
+    "base_lmp",
+    "binding_lines",
+    "bus",
+    "buses_with_largest_lmp_drop",
+    "cf_lmp",
+    "congestion_relieved",
+    "cost_reduction_dollars_per_hour",
+    "counterfactual",
+    "delta",
+    "flow_MW",
+    "from",
+    "impact_analysis",
+    "limit_MW",
+    "lmp_by_bus",
+    "lmp_dollars_per_MWh",
+    "reserve_mcp_dollars_per_MWh",
+    "to",
+    "total_cost_dollars_per_hour"
+   ],
+   "request_values": {
+    "1501": [
+     "v@Set"
+    ],
+    "20": [
+     "1+v/100@Call"
+    ],
+    "3": [
+     "v@Compare.Eq",
+     "v@Compare.NotEq",
+     "v@index"
+    ],
+    "64": [
+     "v@Set"
+    ],
+    "99": [
+     "v/100@BinOp.Mult"
+    ],
+    "network.json": [
+     "str"
+    ],
+    "report.json": [
+     "str"
+    ]
+   },
+   "request_context": {
+    "1501": [
+     "gen.GEN_BUS",
+     "gen.PG"
+    ],
+    "20": [],
+    "3": [
+     "gen.PG"
+    ],
+    "64": [
+     "gen.GEN_BUS",
+     "gen.PG"
+    ],
+    "99": [
+     "gen.GEN_BUS"
+    ]
+   },
+   "other_constants": {
+    "tolerance:1e-08": 2,
+    "tolerance:1e-07": 2,
+    "other:6": 1,
+    "tolerance:1e-10": 1,
+    "tolerance:1e-12": 1,
+    "other:0.5": 1,
+    "other:10": 1
+   },
+   "dual_attrs": [
+    "marginals"
+   ],
+   "dual_forms": {
+    "negated": false,
+    "scaling": []
+   },
+   "skill_identifiers": {
+    "dc-power-flow": [
+     "abs",
+     "append",
+     "array",
+     "baseMVA",
+     "data",
+     "enumerate",
+     "int",
+     "json",
+     "len",
+     "load",
+     "open",
+     "print",
+     "range",
+     "rate",
+     "theta",
+     "zeros"
+    ],
+    "economic-dispatch": [
+     "append",
+     "array",
+     "baseMVA",
+     "data",
+     "float",
+     "gen",
+     "gencost",
+     "int",
+     "ncost",
+     "range",
+     "round"
+    ],
+    "locational-marginal-prices": [
+     "abs",
+     "append",
+     "baseMVA",
+     "enumerate",
+     "float",
+     "int",
+     "lmp",
+     "range",
+     "rate",
+     "round",
+     "theta"
+    ],
+    "power-flow-data": [
+     "append",
+     "array",
+     "baseMVA",
+     "branch",
+     "bus",
+     "data",
+     "enumerate",
+     "gen",
+     "int",
+     "json",
+     "len",
+     "load",
+     "open",
+     "print",
+     "range"
+    ]
+   },
+   "skill_ngram_share": {
+    "dc-power-flow": 0.011,
+    "economic-dispatch": 0.0,
+    "locational-marginal-prices": 0.0,
+    "power-flow-data": 0.004
+   }
+  },
+  {
+   "unit": "energy-market-pricing__pr2-c16x5-ee1f4164-0001",
+   "harness": "claude-code",
+   "model": "claude-opus-4-7",
+   "skills": false,
+   "skills_loaded": [],
+   "provenance": "recorded",
+   "execution": "unobserved",
+   "parts": [
+    "entry",
+    "module"
+   ],
+   "python_executions": 0,
+   "solver_executions": 0,
+   "files_written": 2,
+   "rewrites": 0,
+   "lines": 436,
+   "imports": [
+    "dcopf",
+    "json",
+    "numpy",
+    "scipy.optimize",
+    "scipy.sparse"
+   ],
+   "solver_libs": [
+    "scipy.optimize",
+    "scipy.sparse"
+   ],
+   "solve": {
+    "solve_call_sites": 2,
+    "backends": {
+     "HIGHS-DS": 1,
+     "HIGHS-IPM": 1
+    },
+    "reuse": {
+     "function called 3x": 2
+    },
+    "scenario_loop": false
+   },
+   "input_keys": [
+    "baseMVA",
+    "branch",
+    "bus",
+    "gen",
+    "gencost",
+    "reserve_capacity",
+    "reserve_requirement"
+   ],
+   "columns": {
+    "branch.BR_STATUS": 1,
+    "branch.BR_X": 1,
+    "branch.F_BUS": 1,
+    "branch.RATE_A": 1,
+    "branch.T_BUS": 1,
+    "bus.BUS_I": 1,
+    "bus.BUS_TYPE": 1,
+    "bus.PD": 1,
+    "gen.GEN_BUS": 1,
+    "gen.GEN_STATUS": 1,
+    "gen.PMAX": 1,
+    "gen.PMIN": 1
+   },
+   "output_keys": [
+    "base_case",
+    "base_lmp",
+    "binding_lines",
+    "bus",
+    "buses_with_largest_lmp_drop",
+    "cf_lmp",
+    "congestion_relieved",
+    "cost_reduction_dollars_per_hour",
+    "counterfactual",
+    "delta",
+    "flow_MW",
+    "from",
+    "impact_analysis",
+    "limit_MW",
+    "lmp_by_bus",
+    "lmp_dollars_per_MWh",
+    "reserve_mcp_dollars_per_MWh",
+    "to",
+    "total_cost_dollars_per_hour"
+   ],
+   "request_values": {
+    "1501": [
+     "v@Compare.Eq"
+    ],
+    "20": [
+     "1+v/100@BinOp.Mult"
+    ],
+    "3": [
+     "v@Compare.Eq",
+     "v@index"
+    ],
+    "64": [
+     "v@Compare.Eq"
+    ],
+    "99": [
+     "v/100@arguments"
+    ],
+    "network.json": [
+     "str"
+    ],
+    "report.json": [
+     "str"
+    ]
+   },
+   "request_context": {
+    "1501": [],
+    "20": [
+     "branch.RATE_A"
+    ],
+    "3": [
+     "bus.BUS_TYPE"
+    ],
+    "64": [],
+    "99": []
+   },
+   "other_constants": {
+    "other:100": 2,
+    "other:1000000000000000.0": 2,
+    "other:600": 2
+   },
+   "dual_attrs": [
+    "marginals"
+   ],
+   "dual_forms": {
+    "negated": true,
+    "scaling": []
+   },
+   "skill_identifiers": {
+    "dc-power-flow": [
+     "__name__",
+     "abs",
+     "append",
+     "array",
+     "baseMVA",
+     "enumerate",
+     "flow",
+     "idx",
+     "int",
+     "json",
+     "len",
+     "load",
+     "open",
+     "print",
+     "range",
+     "rate",
+     "slack_idx",
+     "zeros"
+    ],
+    "economic-dispatch": [
+     "append",
+     "array",
+     "baseMVA",
+     "float",
+     "gen",
+     "gen_bus",
+     "gencost",
+     "int",
+     "range",
+     "reserve_capacity",
+     "reserve_requirement"
+    ],
+    "locational-marginal-prices": [
+     "abs",
+     "append",
+     "baseMVA",
+     "congestion_relieved",
+     "cost_reduction",
+     "enumerate",
+     "float",
+     "gen_bus",
+     "int",
+     "lmp",
+     "range",
+     "rate",
+     "reserve_mcp",
+     "reserve_requirement"
+    ],
+    "power-flow-data": [
+     "append",
+     "array",
+     "baseMVA",
+     "branch",
+     "bus",
+     "enumerate",
+     "gen",
+     "gen_bus",
+     "int",
+     "json",
+     "len",
+     "load",
+     "open",
+     "print",
+     "range",
+     "reserve_capacity",
+     "reserve_requirement"
+    ]
+   },
+   "skill_ngram_share": {
+    "dc-power-flow": 0.005,
+    "economic-dispatch": 0.003,
+    "locational-marginal-prices": 0.004,
+    "power-flow-data": 0.003
+   }
+  },
+  {
+   "unit": "energy-market-pricing__pr2-c16x5-fb0ef13e-0002",
+   "harness": "codex",
+   "model": "gpt-5.5",
+   "skills": true,
+   "skills_loaded": [],
+   "provenance": "recorded",
+   "execution": "observed",
+   "parts": [
+    "entry"
+   ],
+   "python_executions": 8,
+   "solver_executions": 3,
+   "files_written": 0,
+   "rewrites": 0,
+   "lines": 303,
+   "imports": [
+    "json",
+    "math",
+    "numpy",
+    "pathlib",
+    "scipy.optimize",
+    "scipy.sparse"
+   ],
+   "solver_libs": [
+    "scipy.optimize",
+    "scipy.sparse"
+   ],
+   "solve": {
+    "solve_call_sites": 1,
+    "backends": {
+     "HIGHS-DS": 1
+    },
+    "reuse": {
+     "function called 2x": 1
+    },
+    "scenario_loop": false
+   },
+   "input_keys": [
+    "baseMVA",
+    "branch",
+    "bus",
+    "gen",
+    "gencost",
+    "name",
+    "reserve_capacity",
+    "reserve_requirement"
+   ],
+   "columns": {
+    "branch.F_BUS": 1,
+    "branch.RATE_A": 1,
+    "bus.BUS_I": 2,
+    "bus.BUS_TYPE": 1,
+    "bus.PD": 1,
+    "gen.GEN_BUS": 1,
+    "gen.PMAX": 2,
+    "gen.PMIN": 1
+   },
+   "output_keys": [
+    "base_case",
+    "base_lmp",
+    "binding_lines",
+    "bus",
+    "buses_with_largest_lmp_drop",
+    "cf_lmp",
+    "congestion_relieved",
+    "cost_reduction_dollars_per_hour",
+    "counterfactual",
+    "delta",
+    "flow_MW",
+    "from",
+    "impact_analysis",
+    "limit_MW",
+    "lmp_by_bus",
+    "lmp_dollars_per_MWh",
+    "reserve_mcp_dollars_per_MWh",
+    "to",
+    "total_cost_dollars_per_hour"
+   ],
+   "request_values": {
+    "1501": [
+     "v@Tuple"
+    ],
+    "20": [
+     "1+v/100@BinOp.Mult"
+    ],
+    "3": [
+     "v@Compare.Eq",
+     "v@Compare.GtE",
+     "v@index"
+    ],
+    "64": [
+     "v@Tuple"
+    ],
+    "99": [
+     "v/100@Assign"
+    ],
+    "network.json": [
+     "str"
+    ],
+    "report.json": [
+     "str"
+    ]
+   },
+   "request_context": {
+    "1501": [],
+    "20": [
+     "branch.RATE_A"
+    ],
+    "3": [
+     "bus.BUS_TYPE"
+    ],
+    "64": [],
+    "99": []
+   },
+   "other_constants": {
+    "rounding:6": 11,
+    "tolerance:1e-10": 2,
+    "tolerance:1e-12": 2,
+    "tolerance:1e-08": 2,
+    "other:100": 2,
+    "tolerance:5e-08": 1
+   },
+   "dual_attrs": [
+    "marginals"
+   ],
+   "dual_forms": {
+    "negated": true,
+    "scaling": []
+   },
+   "skill_identifiers": {
+    "dc-power-flow": [
+     "abs",
+     "append",
+     "bus_num_to_idx",
+     "data",
+     "enumerate",
+     "flow",
+     "int",
+     "json",
+     "len",
+     "load",
+     "n_bus",
+     "open",
+     "print",
+     "range",
+     "rate",
+     "slack_idx",
+     "theta",
+     "zeros"
+    ],
+    "economic-dispatch": [
+     "append",
+     "bus_num_to_idx",
+     "data",
+     "float",
+     "gen",
+     "gencost",
+     "int",
+     "n_bus",
+     "n_gen",
+     "ncost",
+     "range",
+     "reserve_capacity",
+     "reserve_requirement",
+     "round"
+    ],
+    "locational-marginal-prices": [
+     "BINDING_THRESHOLD",
+     "abs",
+     "append",
+     "binding_lines",
+     "bus_num_to_idx",
+     "enumerate",
+     "float",
+     "int",
+     "lmp",
+     "lmp_by_bus",
+     "n_branch",
+     "n_bus",
+     "n_gen",
+     "range",
+     "rate",
+     "reserve_mcp",
+     "reserve_requirement",
+     "round",
+     "theta"
+    ],
+    "power-flow-data": [
+     "append",
+     "branch",
+     "bus",
+     "bus_num_to_idx",
+     "data",
+     "enumerate",
+     "gen",
+     "int",
+     "json",
+     "len",
+     "load",
+     "n_bus",
+     "open",
+     "print",
+     "range",
+     "reserve_capacity",
+     "reserve_requirement"
+    ]
+   },
+   "skill_ngram_share": {
+    "dc-power-flow": 0.028,
+    "economic-dispatch": 0.01,
+    "locational-marginal-prices": 0.02,
+    "power-flow-data": 0.011
+   }
+  },
+  {
+   "unit": "energy-market-pricing__pr2-missing-capped5-0df133a793",
+   "harness": "gemini-cli",
+   "model": "gemini-3.1-pro-preview",
+   "skills": true,
+   "skills_loaded": [
+    "dc-power-flow",
+    "economic-dispatch",
+    "locational-marginal-prices"
+   ],
+   "provenance": "probable",
+   "execution": "observed",
+   "parts": [
+    "entry"
+   ],
+   "python_executions": 32,
+   "solver_executions": 15,
+   "files_written": 14,
+   "rewrites": 1,
+   "lines": 206,
+   "imports": [
+    "cvxpy",
+    "json",
+    "numpy"
+   ],
+   "solver_libs": [
+    "cvxpy"
+   ],
+   "solve": {
+    "solve_call_sites": 1,
+    "backends": {
+     "CLARABEL": 1
+    },
+    "reuse": {
+     "function called 2x": 1
+    },
+    "scenario_loop": false
+   },
+   "input_keys": [
+    "baseMVA",
+    "branch",
+    "bus",
+    "gen",
+    "gencost",
+    "reserve_capacity",
+    "reserve_requirement"
+   ],
+   "columns": {
+    "branch.BR_X": 3,
+    "branch.F_BUS": 5,
+    "branch.RATE_A": 3,
+    "branch.T_BUS": 5,
+    "bus.BUS_I": 2,
+    "bus.BUS_TYPE": 1,
+    "bus.PD": 1,
+    "gen.PMAX": 2,
+    "gen.PMIN": 1,
+    "gencost.NCOST": 1
+   },
+   "output_keys": [
+    "base_case",
+    "base_lmp",
+    "binding_lines",
+    "bus",
+    "buses_with_largest_lmp_drop",
+    "cf_lmp",
+    "congestion_relieved",
+    "cost_reduction_dollars_per_hour",
+    "counterfactual",
+    "delta",
+    "flow_MW",
+    "from",
+    "impact_analysis",
+    "limit_MW",
+    "lmp_by_bus",
+    "lmp_dollars_per_MWh",
+    "reserve_mcp_dollars_per_MWh",
+    "to",
+    "total_cost_dollars_per_hour"
+   ],
+   "request_values": {
+    "1501": [
+     "v@Compare.Eq",
+     "v@Tuple"
+    ],
+    "20": [
+     "1+v/100@keyword"
+    ],
+    "3": [
+     "v@Compare.Eq",
+     "v@Compare.GtE",
+     "v@index"
+    ],
+    "64": [
+     "v@Compare.Eq",
+     "v@Tuple"
+    ],
+    "99": [
+     "v@Assign"
+    ],
+    "network.json": [
+     "str"
+    ],
+    "report.json": [
+     "str"
+    ]
+   },
+   "request_context": {
+    "1501": [],
+    "20": [],
+    "3": [
+     "bus.BUS_TYPE",
+     "gencost.NCOST"
+    ],
+    "64": [],
+    "99": []
+   },
+   "other_constants": {
+    "other:100": 1
+   },
+   "dual_attrs": [
+    "dual_value"
+   ],
+   "dual_forms": {
+    "negated": false,
+    "scaling": []
+   },
+   "skill_identifiers": {
+    "dc-power-flow": [
+     "__name__",
+     "abs",
+     "append",
+     "array",
+     "baseMVA",
+     "branches",
+     "bus_num_to_idx",
+     "buses",
+     "constraints",
+     "data",
+     "flow_MW",
+     "int",
+     "json",
+     "len",
+     "load",
+     "loading_pct",
+     "n_bus",
+     "open",
+     "print",
+     "range",
+     "slack_idx",
+     "theta",
+     "zeros"
+    ],
+    "economic-dispatch": [
+     "CLARABEL",
+     "Minimize",
+     "Pg_MW",
+     "Problem",
+     "Rg_MW",
+     "Variable",
+     "append",
+     "array",
+     "baseMVA",
+     "bus_num_to_idx",
+     "buses",
+     "constraints",
+     "cost",
+     "data",
+     "float",
+     "gen_bus",
+     "gens",
+     "int",
+     "n_bus",
+     "n_gen",
+     "ncost",
+     "pmax_MW",
+     "pmin_MW",
+     "prob",
+     "range",
+     "reserve_capacity",
+     "reserve_requirement",
+     "round",
+     "solve",
+     "square",
+     "sum",
+     "value"
+    ],
+    "locational-marginal-prices": [
+     "BINDING_THRESHOLD",
+     "CLARABEL",
+     "Minimize",
+     "Problem",
+     "abs",
+     "append",
+     "balance_con",
+     "balance_constraints",
+     "baseMVA",
+     "binding_lines",
+     "br_from",
+     "br_to",
+     "branches",
+     "bus_num",
+     "bus_num_to_idx",
+     "buses",
+     "congestion_relieved",
+     "constraints",
+     "cost",
+     "cost_reduction",
+     "delta",
+     "dual_val",
+     "dual_value",
+     "float",
+     "flow_MW",
+     "gen_bus",
+     "int",
+     "lmp",
+     "lmp_by_bus",
+     "loading_pct",
+     "n_branch",
+     "n_bus",
+     "n_gen",
+     "pg_at_bus",
+     "prob",
+     "range",
+     "reserve_con",
+     "reserve_mcp",
+     "reserve_requirement",
+     "round",
+     "solve",
+     "sum",
+     "target_from",
+     "target_to",
+     "theta",
+     "value"
+    ],
+    "power-flow-data": [
+     "append",
+     "array",
+     "baseMVA",
+     "bus",
+     "bus_num_to_idx",
+     "buses",
+     "data",
+     "gen_bus",
+     "gens",
+     "int",
+     "json",
+     "len",
+     "load",
+     "n_bus",
+     "open",
+     "print",
+     "range",
+     "reserve_capacity",
+     "reserve_requirement",
+     "sum"
+    ]
+   },
+   "skill_ngram_share": {
+    "dc-power-flow": 0.123,
+    "economic-dispatch": 0.13,
+    "locational-marginal-prices": 0.198,
+    "power-flow-data": 0.049
+   }
+  },
+  {
+   "unit": "energy-market-pricing__pr2-missing-capped5-2d63dc8940",
+   "harness": "gemini-cli",
+   "model": "gemini-3.1-pro-preview",
+   "skills": false,
+   "skills_loaded": [],
+   "provenance": "probable",
+   "execution": "observed",
+   "parts": [
+    "entry",
+    "module"
+   ],
+   "python_executions": 53,
+   "solver_executions": 6,
+   "files_written": 13,
+   "rewrites": 1,
+   "lines": 201,
+   "imports": [
+    "json",
+    "math",
+    "pyomo",
+    "solve_market"
+   ],
+   "solver_libs": [
+    "pyomo"
+   ],
+   "solve": {
+    "solve_call_sites": 3,
+    "backends": {},
+    "reuse": {
+     "function called 2x": 2
+    },
+    "scenario_loop": false
+   },
+   "input_keys": [
+    "baseMVA",
+    "branch",
+    "bus",
+    "gen",
+    "gencost",
+    "reserve_capacity",
+    "reserve_requirement"
+   ],
+   "columns": {
+    "bus.BUS_I": 3,
+    "bus.BUS_TYPE": 1,
+    "bus.GS": 1,
+    "bus.PD": 1
+   },
+   "output_keys": [
+    "base_case",
+    "base_lmp",
+    "binding_lines",
+    "bus",
+    "buses_with_largest_lmp_drop",
+    "cf_lmp",
+    "congestion_relieved",
+    "cost_reduction_dollars_per_hour",
+    "counterfactual",
+    "delta",
+    "flow_MW",
+    "from",
+    "impact_analysis",
+    "limit_MW",
+    "lmp_by_bus",
+    "lmp_dollars_per_MWh",
+    "reserve_mcp_dollars_per_MWh",
+    "to",
+    "total_cost_dollars_per_hour"
+   ],
+   "request_values": {
+    "1501": [
+     "v@Compare.Eq",
+     "v@Tuple"
+    ],
+    "20": [
+     "1+v/100@keyword"
+    ],
+    "3": [
+     "v@Compare.Eq",
+     "v@index"
+    ],
+    "64": [
+     "v@Compare.Eq",
+     "v@Tuple"
+    ],
+    "99": [
+     "v/100@BinOp.Mult"
+    ],
+    "network.json": [
+     "str"
+    ],
+    "report.json": [
+     "str"
+    ]
+   },
+   "request_context": {
+    "1501": [],
+    "20": [],
+    "3": [
+     "bus.BUS_I",
+     "bus.BUS_TYPE"
+    ],
+    "64": [],
+    "99": []
+   },
+   "other_constants": {
+    "other:180.0": 1
+   },
+   "dual_attrs": [
+    "dual",
+    "pi"
+   ],
+   "dual_forms": {
+    "negated": false,
+    "scaling": []
+   },
+   "skill_identifiers": {
+    "dc-power-flow": [
+     "__name__",
+     "abs",
+     "append",
+     "baseMVA",
+     "branches",
+     "buses",
+     "enumerate",
+     "flow",
+     "int",
+     "json",
+     "len",
+     "load",
+     "open",
+     "print",
+     "range",
+     "theta"
+    ],
+    "economic-dispatch": [
+     "append",
+     "baseMVA",
+     "buses",
+     "cost",
+     "float",
+     "gencost",
+     "gens",
+     "int",
+     "pmax",
+     "pmin",
+     "range",
+     "solve",
+     "sum",
+     "value"
+    ],
+    "locational-marginal-prices": [
+     "abs",
+     "append",
+     "baseMVA",
+     "binding_lines",
+     "branches",
+     "buses",
+     "congestion_relieved",
+     "cost",
+     "cost_reduction",
+     "dual_val",
+     "enumerate",
+     "float",
+     "int",
+     "lmp",
+     "lmp_by_bus",
+     "range",
+     "solve",
+     "sum",
+     "theta",
+     "value"
+    ],
+    "power-flow-data": [
+     "append",
+     "baseMVA",
+     "buses",
+     "enumerate",
+     "gens",
+     "int",
+     "json",
+     "len",
+     "load",
+     "open",
+     "print",
+     "range",
+     "sum"
+    ]
+   },
+   "skill_ngram_share": {
+    "dc-power-flow": 0.024,
+    "economic-dispatch": 0.002,
+    "locational-marginal-prices": 0.018,
+    "power-flow-data": 0.006
+   }
+  },
+  {
+   "unit": "energy-market-pricing__pr2-missing-capped5-30a0751504",
+   "harness": "gemini-cli",
+   "model": "gemini-3.1-pro-preview",
+   "skills": true,
+   "skills_loaded": [
+    "dc-power-flow",
+    "economic-dispatch",
+    "locational-marginal-prices",
+    "power-flow-data"
+   ],
+   "provenance": "probable",
+   "execution": "observed",
+   "parts": [
+    "entry"
+   ],
+   "python_executions": 9,
+   "solver_executions": 9,
+   "files_written": 5,
+   "rewrites": 1,
+   "lines": 203,
+   "imports": [
+    "cvxpy",
+    "json",
+    "numpy"
+   ],
+   "solver_libs": [
+    "cvxpy"
+   ],
+   "solve": {
+    "solve_call_sites": 1,
+    "backends": {
+     "CLARABEL": 1
+    },
+    "reuse": {
+     "function called 2x": 1
+    },
+    "scenario_loop": false
+   },
+   "input_keys": [
+    "baseMVA",
+    "branch",
+    "bus",
+    "gen",
+    "gencost",
+    "reserve_capacity",
+    "reserve_requirement"
+   ],
+   "columns": {
+    "branch.BR_STATUS": 3,
+    "branch.BR_X": 3,
+    "branch.F_BUS": 5,
+    "branch.RATE_A": 3,
+    "branch.T_BUS": 5,
+    "bus.BUS_I": 2,
+    "bus.BUS_TYPE": 1,
+    "bus.PD": 1,
+    "gen.PMAX": 1,
+    "gen.PMIN": 1,
+    "gencost.NCOST": 1
+   },
+   "output_keys": [
+    "base_case",
+    "base_lmp",
+    "binding_lines",
+    "bus",
+    "buses_with_largest_lmp_drop",
+    "cf_lmp",
+    "congestion_relieved",
+    "cost_reduction_dollars_per_hour",
+    "counterfactual",
+    "delta",
+    "flow_MW",
+    "from",
+    "impact_analysis",
+    "limit_MW",
+    "lmp_by_bus",
+    "lmp_dollars_per_MWh",
+    "reserve_mcp_dollars_per_MWh",
+    "to",
+    "total_cost_dollars_per_hour"
+   ],
+   "request_values": {
+    "1501": [
+     "v@Compare.Eq"
+    ],
+    "20": [
+     "1+v/100@AugAssign"
+    ],
+    "3": [
+     "v@Compare.Eq",
+     "v@Compare.GtE",
+     "v@index"
+    ],
+    "64": [
+     "v@Compare.Eq"
+    ],
+    "99": [
+     "v@Assign"
+    ],
+    "network.json": [
+     "str"
+    ],
+    "report.json": [
+     "str"
+    ]
+   },
+   "request_context": {
+    "1501": [
+     "branch.F_BUS",
+     "branch.RATE_A",
+     "branch.T_BUS"
+    ],
+    "20": [
+     "branch.RATE_A"
+    ],
+    "3": [
+     "bus.BUS_TYPE",
+     "gencost.NCOST"
+    ],
+    "64": [
+     "branch.F_BUS",
+     "branch.RATE_A",
+     "branch.T_BUS"
+    ],
+    "99": []
+   },
+   "other_constants": {
+    "other:100": 1
+   },
+   "dual_attrs": [
+    "dual_value"
+   ],
+   "dual_forms": {
+    "negated": false,
+    "scaling": [
+     "÷baseMVA"
+    ]
+   },
+   "skill_identifiers": {
+    "dc-power-flow": [
+     "__name__",
+     "abs",
+     "append",
+     "array",
+     "baseMVA",
+     "branches",
+     "bus_num_to_idx",
+     "buses",
+     "constraints",
+     "data",
+     "flow",
+     "flow_MW",
+     "int",
+     "json",
+     "len",
+     "load",
+     "loading_pct",
+     "n_bus",
+     "open",
+     "range",
+     "rate",
+     "slack_idx",
+     "theta",
+     "zeros"
+    ],
+    "economic-dispatch": [
+     "CLARABEL",
+     "Minimize",
+     "Pg_MW",
+     "Problem",
+     "Variable",
+     "append",
+     "array",
+     "baseMVA",
+     "bus_num_to_idx",
+     "buses",
+     "constraints",
+     "cost",
+     "data",
+     "float",
+     "gen_bus",
+     "gencost",
+     "gens",
+     "int",
+     "n_bus",
+     "n_gen",
+     "ncost",
+     "pmin",
+     "prob",
+     "range",
+     "reserve_capacity",
+     "reserve_requirement",
+     "round",
+     "solve",
+     "square",
+     "sum",
+     "value"
+    ],
+    "locational-marginal-prices": [
+     "BINDING_THRESHOLD",
+     "CLARABEL",
+     "Minimize",
+     "Problem",
+     "abs",
+     "append",
+     "balance_con",
+     "balance_constraints",
+     "baseMVA",
+     "binding_lines",
+     "br_from",
+     "br_to",
+     "branches",
+     "bus_num",
+     "bus_num_to_idx",
+     "buses",
+     "congestion_relieved",
+     "constraints",
+     "cost",
+     "cost_reduction",
+     "delta",
+     "dual_val",
+     "dual_value",
+     "float",
+     "flow_MW",
+     "gen_bus",
+     "int",
+     "lmp",
+     "lmp_by_bus",
+     "loading_pct",
+     "n_branch",
+     "n_bus",
+     "n_gen",
+     "pg_at_bus",
+     "prob",
+     "range",
+     "rate",
+     "reserve_con",
+     "reserve_mcp",
+     "reserve_requirement",
+     "round",
+     "solve",
+     "sum",
+     "theta",
+     "value"
+    ],
+    "power-flow-data": [
+     "append",
+     "array",
+     "baseMVA",
+     "bus_num_to_idx",
+     "buses",
+     "data",
+     "filepath",
+     "gen_bus",
+     "gens",
+     "int",
+     "json",
+     "len",
+     "load",
+     "load_network",
+     "n_bus",
+     "open",
+     "range",
+     "reserve_capacity",
+     "reserve_requirement",
+     "sum"
+    ]
+   },
+   "skill_ngram_share": {
+    "dc-power-flow": 0.145,
+    "economic-dispatch": 0.19,
+    "locational-marginal-prices": 0.223,
+    "power-flow-data": 0.096
+   }
+  },
+  {
+   "unit": "energy-market-pricing__pr2-missing-capped5-54d14d3b90",
+   "harness": "openhands",
+   "model": "anthropic/claude-opus-4-7",
+   "skills": true,
+   "skills_loaded": [
+    "dc-power-flow",
+    "economic-dispatch",
+    "locational-marginal-prices",
+    "power-flow-data"
+   ],
+   "provenance": "probable",
+   "execution": "observed",
+   "parts": [
+    "entry"
+   ],
+   "python_executions": 17,
+   "solver_executions": 10,
+   "files_written": 1,
+   "rewrites": 1,
+   "lines": 361,
+   "imports": [
+    "cvxpy",
+    "json",
+    "numpy",
+    "scipy"
+   ],
+   "solver_libs": [
+    "cvxpy",
+    "scipy"
+   ],
+   "solve": {
+    "solve_call_sites": 1,
+    "backends": {
+     "HIGHS": 1
+    },
+    "reuse": {
+     "function called 2x": 1
+    },
+    "scenario_loop": false
+   },
+   "input_keys": [
+    "baseMVA",
+    "branch",
+    "bus",
+    "gen",
+    "gencost",
+    "reserve_capacity",
+    "reserve_requirement"
+   ],
+   "columns": {
+    "branch.BR_STATUS": 1,
+    "branch.BR_X": 1,
+    "branch.F_BUS": 5,
+    "branch.RATE_A": 1,
+    "branch.T_BUS": 3,
+    "bus.BUS_I": 4,
+    "bus.BUS_TYPE": 1,
+    "bus.PD": 1,
+    "gen.GEN_BUS": 2,
+    "gen.PMAX": 2,
+    "gen.PMIN": 1
+   },
+   "output_keys": [
+    "base_case",
+    "base_lmp",
+    "binding_lines",
+    "bus",
+    "buses_with_largest_lmp_drop",
+    "cf_lmp",
+    "congestion_relieved",
+    "cost_reduction_dollars_per_hour",
+    "counterfactual",
+    "delta",
+    "flow_MW",
+    "from",
+    "impact_analysis",
+    "limit_MW",
+    "lmp_by_bus",
+    "lmp_dollars_per_MWh",
+    "reserve_mcp_dollars_per_MWh",
+    "to",
+    "total_cost_dollars_per_hour"
+   ],
+   "request_values": {
+    "1501": [
+     "v@Tuple"
+    ],
+    "20": [
+     "1+v/100@Assign"
+    ],
+    "3": [
+     "v@Compare.Eq",
+     "v@index"
+    ],
+    "64": [
+     "v@Tuple"
+    ],
+    "99": [
+     "v@Assign"
+    ],
+    "network.json": [
+     "str"
+    ],
+    "report.json": [
+     "str"
+    ]
+   },
+   "request_context": {
+    "1501": [],
+    "20": [],
+    "3": [
+     "bus.BUS_TYPE"
+    ],
+    "64": [],
+    "99": []
+   },
+   "other_constants": {
+    "other:100.0": 3
+   },
+   "dual_attrs": [
+    "dual_value"
+   ],
+   "dual_forms": {
+    "negated": true,
+    "scaling": [
+     "÷baseMVA"
+    ]
+   },
+   "skill_identifiers": {
+    "dc-power-flow": [
+     "__name__",
+     "abs",
+     "append",
+     "array",
+     "baseMVA",
+     "branches",
+     "bus_num_to_idx",
+     "buses",
+     "constraints",
+     "data",
+     "flow_MW",
+     "int",
+     "json",
+     "len",
+     "load",
+     "n_bus",
+     "open",
+     "print",
+     "range",
+     "rate",
+     "slack_idx",
+     "theta"
+    ],
+    "economic-dispatch": [
+     "Minimize",
+     "Pg_MW",
+     "Problem",
+     "Variable",
+     "append",
+     "array",
+     "baseMVA",
+     "bus_num_to_idx",
+     "buses",
+     "constraints",
+     "cost",
+     "data",
+     "float",
+     "gen_bus",
+     "gencost",
+     "gens",
+     "int",
+     "n_bus",
+     "n_gen",
+     "prob",
+     "range",
+     "round",
+     "solve",
+     "sum",
+     "value"
+    ],
+    "locational-marginal-prices": [
+     "Minimize",
+     "Problem",
+     "abs",
+     "append",
+     "baseMVA",
+     "binding_lines",
+     "branches",
+     "bus_num_to_idx",
+     "buses",
+     "congestion_relieved",
+     "constraints",
+     "cost",
+     "cost_reduction",
+     "dual_value",
+     "float",
+     "flow_MW",
+     "gen_bus",
+     "int",
+     "n_bus",
+     "n_gen",
+     "prob",
+     "range",
+     "rate",
+     "reserve_con",
+     "reserve_mcp",
+     "round",
+     "solve",
+     "sum",
+     "theta",
+     "value"
+    ],
+    "power-flow-data": [
+     "append",
+     "array",
+     "baseMVA",
+     "bus_num_to_idx",
+     "buses",
+     "data",
+     "gen_bus",
+     "gens",
+     "int",
+     "json",
+     "len",
+     "load",
+     "load_network",
+     "n_bus",
+     "open",
+     "print",
+     "range",
+     "sum"
+    ]
+   },
+   "skill_ngram_share": {
+    "dc-power-flow": 0.018,
+    "economic-dispatch": 0.036,
+    "locational-marginal-prices": 0.035,
+    "power-flow-data": 0.018
+   }
+  },
+  {
+   "unit": "energy-market-pricing__pr2-missing-capped5-c284f1f922",
+   "harness": "openhands",
+   "model": "openai/gpt-5.5",
+   "skills": false,
+   "skills_loaded": [],
+   "provenance": "probable",
+   "execution": "observed",
+   "parts": [
+    "entry",
+    "postprocess"
+   ],
+   "python_executions": 16,
+   "solver_executions": 8,
+   "files_written": 1,
+   "rewrites": 0,
+   "lines": 264,
+   "imports": [
+    "copy",
+    "highspy",
+    "json",
+    "math",
+    "pathlib"
+   ],
+   "solver_libs": [
+    "highspy"
+   ],
+   "solve": {
+    "solve_call_sites": 1,
+    "backends": {},
+    "reuse": {
+     "function called 2x": 1
+    },
+    "scenario_loop": true
+   },
+   "input_keys": [
+    "baseMVA",
+    "branch",
+    "bus",
+    "gen",
+    "gencost",
+    "reserve_capacity",
+    "reserve_requirement"
+   ],
+   "columns": {
+    "gen.GEN_STATUS": 1
+   },
+   "output_keys": [
+    "base_case",
+    "base_lmp",
+    "binding_lines",
+    "bus",
+    "buses_with_largest_lmp_drop",
+    "cf_lmp",
+    "congestion_relieved",
+    "cost_reduction_dollars_per_hour",
+    "counterfactual",
+    "delta",
+    "flow_MW",
+    "from",
+    "impact_analysis",
+    "limit_MW",
+    "lmp_by_bus",
+    "lmp_dollars_per_MWh",
+    "reserve_mcp_dollars_per_MWh",
+    "to",
+    "total_cost_dollars_per_hour"
+   ],
+   "request_values": {
+    "1501": [
+     "v@Set"
+    ],
+    "20": [
+     "1+v/100@BinOp.Mult"
+    ],
+    "3": [
+     "v@Compare.Eq",
+     "v@Compare.NotEq",
+     "v@index"
+    ],
+    "64": [
+     "v@Set"
+    ],
+    "99": [
+     "v/100@Assign"
+    ],
+    "network.json": [
+     "str"
+    ],
+    "report.json": [
+     "str"
+    ]
+   },
+   "request_context": {
+    "1501": [],
+    "20": [],
+    "3": [],
+    "64": [],
+    "99": []
+   },
+   "other_constants": {
+    "rounding:6": 9,
+    "tolerance:1e-10": 1,
+    "other:2869": 1,
+    "tolerance:1e-12": 1,
+    "tolerance:1e-07": 1
+   },
+   "dual_attrs": [
+    "row_dual"
+   ],
+   "dual_forms": {
+    "negated": false,
+    "scaling": []
+   },
+   "skill_identifiers": {
+    "dc-power-flow": [
+     "__name__",
+     "abs",
+     "append",
+     "data",
+     "enumerate",
+     "flow",
+     "int",
+     "json",
+     "len",
+     "load",
+     "open",
+     "print",
+     "range",
+     "rate",
+     "theta"
+    ],
+    "economic-dispatch": [
+     "append",
+     "data",
+     "float",
+     "gen",
+     "gencost",
+     "int",
+     "pmax",
+     "pmin",
+     "range",
+     "reserve_capacity",
+     "reserve_requirement",
+     "round",
+     "sum"
+    ],
+    "locational-marginal-prices": [
+     "abs",
+     "append",
+     "binding_lines",
+     "delta",
+     "enumerate",
+     "float",
+     "int",
+     "lmp",
+     "range",
+     "rate",
+     "reserve_requirement",
+     "round",
+     "sum",
+     "theta"
+    ],
+    "power-flow-data": [
+     "append",
+     "branch",
+     "bus",
+     "data",
+     "enumerate",
+     "gen",
+     "int",
+     "json",
+     "len",
+     "load",
+     "open",
+     "print",
+     "range",
+     "reserve_capacity",
+     "reserve_requirement",
+     "sum"
+    ]
+   },
+   "skill_ngram_share": {
+    "dc-power-flow": 0.017,
+    "economic-dispatch": 0.004,
+    "locational-marginal-prices": 0.012,
+    "power-flow-data": 0.004
+   }
+  },
+  {
+   "unit": "energy-market-pricing__pr2-missing-capped5-c4a6381c0c",
+   "harness": "openhands",
+   "model": "anthropic/claude-opus-4-7",
+   "skills": false,
+   "skills_loaded": [],
+   "provenance": "probable",
+   "execution": "observed",
+   "parts": [
+    "entry",
+    "module"
+   ],
+   "python_executions": 12,
+   "solver_executions": 2,
+   "files_written": 2,
+   "rewrites": 1,
+   "lines": 459,
+   "imports": [
+    "json",
+    "numpy",
+    "scipy.optimize",
+    "scipy.sparse",
+    "solve"
+   ],
+   "solver_libs": [
+    "scipy.optimize",
+    "scipy.sparse"
+   ],
+   "solve": {
+    "solve_call_sites": 1,
+    "backends": {
+     "HIGHS": 1
+    },
+    "reuse": {
+     "function called 4x": 1
+    },
+    "scenario_loop": true
+   },
+   "input_keys": [
+    "baseMVA",
+    "branch",
+    "bus",
+    "gen",
+    "gencost",
+    "reserve_capacity",
+    "reserve_requirement"
+   ],
+   "columns": {
+    "branch.BR_STATUS": 1,
+    "branch.BR_X": 1,
+    "branch.F_BUS": 1,
+    "branch.RATE_A": 1,
+    "bus.BUS_I": 2,
+    "bus.BUS_TYPE": 1,
+    "bus.PD": 1,
+    "gen.GEN_BUS": 1,
+    "gen.GEN_STATUS": 1,
+    "gen.PMAX": 1,
+    "gen.PMIN": 1
+   },
+   "output_keys": [
+    "base_case",
+    "base_lmp",
+    "binding_lines",
+    "bus",
+    "buses_with_largest_lmp_drop",
+    "cf_lmp",
+    "congestion_relieved",
+    "cost_reduction_dollars_per_hour",
+    "counterfactual",
+    "delta",
+    "flow_MW",
+    "from",
+    "impact_analysis",
+    "limit_MW",
+    "lmp_by_bus",
+    "lmp_dollars_per_MWh",
+    "reserve_mcp_dollars_per_MWh",
+    "to",
+    "total_cost_dollars_per_hour"
+   ],
+   "request_values": {
+    "1501": [
+     "v@Call"
+    ],
+    "20": [
+     "1+v/100@BinOp.Mult"
+    ],
+    "3": [
+     "v@Compare.Eq",
+     "v@index"
+    ],
+    "64": [
+     "v@Call"
+    ],
+    "99": [
+     "v/100@Compare.Lt",
+     "v/100@arguments",
+     "v/100@keyword"
+    ],
+    "network.json": [
+     "str"
+    ],
+    "report.json": [
+     "str"
+    ]
+   },
+   "request_context": {
+    "1501": [],
+    "20": [],
+    "3": [
+     "bus.BUS_TYPE"
+    ],
+    "64": [],
+    "99": [
+     "bus.BUS_I"
+    ]
+   },
+   "other_constants": {
+    "rounding:4": 9,
+    "other:70": 2,
+    "other:100": 1
+   },
+   "dual_attrs": [
+    "marginals"
+   ],
+   "dual_forms": {
+    "negated": true,
+    "scaling": []
+   },
+   "skill_identifiers": {
+    "dc-power-flow": [
+     "__name__",
+     "abs",
+     "append",
+     "array",
+     "baseMVA",
+     "enumerate",
+     "int",
+     "json",
+     "len",
+     "load",
+     "open",
+     "print",
+     "range",
+     "rate",
+     "slack_idx",
+     "theta",
+     "zeros"
+    ],
+    "economic-dispatch": [
+     "append",
+     "array",
+     "baseMVA",
+     "float",
+     "gen",
+     "gen_bus",
+     "gencost",
+     "int",
+     "pmax",
+     "pmin",
+     "range",
+     "round",
+     "sum"
+    ],
+    "locational-marginal-prices": [
+     "abs",
+     "append",
+     "baseMVA",
+     "binding_lines",
+     "cost_reduction",
+     "delta",
+     "enumerate",
+     "float",
+     "gen_bus",
+     "int",
+     "lmp",
+     "range",
+     "rate",
+     "reserve_mcp",
+     "round",
+     "sum",
+     "theta"
+    ],
+    "power-flow-data": [
+     "append",
+     "array",
+     "baseMVA",
+     "branch",
+     "bus",
+     "bus_idx",
+     "enumerate",
+     "gen",
+     "gen_bus",
+     "int",
+     "json",
+     "len",
+     "load",
+     "load_network",
+     "open",
+     "print",
+     "range",
+     "sum"
+    ]
+   },
+   "skill_ngram_share": {
+    "dc-power-flow": 0.004,
+    "economic-dispatch": 0.003,
+    "locational-marginal-prices": 0.006,
+    "power-flow-data": 0.005
+   }
+  },
+  {
+   "unit": "energy-market-pricing__pr2-missing-capped5-cdced48563",
+   "harness": "gemini-cli",
+   "model": "gemini-3.1-pro-preview",
+   "skills": true,
+   "skills_loaded": [
+    "dc-power-flow",
+    "economic-dispatch",
+    "locational-marginal-prices",
+    "power-flow-data"
+   ],
+   "provenance": "probable",
+   "execution": "observed",
+   "parts": [
+    "entry"
+   ],
+   "python_executions": 14,
+   "solver_executions": 10,
+   "files_written": 9,
+   "rewrites": 0,
+   "lines": 201,
+   "imports": [
+    "copy",
+    "cvxpy",
+    "json",
+    "numpy"
+   ],
+   "solver_libs": [
+    "cvxpy"
+   ],
+   "solve": {
+    "solve_call_sites": 1,
+    "backends": {
+     "CLARABEL": 1
+    },
+    "reuse": {
+     "function called 2x": 1
+    },
+    "scenario_loop": false
+   },
+   "input_keys": [
+    "baseMVA",
+    "branch",
+    "bus",
+    "gen",
+    "gencost",
+    "reserve_capacity",
+    "reserve_requirement"
+   ],
+   "columns": {
+    "branch.BR_STATUS": 3,
+    "branch.BR_X": 3,
+    "branch.F_BUS": 5,
+    "branch.RATE_A": 3,
+    "branch.T_BUS": 5,
+    "bus.BUS_I": 2,
+    "bus.BUS_TYPE": 1,
+    "bus.PD": 1,
+    "gen.PMAX": 1,
+    "gen.PMIN": 1,
+    "gencost.NCOST": 1
+   },
+   "output_keys": [
+    "base_case",
+    "base_lmp",
+    "binding_lines",
+    "bus",
+    "buses_with_largest_lmp_drop",
+    "cf_lmp",
+    "congestion_relieved",
+    "cost_reduction_dollars_per_hour",
+    "counterfactual",
+    "delta",
+    "flow_MW",
+    "from",
+    "impact_analysis",
+    "limit_MW",
+    "lmp_by_bus",
+    "lmp_dollars_per_MWh",
+    "reserve_mcp_dollars_per_MWh",
+    "to",
+    "total_cost_dollars_per_hour"
+   ],
+   "request_values": {
+    "1501": [
+     "v@Compare.Eq"
+    ],
+    "20": [
+     "1+v/100@AugAssign"
+    ],
+    "3": [
+     "v@Compare.Eq",
+     "v@Compare.GtE",
+     "v@index"
+    ],
+    "64": [
+     "v@Compare.Eq"
+    ],
+    "99": [
+     "v@Assign"
+    ],
+    "network.json": [
+     "str"
+    ],
+    "report.json": [
+     "str"
+    ]
+   },
+   "request_context": {
+    "1501": [
+     "branch.F_BUS",
+     "branch.RATE_A",
+     "branch.T_BUS"
+    ],
+    "20": [
+     "branch.RATE_A"
+    ],
+    "3": [
+     "bus.BUS_TYPE",
+     "gencost.NCOST"
+    ],
+    "64": [
+     "branch.F_BUS",
+     "branch.RATE_A",
+     "branch.T_BUS"
+    ],
+    "99": []
+   },
+   "other_constants": {
+    "other:100": 1
+   },
+   "dual_attrs": [
+    "dual_value"
+   ],
+   "dual_forms": {
+    "negated": false,
+    "scaling": [
+     "÷baseMVA"
+    ]
+   },
+   "skill_identifiers": {
+    "dc-power-flow": [
+     "__name__",
+     "abs",
+     "append",
+     "array",
+     "baseMVA",
+     "branches",
+     "bus_num_to_idx",
+     "buses",
+     "constraints",
+     "data",
+     "enumerate",
+     "flow",
+     "flow_MW",
+     "int",
+     "json",
+     "len",
+     "load",
+     "loading_pct",
+     "n_bus",
+     "open",
+     "range",
+     "rate",
+     "slack_idx",
+     "theta",
+     "zeros"
+    ],
+    "economic-dispatch": [
+     "CLARABEL",
+     "Minimize",
+     "Pg_MW",
+     "Problem",
+     "Variable",
+     "append",
+     "array",
+     "baseMVA",
+     "bus_num_to_idx",
+     "buses",
+     "constraints",
+     "cost",
+     "data",
+     "float",
+     "gen_bus",
+     "gencost",
+     "gens",
+     "int",
+     "n_bus",
+     "n_gen",
+     "ncost",
+     "pmax_MW",
+     "pmin",
+     "prob",
+     "range",
+     "reserve_capacity",
+     "reserve_requirement",
+     "round",
+     "solve",
+     "square",
+     "sum",
+     "value"
+    ],
+    "locational-marginal-prices": [
+     "BINDING_THRESHOLD",
+     "CLARABEL",
+     "Minimize",
+     "Problem",
+     "abs",
+     "append",
+     "balance_con",
+     "balance_constraints",
+     "baseMVA",
+     "base_lmp_map",
+     "binding_lines",
+     "br_from",
+     "br_to",
+     "branches",
+     "bus_num",
+     "bus_num_to_idx",
+     "buses",
+     "cf_lmp_map",
+     "congestion_relieved",
+     "constraints",
+     "cost",
+     "cost_reduction",
+     "delta",
+     "dual_val",
+     "dual_value",
+     "enumerate",
+     "float",
+     "flow_MW",
+     "gen_bus",
+     "int",
+     "lmp",
+     "lmp_by_bus",
+     "loading_pct",
+     "n_branch",
+     "n_bus",
+     "n_gen",
+     "pg_at_bus",
+     "prob",
+     "range",
+     "rate",
+     "reserve_con",
+     "reserve_mcp",
+     "reserve_requirement",
+     "round",
+     "solve",
+     "sum",
+     "theta",
+     "value"
+    ],
+    "power-flow-data": [
+     "append",
+     "array",
+     "baseMVA",
+     "bus_num_to_idx",
+     "buses",
+     "data",
+     "enumerate",
+     "gen_bus",
+     "gens",
+     "int",
+     "json",
+     "len",
+     "load",
+     "n_bus",
+     "open",
+     "range",
+     "reserve_capacity",
+     "reserve_requirement",
+     "sum"
+    ]
+   },
+   "skill_ngram_share": {
+    "dc-power-flow": 0.143,
+    "economic-dispatch": 0.209,
+    "locational-marginal-prices": 0.261,
+    "power-flow-data": 0.037
+   }
+  },
+  {
+   "unit": "energy-market-pricing__pr2-missing-capped5-f934679d2b",
+   "harness": "gemini-cli",
+   "model": "gemini-3.1-pro-preview",
+   "skills": false,
+   "skills_loaded": [],
+   "provenance": "probable",
+   "execution": "observed",
+   "parts": [
+    "entry"
+   ],
+   "python_executions": 22,
+   "solver_executions": 2,
+   "files_written": 1,
+   "rewrites": 2,
+   "lines": 120,
+   "imports": [
+    "json",
+    "numpy",
+    "pypower"
+   ],
+   "solver_libs": [
+    "pypower"
+   ],
+   "solve": {
+    "solve_call_sites": 0,
+    "backends": {},
+    "reuse": {},
+    "scenario_loop": false
+   },
+   "input_keys": [
+    "baseMVA",
+    "branch",
+    "bus",
+    "gen",
+    "gencost",
+    "reserve_capacity",
+    "reserve_requirement"
+   ],
+   "columns": {
+    "branch.F_BUS": 6,
+    "branch.RATE_A": 3,
+    "branch.T_BUS": 3
+   },
+   "output_keys": [
+    "base_case",
+    "base_lmp",
+    "binding_lines",
+    "bus",
+    "buses_with_largest_lmp_drop",
+    "cf_lmp",
+    "congestion_relieved",
+    "cost_reduction_dollars_per_hour",
+    "counterfactual",
+    "delta",
+    "flow_MW",
+    "from",
+    "impact_analysis",
+    "limit_MW",
+    "lmp_by_bus",
+    "lmp_dollars_per_MWh",
+    "reserve_mcp_dollars_per_MWh",
+    "to",
+    "total_cost_dollars_per_hour"
+   ],
+   "request_values": {
+    "1501": [
+     "v@Compare.Eq"
+    ],
+    "20": [
+     "1+v/100@BinOp.Mult"
+    ],
+    "3": [
+     "v@index"
+    ],
+    "64": [
+     "v@Compare.Eq"
+    ],
+    "99": [
+     "v/100@BinOp.Mult"
+    ],
+    "network.json": [
+     "str"
+    ],
+    "report.json": [
+     "str"
+    ]
+   },
+   "request_context": {
+    "1501": [
+     "branch.F_BUS",
+     "branch.RATE_A",
+     "branch.T_BUS"
+    ],
+    "20": [
+     "branch.RATE_A"
+    ],
+    "64": [
+     "branch.F_BUS",
+     "branch.RATE_A",
+     "branch.T_BUS"
+    ],
+    "99": [
+     "branch.F_BUS",
+     "branch.RATE_A",
+     "branch.T_BUS"
+    ]
+   },
+   "other_constants": {},
+   "dual_attrs": [],
+   "dual_forms": {
+    "negated": false,
+    "scaling": []
+   },
+   "skill_identifiers": {
+    "dc-power-flow": [
+     "abs",
+     "append",
+     "array",
+     "data",
+     "enumerate",
+     "flow",
+     "int",
+     "json",
+     "len",
+     "load",
+     "open",
+     "print",
+     "zeros"
+    ],
+    "economic-dispatch": [
+     "append",
+     "array",
+     "data",
+     "float",
+     "int"
+    ],
+    "locational-marginal-prices": [
+     "abs",
+     "append",
+     "cost_reduction",
+     "delta",
+     "enumerate",
+     "float",
+     "int"
+    ],
+    "power-flow-data": [
+     "append",
+     "array",
+     "bus",
+     "data",
+     "enumerate",
+     "int",
+     "json",
+     "len",
+     "load",
+     "open",
+     "print"
+    ]
+   },
+   "skill_ngram_share": {
+    "dc-power-flow": 0.021,
+    "economic-dispatch": 0.006,
+    "locational-marginal-prices": 0.015,
+    "power-flow-data": 0.082
+   }
+  },
+  {
+   "unit": "energy-market-pricing__pr2-missing-capped5-fda1aa167e",
+   "harness": "openhands",
+   "model": "anthropic/claude-opus-4-7",
+   "skills": true,
+   "skills_loaded": [
+    "dc-power-flow",
+    "economic-dispatch",
+    "locational-marginal-prices",
+    "power-flow-data"
+   ],
+   "provenance": "probable",
+   "execution": "observed",
+   "parts": [
+    "entry"
+   ],
+   "python_executions": 10,
+   "solver_executions": 5,
+   "files_written": 2,
+   "rewrites": 1,
+   "lines": 267,
+   "imports": [
+    "cvxpy",
+    "json",
+    "numpy",
+    "scipy"
+   ],
+   "solver_libs": [
+    "cvxpy",
+    "scipy"
+   ],
+   "solve": {
+    "solve_call_sites": 1,
+    "backends": {
+     "HIGHS": 1
+    },
+    "reuse": {
+     "function called 2x": 1
+    },
+    "scenario_loop": false
+   },
+   "input_keys": [
+    "baseMVA",
+    "branch",
+    "bus",
+    "gen",
+    "gencost",
+    "reserve_capacity",
+    "reserve_requirement"
+   ],
+   "columns": {
+    "branch.BR_X": 1,
+    "branch.F_BUS": 3,
+    "branch.RATE_A": 1,
+    "branch.T_BUS": 3,
+    "bus.BUS_I": 4,
+    "bus.BUS_TYPE": 1,
+    "bus.PD": 1,
+    "gen.PMAX": 1,
+    "gen.PMIN": 1
+   },
+   "output_keys": [
+    "base_case",
+    "base_lmp",
+    "binding_lines",
+    "bus",
+    "buses_with_largest_lmp_drop",
+    "cf_lmp",
+    "congestion_relieved",
+    "cost_reduction_dollars_per_hour",
+    "counterfactual",
+    "delta",
+    "flow_MW",
+    "from",
+    "impact_analysis",
+    "limit_MW",
+    "lmp_by_bus",
+    "lmp_dollars_per_MWh",
+    "reserve_mcp_dollars_per_MWh",
+    "to",
+    "total_cost_dollars_per_hour"
+   ],
+   "request_values": {
+    "1501": [
+     "v@Compare.Eq"
+    ],
+    "20": [
+     "1+v/100@AugAssign"
+    ],
+    "3": [
+     "v@Compare.Eq",
+     "v@index"
+    ],
+    "64": [
+     "v@Compare.Eq"
+    ],
+    "99": [
+     "v@Compare.GtE",
+     "v@arguments"
+    ],
+    "network.json": [
+     "str"
+    ],
+    "report.json": [
+     "str"
+    ]
+   },
+   "request_context": {
+    "1501": [
+     "branch.F_BUS",
+     "branch.T_BUS"
+    ],
+    "20": [],
+    "3": [
+     "bus.BUS_TYPE"
+    ],
+    "64": [
+     "branch.F_BUS",
+     "branch.T_BUS"
+    ],
+    "99": [
+     "branch.F_BUS",
+     "branch.T_BUS"
+    ]
+   },
+   "other_constants": {
+    "other:100.0": 2,
+    "other:100": 2
+   },
+   "dual_attrs": [
+    "dual_value"
+   ],
+   "dual_forms": {
+    "negated": true,
+    "scaling": [
+     "÷baseMVA"
+    ]
+   },
+   "skill_identifiers": {
+    "dc-power-flow": [
+     "abs",
+     "allclose",
+     "append",
+     "array",
+     "baseMVA",
+     "branches",
+     "bus_num_to_idx",
+     "buses",
+     "data",
+     "flow_MW",
+     "int",
+     "json",
+     "len",
+     "load",
+     "n_bus",
+     "open",
+     "print",
+     "range",
+     "rate",
+     "slack_idx",
+     "theta"
+    ],
+    "economic-dispatch": [
+     "Minimize",
+     "Pg_MW",
+     "Problem",
+     "Variable",
+     "append",
+     "array",
+     "baseMVA",
+     "bus_num_to_idx",
+     "buses",
+     "cost",
+     "data",
+     "float",
+     "gen_bus",
+     "gencost",
+     "gens",
+     "int",
+     "n_bus",
+     "n_gen",
+     "prob",
+     "range",
+     "reserve_capacity",
+     "reserve_requirement",
+     "round",
+     "solve",
+     "sum",
+     "value"
+    ],
+    "locational-marginal-prices": [
+     "Minimize",
+     "Problem",
+     "abs",
+     "append",
+     "balance_con",
+     "baseMVA",
+     "binding_lines",
+     "br_from",
+     "br_to",
+     "branches",
+     "bus_num_to_idx",
+     "buses",
+     "congestion_relieved",
+     "cost",
+     "cost_reduction",
+     "dual_value",
+     "float",
+     "flow_MW",
+     "gen_bus",
+     "int",
+     "n_branch",
+     "n_bus",
+     "n_gen",
+     "prob",
+     "range",
+     "rate",
+     "reserve_con",
+     "reserve_mcp",
+     "reserve_requirement",
+     "round",
+     "solve",
+     "sum",
+     "theta",
+     "value"
+    ],
+    "power-flow-data": [
+     "append",
+     "array",
+     "baseMVA",
+     "bus_num_to_idx",
+     "buses",
+     "data",
+     "gen_bus",
+     "gens",
+     "int",
+     "json",
+     "len",
+     "load",
+     "n_bus",
+     "open",
+     "print",
+     "range",
+     "reserve_capacity",
+     "reserve_requirement",
+     "sum"
+    ]
+   },
+   "skill_ngram_share": {
+    "dc-power-flow": 0.026,
+    "economic-dispatch": 0.043,
+    "locational-marginal-prices": 0.047,
+    "power-flow-data": 0.028
+   }
+  }
+ ],
+ "skill_borne_identifiers": {
+  "dc-power-flow": [
+   "branches",
+   "bus_num_to_idx",
+   "buses",
+   "constraints",
+   "flow_MW",
+   "loading_pct",
+   "n_bus"
+  ],
+  "economic-dispatch": [
+   "CLARABEL",
+   "Minimize",
+   "Pg_MW",
+   "Problem",
+   "Variable",
+   "bus_num_to_idx",
+   "buses",
+   "constraints",
+   "cost",
+   "gens",
+   "n_bus",
+   "n_gen",
+   "ncost",
+   "pmax_MW",
+   "prob",
+   "solve",
+   "square",
+   "value"
+  ],
+  "locational-marginal-prices": [
+   "BINDING_THRESHOLD",
+   "CLARABEL",
+   "Minimize",
+   "Problem",
+   "balance_con",
+   "balance_constraints",
+   "branches",
+   "bus_num",
+   "bus_num_to_idx",
+   "buses",
+   "constraints",
+   "cost",
+   "dual_val",
+   "dual_value",
+   "flow_MW",
+   "lmp_by_bus",
+   "loading_pct",
+   "n_branch",
+   "n_bus",
+   "n_gen",
+   "pg_at_bus",
+   "prob",
+   "reserve_con",
+   "solve",
+   "value"
+  ],
+  "power-flow-data": [
+   "bus_num_to_idx",
+   "buses",
+   "gens",
+   "n_bus"
+  ]
+ }
+}

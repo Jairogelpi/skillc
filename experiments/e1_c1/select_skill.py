@@ -45,7 +45,7 @@ def main() -> None:
         stats[r["task_name"]][cond + "_secs"].append((r.get("timing") or {}).get("agent_execution") or 0)
 
     md = ["# E1.C1.01 — Selección de la habilidad", "", "Generado por `experiments/e1_c1/select_skill.py`.", "",
-          "| Tarea | Éxito con habilidades | Éxito sin habilidades | Efecto de la habilidad | Llamadas (con) | "
+          "| Tarea | Éxito con habilidades | Éxito sin habilidades | Efecto de la habilidad (pp) | Llamadas (con) | "
           "Tiempo del agente (con) |", "| :--- | --: | --: | --: | --: | --: |"]  # fmt: skip
     for task in sorted(stats):
         s = stats[task]
@@ -55,7 +55,7 @@ def main() -> None:
             passed = sum(x >= 1 for x in rewards)
             row.append((passed, len(s[cond]), mean(rewards) if rewards else 0.0))
         effect = row[0][0] / row[0][1] - row[1][0] / row[1][1]
-        md.append(f"| `{task}` | {row[0][0]}/{row[0][1]} | {row[1][0]}/{row[1][1]} | {effect:+.0%} | "
+        md.append(f"| `{task}` | {row[0][0]}/{row[0][1]} | {row[1][0]}/{row[1][1]} | {effect * 100:+.0f} pp | "
                   f"{mean(s['con_calls']):.0f} | {mean(s['con_secs']):.0f} s |")  # fmt: skip
 
     by_unit: dict[str, str] = defaultdict(str)
