@@ -101,6 +101,15 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 - E1.C1.08, parte 1: resultados del piloto de coste de B1 (`experiments/e1_c1/results/benchmark/pilot.{json,md}`,
   `experiments/e1_c1/benchmark/pilot_summary.py`). Coste: 0,405 USD en 3 ejecuciones, con una media de 0,135 USD
   por ejecución. Latencia de ~56 s. Correctas: 1/3.
+- E1.C1.08, parte 2: enmienda del prerregistro (comparación definitiva) y herramientas:
+  - `b2_prompt.md` y `schedule.json`;
+  - `benchmark.py`, que orquesta B0, B1 y B2 con reglas de presupuesto;
+  - `artifacts.py`, que congela C1−S y C1−S0 y compila B3 con un solo programa;
+  - `eval_programs.py`, que evalúa B2, B3 y las ablaciones sobre H01–H10;
+  - `bench_common.py`, el juicio común.
+
+  `run_agent.py` admite B2 (generación de un programa reutilizable y su congelación), mide CPU y memoria con el
+  cgroup y mantiene una reserva de 1,50 USD.
 
 ### Changed
 

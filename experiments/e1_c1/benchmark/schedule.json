@@ -1,0 +1,680 @@
+{
+ "seed": 20261208,
+ "rule": "random.Random(20261208); bloque r = repetici\u00f3n r; se baraja cada bloque en orden",
+ "full_b0_3": [
+  [
+   {
+    "method": "B0",
+    "case": "H03",
+    "rep": 1,
+    "run_id": "B0_H03_r1"
+   },
+   {
+    "method": "B0",
+    "case": "H01",
+    "rep": 1,
+    "run_id": "B0_H01_r1"
+   },
+   {
+    "method": "B1",
+    "case": "H05",
+    "rep": 1,
+    "run_id": "B1_H05_r1"
+   },
+   {
+    "method": "B1",
+    "case": "H09",
+    "rep": 1,
+    "run_id": "B1_H09_r1"
+   },
+   {
+    "method": "B0",
+    "case": "H07",
+    "rep": 1,
+    "run_id": "B0_H07_r1"
+   },
+   {
+    "method": "B1",
+    "case": "H10",
+    "rep": 1,
+    "run_id": "B1_H10_r1"
+   },
+   {
+    "method": "B1",
+    "case": "H03",
+    "rep": 1,
+    "run_id": "B1_H03_r1"
+   },
+   {
+    "method": "B0",
+    "case": "H05",
+    "rep": 1,
+    "run_id": "B0_H05_r1"
+   },
+   {
+    "method": "B1",
+    "case": "H06",
+    "rep": 1,
+    "run_id": "B1_H06_r1"
+   },
+   {
+    "method": "B0",
+    "case": "H09",
+    "rep": 1,
+    "run_id": "B0_H09_r1"
+   },
+   {
+    "method": "B1",
+    "case": "H04",
+    "rep": 1,
+    "run_id": "B1_H04_r1"
+   },
+   {
+    "method": "B0",
+    "case": "H04",
+    "rep": 1,
+    "run_id": "B0_H04_r1"
+   },
+   {
+    "method": "B0",
+    "case": "H08",
+    "rep": 1,
+    "run_id": "B0_H08_r1"
+   },
+   {
+    "method": "B0",
+    "case": "H10",
+    "rep": 1,
+    "run_id": "B0_H10_r1"
+   },
+   {
+    "method": "B1",
+    "case": "H08",
+    "rep": 1,
+    "run_id": "B1_H08_r1"
+   },
+   {
+    "method": "B1",
+    "case": "H01",
+    "rep": 1,
+    "run_id": "B1_H01_r1"
+   },
+   {
+    "method": "B1",
+    "case": "H02",
+    "rep": 1,
+    "run_id": "B1_H02_r1"
+   },
+   {
+    "method": "B0",
+    "case": "H02",
+    "rep": 1,
+    "run_id": "B0_H02_r1"
+   },
+   {
+    "method": "B0",
+    "case": "H06",
+    "rep": 1,
+    "run_id": "B0_H06_r1"
+   },
+   {
+    "method": "B1",
+    "case": "H07",
+    "rep": 1,
+    "run_id": "B1_H07_r1"
+   }
+  ],
+  [
+   {
+    "method": "B0",
+    "case": "H10",
+    "rep": 2,
+    "run_id": "B0_H10_r2"
+   },
+   {
+    "method": "B1",
+    "case": "H09",
+    "rep": 2,
+    "run_id": "B1_H09_r2"
+   },
+   {
+    "method": "B0",
+    "case": "H04",
+    "rep": 2,
+    "run_id": "B0_H04_r2"
+   },
+   {
+    "method": "B0",
+    "case": "H09",
+    "rep": 2,
+    "run_id": "B0_H09_r2"
+   },
+   {
+    "method": "B1",
+    "case": "H08",
+    "rep": 2,
+    "run_id": "B1_H08_r2"
+   },
+   {
+    "method": "B1",
+    "case": "H01",
+    "rep": 2,
+    "run_id": "B1_H01_r2"
+   },
+   {
+    "method": "B0",
+    "case": "H01",
+    "rep": 2,
+    "run_id": "B0_H01_r2"
+   },
+   {
+    "method": "B0",
+    "case": "H03",
+    "rep": 2,
+    "run_id": "B0_H03_r2"
+   },
+   {
+    "method": "B1",
+    "case": "H04",
+    "rep": 2,
+    "run_id": "B1_H04_r2"
+   },
+   {
+    "method": "B0",
+    "case": "H08",
+    "rep": 2,
+    "run_id": "B0_H08_r2"
+   },
+   {
+    "method": "B1",
+    "case": "H03",
+    "rep": 2,
+    "run_id": "B1_H03_r2"
+   },
+   {
+    "method": "B1",
+    "case": "H05",
+    "rep": 2,
+    "run_id": "B1_H05_r2"
+   },
+   {
+    "method": "B1",
+    "case": "H10",
+    "rep": 2,
+    "run_id": "B1_H10_r2"
+   },
+   {
+    "method": "B0",
+    "case": "H06",
+    "rep": 2,
+    "run_id": "B0_H06_r2"
+   },
+   {
+    "method": "B1",
+    "case": "H02",
+    "rep": 2,
+    "run_id": "B1_H02_r2"
+   },
+   {
+    "method": "B0",
+    "case": "H05",
+    "rep": 2,
+    "run_id": "B0_H05_r2"
+   },
+   {
+    "method": "B1",
+    "case": "H06",
+    "rep": 2,
+    "run_id": "B1_H06_r2"
+   },
+   {
+    "method": "B0",
+    "case": "H07",
+    "rep": 2,
+    "run_id": "B0_H07_r2"
+   },
+   {
+    "method": "B1",
+    "case": "H07",
+    "rep": 2,
+    "run_id": "B1_H07_r2"
+   },
+   {
+    "method": "B0",
+    "case": "H02",
+    "rep": 2,
+    "run_id": "B0_H02_r2"
+   }
+  ],
+  [
+   {
+    "method": "B0",
+    "case": "H09",
+    "rep": 3,
+    "run_id": "B0_H09_r3"
+   },
+   {
+    "method": "B1",
+    "case": "H02",
+    "rep": 3,
+    "run_id": "B1_H02_r3"
+   },
+   {
+    "method": "B1",
+    "case": "H01",
+    "rep": 3,
+    "run_id": "B1_H01_r3"
+   },
+   {
+    "method": "B0",
+    "case": "H08",
+    "rep": 3,
+    "run_id": "B0_H08_r3"
+   },
+   {
+    "method": "B0",
+    "case": "H02",
+    "rep": 3,
+    "run_id": "B0_H02_r3"
+   },
+   {
+    "method": "B1",
+    "case": "H03",
+    "rep": 3,
+    "run_id": "B1_H03_r3"
+   },
+   {
+    "method": "B1",
+    "case": "H08",
+    "rep": 3,
+    "run_id": "B1_H08_r3"
+   },
+   {
+    "method": "B0",
+    "case": "H10",
+    "rep": 3,
+    "run_id": "B0_H10_r3"
+   },
+   {
+    "method": "B1",
+    "case": "H05",
+    "rep": 3,
+    "run_id": "B1_H05_r3"
+   },
+   {
+    "method": "B1",
+    "case": "H07",
+    "rep": 3,
+    "run_id": "B1_H07_r3"
+   },
+   {
+    "method": "B1",
+    "case": "H04",
+    "rep": 3,
+    "run_id": "B1_H04_r3"
+   },
+   {
+    "method": "B1",
+    "case": "H06",
+    "rep": 3,
+    "run_id": "B1_H06_r3"
+   },
+   {
+    "method": "B0",
+    "case": "H04",
+    "rep": 3,
+    "run_id": "B0_H04_r3"
+   },
+   {
+    "method": "B1",
+    "case": "H10",
+    "rep": 3,
+    "run_id": "B1_H10_r3"
+   },
+   {
+    "method": "B1",
+    "case": "H09",
+    "rep": 3,
+    "run_id": "B1_H09_r3"
+   },
+   {
+    "method": "B0",
+    "case": "H01",
+    "rep": 3,
+    "run_id": "B0_H01_r3"
+   },
+   {
+    "method": "B0",
+    "case": "H06",
+    "rep": 3,
+    "run_id": "B0_H06_r3"
+   },
+   {
+    "method": "B0",
+    "case": "H03",
+    "rep": 3,
+    "run_id": "B0_H03_r3"
+   },
+   {
+    "method": "B0",
+    "case": "H07",
+    "rep": 3,
+    "run_id": "B0_H07_r3"
+   },
+   {
+    "method": "B0",
+    "case": "H05",
+    "rep": 3,
+    "run_id": "B0_H05_r3"
+   }
+  ]
+ ],
+ "reduced_b0_2": [
+  [
+   {
+    "method": "B0",
+    "case": "H03",
+    "rep": 1,
+    "run_id": "B0_H03_r1"
+   },
+   {
+    "method": "B0",
+    "case": "H01",
+    "rep": 1,
+    "run_id": "B0_H01_r1"
+   },
+   {
+    "method": "B1",
+    "case": "H05",
+    "rep": 1,
+    "run_id": "B1_H05_r1"
+   },
+   {
+    "method": "B1",
+    "case": "H09",
+    "rep": 1,
+    "run_id": "B1_H09_r1"
+   },
+   {
+    "method": "B0",
+    "case": "H07",
+    "rep": 1,
+    "run_id": "B0_H07_r1"
+   },
+   {
+    "method": "B1",
+    "case": "H10",
+    "rep": 1,
+    "run_id": "B1_H10_r1"
+   },
+   {
+    "method": "B1",
+    "case": "H03",
+    "rep": 1,
+    "run_id": "B1_H03_r1"
+   },
+   {
+    "method": "B0",
+    "case": "H05",
+    "rep": 1,
+    "run_id": "B0_H05_r1"
+   },
+   {
+    "method": "B1",
+    "case": "H06",
+    "rep": 1,
+    "run_id": "B1_H06_r1"
+   },
+   {
+    "method": "B0",
+    "case": "H09",
+    "rep": 1,
+    "run_id": "B0_H09_r1"
+   },
+   {
+    "method": "B1",
+    "case": "H04",
+    "rep": 1,
+    "run_id": "B1_H04_r1"
+   },
+   {
+    "method": "B0",
+    "case": "H04",
+    "rep": 1,
+    "run_id": "B0_H04_r1"
+   },
+   {
+    "method": "B0",
+    "case": "H08",
+    "rep": 1,
+    "run_id": "B0_H08_r1"
+   },
+   {
+    "method": "B0",
+    "case": "H10",
+    "rep": 1,
+    "run_id": "B0_H10_r1"
+   },
+   {
+    "method": "B1",
+    "case": "H08",
+    "rep": 1,
+    "run_id": "B1_H08_r1"
+   },
+   {
+    "method": "B1",
+    "case": "H01",
+    "rep": 1,
+    "run_id": "B1_H01_r1"
+   },
+   {
+    "method": "B1",
+    "case": "H02",
+    "rep": 1,
+    "run_id": "B1_H02_r1"
+   },
+   {
+    "method": "B0",
+    "case": "H02",
+    "rep": 1,
+    "run_id": "B0_H02_r1"
+   },
+   {
+    "method": "B0",
+    "case": "H06",
+    "rep": 1,
+    "run_id": "B0_H06_r1"
+   },
+   {
+    "method": "B1",
+    "case": "H07",
+    "rep": 1,
+    "run_id": "B1_H07_r1"
+   }
+  ],
+  [
+   {
+    "method": "B0",
+    "case": "H10",
+    "rep": 2,
+    "run_id": "B0_H10_r2"
+   },
+   {
+    "method": "B1",
+    "case": "H09",
+    "rep": 2,
+    "run_id": "B1_H09_r2"
+   },
+   {
+    "method": "B0",
+    "case": "H04",
+    "rep": 2,
+    "run_id": "B0_H04_r2"
+   },
+   {
+    "method": "B0",
+    "case": "H09",
+    "rep": 2,
+    "run_id": "B0_H09_r2"
+   },
+   {
+    "method": "B1",
+    "case": "H08",
+    "rep": 2,
+    "run_id": "B1_H08_r2"
+   },
+   {
+    "method": "B1",
+    "case": "H01",
+    "rep": 2,
+    "run_id": "B1_H01_r2"
+   },
+   {
+    "method": "B0",
+    "case": "H01",
+    "rep": 2,
+    "run_id": "B0_H01_r2"
+   },
+   {
+    "method": "B0",
+    "case": "H03",
+    "rep": 2,
+    "run_id": "B0_H03_r2"
+   },
+   {
+    "method": "B1",
+    "case": "H04",
+    "rep": 2,
+    "run_id": "B1_H04_r2"
+   },
+   {
+    "method": "B0",
+    "case": "H08",
+    "rep": 2,
+    "run_id": "B0_H08_r2"
+   },
+   {
+    "method": "B1",
+    "case": "H03",
+    "rep": 2,
+    "run_id": "B1_H03_r2"
+   },
+   {
+    "method": "B1",
+    "case": "H05",
+    "rep": 2,
+    "run_id": "B1_H05_r2"
+   },
+   {
+    "method": "B1",
+    "case": "H10",
+    "rep": 2,
+    "run_id": "B1_H10_r2"
+   },
+   {
+    "method": "B0",
+    "case": "H06",
+    "rep": 2,
+    "run_id": "B0_H06_r2"
+   },
+   {
+    "method": "B1",
+    "case": "H02",
+    "rep": 2,
+    "run_id": "B1_H02_r2"
+   },
+   {
+    "method": "B0",
+    "case": "H05",
+    "rep": 2,
+    "run_id": "B0_H05_r2"
+   },
+   {
+    "method": "B1",
+    "case": "H06",
+    "rep": 2,
+    "run_id": "B1_H06_r2"
+   },
+   {
+    "method": "B0",
+    "case": "H07",
+    "rep": 2,
+    "run_id": "B0_H07_r2"
+   },
+   {
+    "method": "B1",
+    "case": "H07",
+    "rep": 2,
+    "run_id": "B1_H07_r2"
+   },
+   {
+    "method": "B0",
+    "case": "H02",
+    "rep": 2,
+    "run_id": "B0_H02_r2"
+   }
+  ],
+  [
+   {
+    "method": "B1",
+    "case": "H10",
+    "rep": 3,
+    "run_id": "B1_H10_r3"
+   },
+   {
+    "method": "B1",
+    "case": "H05",
+    "rep": 3,
+    "run_id": "B1_H05_r3"
+   },
+   {
+    "method": "B1",
+    "case": "H06",
+    "rep": 3,
+    "run_id": "B1_H06_r3"
+   },
+   {
+    "method": "B1",
+    "case": "H09",
+    "rep": 3,
+    "run_id": "B1_H09_r3"
+   },
+   {
+    "method": "B1",
+    "case": "H01",
+    "rep": 3,
+    "run_id": "B1_H01_r3"
+   },
+   {
+    "method": "B1",
+    "case": "H08",
+    "rep": 3,
+    "run_id": "B1_H08_r3"
+   },
+   {
+    "method": "B1",
+    "case": "H07",
+    "rep": 3,
+    "run_id": "B1_H07_r3"
+   },
+   {
+    "method": "B1",
+    "case": "H02",
+    "rep": 3,
+    "run_id": "B1_H02_r3"
+   },
+   {
+    "method": "B1",
+    "case": "H04",
+    "rep": 3,
+    "run_id": "B1_H04_r3"
+   },
+   {
+    "method": "B1",
+    "case": "H03",
+    "rep": 3,
+    "run_id": "B1_H03_r3"
+   }
+  ]
+ ]
+}

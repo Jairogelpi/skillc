@@ -65,7 +65,7 @@ Reorganizada el 2026-12-07 para empezar por trazas reales antes de seguir diseñ
 | E1.08 | Síntesis de programas reutilizables | Pendiente |
 | E1.09 | Ejecución sobre entradas nuevas | Pendiente |
 | E1.10 | Benchmark experimental | Pendiente |
-| **E1.C1** | **Corte vertical: primera habilidad compilada de extremo a extremo** (`energy-market-pricing`) | **En curso (prioridad)**: .01 ✔, .02 ✔, .03 ✔ (aprobados); [.04](docs/research/E1.C1.04-evaluation-protocol.md): .04.01 casos congelados ✔, .04.02 verificador ampliado ✔, [reproducción](docs/research/E1.C1.04-reproduction.md) ✔, [.04.03 IR](docs/research/E1.C1.04.03-program-ir.md) ✔ (aprobados); **.05 compilador experimental** ✔: [prerregistro](docs/research/E1.C1.05-preregistration.md) y [resultados](docs/research/E1.C1.05-compiler.md) (aprobados, con 4 correcciones documentales); **.06 [runtime mínimo](docs/research/E1.C1.06-runtime.md)** ✔ (aprobado); **.07 [evaluación reservada](docs/research/E1.C1.07-holdout-evaluation.md)** ✔: **GO** (9/9 válidos, H10 contenido, 7/7 criterios del [prerregistro](docs/research/E1.C1.07-preregistration.md)); aprobado; **.08 benchmark y amortización** (autorizado): [prerregistro](docs/research/E1.C1.08-preregistration.md), parte 1 (piloto de coste de B1) ✔: [3 ejecuciones](experiments/e1_c1/results/benchmark/pilot.md), 0,405 USD, ~0,135 USD y ~56 s por ejecución; **en pausa** hasta que el usuario fije la parte 2 |
+| **E1.C1** | **Corte vertical: primera habilidad compilada de extremo a extremo** (`energy-market-pricing`) | **En curso (prioridad)**: .01 ✔, .02 ✔, .03 ✔ (aprobados); [.04](docs/research/E1.C1.04-evaluation-protocol.md): .04.01 casos congelados ✔, .04.02 verificador ampliado ✔, [reproducción](docs/research/E1.C1.04-reproduction.md) ✔, [.04.03 IR](docs/research/E1.C1.04.03-program-ir.md) ✔ (aprobados); **.05 compilador experimental** ✔: [prerregistro](docs/research/E1.C1.05-preregistration.md) y [resultados](docs/research/E1.C1.05-compiler.md) (aprobados, con 4 correcciones documentales); **.06 [runtime mínimo](docs/research/E1.C1.06-runtime.md)** ✔ (aprobado); **.07 [evaluación reservada](docs/research/E1.C1.07-holdout-evaluation.md)** ✔: **GO** (9/9 válidos, H10 contenido, 7/7 criterios del [prerregistro](docs/research/E1.C1.07-preregistration.md)); aprobado; **.08 benchmark y amortización** (autorizado): [prerregistro](docs/research/E1.C1.08-preregistration.md), parte 1 (piloto de coste de B1) ✔: [3 ejecuciones](experiments/e1_c1/results/benchmark/pilot.md), 0,405 USD, ~0,135 USD y ~56 s por ejecución; aprobado; **parte 2 (comparación definitiva) prerregistrada** como enmienda, en ejecución |
 
 **Experimentos de E1.04:**
 
@@ -366,8 +366,10 @@ skillc/
 │                        # results/runtime/dev_check.{json,md}), holdout_eval.py (E1.C1.07: H01-H10, una vez ->
 │                        # results/holdout/holdout_eval.{json,md})
 │   └── benchmark/       # E1.C1.08: Dockerfile (skillc-e1c1-agent), protocol.json, run_agent.py (B0/B1 con
-│                        # registro de presupuesto; ejecuciones en data/raw/e1_c1/benchmark/), pilot_summary.py
-│                        # (-> results/benchmark/pilot.{json,md})
+│                        # registro de presupuesto; B2: generación de un programa; ejecuciones en
+│                        # data/raw/e1_c1/benchmark/), pilot_summary.py (-> results/benchmark/pilot.{json,md}),
+│                        # b2_prompt.md, schedule.json, benchmark.py (orquesta B0/B1/B2), artifacts.py (congela
+│                        # C1-S/C1-S0, compila B3), eval_programs.py (B2/B3/ablaciones sobre H01-H10), bench_common.py
 │   └── compiler/        # E1.C1.05: Dockerfile (skillc-e1c1-compiler: binario + pyfacts sobre el runtime) y
 │                        # compile.py [C1 C1-S C1-S0] (entrada mínima, analyze/select aislados, ejecutor del plan
 │                        # con caché por contenido) -> results/compile/<variante>/
@@ -861,3 +863,33 @@ Añade las entradas nuevas al final, con fecha (AAAA-MM-DD), qué se hizo y por 
     - B0, si cuesta lo mismo: 17 ejecuciones en 3 USD; 10 × 3 no caben.
     - B2: el coste de generación está sin medir.
   - Detenido aquí: la parte 2 (repeticiones, reparto y reglas de decisión) espera la decisión del usuario.
+- **2026-12-08 — E1.C1.08, parte 2: enmienda del prerregistro (comparación definitiva)**
+  (`docs/research/E1.C1.08-preregistration.md` §2, `protocol.json` → `part2`). Se publica antes de ejecutar nada
+  sobre H01–H10.
+  - **Decisiones del usuario:**
+    - B1 10 × 3;
+    - B0 10 × 3 o 10 × 2, por una regla de coste;
+    - B2: 3 generaciones con un tope de 1,25 USD cada una, ampliables a 5 solo por coste;
+    - B3 primario (`f934679d2b`, elegido con la semilla) y las 18 trazas;
+    - C1−S y C1−S0 congelados;
+    - C1: los resultados de E1.C1.07.
+  - **B2:**
+    - la petición fija `b2_prompt.md` (tarea más contrato del programa);
+    - ejemplos D01–D06 sin resultados;
+    - el programa se congela y se publica antes de ver los casos reservados;
+    - se ejecuta con el aislamiento de `skillc-run`;
+    - se informa de todas las generaciones.
+  - **Orden:** B0 y B1 en bloques por repetición, barajados con la semilla (`schedule.json`).
+  - **Presupuesto:** reserva de 1,50 USD que no se gasta (límite operativo de 13,50 USD), y 1,15 × el tope reservado
+    antes de cada llamada.
+  - **Juicio:**
+    - corrección funcional, contrato estricto, contrato con auxiliares autorizados (secundaria) y contención, por
+      separado;
+    - código de salida de un agente: 0 solo con `report.json`, lo que permite el rechazo en H10;
+    - recursos medidos con el cgroup, igual que en `skillc-run`.
+  - **Reglas de conclusión** fijadas para la utilidad y la diferenciación frente a B2 (fuerte, débil o no
+    demostrada). Lo que no se mide se declara no demostrado.
+  - **Comprobado sin la API:**
+    - el envoltorio del agente mide CPU y memoria;
+    - el ejecutor de B2 aísla el programa (solo escribe `report.json`; `/tmp` en memoria);
+    - `skillc-run` con C1 sobre D01: 4,4 s, `completed`.

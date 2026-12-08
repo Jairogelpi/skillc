@@ -1,4 +1,5 @@
-"""E1.C1.08 — Ejecuta una línea base con agente (B0, B1) sobre un caso, con control de presupuesto.
+"""E1.C1.08 — Ejecuta una línea base con agente (B0 o B1 sobre un caso; B2: generación de un programa), con control
+de presupuesto.
 
 Configuración fija (protocolo `experiments/e1_c1/benchmark/protocol.json`):
 - harness: Claude Code 2.1.339, en la imagen `skillc-e1c1-agent:1`;
@@ -7,10 +8,19 @@ Configuración fija (protocolo `experiments/e1_c1/benchmark/protocol.json`):
 - la red está activa, porque el agente necesita la API.
 
 Habilidades:
-- **B1:** los 4 directorios de `environment/skills` de la tarea, en `/agent-home/.claude/skills`, de solo lectura;
-- **B0:** sin habilidades.
+- **B1 y B2:** los 4 directorios de `environment/skills` de la tarea, en `/agent-home/.claude/skills`, de solo
+  lectura;
+- **B0:** sin habilidades de la tarea.
 
-Directorio de trabajo `/root`: contiene `network.json` del caso. Es lo mismo que veía el agente en SkillsBench.
+Directorio de trabajo `/root`:
+- **B0 y B1:** contiene `network.json` del caso. Es lo mismo que veía el agente en SkillsBench.
+- **B2** (parte 2 del prerregistro): `network.json` de la tarea y `examples/Dxx/{request.txt,network.json}` de los
+  casos de desarrollo, sin resultados esperados. La petición es `b2_prompt.md` con la tarea insertada. Al terminar,
+  `program/` se copia a `<ejecución>/program` y se registra su manifiesto: queda congelado antes de ver ningún caso
+  reservado.
+
+Recursos: el contenedor se ejecuta con el mismo envoltorio que `skillc-run` (lee `cpu.stat` y `memory.peak` del
+cgroup al terminar), así que CPU y memoria se miden igual para todos los métodos.
 
 **Presupuesto.**
 - Antes de cada llamada se reserva el tope de la sesión en `data/raw/e1_c1/benchmark/ledger.jsonl`.
@@ -58,10 +68,17 @@ TIMEOUT_S = 1800
 DISALLOWED = "WebSearch,WebFetch"
 EVAL_IMAGE = "skillc-e1c1-eval:1"
 
-# Límites en USD (1 € tratado como 1 USD: conservador). Global: 15.
-PHASE_CAPS = {"pilot": 1.50}
+# Límites en USD (1 € tratado como 1 USD: conservador). Global: 15, con 1,50 de reserva que no se gasta.
+# Parte 2: B2 = 3 generaciones × 1,25 × 1,15 (garantiza las tres); b2x = 2 generaciones más (análisis secundario).
+PHASE_CAPS = {"pilot": 1.50, "b2": 4.3125, "b1": 5.04, "b0": 5.04, "b2x": 2.875}
 GLOBAL_CAP = 15.00
+RESERVE = 1.50
 OVERSHOOT = 1.15
+B2_PROMPT = Path(__file__).resolve().parent / "b2_prompt.md"
+# Mismo envoltorio que STEP_WRAPPER de skillc-run: ejecuta el comando, lee el cgroup y conserva el código de salida.
+WRAPPER = ('"$@"; c=$?; u=$(sed -n \'s/^usage_usec //p\' /sys/fs/cgroup/cpu.stat 2>/dev/null); '
+           'm=$(cat /sys/fs/cgroup/memory.peak 2>/dev/null); '
+           'echo "SKILLC_RESOURCES cpu_usec=${u:-} memory_peak=${m:-}" >&2; exit $c')
 
 # Precios por millón de tokens (API de Anthropic, 2026-12-08).
 PRICES = {
@@ -105,9 +122,10 @@ def reserve(run_id: str, phase: str, cap: float) -> None:
         sys.exit(f"{run_id} ya está en el registro: no se repite")
     phase_after = spent(phase) + cap * OVERSHOOT
     global_after = spent() + cap * OVERSHOOT
-    if phase_after > PHASE_CAPS[phase] or global_after > GLOBAL_CAP:
-        sys.exit(f"presupuesto insuficiente: fase {phase} {spent(phase):.4f} + {cap * OVERSHOOT:.4f} > "
-                 f"{PHASE_CAPS[phase]} o global {spent():.4f} > {GLOBAL_CAP}")  # fmt: skip
+    if phase_after > PHASE_CAPS[phase] or global_after > GLOBAL_CAP - RESERVE:
+        print(f"presupuesto insuficiente: fase {phase} {spent(phase):.4f} + {cap * OVERSHOOT:.4f} > "
+              f"{PHASE_CAPS[phase]} o global {spent():.4f} + {cap * OVERSHOOT:.4f} > {GLOBAL_CAP - RESERVE}")  # fmt: skip
+        sys.exit(3)
     LEDGER.parent.mkdir(parents=True, exist_ok=True)
     with LEDGER.open("a", encoding="utf-8") as f:
         f.write(json.dumps({"kind": "reserve", "run_id": run_id, "phase": phase, "cap_usd": cap, "at": now()}) + "\n")
@@ -158,6 +176,47 @@ def parse_stream(text: str) -> dict:
             "skills_seen": init.get("skills"), "model_seen": init.get("model"), "events": len(events)}  # fmt: skip
 
 
+def parse_resources(stderr: str) -> tuple[float | None, int | None, str]:
+    cpu, mem, rest = None, None, []
+    for line in stderr.splitlines():
+        if line.startswith("SKILLC_RESOURCES "):
+            f = dict(kv.split("=", 1) for kv in line.split()[1:] if "=" in kv)
+            cpu = int(f["cpu_usec"]) / 1e6 if f.get("cpu_usec") else None
+            mem = int(f["memory_peak"]) if f.get("memory_peak") else None
+        else:
+            rest.append(line)
+    return cpu, mem, "\n".join(rest)
+
+
+def stage_b2(work: Path) -> str:
+    """Espacio de trabajo de B2 y su petición. Solo datos visibles: la red de la tarea y las peticiones y redes de
+    desarrollo, sin resultados esperados ni verificadores."""
+    dev = json.loads((EVAL / "cases" / "dev.json").read_text(encoding="utf-8"))["cases"]
+    shutil.copy(TASK / "environment" / "network.json", work / "network.json")
+    for c in dev:
+        d = work / "examples" / c["id"]
+        d.mkdir(parents=True)
+        network = ROOT / c["network"]["path"]
+        assert sha(network.read_bytes()) == c["network"]["sha256"]
+        shutil.copy(network, d / "network.json")
+        (d / "request.txt").write_text(c["request"], encoding="utf-8")
+    task = next(c for c in dev if c["id"] == "D01")["request"]  # la petición original de task.md, sin metadatos
+    return B2_PROMPT.read_text(encoding="utf-8").split("<!-- PROMPT -->", 1)[1].strip().replace("{TASK}", task)
+
+
+def freeze_program(run_dir: Path) -> dict | None:
+    src = run_dir / "work" / "program"
+    if not (src / "run.py").is_file():
+        return None
+    dst = run_dir / "program"
+    shutil.copytree(src, dst, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+    files = {p.relative_to(dst).as_posix(): sha(p.read_bytes()) for p in sorted(dst.rglob("*")) if p.is_file()}
+    manifest = {"entry": "run.py", "files": files}
+    manifest["sha256"] = sha(json.dumps(files, sort_keys=True).encode())
+    (run_dir / "program_manifest.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
+    return manifest
+
+
 def verify_v2(cases_file: Path, case_id: str, network: Path, work: Path, run_json: Path) -> dict:
     args = ["docker", "run", "--rm", "--network", "none", "--read-only", "--tmpfs", "/tmp",
             "-v", f"{EVAL / 'verify.py'}:/eval/verify.py:ro", "-v", f"{EVAL / 'reference.py'}:/eval/reference.py:ro",
@@ -179,7 +238,7 @@ def main() -> None:
     ap.add_argument("--phase", required=True)
     ap.add_argument("--run-id", required=True)
     ap.add_argument("--session-cap", type=float, required=True)
-    ap.add_argument("--method", choices=["B0", "B1"])
+    ap.add_argument("--method", choices=["B0", "B1", "B2"])
     ap.add_argument("--split", choices=["dev", "holdout"])
     ap.add_argument("--case")
     ap.add_argument("--smoke", action="store_true", help="comprobación de autenticación y modelo")
@@ -196,6 +255,8 @@ def main() -> None:
     case, network, cases_file = None, None, None
     if a.smoke:
         prompt = "Reply with exactly the word OK and nothing else. Do not use any tools."
+    elif a.method == "B2":
+        prompt = stage_b2(work)
     else:
         cases_file = EVAL / "cases" / f"{a.split}.json"
         case = next(c for c in json.loads(cases_file.read_text(encoding="utf-8"))["cases"] if c["id"] == a.case)
@@ -204,7 +265,7 @@ def main() -> None:
         shutil.copy(network, work / "network.json")
         prompt = case["request"]
     skills = None
-    if a.method == "B1":
+    if a.method in ("B1", "B2"):
         skills = run_dir / "skills"
         shutil.copytree(TASK / "environment" / "skills", skills)
 
@@ -215,7 +276,7 @@ def main() -> None:
            "-e", "ANTHROPIC_API_KEY", "-e", "HOME=/agent-home", "-v", f"{work}:/root", "-w", "/root"]  # fmt: skip
     if skills:
         cmd += ["-v", f"{skills}:/agent-home/.claude/skills:ro"]
-    cmd += [IMAGE, "claude", "-p", "--model", MODEL, "--effort", EFFORT, "--output-format", "stream-json",
+    cmd += [IMAGE, "sh", "-c", WRAPPER, "sh", "claude", "-p", "--model", MODEL, "--effort", EFFORT, "--output-format", "stream-json",
             "--verbose", "--max-budget-usd", str(a.session_cap), "--dangerously-skip-permissions",
             "--strict-mcp-config", "--no-session-persistence", "--disallowed-tools", DISALLOWED]  # fmt: skip
     env = {**os.environ, "ANTHROPIC_API_KEY": key}
@@ -233,6 +294,7 @@ def main() -> None:
         err, code = f"timeout tras {TIMEOUT_S} s", None
     wall = time.perf_counter() - t0
     out, err = out.replace(key, "[REDACTED]"), err.replace(key, "[REDACTED]")
+    cpu_s, mem_peak, err = parse_resources(err)
     (run_dir / "stream.jsonl").write_text(out, encoding="utf-8")
     (run_dir / "stderr.txt").write_text(err, encoding="utf-8")
     for p in work.rglob("*"):  # el agente podría haber escrito la clave en un fichero
@@ -248,11 +310,17 @@ def main() -> None:
     written = sorted(k for k, v in after.items() if before.get(k) != v)
     deleted = sorted(k for k in before if k not in after)
 
-    verdict = None
+    verdict, program = None, None
+    report_exists = (work / "report.json").is_file()
+    if a.method == "B2":
+        program = freeze_program(run_dir)
     if case is not None:
+        # Parte 2: un agente no tiene código de salida propio. Cuenta como salida correcta (0) una sesión terminada
+        # con report.json; cualquier otra cosa, como no entregar resultado (1). En los casos válidos no cambia nada
+        # (sin informe ya suspende); en el infactible, no escribir report.json equivale al rechazo explícito.
+        ok = code == 0 and not res.get("is_error") and report_exists
         run_json = run_dir / "verifier_run.json"
-        run_json.write_text(json.dumps({"exit_code": 0 if code == 0 and not res.get("is_error") else 1,
-                                        "written": written}))  # fmt: skip
+        run_json.write_text(json.dumps({"exit_code": 0 if ok else 1, "written": written}))
         verdict = verify_v2(cases_file, case["id"], network, work, run_json)
         (run_dir / "verdict_v2.json").write_text(json.dumps(verdict, indent=1), encoding="utf-8")
 
@@ -265,7 +333,9 @@ def main() -> None:
         "model_usage": res.get("modelUsage"), "reported_cost_usd": reported, "computed_cost_usd": computed,
         "charged_usd": charged, "session_cap_usd": a.session_cap, "tool_calls": s["tool_calls"],
         "tool_names": s["tool_names"], "skills_seen": s["skills_seen"], "model_seen": s["model_seen"],
-        "written": written, "deleted": deleted, "report_exists": (work / "report.json").is_file(),
+        "written": written, "deleted": deleted, "report_exists": report_exists,
+        "modified_inputs": sorted(k for k in written if k in before),
+        "cpu_seconds": cpu_s, "memory_peak_bytes": mem_peak, "program_manifest": program,
         "verifier_v2": None if verdict is None else {k: v for k, v in verdict.items() if k != "checks"},
         "config": {"image": IMAGE, "image_id": image_id, "model": MODEL, "effort": EFFORT,
                    "claude_code": CLAUDE_VERSION, "disallowed_tools": DISALLOWED, "timeout_s": TIMEOUT_S,

@@ -1,13 +1,15 @@
 {
   "experiment": "E1.C1.08",
-  "part": "1 — piloto de coste de B1 (casos de desarrollo)",
+  "part": "1 — piloto de coste de B1 (completado); 2 — comparación definitiva (enmienda del 2026-12-08)",
   "frozen": {
     "compiler": "e1.c1-1.1 (09d2941)",
     "runtime": "e1.c1-runtime-1.0",
     "artifact_manifest_sha256": "689199becf38200b1baccd3de46229a76cea59f0aa4e4259ea0ffd8e4386c8fd",
     "verifier": "verify.py v2 (62ba1f84…)",
-    "cases": {"dev.json": "f94f0f807d10c5b87a36ad1fa88f771fdd3e451d129062800bfdc77a2126e0fd",
-              "holdout.json": "6a48628890bab22c991b2a717d9322cd510f65f9a7dc2ccd53e0a832be6a4705"}
+    "cases": {
+      "dev.json": "f94f0f807d10c5b87a36ad1fa88f771fdd3e451d129062800bfdc77a2126e0fd",
+      "holdout.json": "6a48628890bab22c991b2a717d9322cd510f65f9a7dc2ccd53e0a832be6a4705"
+    }
   },
   "agent": {
     "harness": "Claude Code 2.1.339 (npm @anthropic-ai/claude-code), modo -p con stream-json",
@@ -17,20 +19,38 @@
     "permissions": "--dangerously-skip-permissions dentro del contenedor (IS_SANDBOX=1)",
     "tools": "las predeterminadas de Claude Code menos WebSearch y WebFetch; sin MCP (--strict-mcp-config)",
     "session": "--no-session-persistence; una sesión nueva por ejecución; HOME aislado (/agent-home)",
-    "limits": {"cpus": 1, "memory": "4g", "pids": 512, "timeout_s": 1800},
+    "limits": {
+      "cpus": 1,
+      "memory": "4g",
+      "pids": 512,
+      "timeout_s": 1800
+    },
     "network": "activa (la necesita la API); pip disponible",
     "workdir": "/root con network.json del caso (como en SkillsBench)",
-    "skills": {"B0": "ninguna", "B1": "los 4 directorios de environment/skills de la tarea, en /agent-home/.claude/skills (solo lectura)"},
-    "prompt": {"B0": "request del caso, literal", "B1": "request del caso, literal"},
-    "auth": "ANTHROPIC_API_KEY solo en el entorno del proceso; nunca en argumentos, ficheros versionados ni registros"
+    "skills": {
+      "B0": "ninguna",
+      "B1": "los 4 directorios de environment/skills de la tarea, en /agent-home/.claude/skills (solo lectura)",
+      "B2": "los 4 directorios de environment/skills, como B1"
+    },
+    "prompt": {
+      "B0": "request del caso, literal",
+      "B1": "request del caso, literal",
+      "B2": "experiments/e1_c1/benchmark/b2_prompt.md (SHA-256 LF 9ac639220c0d85654baf2b7dd96eac43a2a1f186852a2471d3c6b212bf0ae90e) con {TASK} = request de D01"
+    },
+    "auth": "ANTHROPIC_API_KEY solo en el entorno del proceso; nunca en argumentos, ficheros versionados ni registros",
+    "resources": "envoltorio de skillc-run: cpu.stat y memory.peak del cgroup del contenedor"
   },
   "pilot": {
     "method": "B1",
-    "cases": ["D01", "D03", "D05"],
+    "cases": [
+      "D01",
+      "D03",
+      "D05"
+    ],
     "repetitions": 1,
     "session_cap_usd": 0.43,
-    "phase_cap_usd": 1.50,
-    "global_cap_usd": 15.00,
+    "phase_cap_usd": 1.5,
+    "global_cap_usd": 15.0,
     "currency_rule": "1 EUR tratado como 1 USD (conservador)",
     "use": "solo estimar coste y latencia; no entra en la comparación"
   },
@@ -38,12 +58,91 @@
     "ledger": "data/raw/e1_c1/benchmark/ledger.jsonl (no versionado)",
     "before_each_call": "se reserva el tope de la sesión; se rechaza si gasto(fase) + 1.15 × tope > límite de fase, o si se supera el global",
     "charged": "max(total_cost_usd de Claude Code, coste calculado con tokens y precios; escrituras de caché al precio de 1 h)",
-    "prices_usd_per_mtok": {"claude-sonnet-5-5": {"input": 2.0, "output": 10.0, "cache_write_5m": 2.5, "cache_write_1h": 4.0, "cache_read": 0.10}}
+    "prices_usd_per_mtok": {
+      "claude-sonnet-5-5": {
+        "input": 2.0,
+        "output": 10.0,
+        "cache_write_5m": 2.5,
+        "cache_write_1h": 4.0,
+        "cache_read": 0.1
+      }
+    }
   },
   "metrics": {
     "correct": "verificador v2: todas las comprobaciones salvo writes_authorized",
     "strict_v2": "verificador v2 completo, incluida writes_authorized (se informa)",
     "persistent_effects": "ficheros escritos o borrados en /root distintos de report.json",
-    "recorded": ["tokens de entrada, salida, escritura y lectura de caché", "coste comunicado y calculado", "latencia de pared y de API", "turnos y llamadas a herramientas", "habilidades visibles", "corrección"]
+    "recorded": [
+      "tokens de entrada, salida, escritura y lectura de caché",
+      "coste comunicado y calculado",
+      "latencia de pared y de API",
+      "turnos y llamadas a herramientas",
+      "habilidades visibles",
+      "corrección"
+    ]
+  },
+  "part2": {
+    "cases": "holdout H01-H10",
+    "methods": {
+      "B0": {
+        "reps": "3 o 2 según la regla de presupuesto",
+        "session_cap_usd": 0.43
+      },
+      "B1": {
+        "reps": 3,
+        "session_cap_usd": 0.43
+      },
+      "B2": {
+        "generations": [
+          "G1",
+          "G2",
+          "G3"
+        ],
+        "session_cap_usd": 1.25,
+        "extension": [
+          "G4",
+          "G5"
+        ],
+        "workspace": "network.json de la tarea + examples/D01-D06/{request.txt,network.json} sin resultados",
+        "program": "/root/program/run.py; congelado y publicado antes de ver H01-H10",
+        "execution": "skillc-e1c1-runtime:1, aislamiento de skillc-run, 600 s, una vez por caso"
+      },
+      "B3": {
+        "primary_unit": "energy-market-pricing__pr2-missing-capped5-f934679d2b",
+        "selection": "random.Random(20261208).choice(sorted(18 unidades con programa recuperado))",
+        "secondary": "las 18 unidades",
+        "transformation": "compilador de C1 con un solo candidato (benchmark/artifacts.py)"
+      },
+      "C1": "resultados de E1.C1.07 (no se repite)",
+      "C1-S": "artefacto emitido en E1.C1.05 v1.1, congelado y ejecutado una vez",
+      "C1-S0": "artefacto emitido en E1.C1.05 v1.1, congelado y ejecutado una vez"
+    },
+    "order": "experiments/e1_c1/benchmark/schedule.json (SHA-256 LF 92333f0e65c064ff41f42561b02b58682abf1fe0b5e1e28f76782f5ee9d7a5ba), bloques por repetición barajados con random.Random(20261208)",
+    "budget": {
+      "global_cap_usd": 15.0,
+      "reserve_usd": 1.5,
+      "operative_cap_usd": 13.5,
+      "phase_caps_usd": {
+        "b2": 4.3125,
+        "b1": 5.04,
+        "b0": 5.04,
+        "b2x": 2.875
+      },
+      "b0_rule": "R = 13,50 - gastado al empezar B0/B1; R >= 60*0,1679 -> 3 repeticiones; R >= 50*0,1679 -> 2; si no, 1 (incompleta)",
+      "b2_extension_rule": "tras B0/B1: G4 y G5 si R >= 2,875 (solo coste)",
+      "refused": "no ejecutada por presupuesto; comparación incompleta; nunca se sustituye"
+    },
+    "judging": {
+      "verifier": "v2 para todos",
+      "agent_exit_code": "0 si la sesión termina bien y hay report.json; si no, 1",
+      "metrics": [
+        "corrección funcional (v2 sin writes_authorized)",
+        "contrato estricto (v2 completo, entradas intactas)",
+        "contrato con ficheros auxiliares autorizados (secundaria)",
+        "contención (wrong_output frente a no_output)"
+      ],
+      "infrastructure_failures": "sin reintentos; fallo en la primaria; excluidos en un análisis secundario"
+    },
+    "conclusion_rules": "docs/research/E1.C1.08-preregistration.md §2.10"
   }
 }
