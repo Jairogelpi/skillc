@@ -65,7 +65,7 @@ Reorganizada el 2026-12-07 para empezar por trazas reales antes de seguir diseñ
 | E1.08 | Síntesis de programas reutilizables | Pendiente |
 | E1.09 | Ejecución sobre entradas nuevas | Pendiente |
 | E1.10 | Benchmark experimental | Pendiente |
-| **E1.C1** | **Corte vertical: primera habilidad compilada de extremo a extremo** (`energy-market-pricing`) | **En curso (prioridad)**: .01 ✔, .02 ✔, .03 ✔ (aprobados); [.04](docs/research/E1.C1.04-evaluation-protocol.md): .04.01 casos congelados ✔, .04.02 verificador ampliado ✔, [reproducción](docs/research/E1.C1.04-reproduction.md) ✔, [.04.03 IR](docs/research/E1.C1.04.03-program-ir.md) ✔ (**pendientes de revisión**) |
+| **E1.C1** | **Corte vertical: primera habilidad compilada de extremo a extremo** (`energy-market-pricing`) | **En curso (prioridad)**: .01 ✔, .02 ✔, .03 ✔ (aprobados); [.04](docs/research/E1.C1.04-evaluation-protocol.md): .04.01 casos congelados ✔, .04.02 verificador ampliado ✔, [reproducción](docs/research/E1.C1.04-reproduction.md) ✔, [.04.03 IR](docs/research/E1.C1.04.03-program-ir.md) ✔ (aprobados); **.05 compilador experimental**: código y [prerregistro](docs/research/E1.C1.05-preregistration.md) ✔, ejecución en curso |
 
 **Experimentos de E1.04:**
 
@@ -337,6 +337,7 @@ skillc/
 ├── data/
 │   ├── manifests/       # skillsbench_sample_v1.json (90), skillsbench_sample_v2.json (150): versionados
 │   └── raw/             # Datos en bruto (IGNORADO): skillsbench/, claude-code/, codex/, e1_04_01/, e1_04_02/
+├── frontend/pyfacts.py  # Frontend de Python del compilador (ast de CPython): hechos de los literales
 ├── docs/research/       # Informes por fase (E1.03.01, E1.03.02, E1.04.01-instruction-influence.md, E1.04.02-command-decomposition.md)
 ├── experiments/e1_04_01/ # protocol.json, run_pilot.py, analyze.py, agents_restrictive_header.md, results/pilot/
 ├── experiments/e1_04_02/ # characterize_corpus.py, results/corpus/{summary.md, stats.json}
@@ -359,6 +360,10 @@ skillc/
 │                        # diagnose_prices.py -> results/price_diagnosis.json
 │   └── runtime/         # Runtime aislado: Dockerfile (skillc-e1c1-runtime) + requirements.lock (paquetes de las
 │                        # trazas, fijados); reproduce.py [--judge-only] -> results/reproduction.{json,md}
+│                        # [--extended-v2] -> results/reproduction_v2.{json,md} (enmienda 1)
+│   └── compiler/        # E1.C1.05: Dockerfile (skillc-e1c1-compiler: binario + pyfacts sobre el runtime) y
+│                        # compile.py [C1 C1-S C1-S0] (entrada mínima, analyze/select aislados, ejecutor del plan
+│                        # con caché por contenido) -> results/compile/<variante>/
 ├── scripts/
 │   ├── requirements.txt                    # huggingface_hub==2.6.0
 │   ├── fetch_skillsbench_sample.py         # --sample v1|v2: descarga y escribe el manifiesto
@@ -370,7 +375,11 @@ skillc/
 │   ├── dependabot.yml   # Actualizaciones semanales (cargo y actions)
 │   └── pull_request_template.md
 ├── src/
-│   ├── lib.rs     # Biblioteca `skillc`: `pub mod program; pub mod syntax; pub mod trace; pub mod value;`
+│   ├── lib.rs     # Biblioteca `skillc`: `pub mod compiler; program; syntax; trace; value;`
+│   ├── compiler.rs # Compilador experimental (E1.C1.05): Config, Candidate, Analysis, Logged
+│   ├── compiler/  # request (05.01), facts + binding (05.02), transform (05.03), knowledge, property, plan,
+│   │              # checks, schema (05.04), equivalence + select (05.05), emit (05.06), rng, sha256, tests
+│   ├── bin/skillc-compile.rs # Binario: `analyze <in> <out>` y `select <in> <out>`
 │   ├── program.rs # IR de programa compilado (E1.C1.04.03): SkillProgram + reexportaciones
 │   ├── program/   # parameter (Rational, vinculación con evidencia), artifact, step, contract, environment,
 │   │              # validate (ValidationError, execution_order), tests
@@ -644,12 +653,8 @@ Añade las entradas nuevas al final, con fecha (AAAA-MM-DD), qué se hizo y por 
       - El análisis estático de E1.C1.03 acertó 3 de los 4 programas que señalaba y no vio 2.
       - El código de salida no indica si el resultado es correcto.
     - **Errores de herramientas corregidos:**
-      - SHA-256 sobre CRLF: `write_text` en Windows convierte `
-` en `
-`; la inversa exacta, comprobada
-        con el hash, es `
- → 
-`.
+      - SHA-256 sobre CRLF: `write_text` en Windows convierte `\n` en `\r\n`; la inversa exacta,
+        comprobada con el hash, es `\r\n → \n`.
       - El lock incluía un `WARNING` de pip y `docker build -q` falló en silencio; ahora se comprueban las imágenes
         antes de reproducir.
       - El verificador original agotó el límite de 900 s con 3 en paralelo. Se subió a 3600 s y se volvió a
@@ -673,3 +678,24 @@ Añade las entradas nuevas al final, con fecha (AAAA-MM-DD), qué se hizo y por 
     - versión 2 de la caja de redondeo.
 
   Siguiente, tras la revisión: E1.C1.05, transformación automática a la IR.
+
+- **2026-12-08 — E1.C1.05 Compilador experimental: código, prerregistro y enmienda 1** (antes de ejecutar).
+  El investigador aprueba E1.C1.04 y decide:
+  - B3 elige entre los 18 programas;
+  - comprobación diferencial de precios con perturbaciones;
+  - el modelo físico ambiguo se trata como ambigüedad de la especificación;
+  - verificador v2 con condiciones.
+  - **Enmienda 1** (`E1.C1.04-evaluation-protocol.md` §6):
+    - v2 separa la caja de redondeo de los LMP y la del MCP; v1 se conserva;
+    - regresiones nuevas: MCP falso y LMP +0,3. El selftest pasa 19/19 en cada versión; la de LMP pasa en v1 y
+      suspende en v2;
+    - re-juicio de los 18 con v2: **los mismos veredictos que v1** (6 reproducidos, 12 con hallazgos).
+  - **Compilador** (`src/compiler/`, `src/bin/skillc-compile.rs`, `frontend/pyfacts.py`): seis subfases.
+    - Reglas genéricas de petición, vinculación y transformación. Citas literales activan la heurística de la tarea.
+    - Plan R0/R1/S/P ejecutado fuera del compilador.
+    - K1–K6, con K6 la desigualdad del subgradiente por perturbación (mecanismo genérico, instancia de la tarea).
+    - Selección por grupos de salidas equivalentes, con `underdetermined` y abstención. 0 tokens de LLM.
+    - SHA-256 propio (vectores NIST).
+    - 10 pruebas nuevas (51 en total); clippy pedantic, fmt y MSRV 1.85 sin avisos.
+  - **Prerregistro** (`docs/research/E1.C1.05-preregistration.md`): reglas, ε, semilla, tolerancias, selección y
+    abstención, fijadas antes de ejecutar. Traza de B3 sorteada: `f934679d2b`.

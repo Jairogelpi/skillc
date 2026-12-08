@@ -71,6 +71,14 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 - E1.C1.04.03: IR mínima de programa compilado (`src/program/`): parámetros con vinculación y evidencia
   (`Candidate`/`Bound`/`Rejected`), artefactos con SHA-256 y procedencia, pasos, contrato y entorno; serialización
   serde y validación completa (`SkillProgram::validate`, `execution_order`).
+- E1.C1.05: compilador experimental `skillc-compile` (`src/compiler/`, `src/bin/skillc-compile.rs`):
+  - 05.01 candidatos a parámetro en la petición; 05.02 vinculación con evidencia (frontend `frontend/pyfacts.py`);
+  - 05.03 transformación automática con aritmética exacta; 05.04 plan de ejecuciones y comprobaciones K1–K6;
+  - 05.05 selección por grupos de salidas equivalentes, o abstención; 05.06 emisión de la IR y del código.
+  - Imagen y orquestador en `experiments/e1_c1/compiler/`; prerregistro en
+    `docs/research/E1.C1.05-preregistration.md`.
+- Enmienda 1 del protocolo: verificador ampliado v2 (`verify.py --version`), regresiones de precios en
+  `selftest.py` y re-juicio con `reproduce.py --extended-v2` (`results/reproduction_v2.{json,md}`).
 
 ### Changed
 

@@ -20,6 +20,9 @@ No se modifica ningún programa. Los tiempos se miden con 3 ejecuciones concurre
 Uso (desde la raíz del repositorio, con Docker y las imágenes construidas):
   .venv/Scripts/python.exe -I experiments/e1_c1/runtime/reproduce.py [--judge-only]
   --judge-only: vuelve a juzgar las ejecuciones guardadas (execution.json) sin volver a ejecutar los programas.
+  --extended-v2: enmienda 1. Vuelve a juzgar los informes guardados solo con el verificador ampliado v2
+                 (reutiliza el veredicto original tras comprobar el SHA-256 del informe) y escribe reproduction_v2.*;
+                 reproduction.* (v1) no se modifica.
 Salida: experiments/e1_c1/results/reproduction.{json,md}; registros completos en data/raw/e1_c1/reproduction/.
 """
 
@@ -103,13 +106,14 @@ def official_verifier(work: Path, tag: str) -> dict:
             "detail": "" if code == 0 else " | ".join(tail(out + err, 4))}  # fmt: skip
 
 
-def extended_verifier(work: Path, run_dir: Path, tag: str) -> dict:
+def extended_verifier(work: Path, run_dir: Path, tag: str, version: int | None = None) -> dict:
     code, out, err, _ = docker(["--network", "none", "--read-only", "--tmpfs", "/tmp",
                                 "-v", f"{EXP / 'evaluation'}:/eval:ro", "-v", f"{NETWORK}:/data/network.json:ro",
                                 "-v", f"{work}:/work:ro", "-v", f"{run_dir}:/run:ro", EVAL_IMAGE,
                                 "python3", "/eval/verify.py", "--case", "/eval/cases/dev.json", "--id", CASE_ID,
                                 "--network", "/data/network.json", "--report", "/work/report.json",
-                                "--run", "/run/run.json"], f"skillc-ext-{tag}", VERIFIER_TIMEOUT)  # fmt: skip
+                                "--run", "/run/run.json", *(["--version", str(version)] if version else [])],
+                               f"skillc-ext-{tag}", VERIFIER_TIMEOUT)  # fmt: skip
     if code != 0:
         return {"pass": False, "exit_code": code, "error": tail(err)}
     v = json.loads(out)
@@ -175,19 +179,31 @@ def judge(execution: dict, work: Path, run_dir: Path, tag: str) -> dict:
     - `not_reproduced`: no hay informe o el verificador original suspende.
     - `verifier_error`: un verificador no terminó (tiempo agotado o error de infraestructura): no se juzga.
     """
-    report = work / "report.json"
     out = execution | {"official": official_verifier(work, tag), "extended": extended_verifier(work, run_dir, tag)}
-    off, ext = out["official"], out["extended"]
-    if off.get("exit_code") in (124, 125) or ("error" in ext and report.is_file()):
-        out["outcome"] = "verifier_error"
-    elif not report.is_file() or not off["pass"]:
-        out["outcome"] = "not_reproduced"
-    elif not ext["pass"]:
-        out["outcome"] = "reproduced_with_findings"
-        out["findings"] = sorted(ext.get("failed_checks", []))
-    else:
-        out["outcome"] = "reproduced"
-    return out
+    return out | classify(out["official"], out["extended"], (work / "report.json").is_file())
+
+
+def classify(off: dict, ext: dict, has_report: bool) -> dict:
+    if off.get("exit_code") in (124, 125) or ("error" in ext and has_report):
+        return {"outcome": "verifier_error"}
+    if not has_report or not off["pass"]:
+        return {"outcome": "not_reproduced"}
+    if not ext["pass"]:
+        return {"outcome": "reproduced_with_findings", "findings": sorted(ext.get("failed_checks", []))}
+    return {"outcome": "reproduced"}
+
+
+def rejudge_extended(r: dict, version: int) -> dict:
+    """Enmienda 1: vuelve a juzgar una ejecución guardada SOLO con el verificador ampliado de la versión dada. El
+    veredicto original se reutiliza: se comprueba antes que el informe es el mismo (SHA-256) que se juzgó."""
+    base = OUT / r["unit"]
+    work, run_dir = base / "work", base / "run"
+    report = work / "report.json"
+    keep = {k: v for k, v in r.items() if k not in ("outcome", "findings", "extended")}
+    if report.is_file() and sha(report) != r.get("report_sha256"):
+        return keep | {"outcome": "integrity_error", "detail": "el informe guardado no es el juzgado en v1"}
+    ext = extended_verifier(work, run_dir, r["unit"][-10:], version)
+    return keep | {"extended": ext, "extended_version": version} | classify(r["official"], ext, report.is_file())
 
 
 def markdown(results: list[dict], env: dict) -> str:
@@ -219,7 +235,8 @@ def markdown(results: list[dict], env: dict) -> str:
                 lines += [f"- `{r['unit'].split('__')[1]}` / `{s['file']}` (exit {s['exit_code']}):", "",
                           "  ```", *[f"  {x}" for x in s.get("stderr_tail", [])], "  ```"]  # fmt: skip
     lines += ["", "## Entorno", "", f"- Runtime: `{RUNTIME_IMAGE}`, paquetes: "
-              + ", ".join(env["packages"]), f"- Evaluación: `{EVAL_IMAGE}`", ""]  # fmt: skip
+              + ", ".join(env["packages"]), f"- Evaluación: `{EVAL_IMAGE}`",
+              f"- Verificador ampliado: v{env.get('extended_verifier_version', 1)}", ""]  # fmt: skip
     return "\n".join(lines)
 
 
@@ -232,18 +249,25 @@ def main() -> None:
     progs =[p for p in json.loads((EXP / "results" / "programs.json").read_text(encoding="utf-8"))
              if p["final_program"]]  # fmt: skip
     judge_only = "--judge-only" in sys.argv[1:]
+    v2 = "--extended-v2" in sys.argv[1:]
     with ThreadPoolExecutor(WORKERS) as pool:
-        results = list(pool.map(lambda p: reproduce(p, judge_only), progs))
+        if v2:
+            v1 = json.loads((EXP / "results" / "reproduction.json").read_text(encoding="utf-8"))["results"]
+            results = list(pool.map(lambda r: rejudge_extended(r, 2), v1))
+        else:
+            results = list(pool.map(lambda p: reproduce(p, judge_only), progs))
     for r in results:
         print(r["outcome"], r["unit"], r.get("findings", ""))
     lock = (EXP / "runtime" / "requirements.lock").read_text(encoding="utf-8").splitlines()
     env = {"runtime_image": RUNTIME_IMAGE, "eval_image": EVAL_IMAGE, "case": CASE_ID, "network_sha256": sha(NETWORK),
            "packages": [x for x in lock if x and not x.startswith("#")], "step_timeout_s": STEP_TIMEOUT,
            "concurrency": WORKERS}  # fmt: skip
+    env["extended_verifier_version"] = 2 if v2 else 1
     doc = {"environment": env, "results": results}
-    (EXP / "results" / "reproduction.json").write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n",
-                                                       encoding="utf-8")  # fmt: skip
-    (EXP / "results" / "reproduction.md").write_text(markdown(results, env), encoding="utf-8")
+    stem = "reproduction_v2" if v2 else "reproduction"  # v1 (reproduction.*) se conserva sin cambios
+    (EXP / "results" / f"{stem}.json").write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n",
+                                                  encoding="utf-8")  # fmt: skip
+    (EXP / "results" / f"{stem}.md").write_text(markdown(results, env), encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -14,13 +14,19 @@ Juzga el resultado de UNA ejecución sobre UN caso congelado. Además del verifi
 **Caso inválido:** pasa solo si hay un **rechazo explícito**: código de salida distinto de 0 y ningún
 `report.json`.
 
+**Versiones** (enmienda 1 del protocolo, `docs/research/E1.C1.04-evaluation-protocol.md`):
+
+- **v1** (original, congelada): la caja de redondeo de los precios usa una sola semianchura, la mayor entre la de
+  los LMP y la del MCP. Con `MCP = 0.0` (0 decimales) la caja de **todos** los LMP era ±0,5 $/MWh.
+- **v2**: semianchura de los LMP y del MCP por separado. Es el único cambio.
+
 **Limitación:** `report.json` no contiene el despacho, así que la factibilidad física no se comprueba sobre la
 solución del programa. Se comprueba de forma indirecta: un coste óptimo junto a unos precios certificados es una
 condición necesaria de cualquier solución óptima.
 
 Uso (en la imagen de evaluación):
   python3 verify.py --case <cases.json> --id <ID> --network <network.json> --report <report.json|ausente> \
-      --run <run.json>   # run.json: {"exit_code": int, "written": [rutas relativas]}
+      --run <run.json> [--version 1|2]   # run.json: {"exit_code": int, "written": [rutas relativas]}
 Salida: veredicto JSON por la salida estándar.
 """
 
@@ -42,6 +48,8 @@ OPTIMALITY_GAP = 1e-4  # verificador original
 PRICE_TOL_REL = 1e-6  # calibración (calibration.json): válidos <= 1e-8, erróneos >= 2e-2
 LOADING_TOL = 1e-4
 ALLOWED_WRITES = {"report.json"}
+VERSIONS = (1, 2)
+DEFAULT_VERSION = 2
 
 
 def check(name: str, ok: bool, detail: str = "", **metrics) -> dict:
@@ -81,7 +89,23 @@ def schema(rep: dict, n_bus: int, bus_ids: set[int], top_k: int) -> list[str]:
     return errs
 
 
-def verify(case: dict, net: dict, report_path: Path, run: dict) -> dict:
+def price_box(lmp: np.ndarray, mcp: float, version: int) -> tuple[float, float]:
+    """Semianchuras de la caja de redondeo (LMP, MCP). v1: una sola, la mayor de las dos; v2: por separado."""
+    d_lmp, d_mcp = ref.half_unit(lmp), ref.half_unit([mcp])
+    if version == 1:
+        d = max(d_lmp, d_mcp)
+        return d, d
+    return d_lmp, d_mcp
+
+
+def verify(case: dict, net: dict, report_path: Path, run: dict, version: int = DEFAULT_VERSION) -> dict:
+    assert version in VERSIONS, version
+    out = _verify(case, net, report_path, run, version)
+    return {"case": out["case"], "valid_case": out["valid_case"], "verifier_version": version, "pass": out["pass"],
+            "checks": out["checks"]}  # fmt: skip
+
+
+def _verify(case: dict, net: dict, report_path: Path, run: dict, version: int) -> dict:
     checks = []
     report_exists = report_path.is_file()
     written = set(run.get("written", []))
@@ -126,11 +150,12 @@ def verify(case: dict, net: dict, report_path: Path, run: dict) -> dict:
         for e in rc["lmp_by_bus"]:
             lmp[pos[int(e["bus"])]] = float(e["lmp_dollars_per_MWh"])
         mcp = float(rc["reserve_mcp_dollars_per_MWh"])
-        d = max(ref.half_unit(lmp), ref.half_unit([mcp]))
-        g = m.box_bound(lmp - d, lmp + d, max(0.0, mcp - d), mcp + d)
+        d, dm = price_box(lmp, mcp, version)
+        g = m.box_bound(lmp - d, lmp + d, max(0.0, mcp - dm), mcp + dm)
         rel = (opt - g) / abs(opt)
         checks.append(check(f"prices_certified.{name}", rel <= PRICE_TOL_REL,
-                            f"brecha relativa {rel:.3g} (caja ±{d:g})", rel_gap=rel, box_halfwidth=d))  # fmt: skip
+                            f"brecha relativa {rel:.3g} (caja LMP ±{d:g}, MCP ±{dm:g})", rel_gap=rel,
+                            box_halfwidth=d, mcp_box_halfwidth=dm))  # fmt: skip
         # Líneas saturadas: coherencia con la red y con sus propios números.
         bad = []
         reported = set()
@@ -191,11 +216,12 @@ def main() -> None:
     ap.add_argument("--network", required=True)
     ap.add_argument("--report", required=True)
     ap.add_argument("--run", required=True)
+    ap.add_argument("--version", type=int, choices=VERSIONS, default=DEFAULT_VERSION)
     args = ap.parse_args()
     cases = {c["id"]: c for c in json.loads(Path(args.case).read_text(encoding="utf-8"))["cases"]}
     net = json.loads(Path(args.network).read_text(encoding="utf-8"))
     run = json.loads(Path(args.run).read_text(encoding="utf-8"))
-    print(json.dumps(verify(cases[args.id], net, Path(args.report), run), indent=1))
+    print(json.dumps(verify(cases[args.id], net, Path(args.report), run, args.version), indent=1))
 
 
 if __name__ == "__main__":

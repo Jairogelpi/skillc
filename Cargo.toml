@@ -14,8 +14,7 @@ categories = ["compilers", "development-tools"]
 [dependencies]
 # Serialización de la IR (JSON para fixtures y resultados). Derivada, sin código a mano. MSRV de serde: 1.56.
 serde = { version = "1.0.229", features = ["derive"] }
-
-[dev-dependencies]
+# El compilador (E1.C1.05) lee y escribe JSON: datos visibles, hechos del frontend, informes de los candidatos.
 serde_json = "1.0.157"
 
 [lints.rust]

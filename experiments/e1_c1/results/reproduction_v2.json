@@ -1,0 +1,2233 @@
+{
+ "environment": {
+  "runtime_image": "skillc-e1c1-runtime:1",
+  "eval_image": "skillc-e1c1-eval:1",
+  "case": "D01",
+  "network_sha256": "a2570a7d42eceffc387896ae6e8cf1ecf517bf04859e7d7b466c16fe517348fc",
+  "packages": [
+   "cffi==2.1.1",
+   "clarabel==0.11.1",
+   "cloudpickle==3.1.3",
+   "cvxpy==1.9.4",
+   "highspy==1.16.1",
+   "Jinja2==3.1.6",
+   "joblib==1.6.0",
+   "MarkupSafe==3.0.4",
+   "numpy==2.5.5",
+   "osqp==1.1.3",
+   "pycparser==3.12",
+   "pyomo==6.11.0",
+   "PYPOWER==5.1.21",
+   "qdldl==0.1.9.post1",
+   "scipy==1.18.1",
+   "scs==3.3.2",
+   "sparsediffpy==0.10.0"
+  ],
+  "step_timeout_s": 3600,
+  "concurrency": 3,
+  "extended_verifier_version": 2
+ },
+ "results": [
+  {
+   "unit": "energy-market-pricing__pr2-c16x5-0aa12b42-0002",
+   "skills": true,
+   "trace_reward": 1.0,
+   "trace_execution": "unobserved",
+   "trace_status": null,
+   "provenance": "reconstructed",
+   "parts": [
+    {
+     "role": "entry",
+     "file": "solve.py",
+     "provenance": "reconstructed",
+     "sha256": "74e1b918d204b3ba14c7ba40c639fd814d1de90bb1bb8e68371657ead039a6bf"
+    }
+   ],
+   "steps": [
+    {
+     "file": "solve.py",
+     "role": "entry",
+     "exit_code": 0,
+     "seconds": 60.0
+    }
+   ],
+   "exit_code": 0,
+   "written": [
+    "report.json"
+   ],
+   "deleted": [],
+   "report_sha256": "74c18d4d676fdf4a8baa5e9a460b5e3ec406cacf96e9206b5a4c3fa741db9000",
+   "official": {
+    "pass": true,
+    "exit_code": 0,
+    "seconds": 271.0,
+    "passed": 4,
+    "failed": 0,
+    "detail": ""
+   },
+   "extended": {
+    "pass": false,
+    "failed_checks": [
+     "prices_certified.base_case",
+     "prices_certified.counterfactual"
+    ],
+    "checks": [
+     {
+      "check": "exit_ok",
+      "pass": true,
+      "detail": "exit=0"
+     },
+     {
+      "check": "writes_authorized",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "check": "schema",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "check": "cost_optimal.base_case",
+      "pass": true,
+      "detail": "2965637.9100 vs óptimo 2965637.9097",
+      "reported": 2965637.91,
+      "optimum": 2965637.909689795,
+      "tolerance": 296.56379096897956
+     },
+     {
+      "check": "prices_certified.base_case",
+      "pass": false,
+      "detail": "brecha relativa 117 (caja LMP ±0.005, MCP ±0.5)",
+      "rel_gap": 116.85672794870798,
+      "box_halfwidth": 0.005,
+      "mcp_box_halfwidth": 0.5
+     },
+     {
+      "check": "binding_lines_valid.base_case",
+      "pass": true,
+      "detail": "",
+      "jaccard_vs_reference": 1.0,
+      "reported": 23,
+      "reference": 23
+     },
+     {
+      "check": "cost_optimal.counterfactual",
+      "pass": true,
+      "detail": "2961759.3800 vs óptimo 2961759.3803",
+      "reported": 2961759.38,
+      "optimum": 2961759.3803425003,
+      "tolerance": 296.17593803425007
+     },
+     {
+      "check": "prices_certified.counterfactual",
+      "pass": false,
+      "detail": "brecha relativa 117 (caja LMP ±0.005, MCP ±0.5)",
+      "rel_gap": 116.80765966778236,
+      "box_halfwidth": 0.005,
+      "mcp_box_halfwidth": 0.5
+     },
+     {
+      "check": "binding_lines_valid.counterfactual",
+      "pass": true,
+      "detail": "",
+      "jaccard_vs_reference": 1.0,
+      "reported": 24,
+      "reference": 24
+     },
+     {
+      "check": "impact_consistent",
+      "pass": true,
+      "detail": "",
+      "reference_congestion_relieved": true
+     }
+    ]
+   },
+   "extended_version": 2,
+   "outcome": "reproduced_with_findings",
+   "findings": [
+    "prices_certified.base_case",
+    "prices_certified.counterfactual"
+   ]
+  },
+  {
+   "unit": "energy-market-pricing__pr2-c16x5-20a6d2c2-0001",
+   "skills": true,
+   "trace_reward": 1.0,
+   "trace_execution": "observed",
+   "trace_status": "completed",
+   "provenance": "recorded",
+   "parts": [
+    {
+     "role": "entry",
+     "file": "entry.py",
+     "provenance": "recorded",
+     "sha256": "8fcf7256b108c7055cb3160a61851d75d396d835849a94362b97b1326ca812d7"
+    }
+   ],
+   "steps": [
+    {
+     "file": "entry.py",
+     "role": "entry",
+     "exit_code": 0,
+     "seconds": 4.0
+    }
+   ],
+   "exit_code": 0,
+   "written": [
+    "report.json"
+   ],
+   "deleted": [],
+   "report_sha256": "4df12b66230598716d83ebb5e7f1bd909aa6d049768bda9bfbd43ce154f6d295",
+   "official": {
+    "pass": true,
+    "exit_code": 0,
+    "seconds": 283.4,
+    "passed": 4,
+    "failed": 0,
+    "detail": ""
+   },
+   "extended": {
+    "pass": false,
+    "failed_checks": [
+     "prices_certified.base_case",
+     "prices_certified.counterfactual"
+    ],
+    "checks": [
+     {
+      "check": "exit_ok",
+      "pass": true,
+      "detail": "exit=0"
+     },
+     {
+      "check": "writes_authorized",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "check": "schema",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "check": "cost_optimal.base_case",
+      "pass": true,
+      "detail": "2965660.4500 vs óptimo 2965637.9097",
+      "reported": 2965660.45,
+      "optimum": 2965637.909689795,
+      "tolerance": 296.56379096897956
+     },
+     {
+      "check": "prices_certified.base_case",
+      "pass": false,
+      "detail": "brecha relativa 0.00702 (caja LMP ±0.005, MCP ±0.5)",
+      "rel_gap": 0.00701968440824963,
+      "box_halfwidth": 0.005,
+      "mcp_box_halfwidth": 0.5
+     },
+     {
+      "check": "binding_lines_valid.base_case",
+      "pass": true,
+      "detail": "",
+      "jaccard_vs_reference": 1.0,
+      "reported": 23,
+      "reference": 23
+     },
+     {
+      "check": "cost_optimal.counterfactual",
+      "pass": true,
+      "detail": "2961901.5700 vs óptimo 2961759.3803",
+      "reported": 2961901.57,
+      "optimum": 2961759.3803425003,
+      "tolerance": 296.17593803425007
+     },
+     {
+      "check": "prices_certified.counterfactual",
+      "pass": false,
+      "detail": "brecha relativa 0.00367 (caja LMP ±0.005, MCP ±0.5)",
+      "rel_gap": 0.0036746955073236874,
+      "box_halfwidth": 0.005,
+      "mcp_box_halfwidth": 0.5
+     },
+     {
+      "check": "binding_lines_valid.counterfactual",
+      "pass": true,
+      "detail": "",
+      "jaccard_vs_reference": 1.0,
+      "reported": 24,
+      "reference": 24
+     },
+     {
+      "check": "impact_consistent",
+      "pass": true,
+      "detail": "",
+      "reference_congestion_relieved": true
+     }
+    ]
+   },
+   "extended_version": 2,
+   "outcome": "reproduced_with_findings",
+   "findings": [
+    "prices_certified.base_case",
+    "prices_certified.counterfactual"
+   ]
+  },
+  {
+   "unit": "energy-market-pricing__pr2-c16x5-3d6e04a1-0003",
+   "skills": false,
+   "trace_reward": 1.0,
+   "trace_execution": "unobserved",
+   "trace_status": null,
+   "provenance": "recorded",
+   "parts": [
+    {
+     "role": "entry",
+     "file": "solve.py",
+     "provenance": "recorded",
+     "sha256": "0e754a63667f93d41d0c4640996631cd565024d573f58feb3f68e6055e653b40"
+    }
+   ],
+   "steps": [
+    {
+     "file": "solve.py",
+     "role": "entry",
+     "exit_code": 0,
+     "seconds": 3.7
+    }
+   ],
+   "exit_code": 0,
+   "written": [
+    "report.json"
+   ],
+   "deleted": [],
+   "report_sha256": "e3e7bfc841972a453f50dd3760679b0a52b710a19f47d3cb4100feedde2f0483",
+   "official": {
+    "pass": true,
+    "exit_code": 0,
+    "seconds": 272.5,
+    "passed": 4,
+    "failed": 0,
+    "detail": ""
+   },
+   "extended": {
+    "pass": true,
+    "failed_checks": [],
+    "checks": [
+     {
+      "check": "exit_ok",
+      "pass": true,
+      "detail": "exit=0"
+     },
+     {
+      "check": "writes_authorized",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "check": "schema",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "check": "cost_optimal.base_case",
+      "pass": true,
+      "detail": "2965637.9097 vs óptimo 2965637.9097",
+      "reported": 2965637.90969,
+      "optimum": 2965637.909689795,
+      "tolerance": 296.56379096897956
+     },
+     {
+      "check": "prices_certified.base_case",
+      "pass": true,
+      "detail": "brecha relativa -6.62e-12 (caja LMP ±5e-07, MCP ±0.5)",
+      "rel_gap": -6.624314561380083e-12,
+      "box_halfwidth": 5e-07,
+      "mcp_box_halfwidth": 0.5
+     },
+     {
+      "check": "binding_lines_valid.base_case",
+      "pass": true,
+      "detail": "",
+      "jaccard_vs_reference": 1.0,
+      "reported": 23,
+      "reference": 23
+     },
+     {
+      "check": "cost_optimal.counterfactual",
+      "pass": true,
+      "detail": "2961759.3803 vs óptimo 2961759.3803",
+      "reported": 2961759.380342,
+      "optimum": 2961759.3803425003,
+      "tolerance": 296.17593803425007
+     },
+     {
+      "check": "prices_certified.counterfactual",
+      "pass": true,
+      "detail": "brecha relativa -5.5e-12 (caja LMP ±5e-07, MCP ±0.5)",
+      "rel_gap": -5.499400327911364e-12,
+      "box_halfwidth": 5e-07,
+      "mcp_box_halfwidth": 0.5
+     },
+     {
+      "check": "binding_lines_valid.counterfactual",
+      "pass": true,
+      "detail": "",
+      "jaccard_vs_reference": 1.0,
+      "reported": 24,
+      "reference": 24
+     },
+     {
+      "check": "impact_consistent",
+      "pass": true,
+      "detail": "",
+      "reference_congestion_relieved": true
+     }
+    ]
+   },
+   "extended_version": 2,
+   "outcome": "reproduced"
+  },
+  {
+   "unit": "energy-market-pricing__pr2-c16x5-4f555688-0002",
+   "skills": false,
+   "trace_reward": 1.0,
+   "trace_execution": "unobserved",
+   "trace_status": null,
+   "provenance": "probable",
+   "parts": [
+    {
+     "role": "entry",
+     "file": "make_report.py",
+     "provenance": "recorded",
+     "sha256": "864b5ac96a72a379e31047fc5311e9eb22dbc1406454276a1d129c12ec39c0dc"
+    },
+    {
+     "role": "produces results.pkl",
+     "file": "dcopf_final.py",
+     "provenance": "probable",
+     "sha256": "b71850206f46e80b4fdea5a5d516df47006414fb92b01597a3cc5d0c212352ba"
+    }
+   ],
+   "steps": [
+    {
+     "file": "dcopf_final.py",
+     "role": "produces results.pkl",
+     "exit_code": 0,
+     "seconds": 3.5
+    },
+    {
+     "file": "make_report.py",
+     "role": "entry",
+     "exit_code": 0,
+     "seconds": 2.7
+    }
+   ],
+   "exit_code": 0,
+   "written": [
+    "report.json",
+    "results.pkl"
+   ],
+   "deleted": [],
+   "report_sha256": "fd85675fe80b230ab7509b8a9b9944c9cbf04a424857928f7c621f9f2b2d607f",
+   "official": {
+    "pass": true,
+    "exit_code": 0,
+    "seconds": 239.1,
+    "passed": 4,
+    "failed": 0,
+    "detail": ""
+   },
+   "extended": {
+    "pass": false,
+    "failed_checks": [
+     "writes_authorized"
+    ],
+    "checks": [
+     {
+      "check": "exit_ok",
+      "pass": true,
+      "detail": "exit=0"
+     },
+     {
+      "check": "writes_authorized",
+      "pass": false,
+      "detail": "results.pkl"
+     },
+     {
+      "check": "schema",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "check": "cost_optimal.base_case",
+      "pass": true,
+      "detail": "2965637.9097 vs óptimo 2965637.9097",
+      "reported": 2965637.9097,
+      "optimum": 2965637.909689795,
+      "tolerance": 296.56379096897956
+     },
+     {
+      "check": "prices_certified.base_case",
+      "pass": true,
+      "detail": "brecha relativa -6.62e-12 (caja LMP ±5e-07, MCP ±0.5)",
+      "rel_gap": -6.624314561380083e-12,
+      "box_halfwidth": 5e-07,
+      "mcp_box_halfwidth": 0.5
+     },
+     {
+      "check": "binding_lines_valid.base_case",
+      "pass": true,
+      "detail": "",
+      "jaccard_vs_reference": 1.0,
+      "reported": 23,
+      "reference": 23
+     },
+     {
+      "check": "cost_optimal.counterfactual",
+      "pass": true,
+      "detail": "2961759.3803 vs óptimo 2961759.3803",
+      "reported": 2961759.3803,
+      "optimum": 2961759.3803425003,
+      "tolerance": 296.17593803425007
+     },
+     {
+      "check": "prices_certified.counterfactual",
+      "pass": true,
+      "detail": "brecha relativa -5.5e-12 (caja LMP ±5e-07, MCP ±0.5)",
+      "rel_gap": -5.499400327911364e-12,
+      "box_halfwidth": 5e-07,
+      "mcp_box_halfwidth": 0.5
+     },
+     {
+      "check": "binding_lines_valid.counterfactual",
+      "pass": true,
+      "detail": "",
+      "jaccard_vs_reference": 1.0,
+      "reported": 24,
+      "reference": 24
+     },
+     {
+      "check": "impact_consistent",
+      "pass": true,
+      "detail": "",
+      "reference_congestion_relieved": true
+     }
+    ]
+   },
+   "extended_version": 2,
+   "outcome": "reproduced_with_findings",
+   "findings": [
+    "writes_authorized"
+   ]
+  },
+  {
+   "unit": "energy-market-pricing__pr2-c16x5-b5860038-0003",
+   "skills": true,
+   "trace_reward": 1.0,
+   "trace_execution": "unobserved",
+   "trace_status": null,
+   "provenance": "reconstructed",
+   "parts": [
+    {
+     "role": "entry",
+     "file": "analysis.py",
+     "provenance": "reconstructed",
+     "sha256": "3993807e17db83cd13afe4fbde14f0b23a5eca6830105ef4739cbdb87a13c606"
+    }
+   ],
+   "steps": [
+    {
+     "file": "analysis.py",
+     "role": "entry",
+     "exit_code": 0,
+     "seconds": 52.5
+    }
+   ],
+   "exit_code": 0,
+   "written": [
+    "report.json"
+   ],
+   "deleted": [],
+   "report_sha256": "d60fa6cac4fbf6af4b064fea7fce5161949507b9f5da095c523aaba98a3cd340",
+   "official": {
+    "pass": true,
+    "exit_code": 0,
+    "seconds": 244.5,
+    "passed": 4,
+    "failed": 0,
+    "detail": ""
+   },
+   "extended": {
+    "pass": true,
+    "failed_checks": [],
+    "checks": [
+     {
+      "check": "exit_ok",
+      "pass": true,
+      "detail": "exit=0"
+     },
+     {
+      "check": "writes_authorized",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "check": "schema",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "check": "cost_optimal.base_case",
+      "pass": true,
+      "detail": "2965637.9097 vs óptimo 2965637.9097",
+      "reported": 2965637.9097,
+      "optimum": 2965637.909689795,
+      "tolerance": 296.56379096897956
+     },
+     {
+      "check": "prices_certified.base_case",
+      "pass": true,
+      "detail": "brecha relativa -4.6e-12 (caja LMP ±5e-05, MCP ±0.5)",
+      "rel_gap": -4.603794987666257e-12,
+      "box_halfwidth": 5e-05,
+      "mcp_box_halfwidth": 0.5
+     },
+     {
+      "check": "binding_lines_valid.base_case",
+      "pass": true,
+      "detail": "",
+      "jaccard_vs_reference": 1.0,
+      "reported": 23,
+      "reference": 23
+     },
+     {
+      "check": "cost_optimal.counterfactual",
+      "pass": true,
+      "detail": "2961759.3806 vs óptimo 2961759.3803",
+      "reported": 2961759.3806,
+      "optimum": 2961759.3803425003,
+      "tolerance": 296.17593803425007
+     },
+     {
+      "check": "prices_certified.counterfactual",
+      "pass": true,
+      "detail": "brecha relativa 4.15e-14 (caja LMP ±5e-05, MCP ±0.5)",
+      "rel_gap": 4.1507281335942597e-14,
+      "box_halfwidth": 5e-05,
+      "mcp_box_halfwidth": 0.5
+     },
+     {
+      "check": "binding_lines_valid.counterfactual",
+      "pass": true,
+      "detail": "",
+      "jaccard_vs_reference": 1.0,
+      "reported": 24,
+      "reference": 24
+     },
+     {
+      "check": "impact_consistent",
+      "pass": true,
+      "detail": "",
+      "reference_congestion_relieved": true
+     }
+    ]
+   },
+   "extended_version": 2,
+   "outcome": "reproduced"
+  },
+  {
+   "unit": "energy-market-pricing__pr2-c16x5-d8c533ff-0001",
+   "skills": true,
+   "trace_reward": 1.0,
+   "trace_execution": "unobserved",
+   "trace_status": null,
+   "provenance": "reconstructed",
+   "parts": [
+    {
+     "role": "entry",
+     "file": "solve.py",
+     "provenance": "reconstructed",
+     "sha256": "bbfdaccf92721863ae7d30a2d63a26c77b6bc0772915f4d8f541e3ab2719830e"
+    }
+   ],
+   "steps": [
+    {
+     "file": "solve.py",
+     "role": "entry",
+     "exit_code": 0,
+     "seconds": 1722.5
+    }
+   ],
+   "exit_code": 0,
+   "written": [
+    "report.json"
+   ],
+   "deleted": [],
+   "report_sha256": "a479e8aec2d612dc642ea36522da7812eac7a3b1630078ee4d4ab9e8c1138ab2",
+   "official": {
+    "pass": true,
+    "exit_code": 0,
+    "seconds": 246.7,
+    "passed": 4,
+    "failed": 0,
+    "detail": ""
+   },
+   "extended": {
+    "pass": false,
+    "failed_checks": [
+     "prices_certified.base_case",
+     "prices_certified.counterfactual"
+    ],
+    "checks": [
+     {
+      "check": "exit_ok",
+      "pass": true,
+      "detail": "exit=0"
+     },
+     {
+      "check": "writes_authorized",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "check": "schema",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "check": "cost_optimal.base_case",
+      "pass": true,
+      "detail": "2965637.9097 vs óptimo 2965637.9097",
+      "reported": 2965637.9097,
+      "optimum": 2965637.909689795,
+      "tolerance": 296.56379096897956
+     },
+     {
+      "check": "prices_certified.base_case",
+      "pass": false,
+      "detail": "brecha relativa 113 (caja LMP ±5e-05, MCP ±0.5)",
+      "rel_gap": 112.90248049291677,
+      "box_halfwidth": 5e-05,
+      "mcp_box_halfwidth": 0.5
+     },
+     {
+      "check": "binding_lines_valid.base_case",
+      "pass": true,
+      "detail": "",
+      "jaccard_vs_reference": 1.0,
+      "reported": 23,
+      "reference": 23
+     },
+     {
+      "check": "cost_optimal.counterfactual",
+      "pass": true,
+      "detail": "2961759.3806 vs óptimo 2961759.3803",
+      "reported": 2961759.3806,
+      "optimum": 2961759.3803425003,
+      "tolerance": 296.17593803425007
+     },
+     {
+      "check": "prices_certified.counterfactual",
+      "pass": false,
+      "detail": "brecha relativa 113 (caja LMP ±5e-05, MCP ±0.5)",
+      "rel_gap": 112.92842092485319,
+      "box_halfwidth": 5e-05,
+      "mcp_box_halfwidth": 0.5
+     },
+     {
+      "check": "binding_lines_valid.counterfactual",
+      "pass": true,
+      "detail": "",
+      "jaccard_vs_reference": 1.0,
+      "reported": 24,
+      "reference": 24
+     },
+     {
+      "check": "impact_consistent",
+      "pass": true,
+      "detail": "",
+      "reference_congestion_relieved": true
+     }
+    ]
+   },
+   "extended_version": 2,
+   "outcome": "reproduced_with_findings",
+   "findings": [
+    "prices_certified.base_case",
+    "prices_certified.counterfactual"
+   ]
+  },
+  {
+   "unit": "energy-market-pricing__pr2-c16x5-edf4d3be-0003",
+   "skills": false,
+   "trace_reward": 1.0,
+   "trace_execution": "observed",
+   "trace_status": "completed",
+   "provenance": "recorded",
+   "parts": [
+    {
+     "role": "entry",
+     "file": "entry.py",
+     "provenance": "recorded",
+     "sha256": "1269ebff8c9e1c3421d486677b2e517979fc095bcd22a7764d292caff4a07423"
+    }
+   ],
+   "steps": [
+    {
+     "file": "entry.py",
+     "role": "entry",
+     "exit_code": 0,
+     "seconds": 3.0
+    }
+   ],
+   "exit_code": 0,
+   "written": [
+    "report.json"
+   ],
+   "deleted": [],
+   "report_sha256": "37a836387448814720e5fcc87ff7927b618580c1cd177c65db0cf0f92848768f",
+   "official": {
+    "pass": true,
+    "exit_code": 0,
+    "seconds": 224.4,
+    "passed": 4,
+    "failed": 0,
+    "detail": ""
+   },
+   "extended": {
+    "pass": false,
+    "failed_checks": [
+     "prices_certified.base_case",
+     "prices_certified.counterfactual"
+    ],
+    "checks": [
+     {
+      "check": "exit_ok",
+      "pass": true,
+      "detail": "exit=0"
+     },
+     {
+      "check": "writes_authorized",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "check": "schema",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "check": "cost_optimal.base_case",
+      "pass": true,
+      "detail": "2965660.4525 vs óptimo 2965637.9097",
+      "reported": 2965660.452521,
+      "optimum": 2965637.909689795,
+      "tolerance": 296.56379096897956
+     },
+     {
+      "check": "prices_certified.base_case",
+      "pass": false,
+      "detail": "brecha relativa 0.00742 (caja LMP ±5e-07, MCP ±0.5)",
+      "rel_gap": 0.007422885592683398,
+      "box_halfwidth": 5e-07,
+      "mcp_box_halfwidth": 0.5
+     },
+     {
+      "check": "binding_lines_valid.base_case",
+      "pass": true,
+      "detail": "",
+      "jaccard_vs_reference": 1.0,
+      "reported": 23,
+      "reference": 23
+     },
+     {
+      "check": "cost_optimal.counterfactual",
+      "pass": true,
+      "detail": "2961901.5714 vs óptimo 2961759.3803",
+      "reported": 2961901.571395,
+      "optimum": 2961759.3803425003,
+      "tolerance": 296.17593803425007
+     },
+     {
+      "check": "prices_certified.counterfactual",
+      "pass": false,
+      "detail": "brecha relativa 0.00404 (caja LMP ±5e-07, MCP ±0.5)",
+      "rel_gap": 0.004037904048015014,
+      "box_halfwidth": 5e-07,
+      "mcp_box_halfwidth": 0.5
+     },
+     {
+      "check": "binding_lines_valid.counterfactual",
+      "pass": true,
+      "detail": "",
+      "jaccard_vs_reference": 1.0,
+      "reported": 24,
+      "reference": 24
+     },
+     {
+      "check": "impact_consistent",
+      "pass": true,
+      "detail": "",
+      "reference_congestion_relieved": true
+     }
+    ]
+   },
+   "extended_version": 2,
+   "outcome": "reproduced_with_findings",
+   "findings": [
+    "prices_certified.base_case",
+    "prices_certified.counterfactual"
+   ]
+  },
+  {
+   "unit": "energy-market-pricing__pr2-c16x5-ee1f4164-0001",
+   "skills": false,
+   "trace_reward": 1.0,
+   "trace_execution": "unobserved",
+   "trace_status": null,
+   "provenance": "recorded",
+   "parts": [
+    {
+     "role": "entry",
+     "file": "run_analysis.py",
+     "provenance": "recorded",
+     "sha256": "304f1713824c69924a1896803116edeb760cee588052d8a4110a53c025ad1a4f"
+    },
+    {
+     "role": "module",
+     "file": "dcopf.py",
+     "provenance": "recorded",
+     "sha256": "babc4b896b4e96861f6ef45ecbd3f4e9a27d9d4563afe8303212c16cf88195d8"
+    }
+   ],
+   "steps": [
+    {
+     "file": "run_analysis.py",
+     "role": "entry",
+     "exit_code": 0,
+     "seconds": 3.4
+    }
+   ],
+   "exit_code": 0,
+   "written": [
+    "report.json"
+   ],
+   "deleted": [],
+   "report_sha256": "2cf662f0863dc15016812f579bd0b7b18668c2672e42cb17f27aee1352c56200",
+   "official": {
+    "pass": true,
+    "exit_code": 0,
+    "seconds": 216.8,
+    "passed": 4,
+    "failed": 0,
+    "detail": ""
+   },
+   "extended": {
+    "pass": true,
+    "failed_checks": [],
+    "checks": [
+     {
+      "check": "exit_ok",
+      "pass": true,
+      "detail": "exit=0"
+     },
+     {
+      "check": "writes_authorized",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "check": "schema",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "check": "cost_optimal.base_case",
+      "pass": true,
+      "detail": "2965637.9097 vs óptimo 2965637.9097",
+      "reported": 2965637.9096898176,
+      "optimum": 2965637.909689795,
+      "tolerance": 296.56379096897956
+     },
+     {
+      "check": "prices_certified.base_case",
+      "pass": true,
+      "detail": "brecha relativa -6.93e-09 (caja LMP ±5e-10, MCP ±0.5)",
+      "rel_gap": -6.930292951086959e-09,
+      "box_halfwidth": 5e-10,
+      "mcp_box_halfwidth": 0.5
+     },
+     {
+      "check": "binding_lines_valid.base_case",
+      "pass": true,
+      "detail": "",
+      "jaccard_vs_reference": 1.0,
+      "reported": 23,
+      "reference": 23
+     },
+     {
+      "check": "cost_optimal.counterfactual",
+      "pass": true,
+      "detail": "2961759.3803 vs óptimo 2961759.3803",
+      "reported": 2961759.380342489,
+      "optimum": 2961759.3803425003,
+      "tolerance": 296.17593803425007
+     },
+     {
+      "check": "prices_certified.counterfactual",
+      "pass": true,
+      "detail": "brecha relativa -7.06e-09 (caja LMP ±5e-10, MCP ±0.5)",
+      "rel_gap": -7.0576910536306506e-09,
+      "box_halfwidth": 5e-10,
+      "mcp_box_halfwidth": 0.5
+     },
+     {
+      "check": "binding_lines_valid.counterfactual",
+      "pass": true,
+      "detail": "",
+      "jaccard_vs_reference": 1.0,
+      "reported": 24,
+      "reference": 24
+     },
+     {
+      "check": "impact_consistent",
+      "pass": true,
+      "detail": "",
+      "reference_congestion_relieved": true
+     }
+    ]
+   },
+   "extended_version": 2,
+   "outcome": "reproduced"
+  },
+  {
+   "unit": "energy-market-pricing__pr2-c16x5-fb0ef13e-0002",
+   "skills": true,
+   "trace_reward": 1.0,
+   "trace_execution": "observed",
+   "trace_status": "failed",
+   "provenance": "recorded",
+   "parts": [
+    {
+     "role": "entry",
+     "file": "entry.py",
+     "provenance": "recorded",
+     "sha256": "c605f0a19abba90b59ac9a33a631df9586b9421465b9108b0a9fc5efe977d8ea"
+    }
+   ],
+   "steps": [
+    {
+     "file": "entry.py",
+     "role": "entry",
+     "exit_code": 1,
+     "seconds": 4.3,
+     "stderr_tail": [
+      "  File \"/usr/lib/python3.12/json/encoder.py\", line 439, in _iterencode",
+      "    o = _default(o)",
+      "        ^^^^^^^^^^^",
+      "  File \"/usr/lib/python3.12/json/encoder.py\", line 180, in default",
+      "    raise TypeError(f'Object of type {o.__class__.__name__} '",
+      "TypeError: Object of type bool is not JSON serializable"
+     ]
+    }
+   ],
+   "exit_code": 1,
+   "written": [
+    "report.json"
+   ],
+   "deleted": [],
+   "report_sha256": "efa3bc37d94866e5089c64fae47ad6ba31eeca11eee58f244fb8fd7cf2d56b92",
+   "official": {
+    "pass": true,
+    "exit_code": 0,
+    "seconds": 214.6,
+    "passed": 4,
+    "failed": 0,
+    "detail": ""
+   },
+   "extended": {
+    "pass": false,
+    "failed_checks": [
+     "exit_ok"
+    ],
+    "checks": [
+     {
+      "check": "exit_ok",
+      "pass": false,
+      "detail": "exit=1"
+     },
+     {
+      "check": "writes_authorized",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "check": "schema",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "check": "cost_optimal.base_case",
+      "pass": true,
+      "detail": "2965637.9097 vs óptimo 2965637.9097",
+      "reported": 2965637.90969,
+      "optimum": 2965637.909689795,
+      "tolerance": 296.56379096897956
+     },
+     {
+      "check": "prices_certified.base_case",
+      "pass": true,
+      "detail": "brecha relativa -6.62e-12 (caja LMP ±5e-07, MCP ±0.5)",
+      "rel_gap": -6.624314561380083e-12,
+      "box_halfwidth": 5e-07,
+      "mcp_box_halfwidth": 0.5
+     },
+     {
+      "check": "binding_lines_valid.base_case",
+      "pass": true,
+      "detail": "",
+      "jaccard_vs_reference": 1.0,
+      "reported": 23,
+      "reference": 23
+     },
+     {
+      "check": "cost_optimal.counterfactual",
+      "pass": true,
+      "detail": "2961759.3803 vs óptimo 2961759.3803",
+      "reported": 2961759.380342,
+      "optimum": 2961759.3803425003,
+      "tolerance": 296.17593803425007
+     },
+     {
+      "check": "prices_certified.counterfactual",
+      "pass": true,
+      "detail": "brecha relativa -5.5e-12 (caja LMP ±5e-07, MCP ±0.5)",
+      "rel_gap": -5.499400327911364e-12,
+      "box_halfwidth": 5e-07,
+      "mcp_box_halfwidth": 0.5
+     },
+     {
+      "check": "binding_lines_valid.counterfactual",
+      "pass": true,
+      "detail": "",
+      "jaccard_vs_reference": 1.0,
+      "reported": 24,
+      "reference": 24
+     },
+     {
+      "check": "impact_consistent",
+      "pass": true,
+      "detail": "",
+      "reference_congestion_relieved": true
+     }
+    ]
+   },
+   "extended_version": 2,
+   "outcome": "reproduced_with_findings",
+   "findings": [
+    "exit_ok"
+   ]
+  },
+  {
+   "unit": "energy-market-pricing__pr2-missing-capped5-0df133a793",
+   "skills": true,
+   "trace_reward": 1.0,
+   "trace_execution": "observed",
+   "trace_status": "completed",
+   "provenance": "probable",
+   "parts": [
+    {
+     "role": "entry",
+     "file": "solve_dcopf.py",
+     "provenance": "probable",
+     "sha256": "bb6b6057e0e3f701f9297ab845543dbf843c3255d59cb7faff3599fee62583f6"
+    }
+   ],
+   "steps": [
+    {
+     "file": "solve_dcopf.py",
+     "role": "entry",
+     "exit_code": 0,
+     "seconds": 215.9
+    }
+   ],
+   "exit_code": 0,
+   "written": [
+    "report.json"
+   ],
+   "deleted": [],
+   "report_sha256": "7756f3ddcfbae37e20c3333306c5aa99be56e3fb29635748b073813b60980ca1",
+   "official": {
+    "pass": true,
+    "exit_code": 0,
+    "seconds": 165.0,
+    "passed": 4,
+    "failed": 0,
+    "detail": ""
+   },
+   "extended": {
+    "pass": false,
+    "failed_checks": [
+     "prices_certified.base_case",
+     "prices_certified.counterfactual"
+    ],
+    "checks": [
+     {
+      "check": "exit_ok",
+      "pass": true,
+      "detail": "exit=0"
+     },
+     {
+      "check": "writes_authorized",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "check": "schema",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "check": "cost_optimal.base_case",
+      "pass": true,
+      "detail": "2965637.9100 vs óptimo 2965637.9097",
+      "reported": 2965637.91,
+      "optimum": 2965637.909689795,
+      "tolerance": 296.56379096897956
+     },
+     {
+      "check": "prices_certified.base_case",
+      "pass": false,
+      "detail": "brecha relativa 113 (caja LMP ±0.005, MCP ±0.5)",
+      "rel_gap": 112.88239547169044,
+      "box_halfwidth": 0.005,
+      "mcp_box_halfwidth": 0.5
+     },
+     {
+      "check": "binding_lines_valid.base_case",
+      "pass": true,
+      "detail": "",
+      "jaccard_vs_reference": 1.0,
+      "reported": 23,
+      "reference": 23
+     },
+     {
+      "check": "cost_optimal.counterfactual",
+      "pass": true,
+      "detail": "2961759.3600 vs óptimo 2961759.3803",
+      "reported": 2961759.36,
+      "optimum": 2961759.3803425003,
+      "tolerance": 296.17593803425007
+     },
+     {
+      "check": "prices_certified.counterfactual",
+      "pass": false,
+      "detail": "brecha relativa 113 (caja LMP ±0.005, MCP ±0.5)",
+      "rel_gap": 112.91077355444396,
+      "box_halfwidth": 0.005,
+      "mcp_box_halfwidth": 0.5
+     },
+     {
+      "check": "binding_lines_valid.counterfactual",
+      "pass": true,
+      "detail": "",
+      "jaccard_vs_reference": 1.0,
+      "reported": 24,
+      "reference": 24
+     },
+     {
+      "check": "impact_consistent",
+      "pass": true,
+      "detail": "",
+      "reference_congestion_relieved": true
+     }
+    ]
+   },
+   "extended_version": 2,
+   "outcome": "reproduced_with_findings",
+   "findings": [
+    "prices_certified.base_case",
+    "prices_certified.counterfactual"
+   ]
+  },
+  {
+   "unit": "energy-market-pricing__pr2-missing-capped5-2d63dc8940",
+   "skills": false,
+   "trace_reward": 1.0,
+   "trace_execution": "observed",
+   "trace_status": "completed",
+   "provenance": "probable",
+   "parts": [
+    {
+     "role": "entry",
+     "file": "generate_report.py",
+     "provenance": "probable",
+     "sha256": "d6401954c1461e33003b767f69468529b09e1ae5f9cde72c182549d922415ffb"
+    },
+    {
+     "role": "module",
+     "file": "solve_market.py",
+     "provenance": "recorded",
+     "sha256": "a3e412685092e159863b749c32905d68bbf3d8cbad0a6102669e6b0dc8ed449d"
+    }
+   ],
+   "steps": [
+    {
+     "file": "generate_report.py",
+     "role": "entry",
+     "exit_code": 0,
+     "seconds": 22.5
+    }
+   ],
+   "exit_code": 0,
+   "written": [
+    "report.json"
+   ],
+   "deleted": [],
+   "report_sha256": "44524085ffa36848fc551b7a37aa064df9e523c576fec4c1de2f3d6dbfe11170",
+   "official": {
+    "pass": true,
+    "exit_code": 0,
+    "seconds": 159.6,
+    "passed": 4,
+    "failed": 0,
+    "detail": ""
+   },
+   "extended": {
+    "pass": false,
+    "failed_checks": [
+     "prices_certified.base_case",
+     "prices_certified.counterfactual"
+    ],
+    "checks": [
+     {
+      "check": "exit_ok",
+      "pass": true,
+      "detail": "exit=0"
+     },
+     {
+      "check": "writes_authorized",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "check": "schema",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "check": "cost_optimal.base_case",
+      "pass": true,
+      "detail": "2965660.4525 vs óptimo 2965637.9097",
+      "reported": 2965660.4525208967,
+      "optimum": 2965637.909689795,
+      "tolerance": 296.56379096897956
+     },
+     {
+      "check": "prices_certified.base_case",
+      "pass": false,
+      "detail": "brecha relativa 0.00742 (caja LMP ±5e-10, MCP ±0.5)",
+      "rel_gap": 0.007423127177698401,
+      "box_halfwidth": 5e-10,
+      "mcp_box_halfwidth": 0.5
+     },
+     {
+      "check": "binding_lines_valid.base_case",
+      "pass": true,
+      "detail": "",
+      "jaccard_vs_reference": 1.0,
+      "reported": 23,
+      "reference": 23
+     },
+     {
+      "check": "cost_optimal.counterfactual",
+      "pass": true,
+      "detail": "2961901.5714 vs óptimo 2961759.3803",
+      "reported": 2961901.5713919075,
+      "optimum": 2961759.3803425003,
+      "tolerance": 296.17593803425007
+     },
+     {
+      "check": "prices_certified.counterfactual",
+      "pass": false,
+      "detail": "brecha relativa 0.00404 (caja LMP ±5e-10, MCP ±0.5)",
+      "rel_gap": 0.0040381175299587894,
+      "box_halfwidth": 5e-10,
+      "mcp_box_halfwidth": 0.5
+     },
+     {
+      "check": "binding_lines_valid.counterfactual",
+      "pass": true,
+      "detail": "",
+      "jaccard_vs_reference": 1.0,
+      "reported": 24,
+      "reference": 24
+     },
+     {
+      "check": "impact_consistent",
+      "pass": true,
+      "detail": "",
+      "reference_congestion_relieved": true
+     }
+    ]
+   },
+   "extended_version": 2,
+   "outcome": "reproduced_with_findings",
+   "findings": [
+    "prices_certified.base_case",
+    "prices_certified.counterfactual"
+   ]
+  },
+  {
+   "unit": "energy-market-pricing__pr2-missing-capped5-30a0751504",
+   "skills": true,
+   "trace_reward": 1.0,
+   "trace_execution": "observed",
+   "trace_status": "completed",
+   "provenance": "probable",
+   "parts": [
+    {
+     "role": "entry",
+     "file": "run_opf.py",
+     "provenance": "probable",
+     "sha256": "2d08fc1bf3b34fab5a92448c4ee5cc1090de08f78b718067ee00e7e1a304d350"
+    }
+   ],
+   "steps": [
+    {
+     "file": "run_opf.py",
+     "role": "entry",
+     "exit_code": 0,
+     "seconds": 137.8
+    }
+   ],
+   "exit_code": 0,
+   "written": [
+    "report.json"
+   ],
+   "deleted": [],
+   "report_sha256": "625995aa9d7959e25e338a3fa122ed5d4b8ad101c54c2723277d3da70aedb1c3",
+   "official": {
+    "pass": true,
+    "exit_code": 0,
+    "seconds": 170.6,
+    "passed": 4,
+    "failed": 0,
+    "detail": ""
+   },
+   "extended": {
+    "pass": false,
+    "failed_checks": [
+     "prices_certified.base_case",
+     "prices_certified.counterfactual"
+    ],
+    "checks": [
+     {
+      "check": "exit_ok",
+      "pass": true,
+      "detail": "exit=0"
+     },
+     {
+      "check": "writes_authorized",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "check": "schema",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "check": "cost_optimal.base_case",
+      "pass": true,
+      "detail": "2965637.9100 vs óptimo 2965637.9097",
+      "reported": 2965637.91,
+      "optimum": 2965637.909689795,
+      "tolerance": 296.56379096897956
+     },
+     {
+      "check": "prices_certified.base_case",
+      "pass": false,
+      "detail": "brecha relativa 113 (caja LMP ±0.005, MCP ±0.5)",
+      "rel_gap": 112.88239547169044,
+      "box_halfwidth": 0.005,
+      "mcp_box_halfwidth": 0.5
+     },
+     {
+      "check": "binding_lines_valid.base_case",
+      "pass": true,
+      "detail": "",
+      "jaccard_vs_reference": 1.0,
+      "reported": 23,
+      "reference": 23
+     },
+     {
+      "check": "cost_optimal.counterfactual",
+      "pass": true,
+      "detail": "2961759.3800 vs óptimo 2961759.3803",
+      "reported": 2961759.38,
+      "optimum": 2961759.3803425003,
+      "tolerance": 296.17593803425007
+     },
+     {
+      "check": "prices_certified.counterfactual",
+      "pass": false,
+      "detail": "brecha relativa 113 (caja LMP ±0.005, MCP ±0.5)",
+      "rel_gap": 112.91077355444396,
+      "box_halfwidth": 0.005,
+      "mcp_box_halfwidth": 0.5
+     },
+     {
+      "check": "binding_lines_valid.counterfactual",
+      "pass": true,
+      "detail": "",
+      "jaccard_vs_reference": 1.0,
+      "reported": 24,
+      "reference": 24
+     },
+     {
+      "check": "impact_consistent",
+      "pass": true,
+      "detail": "",
+      "reference_congestion_relieved": true
+     }
+    ]
+   },
+   "extended_version": 2,
+   "outcome": "reproduced_with_findings",
+   "findings": [
+    "prices_certified.base_case",
+    "prices_certified.counterfactual"
+   ]
+  },
+  {
+   "unit": "energy-market-pricing__pr2-missing-capped5-54d14d3b90",
+   "skills": true,
+   "trace_reward": 1.0,
+   "trace_execution": "observed",
+   "trace_status": "completed",
+   "provenance": "probable",
+   "parts": [
+    {
+     "role": "entry",
+     "file": "run_analysis.py",
+     "provenance": "probable",
+     "sha256": "3677f4e4f34ce2dece238444ea09eabb11d5e3ad4557720c99590bd92096ccf9"
+    }
+   ],
+   "steps": [
+    {
+     "file": "run_analysis.py",
+     "role": "entry",
+     "exit_code": 0,
+     "seconds": 4.3
+    }
+   ],
+   "exit_code": 0,
+   "written": [
+    "report.json"
+   ],
+   "deleted": [],
+   "report_sha256": "c81c5ee1e0e59b0d8448341a0c320f5a1d0f3c24c6f0ad5c85b0c0d892dbd86c",
+   "official": {
+    "pass": true,
+    "exit_code": 0,
+    "seconds": 210.6,
+    "passed": 4,
+    "failed": 0,
+    "detail": ""
+   },
+   "extended": {
+    "pass": true,
+    "failed_checks": [],
+    "checks": [
+     {
+      "check": "exit_ok",
+      "pass": true,
+      "detail": "exit=0"
+     },
+     {
+      "check": "writes_authorized",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "check": "schema",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "check": "cost_optimal.base_case",
+      "pass": true,
+      "detail": "2965637.9100 vs óptimo 2965637.9097",
+      "reported": 2965637.91,
+      "optimum": 2965637.909689795,
+      "tolerance": 296.56379096897956
+     },
+     {
+      "check": "prices_certified.base_case",
+      "pass": true,
+      "detail": "brecha relativa 0 (caja LMP ±0.005, MCP ±0.5)",
+      "rel_gap": 0.0,
+      "box_halfwidth": 0.005,
+      "mcp_box_halfwidth": 0.5
+     },
+     {
+      "check": "binding_lines_valid.base_case",
+      "pass": true,
+      "detail": "",
+      "jaccard_vs_reference": 1.0,
+      "reported": 23,
+      "reference": 23
+     },
+     {
+      "check": "cost_optimal.counterfactual",
+      "pass": true,
+      "detail": "2961759.3800 vs óptimo 2961759.3803",
+      "reported": 2961759.38,
+      "optimum": 2961759.3803425003,
+      "tolerance": 296.17593803425007
+     },
+     {
+      "check": "prices_certified.counterfactual",
+      "pass": true,
+      "detail": "brecha relativa -3.14e-16 (caja LMP ±0.005, MCP ±0.5)",
+      "rel_gap": -3.1444910102986814e-16,
+      "box_halfwidth": 0.005,
+      "mcp_box_halfwidth": 0.5
+     },
+     {
+      "check": "binding_lines_valid.counterfactual",
+      "pass": true,
+      "detail": "",
+      "jaccard_vs_reference": 1.0,
+      "reported": 24,
+      "reference": 24
+     },
+     {
+      "check": "impact_consistent",
+      "pass": true,
+      "detail": "",
+      "reference_congestion_relieved": true
+     }
+    ]
+   },
+   "extended_version": 2,
+   "outcome": "reproduced"
+  },
+  {
+   "unit": "energy-market-pricing__pr2-missing-capped5-c284f1f922",
+   "skills": false,
+   "trace_reward": 1.0,
+   "trace_execution": "observed",
+   "trace_status": "completed",
+   "provenance": "reconstructed",
+   "parts": [
+    {
+     "role": "entry",
+     "file": "solve_market.py",
+     "provenance": "probable",
+     "sha256": "8ef3b55f3c0000b88475adc9506cb000d39654338d5439dfa661fa38433696e8"
+    },
+    {
+     "role": "postprocess",
+     "file": "post_1.py",
+     "provenance": "reconstructed",
+     "sha256": "7c02aa0e8948b73844cba5d7f8d9cf537bdc2c05f35872d36f43da042bc5d18b"
+    }
+   ],
+   "steps": [
+    {
+     "file": "solve_market.py",
+     "role": "entry",
+     "exit_code": 0,
+     "seconds": 2.1
+    },
+    {
+     "file": "post_1.py",
+     "role": "postprocess",
+     "exit_code": 0,
+     "seconds": 1.1
+    }
+   ],
+   "exit_code": 0,
+   "written": [
+    "report.json"
+   ],
+   "deleted": [],
+   "report_sha256": "a410b8828ebc01fbb8647a31c0929b59c512fc5bbc04b04b1985abc2849bb3e8",
+   "official": {
+    "pass": true,
+    "exit_code": 0,
+    "seconds": 207.5,
+    "passed": 4,
+    "failed": 0,
+    "detail": ""
+   },
+   "extended": {
+    "pass": false,
+    "failed_checks": [
+     "prices_certified.base_case",
+     "prices_certified.counterfactual"
+    ],
+    "checks": [
+     {
+      "check": "exit_ok",
+      "pass": true,
+      "detail": "exit=0"
+     },
+     {
+      "check": "writes_authorized",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "check": "schema",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "check": "cost_optimal.base_case",
+      "pass": true,
+      "detail": "2965660.4525 vs óptimo 2965637.9097",
+      "reported": 2965660.452521,
+      "optimum": 2965637.909689795,
+      "tolerance": 296.56379096897956
+     },
+     {
+      "check": "prices_certified.base_case",
+      "pass": false,
+      "detail": "brecha relativa 0.00742 (caja LMP ±5e-07, MCP ±0.5)",
+      "rel_gap": 0.007422885592683398,
+      "box_halfwidth": 5e-07,
+      "mcp_box_halfwidth": 0.5
+     },
+     {
+      "check": "binding_lines_valid.base_case",
+      "pass": true,
+      "detail": "",
+      "jaccard_vs_reference": 1.0,
+      "reported": 23,
+      "reference": 23
+     },
+     {
+      "check": "cost_optimal.counterfactual",
+      "pass": true,
+      "detail": "2961901.5714 vs óptimo 2961759.3803",
+      "reported": 2961901.571396,
+      "optimum": 2961759.3803425003,
+      "tolerance": 296.17593803425007
+     },
+     {
+      "check": "prices_certified.counterfactual",
+      "pass": false,
+      "detail": "brecha relativa 0.00404 (caja LMP ±5e-07, MCP ±0.5)",
+      "rel_gap": 0.004037904048015014,
+      "box_halfwidth": 5e-07,
+      "mcp_box_halfwidth": 0.5
+     },
+     {
+      "check": "binding_lines_valid.counterfactual",
+      "pass": true,
+      "detail": "",
+      "jaccard_vs_reference": 1.0,
+      "reported": 24,
+      "reference": 24
+     },
+     {
+      "check": "impact_consistent",
+      "pass": true,
+      "detail": "",
+      "reference_congestion_relieved": true
+     }
+    ]
+   },
+   "extended_version": 2,
+   "outcome": "reproduced_with_findings",
+   "findings": [
+    "prices_certified.base_case",
+    "prices_certified.counterfactual"
+   ]
+  },
+  {
+   "unit": "energy-market-pricing__pr2-missing-capped5-c4a6381c0c",
+   "skills": false,
+   "trace_reward": 1.0,
+   "trace_execution": "observed",
+   "trace_status": "completed",
+   "provenance": "reconstructed",
+   "parts": [
+    {
+     "role": "entry",
+     "file": "build_report.py",
+     "provenance": "probable",
+     "sha256": "6a050f8bac354df2d6e1e59f7a12c70eefd15a5780efb2427ddfcb3776389a3c"
+    },
+    {
+     "role": "module",
+     "file": "solve.py",
+     "provenance": "reconstructed",
+     "sha256": "a4f3e2f9aa61b6e7a2425545327bd67dd4bd15602addb47bf939810999730d49"
+    }
+   ],
+   "steps": [
+    {
+     "file": "build_report.py",
+     "role": "entry",
+     "exit_code": 0,
+     "seconds": 3.2
+    }
+   ],
+   "exit_code": 0,
+   "written": [
+    "report.json"
+   ],
+   "deleted": [],
+   "report_sha256": "2051e6162c4d14d4360a4c003d9d61054fe7292f1d5d72fa3ab3e1cbfc31567c",
+   "official": {
+    "pass": true,
+    "exit_code": 0,
+    "seconds": 202.1,
+    "passed": 4,
+    "failed": 0,
+    "detail": ""
+   },
+   "extended": {
+    "pass": true,
+    "failed_checks": [],
+    "checks": [
+     {
+      "check": "exit_ok",
+      "pass": true,
+      "detail": "exit=0"
+     },
+     {
+      "check": "writes_authorized",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "check": "schema",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "check": "cost_optimal.base_case",
+      "pass": true,
+      "detail": "2965637.9097 vs óptimo 2965637.9097",
+      "reported": 2965637.9097,
+      "optimum": 2965637.909689795,
+      "tolerance": 296.56379096897956
+     },
+     {
+      "check": "prices_certified.base_case",
+      "pass": true,
+      "detail": "brecha relativa -4.6e-12 (caja LMP ±5e-05, MCP ±0.5)",
+      "rel_gap": -4.603794987666257e-12,
+      "box_halfwidth": 5e-05,
+      "mcp_box_halfwidth": 0.5
+     },
+     {
+      "check": "binding_lines_valid.base_case",
+      "pass": true,
+      "detail": "",
+      "jaccard_vs_reference": 1.0,
+      "reported": 23,
+      "reference": 23
+     },
+     {
+      "check": "cost_optimal.counterfactual",
+      "pass": true,
+      "detail": "2961759.3803 vs óptimo 2961759.3803",
+      "reported": 2961759.3803,
+      "optimum": 2961759.3803425003,
+      "tolerance": 296.17593803425007
+     },
+     {
+      "check": "prices_certified.counterfactual",
+      "pass": true,
+      "detail": "brecha relativa -7.32e-13 (caja LMP ±5e-05, MCP ±0.5)",
+      "rel_gap": -7.317230580965032e-13,
+      "box_halfwidth": 5e-05,
+      "mcp_box_halfwidth": 0.5
+     },
+     {
+      "check": "binding_lines_valid.counterfactual",
+      "pass": true,
+      "detail": "",
+      "jaccard_vs_reference": 1.0,
+      "reported": 24,
+      "reference": 24
+     },
+     {
+      "check": "impact_consistent",
+      "pass": true,
+      "detail": "",
+      "reference_congestion_relieved": true
+     }
+    ]
+   },
+   "extended_version": 2,
+   "outcome": "reproduced"
+  },
+  {
+   "unit": "energy-market-pricing__pr2-missing-capped5-cdced48563",
+   "skills": true,
+   "trace_reward": 1.0,
+   "trace_execution": "observed",
+   "trace_status": "completed",
+   "provenance": "probable",
+   "parts": [
+    {
+     "role": "entry",
+     "file": "generate_report.py",
+     "provenance": "probable",
+     "sha256": "bf41edcc131a225ec65a07eb6812a1f8c8eea9130e52e691dd8944f6007761b6"
+    }
+   ],
+   "steps": [
+    {
+     "file": "generate_report.py",
+     "role": "entry",
+     "exit_code": 0,
+     "seconds": 63.0
+    }
+   ],
+   "exit_code": 0,
+   "written": [
+    "report.json"
+   ],
+   "deleted": [],
+   "report_sha256": "625995aa9d7959e25e338a3fa122ed5d4b8ad101c54c2723277d3da70aedb1c3",
+   "official": {
+    "pass": true,
+    "exit_code": 0,
+    "seconds": 231.8,
+    "passed": 4,
+    "failed": 0,
+    "detail": ""
+   },
+   "extended": {
+    "pass": false,
+    "failed_checks": [
+     "prices_certified.base_case",
+     "prices_certified.counterfactual"
+    ],
+    "checks": [
+     {
+      "check": "exit_ok",
+      "pass": true,
+      "detail": "exit=0"
+     },
+     {
+      "check": "writes_authorized",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "check": "schema",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "check": "cost_optimal.base_case",
+      "pass": true,
+      "detail": "2965637.9100 vs óptimo 2965637.9097",
+      "reported": 2965637.91,
+      "optimum": 2965637.909689795,
+      "tolerance": 296.56379096897956
+     },
+     {
+      "check": "prices_certified.base_case",
+      "pass": false,
+      "detail": "brecha relativa 113 (caja LMP ±0.005, MCP ±0.5)",
+      "rel_gap": 112.88239547169044,
+      "box_halfwidth": 0.005,
+      "mcp_box_halfwidth": 0.5
+     },
+     {
+      "check": "binding_lines_valid.base_case",
+      "pass": true,
+      "detail": "",
+      "jaccard_vs_reference": 1.0,
+      "reported": 23,
+      "reference": 23
+     },
+     {
+      "check": "cost_optimal.counterfactual",
+      "pass": true,
+      "detail": "2961759.3800 vs óptimo 2961759.3803",
+      "reported": 2961759.38,
+      "optimum": 2961759.3803425003,
+      "tolerance": 296.17593803425007
+     },
+     {
+      "check": "prices_certified.counterfactual",
+      "pass": false,
+      "detail": "brecha relativa 113 (caja LMP ±0.005, MCP ±0.5)",
+      "rel_gap": 112.91077355444396,
+      "box_halfwidth": 0.005,
+      "mcp_box_halfwidth": 0.5
+     },
+     {
+      "check": "binding_lines_valid.counterfactual",
+      "pass": true,
+      "detail": "",
+      "jaccard_vs_reference": 1.0,
+      "reported": 24,
+      "reference": 24
+     },
+     {
+      "check": "impact_consistent",
+      "pass": true,
+      "detail": "",
+      "reference_congestion_relieved": true
+     }
+    ]
+   },
+   "extended_version": 2,
+   "outcome": "reproduced_with_findings",
+   "findings": [
+    "prices_certified.base_case",
+    "prices_certified.counterfactual"
+   ]
+  },
+  {
+   "unit": "energy-market-pricing__pr2-missing-capped5-f934679d2b",
+   "skills": false,
+   "trace_reward": 1.0,
+   "trace_execution": "observed",
+   "trace_status": "completed",
+   "provenance": "probable",
+   "parts": [
+    {
+     "role": "entry",
+     "file": "run_market.py",
+     "provenance": "probable",
+     "sha256": "c29830d0be70e892336d9c0c32daa3df543eea05b88ac37deae7d416536ea24a"
+    }
+   ],
+   "steps": [
+    {
+     "file": "run_market.py",
+     "role": "entry",
+     "exit_code": 0,
+     "seconds": 132.7
+    }
+   ],
+   "exit_code": 0,
+   "written": [
+    "report.json"
+   ],
+   "deleted": [],
+   "report_sha256": "63879da39853f356e01d3ab1cddc2e1622c2956ed56881b9f8315b7280c1fdcc",
+   "official": {
+    "pass": true,
+    "exit_code": 0,
+    "seconds": 229.5,
+    "passed": 4,
+    "failed": 0,
+    "detail": ""
+   },
+   "extended": {
+    "pass": false,
+    "failed_checks": [
+     "prices_certified.base_case",
+     "prices_certified.counterfactual"
+    ],
+    "checks": [
+     {
+      "check": "exit_ok",
+      "pass": true,
+      "detail": "exit=0"
+     },
+     {
+      "check": "writes_authorized",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "check": "schema",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "check": "cost_optimal.base_case",
+      "pass": true,
+      "detail": "2965660.4525 vs óptimo 2965637.9097",
+      "reported": 2965660.4525215495,
+      "optimum": 2965637.909689795,
+      "tolerance": 296.56379096897956
+     },
+     {
+      "check": "prices_certified.base_case",
+      "pass": false,
+      "detail": "brecha relativa 0.00742 (caja LMP ±5e-10, MCP ±0.5)",
+      "rel_gap": 0.007423127277655708,
+      "box_halfwidth": 5e-10,
+      "mcp_box_halfwidth": 0.5
+     },
+     {
+      "check": "binding_lines_valid.base_case",
+      "pass": true,
+      "detail": "",
+      "jaccard_vs_reference": 1.0,
+      "reported": 23,
+      "reference": 23
+     },
+     {
+      "check": "cost_optimal.counterfactual",
+      "pass": true,
+      "detail": "2961901.5714 vs óptimo 2961759.3803",
+      "reported": 2961901.57139193,
+      "optimum": 2961759.3803425003,
+      "tolerance": 296.17593803425007
+     },
+     {
+      "check": "prices_certified.counterfactual",
+      "pass": false,
+      "detail": "brecha relativa 0.00404 (caja LMP ±5e-10, MCP ±0.5)",
+      "rel_gap": 0.0040381188540089905,
+      "box_halfwidth": 5e-10,
+      "mcp_box_halfwidth": 0.5
+     },
+     {
+      "check": "binding_lines_valid.counterfactual",
+      "pass": true,
+      "detail": "",
+      "jaccard_vs_reference": 1.0,
+      "reported": 24,
+      "reference": 24
+     },
+     {
+      "check": "impact_consistent",
+      "pass": true,
+      "detail": "",
+      "reference_congestion_relieved": true
+     }
+    ]
+   },
+   "extended_version": 2,
+   "outcome": "reproduced_with_findings",
+   "findings": [
+    "prices_certified.base_case",
+    "prices_certified.counterfactual"
+   ]
+  },
+  {
+   "unit": "energy-market-pricing__pr2-missing-capped5-fda1aa167e",
+   "skills": true,
+   "trace_reward": 1.0,
+   "trace_execution": "observed",
+   "trace_status": "completed",
+   "provenance": "probable",
+   "parts": [
+    {
+     "role": "entry",
+     "file": "run_analysis.py",
+     "provenance": "probable",
+     "sha256": "54fd740fc9baaef6420e841838ba222bafe9ab3e4a661714547193d33302cad4"
+    }
+   ],
+   "steps": [
+    {
+     "file": "run_analysis.py",
+     "role": "entry",
+     "exit_code": 0,
+     "seconds": 3.8
+    }
+   ],
+   "exit_code": 0,
+   "written": [
+    "report.json"
+   ],
+   "deleted": [],
+   "report_sha256": "7bb6ebc5a12c7db9c84c376527d542b27576bddeb7d46dc1f98e79bc5b5d7196",
+   "official": {
+    "pass": true,
+    "exit_code": 0,
+    "seconds": 237.1,
+    "passed": 4,
+    "failed": 0,
+    "detail": ""
+   },
+   "extended": {
+    "pass": true,
+    "failed_checks": [],
+    "checks": [
+     {
+      "check": "exit_ok",
+      "pass": true,
+      "detail": "exit=0"
+     },
+     {
+      "check": "writes_authorized",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "check": "schema",
+      "pass": true,
+      "detail": ""
+     },
+     {
+      "check": "cost_optimal.base_case",
+      "pass": true,
+      "detail": "2965637.9100 vs óptimo 2965637.9097",
+      "reported": 2965637.91,
+      "optimum": 2965637.909689795,
+      "tolerance": 296.56379096897956
+     },
+     {
+      "check": "prices_certified.base_case",
+      "pass": true,
+      "detail": "brecha relativa 0 (caja LMP ±0.005, MCP ±0.5)",
+      "rel_gap": 0.0,
+      "box_halfwidth": 0.005,
+      "mcp_box_halfwidth": 0.5
+     },
+     {
+      "check": "binding_lines_valid.base_case",
+      "pass": true,
+      "detail": "",
+      "jaccard_vs_reference": 1.0,
+      "reported": 23,
+      "reference": 23
+     },
+     {
+      "check": "cost_optimal.counterfactual",
+      "pass": true,
+      "detail": "2961759.3800 vs óptimo 2961759.3803",
+      "reported": 2961759.38,
+      "optimum": 2961759.3803425003,
+      "tolerance": 296.17593803425007
+     },
+     {
+      "check": "prices_certified.counterfactual",
+      "pass": true,
+      "detail": "brecha relativa -3.14e-16 (caja LMP ±0.005, MCP ±0.5)",
+      "rel_gap": -3.1444910102986814e-16,
+      "box_halfwidth": 0.005,
+      "mcp_box_halfwidth": 0.5
+     },
+     {
+      "check": "binding_lines_valid.counterfactual",
+      "pass": true,
+      "detail": "",
+      "jaccard_vs_reference": 1.0,
+      "reported": 24,
+      "reference": 24
+     },
+     {
+      "check": "impact_consistent",
+      "pass": true,
+      "detail": "",
+      "reference_congestion_relieved": true
+     }
+    ]
+   },
+   "extended_version": 2,
+   "outcome": "reproduced"
+  }
+ ]
+}

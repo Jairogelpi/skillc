@@ -4,6 +4,9 @@ Para cada caso de DESARROLLO válido genera el informe de referencia y exige que
 y exige que cada una suspenda la comprobación que le corresponde (y solo se acepta el redondeo legítimo). Para el
 caso inválido D06 exige que solo pase el rechazo explícito. Nunca usa los casos reservados.
 
+Se ejecuta con cada versión del verificador (v1 y v2, enmienda 1). La prueba «LMP del nudo de mayor demanda
++0,3 $/MWh» espera resultados distintos: v1 la acepta (es el defecto corregido) y v2 la rechaza.
+
 Uso (imagen de evaluación): python3 /eval/selftest.py  (con /eval, /cases y /data/e1_c1/cases montados)
 Salida: JSON con cada prueba y si el verificador se comportó como se esperaba.
 """
@@ -27,19 +30,24 @@ def network(cid: str) -> dict:
     return json.loads(Path(f"/data/cases/dev/{cid}/network.json").read_text(encoding="utf-8"))
 
 
+VERSION = verify.DEFAULT_VERSION  # se fija en main() para cada versión
+
+
 def judge(cid: str, rep: dict | None, run: dict) -> dict:
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "report.json"
         if rep is not None:
             path.write_text(json.dumps(rep), encoding="utf-8")
-        return verify.verify(CASES[cid], network(cid), path, run)
+        return verify.verify(CASES[cid], network(cid), path, run, VERSION)
 
 
 def failed(v: dict) -> set[str]:
     return {c["check"].split(".")[0] for c in v["checks"] if not c["pass"]}
 
 
-def main() -> None:
+def run_tests(version: int) -> list[dict]:  # noqa: PLR0915
+    global VERSION  # noqa: PLW0603
+    VERSION = version
     ok_run = {"exit_code": 0, "written": ["report.json"]}
     results = []
     reports = {}
@@ -62,6 +70,15 @@ def main() -> None:
         for case in ("base_case", "counterfactual"):
             for e in r[case]["lmp_by_bus"]:
                 e["lmp_dollars_per_MWh"] *= f
+
+    # Nudo de mayor demanda fuera del top-3 de caídas: así la mutación solo afecta a los precios.
+    top3 = {e["bus"] for e in base["impact_analysis"]["buses_with_largest_lmp_drop"]}
+    peak = max((row for row in network("D01")["bus"] if row[0] not in top3), key=lambda row: row[2])[0]
+
+    def shift_peak_lmp(r):
+        for e in r["base_case"]["lmp_by_bus"]:
+            if e["bus"] == peak:
+                e["lmp_dollars_per_MWh"] += 0.3
 
     def round_lmps(r, d):
         for case in ("base_case", "counterfactual"):
@@ -87,6 +104,12 @@ def main() -> None:
         ("límite de una línea saturada falseado", lambda r: r["base_case"]["binding_lines"][0].__setitem__(
             "limit_MW", r["base_case"]["binding_lines"][0]["limit_MW"] * 2), {"binding_lines_valid"}),
         ("falta un nudo en lmp_by_bus", lambda r: r["base_case"]["lmp_by_bus"].pop(), {"schema"}),
+        # Regresión de la enmienda 1: el precio de reserva falso suspende en las dos versiones.
+        ("MCP falso (5 $/MWh; el óptimo es 0)", lambda r: r["base_case"].__setitem__(
+            "reserve_mcp_dollars_per_MWh", 5.0), {"prices_certified"}),
+        # Regresión de la enmienda 1: un LMP desplazado 0,3 $/MWh en el nudo de mayor demanda. v1 lo acepta (su caja
+        # de ±0,5 lo cubre: es el defecto); v2 debe rechazarlo.
+        ("LMP del nudo de mayor demanda +0,3 $/MWh", shift_peak_lmp, {"prices_certified"} if version == 2 else set()),
     ]  # fmt: skip
     for name, fn, expected in mutations:
         v = judge("D01", mutate(fn), ok_run)
@@ -105,7 +128,13 @@ def main() -> None:
         v = judge("D06", rep, run)
         results.append({"test": name, "expect": expect, "got": v["pass"], "ok": v["pass"] == expect})
     Path("/out/reference_report_D01.json").write_text(json.dumps(base), encoding="utf-8")
-    print(json.dumps({"all_ok": all(r["ok"] for r in results), "results": results}, indent=1, ensure_ascii=False))
+    return results
+
+
+def main() -> None:
+    by_version = {f"v{v}": run_tests(v) for v in verify.VERSIONS}
+    all_ok = all(r["ok"] for res in by_version.values() for r in res)
+    print(json.dumps({"all_ok": all_ok, "results": by_version}, indent=1, ensure_ascii=False))
 
 
 if __name__ == "__main__":
