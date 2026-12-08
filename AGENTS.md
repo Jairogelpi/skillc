@@ -65,7 +65,7 @@ Reorganizada el 2026-12-07 para empezar por trazas reales antes de seguir diseñ
 | E1.08 | Síntesis de programas reutilizables | Pendiente |
 | E1.09 | Ejecución sobre entradas nuevas | Pendiente |
 | E1.10 | Benchmark experimental | Pendiente |
-| **E1.C1** | **Corte vertical: primera habilidad compilada de extremo a extremo** (`energy-market-pricing`) | **En curso (prioridad)**: .01 ✔, .02 ✔, .03 ✔ (aprobados); [.04](docs/research/E1.C1.04-evaluation-protocol.md): .04.01 casos congelados ✔, .04.02 verificador ampliado ✔, [reproducción](docs/research/E1.C1.04-reproduction.md) ✔, [.04.03 IR](docs/research/E1.C1.04.03-program-ir.md) ✔ (aprobados); **.05 compilador experimental** ✔: [prerregistro](docs/research/E1.C1.05-preregistration.md) y [resultados](docs/research/E1.C1.05-compiler.md) (aprobados, con 4 correcciones documentales); **.06 [runtime mínimo](docs/research/E1.C1.06-runtime.md)** ✔ (`skillc-run`; desarrollo D01–D06; **pendiente de revisión**); .07 evaluación reservada: **sin ejecutar**, solo con autorización |
+| **E1.C1** | **Corte vertical: primera habilidad compilada de extremo a extremo** (`energy-market-pricing`) | **En curso (prioridad)**: .01 ✔, .02 ✔, .03 ✔ (aprobados); [.04](docs/research/E1.C1.04-evaluation-protocol.md): .04.01 casos congelados ✔, .04.02 verificador ampliado ✔, [reproducción](docs/research/E1.C1.04-reproduction.md) ✔, [.04.03 IR](docs/research/E1.C1.04.03-program-ir.md) ✔ (aprobados); **.05 compilador experimental** ✔: [prerregistro](docs/research/E1.C1.05-preregistration.md) y [resultados](docs/research/E1.C1.05-compiler.md) (aprobados, con 4 correcciones documentales); **.06 [runtime mínimo](docs/research/E1.C1.06-runtime.md)** ✔ (aprobado); **.07 evaluación reservada** (autorizada): [prerregistro](docs/research/E1.C1.07-preregistration.md) publicado antes de ejecutar |
 
 **Experimentos de E1.04:**
 
@@ -363,7 +363,8 @@ skillc/
 │                        # [--extended-v2] -> results/reproduction_v2.{json,md} (enmienda 1);
 │                        # E1.C1.06: freeze.py (congela el artefacto en data/raw/e1_c1/artifact/C1/ ->
 │                        # results/artifact/C1/manifest.json), dev_check.py (D01-D06 con skillc-run ->
-│                        # results/runtime/dev_check.{json,md})
+│                        # results/runtime/dev_check.{json,md}), holdout_eval.py (E1.C1.07: H01-H10, una vez ->
+│                        # results/holdout/holdout_eval.{json,md})
 │   └── compiler/        # E1.C1.05: Dockerfile (skillc-e1c1-compiler: binario + pyfacts sobre el runtime) y
 │                        # compile.py [C1 C1-S C1-S0] (entrada mínima, analyze/select aislados, ejecutor del plan
 │                        # con caché por contenido) -> results/compile/<variante>/
@@ -779,3 +780,17 @@ Añade las entradas nuevas al final, con fecha (AAAA-MM-DD), qué se hizo y por 
 
   Siguiente, tras la revisión: E1.C1.07, la evaluación reservada (B0–B3, C1 y ablaciones), solo con
   autorización.
+
+- **2026-12-08 — E1.C1.07 Prerregistro de la evaluación reservada** (`docs/research/E1.C1.07-preregistration.md`;
+  antes de ejecutar).
+  - E1.C1.06 aprobado; evaluación reservada autorizada. Solo C1 (el artefacto congelado con el runtime); B0–B3 y
+    las ablaciones sobre los reservados quedan para E1.C1.08.
+  - Comprobados antes de ejecutar: `holdout.json` (`6a486288…`, el del protocolo), las 10 redes, el protocolo, el
+    verificador v2, el verificador original, el manifiesto y las imágenes.
+  - **Ejecución primaria:** modo texto, `--expect-manifest` y `--timeout 600`, una vez por caso. Secundarias: modo
+    estructurado, y el verificador original en H05 y H06 (su escenario cableado).
+  - **Clasificación:** `completed`, `preventive_rejection`, `controlled_rejection`, `exception`, `nonzero_exit`,
+    `timeout`, `effects_violation`, más «contenido».
+  - **GO** si se cumplen los 7 criterios: 9/9 válidos, 1/1 infactible contenido, 0 invariantes incumplidos, 0
+    cambios no autorizados, 0 tokens, 0 modificaciones del artefacto e integridad del 100 %. Si no, **NO-GO**.
+  - `holdout_eval.py` se niega a ejecutar con cambios sin publicar o si ya hay resultados.

@@ -89,6 +89,9 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
   (`results/artifact/C1/manifest.json`).
 - `experiments/e1_c1/runtime/dev_check.py`: pruebas de desarrollo D01–D06 y de rechazo
   (`results/runtime/dev_check.{json,md}`); informe `docs/research/E1.C1.06-runtime.md`.
+- E1.C1.07, prerregistro de la evaluación reservada (`docs/research/E1.C1.07-preregistration.md`) y
+  `experiments/e1_c1/runtime/holdout_eval.py`: comprobación previa de hashes, una ejecución por caso, clasificación
+  de resultados y decisión GO/NO-GO con los criterios fijados.
 
 ### Changed
 
