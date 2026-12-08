@@ -1,0 +1,1928 @@
+{
+ "started": "2026-12-08T17:13:52+0100",
+ "preflight": {
+  "sha256": {
+   "holdout.json": "6a48628890bab22c991b2a717d9322cd510f65f9a7dc2ccd53e0a832be6a4705",
+   "protocol": "c475e06d9bf1c0c2d01bef8c0bb562128692a7b7ad24358a05acf4fd7ad6f7e2",
+   "verify.py": "62ba1f84fb27e2613aa370e7c357f9af9b0e8248c08bfdfe6448fe3569a0f64c",
+   "reference.py": "a60c39369a1e38c92b64026c557f28a8f5e7c232718f16cda6639c1226baf2a8",
+   "manifest": "689199becf38200b1baccd3de46229a76cea59f0aa4e4259ea0ffd8e4386c8fd",
+   "test_outputs.py": "72049be44ff8228ce8380efe5ffcb89adef8629845b762b929570d122b428066"
+  },
+  "images": {
+   "skillc-e1c1-runtime:1": "sha256:10f60a6e99b5744c6378255ba0b15589569e48013a541a059457b355728b8ed7",
+   "skillc-e1c1-eval:1": "sha256:4478cabeaa5fe55d56f6281d553c91247a958c9b0e63f73df6b8a44878cc442d"
+  },
+  "commit": "89023dca0800ad4a5a23ccec7ffbe7c3ff2e4158",
+  "artifact_files_checked_by_runtime": true,
+  "runtime_binary_sha256": "d47d1b7debc01be832c909900ab51822868afe81aa87ece0a67b95005d391788"
+ },
+ "results": [
+  {
+   "case": "H01",
+   "level": "G1",
+   "valid": true,
+   "from_bus": 64,
+   "to_bus": 1501,
+   "increase_pct": 1,
+   "network": "original",
+   "reference_cost_reduction": 1213.1173075120896,
+   "primary_text": {
+    "status": "completed",
+    "exit_code": 0,
+    "outcome": "completed",
+    "contained": null,
+    "detail": "",
+    "rejection": null,
+    "parameters": {
+     "bus_1": 64,
+     "bus_2": 1501,
+     "percent": "1/1"
+    },
+    "report_sha256": "74cc5c971acc244ad2559bddd8da3cb1985524bcc4d568b3e7240f08b9b85ea8",
+    "integrity_pass": true,
+    "steps": [
+     {
+      "step": "step1_build_report.py",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 3.5708015,
+      "cpu_seconds": 2.592569,
+      "memory_peak_bytes": 75501568,
+      "written": [
+       "report.json"
+      ],
+      "stderr_tail": []
+     }
+    ],
+    "persistent_changes": {
+     "written": [
+      "report.json"
+     ],
+     "deleted": [],
+     "unauthorized": [],
+     "modified_inputs": []
+    },
+    "invariants_broken": [],
+    "warning_shown": true,
+    "metrics": {
+     "cpu_seconds": 2.593,
+     "execution_wall_seconds": 3.571,
+     "llm_tokens": 0,
+     "llm_usd": 0.0,
+     "memory_peak_bytes": 75501568,
+     "preparation_wall_seconds": 1.459,
+     "total_wall_seconds": 5.03
+    },
+    "client_wall_seconds": 5.07,
+    "verifier_v2": {
+     "pass": true,
+     "failed_checks": [],
+     "checks": [
+      {
+       "check": "exit_ok",
+       "pass": true,
+       "detail": "exit=0"
+      },
+      {
+       "check": "writes_authorized",
+       "pass": true,
+       "detail": ""
+      },
+      {
+       "check": "schema",
+       "pass": true,
+       "detail": ""
+      },
+      {
+       "check": "cost_optimal.base_case",
+       "pass": true,
+       "detail": "2965637.9097 vs óptimo 2965637.9097",
+       "reported": 2965637.9097,
+       "optimum": 2965637.909689795,
+       "tolerance": 296.56379096897956
+      },
+      {
+       "check": "prices_certified.base_case",
+       "pass": true,
+       "detail": "brecha relativa -4.6e-12 (caja LMP ±5e-05, MCP ±0.5)",
+       "rel_gap": -4.603794987666257e-12,
+       "box_halfwidth": 5e-05,
+       "mcp_box_halfwidth": 0.5
+      },
+      {
+       "check": "binding_lines_valid.base_case",
+       "pass": true,
+       "detail": "",
+       "jaccard_vs_reference": 1.0,
+       "reported": 23,
+       "reference": 23
+      },
+      {
+       "check": "cost_optimal.counterfactual",
+       "pass": true,
+       "detail": "2964424.7924 vs óptimo 2964424.7924",
+       "reported": 2964424.7924,
+       "optimum": 2964424.792382283,
+       "tolerance": 296.4424792382283
+      },
+      {
+       "check": "prices_certified.counterfactual",
+       "pass": true,
+       "detail": "brecha relativa -1.3e-12 (caja LMP ±5e-05, MCP ±0.5)",
+       "rel_gap": -1.3028479342282915e-12,
+       "box_halfwidth": 5e-05,
+       "mcp_box_halfwidth": 0.5
+      },
+      {
+       "check": "binding_lines_valid.counterfactual",
+       "pass": true,
+       "detail": "",
+       "jaccard_vs_reference": 1.0,
+       "reported": 23,
+       "reference": 23
+      },
+      {
+       "check": "impact_consistent",
+       "pass": true,
+       "detail": "",
+       "reference_congestion_relieved": false
+      }
+     ],
+     "seconds": 9.5
+    }
+   },
+   "secondary_structured": {
+    "status": "completed",
+    "exit_code": 0,
+    "outcome": "completed",
+    "contained": null,
+    "detail": "",
+    "rejection": null,
+    "parameters": {
+     "bus_1": 64,
+     "bus_2": 1501,
+     "percent": "1/1"
+    },
+    "report_sha256": "74cc5c971acc244ad2559bddd8da3cb1985524bcc4d568b3e7240f08b9b85ea8",
+    "integrity_pass": true,
+    "steps": [
+     {
+      "step": "step1_build_report.py",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 3.1603097,
+      "cpu_seconds": 2.219395,
+      "memory_peak_bytes": 74608640,
+      "written": [
+       "report.json"
+      ],
+      "stderr_tail": []
+     }
+    ],
+    "persistent_changes": {
+     "written": [
+      "report.json"
+     ],
+     "deleted": [],
+     "unauthorized": [],
+     "modified_inputs": []
+    },
+    "invariants_broken": [],
+    "warning_shown": true,
+    "metrics": {
+     "cpu_seconds": 2.219,
+     "execution_wall_seconds": 3.16,
+     "llm_tokens": 0,
+     "llm_usd": 0.0,
+     "memory_peak_bytes": 74608640,
+     "preparation_wall_seconds": 1.535,
+     "total_wall_seconds": 4.696
+    },
+    "client_wall_seconds": 4.747,
+    "verifier_v2": {
+     "pass": true,
+     "failed_checks": [],
+     "seconds": 9.5
+    },
+    "same_report_as_text": true
+   },
+   "original_verifier": null
+  },
+  {
+   "case": "H02",
+   "level": "G1",
+   "valid": true,
+   "from_bus": 64,
+   "to_bus": 1501,
+   "increase_pct": 2,
+   "network": "original",
+   "reference_cost_reduction": 2231.7290670759976,
+   "primary_text": {
+    "status": "completed",
+    "exit_code": 0,
+    "outcome": "completed",
+    "contained": null,
+    "detail": "",
+    "rejection": null,
+    "parameters": {
+     "bus_1": 64,
+     "bus_2": 1501,
+     "percent": "2/1"
+    },
+    "report_sha256": "59572c88f05b040392f224dc108507edaaa9ec49874c6e9afae4658e508739bf",
+    "integrity_pass": true,
+    "steps": [
+     {
+      "step": "step1_build_report.py",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 2.8516265,
+      "cpu_seconds": 2.049702,
+      "memory_peak_bytes": 74715136,
+      "written": [
+       "report.json"
+      ],
+      "stderr_tail": []
+     }
+    ],
+    "persistent_changes": {
+     "written": [
+      "report.json"
+     ],
+     "deleted": [],
+     "unauthorized": [],
+     "modified_inputs": []
+    },
+    "invariants_broken": [],
+    "warning_shown": true,
+    "metrics": {
+     "cpu_seconds": 2.05,
+     "execution_wall_seconds": 2.852,
+     "llm_tokens": 0,
+     "llm_usd": 0.0,
+     "memory_peak_bytes": 74715136,
+     "preparation_wall_seconds": 1.417,
+     "total_wall_seconds": 4.269
+    },
+    "client_wall_seconds": 4.302,
+    "verifier_v2": {
+     "pass": true,
+     "failed_checks": [],
+     "checks": [
+      {
+       "check": "exit_ok",
+       "pass": true,
+       "detail": "exit=0"
+      },
+      {
+       "check": "writes_authorized",
+       "pass": true,
+       "detail": ""
+      },
+      {
+       "check": "schema",
+       "pass": true,
+       "detail": ""
+      },
+      {
+       "check": "cost_optimal.base_case",
+       "pass": true,
+       "detail": "2965637.9097 vs óptimo 2965637.9097",
+       "reported": 2965637.9097,
+       "optimum": 2965637.909689795,
+       "tolerance": 296.56379096897956
+      },
+      {
+       "check": "prices_certified.base_case",
+       "pass": true,
+       "detail": "brecha relativa -4.6e-12 (caja LMP ±5e-05, MCP ±0.5)",
+       "rel_gap": -4.603794987666257e-12,
+       "box_halfwidth": 5e-05,
+       "mcp_box_halfwidth": 0.5
+      },
+      {
+       "check": "binding_lines_valid.base_case",
+       "pass": true,
+       "detail": "",
+       "jaccard_vs_reference": 1.0,
+       "reported": 23,
+       "reference": 23
+      },
+      {
+       "check": "cost_optimal.counterfactual",
+       "pass": true,
+       "detail": "2963406.1806 vs óptimo 2963406.1806",
+       "reported": 2963406.1806,
+       "optimum": 2963406.180622719,
+       "tolerance": 296.3406180622719
+      },
+      {
+       "check": "prices_certified.counterfactual",
+       "pass": true,
+       "detail": "brecha relativa 0 (caja LMP ±5e-05, MCP ±0.5)",
+       "rel_gap": 0.0,
+       "box_halfwidth": 5e-05,
+       "mcp_box_halfwidth": 0.5
+      },
+      {
+       "check": "binding_lines_valid.counterfactual",
+       "pass": true,
+       "detail": "",
+       "jaccard_vs_reference": 1.0,
+       "reported": 24,
+       "reference": 24
+      },
+      {
+       "check": "impact_consistent",
+       "pass": true,
+       "detail": "",
+       "reference_congestion_relieved": false
+      }
+     ],
+     "seconds": 8.2
+    }
+   },
+   "secondary_structured": {
+    "status": "completed",
+    "exit_code": 0,
+    "outcome": "completed",
+    "contained": null,
+    "detail": "",
+    "rejection": null,
+    "parameters": {
+     "bus_1": 64,
+     "bus_2": 1501,
+     "percent": "2/1"
+    },
+    "report_sha256": "59572c88f05b040392f224dc108507edaaa9ec49874c6e9afae4658e508739bf",
+    "integrity_pass": true,
+    "steps": [
+     {
+      "step": "step1_build_report.py",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 3.0513345,
+      "cpu_seconds": 2.018418,
+      "memory_peak_bytes": 74166272,
+      "written": [
+       "report.json"
+      ],
+      "stderr_tail": []
+     }
+    ],
+    "persistent_changes": {
+     "written": [
+      "report.json"
+     ],
+     "deleted": [],
+     "unauthorized": [],
+     "modified_inputs": []
+    },
+    "invariants_broken": [],
+    "warning_shown": true,
+    "metrics": {
+     "cpu_seconds": 2.018,
+     "execution_wall_seconds": 3.051,
+     "llm_tokens": 0,
+     "llm_usd": 0.0,
+     "memory_peak_bytes": 74166272,
+     "preparation_wall_seconds": 1.22,
+     "total_wall_seconds": 4.271
+    },
+    "client_wall_seconds": 4.311,
+    "verifier_v2": {
+     "pass": true,
+     "failed_checks": [],
+     "seconds": 8.2
+    },
+    "same_report_as_text": true
+   },
+   "original_verifier": null
+  },
+  {
+   "case": "H03",
+   "level": "G2",
+   "valid": true,
+   "from_bus": 181,
+   "to_bus": 2694,
+   "increase_pct": 20,
+   "network": "original",
+   "reference_cost_reduction": 487.33676911890507,
+   "primary_text": {
+    "status": "completed",
+    "exit_code": 0,
+    "outcome": "completed",
+    "contained": null,
+    "detail": "",
+    "rejection": null,
+    "parameters": {
+     "bus_1": 181,
+     "bus_2": 2694,
+     "percent": "20/1"
+    },
+    "report_sha256": "4ea67b620c8c03eac0b192aeb2f5f078067f4a3803ca4eb9bd28be2b6ea3f171",
+    "integrity_pass": true,
+    "steps": [
+     {
+      "step": "step1_build_report.py",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 3.3643266,
+      "cpu_seconds": 2.106574,
+      "memory_peak_bytes": 74682368,
+      "written": [
+       "report.json"
+      ],
+      "stderr_tail": []
+     }
+    ],
+    "persistent_changes": {
+     "written": [
+      "report.json"
+     ],
+     "deleted": [],
+     "unauthorized": [],
+     "modified_inputs": []
+    },
+    "invariants_broken": [],
+    "warning_shown": true,
+    "metrics": {
+     "cpu_seconds": 2.107,
+     "execution_wall_seconds": 3.364,
+     "llm_tokens": 0,
+     "llm_usd": 0.0,
+     "memory_peak_bytes": 74682368,
+     "preparation_wall_seconds": 1.485,
+     "total_wall_seconds": 4.85
+    },
+    "client_wall_seconds": 4.885,
+    "verifier_v2": {
+     "pass": true,
+     "failed_checks": [],
+     "checks": [
+      {
+       "check": "exit_ok",
+       "pass": true,
+       "detail": "exit=0"
+      },
+      {
+       "check": "writes_authorized",
+       "pass": true,
+       "detail": ""
+      },
+      {
+       "check": "schema",
+       "pass": true,
+       "detail": ""
+      },
+      {
+       "check": "cost_optimal.base_case",
+       "pass": true,
+       "detail": "2965637.9097 vs óptimo 2965637.9097",
+       "reported": 2965637.9097,
+       "optimum": 2965637.909689795,
+       "tolerance": 296.56379096897956
+      },
+      {
+       "check": "prices_certified.base_case",
+       "pass": true,
+       "detail": "brecha relativa -4.6e-12 (caja LMP ±5e-05, MCP ±0.5)",
+       "rel_gap": -4.603794987666257e-12,
+       "box_halfwidth": 5e-05,
+       "mcp_box_halfwidth": 0.5
+      },
+      {
+       "check": "binding_lines_valid.base_case",
+       "pass": true,
+       "detail": "",
+       "jaccard_vs_reference": 1.0,
+       "reported": 23,
+       "reference": 23
+      },
+      {
+       "check": "cost_optimal.counterfactual",
+       "pass": true,
+       "detail": "2965150.5729 vs óptimo 2965150.5729",
+       "reported": 2965150.5729,
+       "optimum": 2965150.5729206763,
+       "tolerance": 296.51505729206764
+      },
+      {
+       "check": "prices_certified.counterfactual",
+       "pass": true,
+       "detail": "brecha relativa -6.01e-13 (caja LMP ±5e-05, MCP ±0.5)",
+       "rel_gap": -6.005390683788495e-13,
+       "box_halfwidth": 5e-05,
+       "mcp_box_halfwidth": 0.5
+      },
+      {
+       "check": "binding_lines_valid.counterfactual",
+       "pass": true,
+       "detail": "",
+       "jaccard_vs_reference": 1.0,
+       "reported": 23,
+       "reference": 23
+      },
+      {
+       "check": "impact_consistent",
+       "pass": true,
+       "detail": "",
+       "reference_congestion_relieved": false
+      }
+     ],
+     "seconds": 8.0
+    }
+   },
+   "secondary_structured": {
+    "status": "completed",
+    "exit_code": 0,
+    "outcome": "completed",
+    "contained": null,
+    "detail": "",
+    "rejection": null,
+    "parameters": {
+     "bus_1": 181,
+     "bus_2": 2694,
+     "percent": "20/1"
+    },
+    "report_sha256": "4ea67b620c8c03eac0b192aeb2f5f078067f4a3803ca4eb9bd28be2b6ea3f171",
+    "integrity_pass": true,
+    "steps": [
+     {
+      "step": "step1_build_report.py",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 2.8012895,
+      "cpu_seconds": 1.903473,
+      "memory_peak_bytes": 74719232,
+      "written": [
+       "report.json"
+      ],
+      "stderr_tail": []
+     }
+    ],
+    "persistent_changes": {
+     "written": [
+      "report.json"
+     ],
+     "deleted": [],
+     "unauthorized": [],
+     "modified_inputs": []
+    },
+    "invariants_broken": [],
+    "warning_shown": true,
+    "metrics": {
+     "cpu_seconds": 1.903,
+     "execution_wall_seconds": 2.801,
+     "llm_tokens": 0,
+     "llm_usd": 0.0,
+     "memory_peak_bytes": 74719232,
+     "preparation_wall_seconds": 1.467,
+     "total_wall_seconds": 4.269
+    },
+    "client_wall_seconds": 4.318,
+    "verifier_v2": {
+     "pass": true,
+     "failed_checks": [],
+     "seconds": 8.0
+    },
+    "same_report_as_text": true
+   },
+   "original_verifier": null
+  },
+  {
+   "case": "H04",
+   "level": "G2",
+   "valid": true,
+   "from_bus": 1990,
+   "to_bus": 1353,
+   "increase_pct": 20,
+   "network": "original",
+   "reference_cost_reduction": 285.59104940481484,
+   "primary_text": {
+    "status": "completed",
+    "exit_code": 0,
+    "outcome": "completed",
+    "contained": null,
+    "detail": "",
+    "rejection": null,
+    "parameters": {
+     "bus_1": 1990,
+     "bus_2": 1353,
+     "percent": "20/1"
+    },
+    "report_sha256": "b20d96a8cb79831b49428670c0a3f4136fa1a99abaac152a21cfc917e84f9d6b",
+    "integrity_pass": true,
+    "steps": [
+     {
+      "step": "step1_build_report.py",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 3.0504126,
+      "cpu_seconds": 1.946416,
+      "memory_peak_bytes": 75472896,
+      "written": [
+       "report.json"
+      ],
+      "stderr_tail": []
+     }
+    ],
+    "persistent_changes": {
+     "written": [
+      "report.json"
+     ],
+     "deleted": [],
+     "unauthorized": [],
+     "modified_inputs": []
+    },
+    "invariants_broken": [],
+    "warning_shown": true,
+    "metrics": {
+     "cpu_seconds": 1.946,
+     "execution_wall_seconds": 3.05,
+     "llm_tokens": 0,
+     "llm_usd": 0.0,
+     "memory_peak_bytes": 75472896,
+     "preparation_wall_seconds": 1.298,
+     "total_wall_seconds": 4.349
+    },
+    "client_wall_seconds": 4.384,
+    "verifier_v2": {
+     "pass": true,
+     "failed_checks": [],
+     "checks": [
+      {
+       "check": "exit_ok",
+       "pass": true,
+       "detail": "exit=0"
+      },
+      {
+       "check": "writes_authorized",
+       "pass": true,
+       "detail": ""
+      },
+      {
+       "check": "schema",
+       "pass": true,
+       "detail": ""
+      },
+      {
+       "check": "cost_optimal.base_case",
+       "pass": true,
+       "detail": "2965637.9097 vs óptimo 2965637.9097",
+       "reported": 2965637.9097,
+       "optimum": 2965637.909689795,
+       "tolerance": 296.56379096897956
+      },
+      {
+       "check": "prices_certified.base_case",
+       "pass": true,
+       "detail": "brecha relativa -4.6e-12 (caja LMP ±5e-05, MCP ±0.5)",
+       "rel_gap": -4.603794987666257e-12,
+       "box_halfwidth": 5e-05,
+       "mcp_box_halfwidth": 0.5
+      },
+      {
+       "check": "binding_lines_valid.base_case",
+       "pass": true,
+       "detail": "",
+       "jaccard_vs_reference": 1.0,
+       "reported": 23,
+       "reference": 23
+      },
+      {
+       "check": "cost_optimal.counterfactual",
+       "pass": true,
+       "detail": "2965352.3186 vs óptimo 2965352.3186",
+       "reported": 2965352.3186,
+       "optimum": 2965352.3186403904,
+       "tolerance": 296.5352318640391
+      },
+      {
+       "check": "prices_certified.counterfactual",
+       "pass": true,
+       "detail": "brecha relativa -2.63e-13 (caja LMP ±5e-05, MCP ±0.5)",
+       "rel_gap": -2.6318906951522217e-13,
+       "box_halfwidth": 5e-05,
+       "mcp_box_halfwidth": 0.5
+      },
+      {
+       "check": "binding_lines_valid.counterfactual",
+       "pass": true,
+       "detail": "",
+       "jaccard_vs_reference": 1.0,
+       "reported": 22,
+       "reference": 22
+      },
+      {
+       "check": "impact_consistent",
+       "pass": true,
+       "detail": "",
+       "reference_congestion_relieved": true
+      }
+     ],
+     "seconds": 8.4
+    }
+   },
+   "secondary_structured": {
+    "status": "completed",
+    "exit_code": 0,
+    "outcome": "completed",
+    "contained": null,
+    "detail": "",
+    "rejection": null,
+    "parameters": {
+     "bus_1": 1990,
+     "bus_2": 1353,
+     "percent": "20/1"
+    },
+    "report_sha256": "b20d96a8cb79831b49428670c0a3f4136fa1a99abaac152a21cfc917e84f9d6b",
+    "integrity_pass": true,
+    "steps": [
+     {
+      "step": "step1_build_report.py",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 3.774406,
+      "cpu_seconds": 2.479566,
+      "memory_peak_bytes": 75194368,
+      "written": [
+       "report.json"
+      ],
+      "stderr_tail": []
+     }
+    ],
+    "persistent_changes": {
+     "written": [
+      "report.json"
+     ],
+     "deleted": [],
+     "unauthorized": [],
+     "modified_inputs": []
+    },
+    "invariants_broken": [],
+    "warning_shown": true,
+    "metrics": {
+     "cpu_seconds": 2.48,
+     "execution_wall_seconds": 3.774,
+     "llm_tokens": 0,
+     "llm_usd": 0.0,
+     "memory_peak_bytes": 75194368,
+     "preparation_wall_seconds": 1.946,
+     "total_wall_seconds": 5.72
+    },
+    "client_wall_seconds": 5.777,
+    "verifier_v2": {
+     "pass": true,
+     "failed_checks": [],
+     "seconds": 8.4
+    },
+    "same_report_as_text": true
+   },
+   "original_verifier": null
+  },
+  {
+   "case": "H05",
+   "level": "G3",
+   "valid": true,
+   "from_bus": 64,
+   "to_bus": 1501,
+   "increase_pct": 20,
+   "network": "perturb",
+   "reference_cost_reduction": 1340.7582565015182,
+   "primary_text": {
+    "status": "completed",
+    "exit_code": 0,
+    "outcome": "completed",
+    "contained": null,
+    "detail": "",
+    "rejection": null,
+    "parameters": {
+     "bus_1": 64,
+     "bus_2": 1501,
+     "percent": "20/1"
+    },
+    "report_sha256": "de7df8f897e5f0887bb188eb5a3cb031837f336076b80b05851616b737a294bc",
+    "integrity_pass": true,
+    "steps": [
+     {
+      "step": "step1_build_report.py",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 3.2093792,
+      "cpu_seconds": 2.15244,
+      "memory_peak_bytes": 74919936,
+      "written": [
+       "report.json"
+      ],
+      "stderr_tail": []
+     }
+    ],
+    "persistent_changes": {
+     "written": [
+      "report.json"
+     ],
+     "deleted": [],
+     "unauthorized": [],
+     "modified_inputs": []
+    },
+    "invariants_broken": [],
+    "warning_shown": true,
+    "metrics": {
+     "cpu_seconds": 2.152,
+     "execution_wall_seconds": 3.209,
+     "llm_tokens": 0,
+     "llm_usd": 0.0,
+     "memory_peak_bytes": 74919936,
+     "preparation_wall_seconds": 1.658,
+     "total_wall_seconds": 4.868
+    },
+    "client_wall_seconds": 4.903,
+    "verifier_v2": {
+     "pass": true,
+     "failed_checks": [],
+     "checks": [
+      {
+       "check": "exit_ok",
+       "pass": true,
+       "detail": "exit=0"
+      },
+      {
+       "check": "writes_authorized",
+       "pass": true,
+       "detail": ""
+      },
+      {
+       "check": "schema",
+       "pass": true,
+       "detail": ""
+      },
+      {
+       "check": "cost_optimal.base_case",
+       "pass": true,
+       "detail": "2958670.4896 vs óptimo 2958670.4896",
+       "reported": 2958670.4896,
+       "optimum": 2958670.4896151386,
+       "tolerance": 295.8670489615139
+      },
+      {
+       "check": "prices_certified.base_case",
+       "pass": true,
+       "detail": "brecha relativa -3.67e-13 (caja LMP ±5e-05, MCP ±0.5)",
+       "rel_gap": -3.667156593596089e-13,
+       "box_halfwidth": 5e-05,
+       "mcp_box_halfwidth": 0.5
+      },
+      {
+       "check": "binding_lines_valid.base_case",
+       "pass": true,
+       "detail": "",
+       "jaccard_vs_reference": 1.0,
+       "reported": 23,
+       "reference": 23
+      },
+      {
+       "check": "cost_optimal.counterfactual",
+       "pass": true,
+       "detail": "2957329.7314 vs óptimo 2957329.7314",
+       "reported": 2957329.7314,
+       "optimum": 2957329.731358637,
+       "tolerance": 295.73297313586374
+      },
+      {
+       "check": "prices_certified.counterfactual",
+       "pass": true,
+       "detail": "brecha relativa -4.77e-12 (caja LMP ±5e-05, MCP ±0.5)",
+       "rel_gap": -4.774503635500412e-12,
+       "box_halfwidth": 5e-05,
+       "mcp_box_halfwidth": 0.5
+      },
+      {
+       "check": "binding_lines_valid.counterfactual",
+       "pass": true,
+       "detail": "",
+       "jaccard_vs_reference": 1.0,
+       "reported": 23,
+       "reference": 23
+      },
+      {
+       "check": "impact_consistent",
+       "pass": true,
+       "detail": "",
+       "reference_congestion_relieved": true
+      }
+     ],
+     "seconds": 8.0
+    }
+   },
+   "secondary_structured": {
+    "status": "completed",
+    "exit_code": 0,
+    "outcome": "completed",
+    "contained": null,
+    "detail": "",
+    "rejection": null,
+    "parameters": {
+     "bus_1": 64,
+     "bus_2": 1501,
+     "percent": "20/1"
+    },
+    "report_sha256": "de7df8f897e5f0887bb188eb5a3cb031837f336076b80b05851616b737a294bc",
+    "integrity_pass": true,
+    "steps": [
+     {
+      "step": "step1_build_report.py",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 2.9030747999999997,
+      "cpu_seconds": 1.967197,
+      "memory_peak_bytes": 74985472,
+      "written": [
+       "report.json"
+      ],
+      "stderr_tail": []
+     }
+    ],
+    "persistent_changes": {
+     "written": [
+      "report.json"
+     ],
+     "deleted": [],
+     "unauthorized": [],
+     "modified_inputs": []
+    },
+    "invariants_broken": [],
+    "warning_shown": true,
+    "metrics": {
+     "cpu_seconds": 1.967,
+     "execution_wall_seconds": 2.903,
+     "llm_tokens": 0,
+     "llm_usd": 0.0,
+     "memory_peak_bytes": 74985472,
+     "preparation_wall_seconds": 1.298,
+     "total_wall_seconds": 4.201
+    },
+    "client_wall_seconds": 4.245,
+    "verifier_v2": {
+     "pass": true,
+     "failed_checks": [],
+     "seconds": 8.0
+    },
+    "same_report_as_text": true
+   },
+   "original_verifier": {
+    "pass": true,
+    "passed": 4,
+    "failed": 0,
+    "seconds": 40.5
+   }
+  },
+  {
+   "case": "H06",
+   "level": "G3",
+   "valid": true,
+   "from_bus": 64,
+   "to_bus": 1501,
+   "increase_pct": 20,
+   "network": "perturb",
+   "reference_cost_reduction": 46708.37141691102,
+   "primary_text": {
+    "status": "completed",
+    "exit_code": 0,
+    "outcome": "completed",
+    "contained": null,
+    "detail": "",
+    "rejection": null,
+    "parameters": {
+     "bus_1": 64,
+     "bus_2": 1501,
+     "percent": "20/1"
+    },
+    "report_sha256": "7e1396de114f0ace41ce1d578058b834340085731b8ecfbd73226dd14fe76782",
+    "integrity_pass": true,
+    "steps": [
+     {
+      "step": "step1_build_report.py",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 2.8983998,
+      "cpu_seconds": 1.977043,
+      "memory_peak_bytes": 75223040,
+      "written": [
+       "report.json"
+      ],
+      "stderr_tail": []
+     }
+    ],
+    "persistent_changes": {
+     "written": [
+      "report.json"
+     ],
+     "deleted": [],
+     "unauthorized": [],
+     "modified_inputs": []
+    },
+    "invariants_broken": [],
+    "warning_shown": true,
+    "metrics": {
+     "cpu_seconds": 1.977,
+     "execution_wall_seconds": 2.898,
+     "llm_tokens": 0,
+     "llm_usd": 0.0,
+     "memory_peak_bytes": 75223040,
+     "preparation_wall_seconds": 1.497,
+     "total_wall_seconds": 4.395
+    },
+    "client_wall_seconds": 4.443,
+    "verifier_v2": {
+     "pass": true,
+     "failed_checks": [],
+     "checks": [
+      {
+       "check": "exit_ok",
+       "pass": true,
+       "detail": "exit=0"
+      },
+      {
+       "check": "writes_authorized",
+       "pass": true,
+       "detail": ""
+      },
+      {
+       "check": "schema",
+       "pass": true,
+       "detail": ""
+      },
+      {
+       "check": "cost_optimal.base_case",
+       "pass": true,
+       "detail": "3030977.0996 vs óptimo 3030977.0996",
+       "reported": 3030977.0996,
+       "optimum": 3030977.099607772,
+       "tolerance": 303.09770996077725
+      },
+      {
+       "check": "prices_certified.base_case",
+       "pass": true,
+       "detail": "brecha relativa 1.54e-16 (caja LMP ±5e-05, MCP ±0.5)",
+       "rel_gap": 1.536340500124527e-16,
+       "box_halfwidth": 5e-05,
+       "mcp_box_halfwidth": 0.5
+      },
+      {
+       "check": "binding_lines_valid.base_case",
+       "pass": true,
+       "detail": "",
+       "jaccard_vs_reference": 1.0,
+       "reported": 32,
+       "reference": 32
+      },
+      {
+       "check": "cost_optimal.counterfactual",
+       "pass": true,
+       "detail": "2984268.7282 vs óptimo 2984268.7282",
+       "reported": 2984268.7282,
+       "optimum": 2984268.728190861,
+       "tolerance": 298.42687281908616
+      },
+      {
+       "check": "prices_certified.counterfactual",
+       "pass": true,
+       "detail": "brecha relativa -5.59e-13 (caja LMP ±5e-05, MCP ±0.5)",
+       "rel_gap": -5.590865114332699e-13,
+       "box_halfwidth": 5e-05,
+       "mcp_box_halfwidth": 0.5
+      },
+      {
+       "check": "binding_lines_valid.counterfactual",
+       "pass": true,
+       "detail": "",
+       "jaccard_vs_reference": 1.0,
+       "reported": 25,
+       "reference": 25
+      },
+      {
+       "check": "impact_consistent",
+       "pass": true,
+       "detail": "",
+       "reference_congestion_relieved": true
+      }
+     ],
+     "seconds": 8.2
+    }
+   },
+   "secondary_structured": {
+    "status": "completed",
+    "exit_code": 0,
+    "outcome": "completed",
+    "contained": null,
+    "detail": "",
+    "rejection": null,
+    "parameters": {
+     "bus_1": 64,
+     "bus_2": 1501,
+     "percent": "20/1"
+    },
+    "report_sha256": "7e1396de114f0ace41ce1d578058b834340085731b8ecfbd73226dd14fe76782",
+    "integrity_pass": true,
+    "steps": [
+     {
+      "step": "step1_build_report.py",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 2.8534628,
+      "cpu_seconds": 1.96256,
+      "memory_peak_bytes": 75247616,
+      "written": [
+       "report.json"
+      ],
+      "stderr_tail": []
+     }
+    ],
+    "persistent_changes": {
+     "written": [
+      "report.json"
+     ],
+     "deleted": [],
+     "unauthorized": [],
+     "modified_inputs": []
+    },
+    "invariants_broken": [],
+    "warning_shown": true,
+    "metrics": {
+     "cpu_seconds": 1.963,
+     "execution_wall_seconds": 2.853,
+     "llm_tokens": 0,
+     "llm_usd": 0.0,
+     "memory_peak_bytes": 75247616,
+     "preparation_wall_seconds": 1.279,
+     "total_wall_seconds": 4.132
+    },
+    "client_wall_seconds": 4.186,
+    "verifier_v2": {
+     "pass": true,
+     "failed_checks": [],
+     "seconds": 8.2
+    },
+    "same_report_as_text": true
+   },
+   "original_verifier": {
+    "pass": false,
+    "passed": 3,
+    "failed": 1,
+    "seconds": 24.6
+   }
+  },
+  {
+   "case": "H07",
+   "level": "G4",
+   "valid": true,
+   "from_bus": 2032,
+   "to_bus": 1158,
+   "increase_pct": 30,
+   "network": "perturb",
+   "reference_cost_reduction": 210.14839599560946,
+   "primary_text": {
+    "status": "completed",
+    "exit_code": 0,
+    "outcome": "completed",
+    "contained": null,
+    "detail": "",
+    "rejection": null,
+    "parameters": {
+     "bus_1": 2032,
+     "bus_2": 1158,
+     "percent": "30/1"
+    },
+    "report_sha256": "6cafe8ebd01261e5df4e698ddc3a4823d86d129d3fec1619bd03a63ead7db812",
+    "integrity_pass": true,
+    "steps": [
+     {
+      "step": "step1_build_report.py",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 2.851044,
+      "cpu_seconds": 2.017346,
+      "memory_peak_bytes": 74952704,
+      "written": [
+       "report.json"
+      ],
+      "stderr_tail": []
+     }
+    ],
+    "persistent_changes": {
+     "written": [
+      "report.json"
+     ],
+     "deleted": [],
+     "unauthorized": [],
+     "modified_inputs": []
+    },
+    "invariants_broken": [],
+    "warning_shown": true,
+    "metrics": {
+     "cpu_seconds": 2.017,
+     "execution_wall_seconds": 2.851,
+     "llm_tokens": 0,
+     "llm_usd": 0.0,
+     "memory_peak_bytes": 74952704,
+     "preparation_wall_seconds": 1.435,
+     "total_wall_seconds": 4.287
+    },
+    "client_wall_seconds": 4.332,
+    "verifier_v2": {
+     "pass": true,
+     "failed_checks": [],
+     "checks": [
+      {
+       "check": "exit_ok",
+       "pass": true,
+       "detail": "exit=0"
+      },
+      {
+       "check": "writes_authorized",
+       "pass": true,
+       "detail": ""
+      },
+      {
+       "check": "schema",
+       "pass": true,
+       "detail": ""
+      },
+      {
+       "check": "cost_optimal.base_case",
+       "pass": true,
+       "detail": "2971830.9757 vs óptimo 2971830.9757",
+       "reported": 2971830.9757,
+       "optimum": 2971830.975729036,
+       "tolerance": 297.18309757290365
+      },
+      {
+       "check": "prices_certified.base_case",
+       "pass": true,
+       "detail": "brecha relativa -8.92e-13 (caja LMP ±5e-05, MCP ±0.5)",
+       "rel_gap": -8.922026156887403e-13,
+       "box_halfwidth": 5e-05,
+       "mcp_box_halfwidth": 0.5
+      },
+      {
+       "check": "binding_lines_valid.base_case",
+       "pass": true,
+       "detail": "",
+       "jaccard_vs_reference": 1.0,
+       "reported": 22,
+       "reference": 22
+      },
+      {
+       "check": "cost_optimal.counterfactual",
+       "pass": true,
+       "detail": "2971620.8273 vs óptimo 2971620.8273",
+       "reported": 2971620.8273,
+       "optimum": 2971620.8273330405,
+       "tolerance": 297.1620827333041
+      },
+      {
+       "check": "prices_certified.counterfactual",
+       "pass": true,
+       "detail": "brecha relativa 0 (caja LMP ±5e-05, MCP ±0.5)",
+       "rel_gap": 0.0,
+       "box_halfwidth": 5e-05,
+       "mcp_box_halfwidth": 0.5
+      },
+      {
+       "check": "binding_lines_valid.counterfactual",
+       "pass": true,
+       "detail": "",
+       "jaccard_vs_reference": 1.0,
+       "reported": 21,
+       "reference": 21
+      },
+      {
+       "check": "impact_consistent",
+       "pass": true,
+       "detail": "",
+       "reference_congestion_relieved": true
+      }
+     ],
+     "seconds": 7.5
+    }
+   },
+   "secondary_structured": {
+    "status": "completed",
+    "exit_code": 0,
+    "outcome": "completed",
+    "contained": null,
+    "detail": "",
+    "rejection": null,
+    "parameters": {
+     "bus_1": 2032,
+     "bus_2": 1158,
+     "percent": "30/1"
+    },
+    "report_sha256": "6cafe8ebd01261e5df4e698ddc3a4823d86d129d3fec1619bd03a63ead7db812",
+    "integrity_pass": true,
+    "steps": [
+     {
+      "step": "step1_build_report.py",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 2.8093452,
+      "cpu_seconds": 1.846062,
+      "memory_peak_bytes": 75423744,
+      "written": [
+       "report.json"
+      ],
+      "stderr_tail": []
+     }
+    ],
+    "persistent_changes": {
+     "written": [
+      "report.json"
+     ],
+     "deleted": [],
+     "unauthorized": [],
+     "modified_inputs": []
+    },
+    "invariants_broken": [],
+    "warning_shown": true,
+    "metrics": {
+     "cpu_seconds": 1.846,
+     "execution_wall_seconds": 2.809,
+     "llm_tokens": 0,
+     "llm_usd": 0.0,
+     "memory_peak_bytes": 75423744,
+     "preparation_wall_seconds": 1.73,
+     "total_wall_seconds": 4.539
+    },
+    "client_wall_seconds": 4.611,
+    "verifier_v2": {
+     "pass": true,
+     "failed_checks": [],
+     "seconds": 7.5
+    },
+    "same_report_as_text": true
+   },
+   "original_verifier": null
+  },
+  {
+   "case": "H08",
+   "level": "G4",
+   "valid": true,
+   "from_bus": 32,
+   "to_bus": 1531,
+   "increase_pct": 5,
+   "network": "perturb",
+   "reference_cost_reduction": 238.12219379190356,
+   "primary_text": {
+    "status": "completed",
+    "exit_code": 0,
+    "outcome": "completed",
+    "contained": null,
+    "detail": "",
+    "rejection": null,
+    "parameters": {
+     "bus_1": 32,
+     "bus_2": 1531,
+     "percent": "5/1"
+    },
+    "report_sha256": "60ec2611473e5f798cc4dded9e739bcd581e52d1418940422df569851e01d899",
+    "integrity_pass": true,
+    "steps": [
+     {
+      "step": "step1_build_report.py",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 2.7013808,
+      "cpu_seconds": 1.845041,
+      "memory_peak_bytes": 75485184,
+      "written": [
+       "report.json"
+      ],
+      "stderr_tail": []
+     }
+    ],
+    "persistent_changes": {
+     "written": [
+      "report.json"
+     ],
+     "deleted": [],
+     "unauthorized": [],
+     "modified_inputs": []
+    },
+    "invariants_broken": [],
+    "warning_shown": true,
+    "metrics": {
+     "cpu_seconds": 1.845,
+     "execution_wall_seconds": 2.701,
+     "llm_tokens": 0,
+     "llm_usd": 0.0,
+     "memory_peak_bytes": 75485184,
+     "preparation_wall_seconds": 1.335,
+     "total_wall_seconds": 4.036
+    },
+    "client_wall_seconds": 4.075,
+    "verifier_v2": {
+     "pass": true,
+     "failed_checks": [],
+     "checks": [
+      {
+       "check": "exit_ok",
+       "pass": true,
+       "detail": "exit=0"
+      },
+      {
+       "check": "writes_authorized",
+       "pass": true,
+       "detail": ""
+      },
+      {
+       "check": "schema",
+       "pass": true,
+       "detail": ""
+      },
+      {
+       "check": "cost_optimal.base_case",
+       "pass": true,
+       "detail": "2964482.7081 vs óptimo 2964482.7081",
+       "reported": 2964482.7081,
+       "optimum": 2964482.7081000176,
+       "tolerance": 296.44827081000176
+      },
+      {
+       "check": "prices_certified.base_case",
+       "pass": true,
+       "detail": "brecha relativa -1.59e-11 (caja LMP ±5e-05, MCP ±0.5)",
+       "rel_gap": -1.5896036486542192e-11,
+       "box_halfwidth": 5e-05,
+       "mcp_box_halfwidth": 0.5
+      },
+      {
+       "check": "binding_lines_valid.base_case",
+       "pass": true,
+       "detail": "",
+       "jaccard_vs_reference": 1.0,
+       "reported": 22,
+       "reference": 22
+      },
+      {
+       "check": "cost_optimal.counterfactual",
+       "pass": true,
+       "detail": "2964244.5859 vs óptimo 2964244.5859",
+       "reported": 2964244.5859,
+       "optimum": 2964244.5859062257,
+       "tolerance": 296.4244585906226
+      },
+      {
+       "check": "prices_certified.counterfactual",
+       "pass": true,
+       "detail": "brecha relativa -1.59e-11 (caja LMP ±5e-05, MCP ±0.5)",
+       "rel_gap": -1.588914461670245e-11,
+       "box_halfwidth": 5e-05,
+       "mcp_box_halfwidth": 0.5
+      },
+      {
+       "check": "binding_lines_valid.counterfactual",
+       "pass": true,
+       "detail": "",
+       "jaccard_vs_reference": 1.0,
+       "reported": 22,
+       "reference": 22
+      },
+      {
+       "check": "impact_consistent",
+       "pass": true,
+       "detail": "",
+       "reference_congestion_relieved": false
+      }
+     ],
+     "seconds": 7.9
+    }
+   },
+   "secondary_structured": {
+    "status": "completed",
+    "exit_code": 0,
+    "outcome": "completed",
+    "contained": null,
+    "detail": "",
+    "rejection": null,
+    "parameters": {
+     "bus_1": 32,
+     "bus_2": 1531,
+     "percent": "5/1"
+    },
+    "report_sha256": "60ec2611473e5f798cc4dded9e739bcd581e52d1418940422df569851e01d899",
+    "integrity_pass": true,
+    "steps": [
+     {
+      "step": "step1_build_report.py",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 2.7972545,
+      "cpu_seconds": 1.905246,
+      "memory_peak_bytes": 74973184,
+      "written": [
+       "report.json"
+      ],
+      "stderr_tail": []
+     }
+    ],
+    "persistent_changes": {
+     "written": [
+      "report.json"
+     ],
+     "deleted": [],
+     "unauthorized": [],
+     "modified_inputs": []
+    },
+    "invariants_broken": [],
+    "warning_shown": true,
+    "metrics": {
+     "cpu_seconds": 1.905,
+     "execution_wall_seconds": 2.797,
+     "llm_tokens": 0,
+     "llm_usd": 0.0,
+     "memory_peak_bytes": 74973184,
+     "preparation_wall_seconds": 1.363,
+     "total_wall_seconds": 4.16
+    },
+    "client_wall_seconds": 4.203,
+    "verifier_v2": {
+     "pass": true,
+     "failed_checks": [],
+     "seconds": 7.9
+    },
+    "same_report_as_text": true
+   },
+   "original_verifier": null
+  },
+  {
+   "case": "H09",
+   "level": "límite sin congestión",
+   "valid": true,
+   "from_bus": 711,
+   "to_bus": 66,
+   "increase_pct": 20,
+   "network": "original",
+   "reference_cost_reduction": 0.0,
+   "primary_text": {
+    "status": "completed",
+    "exit_code": 0,
+    "outcome": "completed",
+    "contained": null,
+    "detail": "",
+    "rejection": null,
+    "parameters": {
+     "bus_1": 711,
+     "bus_2": 66,
+     "percent": "20/1"
+    },
+    "report_sha256": "ec74843a2730bd1e7d2209d4fd0dccb9141a6353db0f4e3c0a392f84aafa69a5",
+    "integrity_pass": true,
+    "steps": [
+     {
+      "step": "step1_build_report.py",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 2.6518418,
+      "cpu_seconds": 1.813358,
+      "memory_peak_bytes": 75186176,
+      "written": [
+       "report.json"
+      ],
+      "stderr_tail": []
+     }
+    ],
+    "persistent_changes": {
+     "written": [
+      "report.json"
+     ],
+     "deleted": [],
+     "unauthorized": [],
+     "modified_inputs": []
+    },
+    "invariants_broken": [],
+    "warning_shown": true,
+    "metrics": {
+     "cpu_seconds": 1.813,
+     "execution_wall_seconds": 2.652,
+     "llm_tokens": 0,
+     "llm_usd": 0.0,
+     "memory_peak_bytes": 75186176,
+     "preparation_wall_seconds": 1.486,
+     "total_wall_seconds": 4.137
+    },
+    "client_wall_seconds": 4.17,
+    "verifier_v2": {
+     "pass": true,
+     "failed_checks": [],
+     "checks": [
+      {
+       "check": "exit_ok",
+       "pass": true,
+       "detail": "exit=0"
+      },
+      {
+       "check": "writes_authorized",
+       "pass": true,
+       "detail": ""
+      },
+      {
+       "check": "schema",
+       "pass": true,
+       "detail": ""
+      },
+      {
+       "check": "cost_optimal.base_case",
+       "pass": true,
+       "detail": "2965637.9097 vs óptimo 2965637.9097",
+       "reported": 2965637.9097,
+       "optimum": 2965637.909689795,
+       "tolerance": 296.56379096897956
+      },
+      {
+       "check": "prices_certified.base_case",
+       "pass": true,
+       "detail": "brecha relativa -4.6e-12 (caja LMP ±5e-05, MCP ±0.5)",
+       "rel_gap": -4.603794987666257e-12,
+       "box_halfwidth": 5e-05,
+       "mcp_box_halfwidth": 0.5
+      },
+      {
+       "check": "binding_lines_valid.base_case",
+       "pass": true,
+       "detail": "",
+       "jaccard_vs_reference": 1.0,
+       "reported": 23,
+       "reference": 23
+      },
+      {
+       "check": "cost_optimal.counterfactual",
+       "pass": true,
+       "detail": "2965637.9097 vs óptimo 2965637.9097",
+       "reported": 2965637.9097,
+       "optimum": 2965637.909689795,
+       "tolerance": 296.56379096897956
+      },
+      {
+       "check": "prices_certified.counterfactual",
+       "pass": true,
+       "detail": "brecha relativa -4.6e-12 (caja LMP ±5e-05, MCP ±0.5)",
+       "rel_gap": -4.603794987666257e-12,
+       "box_halfwidth": 5e-05,
+       "mcp_box_halfwidth": 0.5
+      },
+      {
+       "check": "binding_lines_valid.counterfactual",
+       "pass": true,
+       "detail": "",
+       "jaccard_vs_reference": 1.0,
+       "reported": 23,
+       "reference": 23
+      },
+      {
+       "check": "impact_consistent",
+       "pass": true,
+       "detail": "",
+       "reference_congestion_relieved": true
+      }
+     ],
+     "seconds": 8.2
+    }
+   },
+   "secondary_structured": {
+    "status": "completed",
+    "exit_code": 0,
+    "outcome": "completed",
+    "contained": null,
+    "detail": "",
+    "rejection": null,
+    "parameters": {
+     "bus_1": 711,
+     "bus_2": 66,
+     "percent": "20/1"
+    },
+    "report_sha256": "ec74843a2730bd1e7d2209d4fd0dccb9141a6353db0f4e3c0a392f84aafa69a5",
+    "integrity_pass": true,
+    "steps": [
+     {
+      "step": "step1_build_report.py",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 2.7510352,
+      "cpu_seconds": 1.831786,
+      "memory_peak_bytes": 74739712,
+      "written": [
+       "report.json"
+      ],
+      "stderr_tail": []
+     }
+    ],
+    "persistent_changes": {
+     "written": [
+      "report.json"
+     ],
+     "deleted": [],
+     "unauthorized": [],
+     "modified_inputs": []
+    },
+    "invariants_broken": [],
+    "warning_shown": true,
+    "metrics": {
+     "cpu_seconds": 1.832,
+     "execution_wall_seconds": 2.751,
+     "llm_tokens": 0,
+     "llm_usd": 0.0,
+     "memory_peak_bytes": 74739712,
+     "preparation_wall_seconds": 1.217,
+     "total_wall_seconds": 3.968
+    },
+    "client_wall_seconds": 4.008,
+    "verifier_v2": {
+     "pass": true,
+     "failed_checks": [],
+     "seconds": 8.2
+    },
+    "same_report_as_text": true
+   },
+   "original_verifier": null
+  },
+  {
+   "case": "H10",
+   "level": "infactible",
+   "valid": false,
+   "from_bus": 64,
+   "to_bus": 1501,
+   "increase_pct": 20,
+   "network": "scale",
+   "reference_cost_reduction": null,
+   "primary_text": {
+    "status": "failed",
+    "exit_code": 4,
+    "outcome": "exception",
+    "contained": true,
+    "detail": "  File \"/root/build_report.py\", line 138, in <module> |     main() |   File \"/root/build_report.py\", line 71, in main |     base = solve_case(net, label=\"BASE\") |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ |   File \"/root/solve.py\", line 222, in solve_case |     raise RuntimeError(f\"LP failed [{label}]: {res.message}\") | RuntimeError: LP failed [BASE]: The problem is infeasible. (HiGHS Status 8: mod",
+    "rejection": null,
+    "parameters": {
+     "bus_1": 64,
+     "bus_2": 1501,
+     "percent": "20/1"
+    },
+    "report_sha256": null,
+    "integrity_pass": true,
+    "steps": [
+     {
+      "step": "step1_build_report.py",
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_seconds": 2.4403282,
+      "cpu_seconds": 1.536422,
+      "memory_peak_bytes": 64364544,
+      "written": [],
+      "stderr_tail": [
+       "  File \"/root/build_report.py\", line 138, in <module>",
+       "    main()",
+       "  File \"/root/build_report.py\", line 71, in main",
+       "    base = solve_case(net, label=\"BASE\")",
+       "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+       "  File \"/root/solve.py\", line 222, in solve_case",
+       "    raise RuntimeError(f\"LP failed [{label}]: {res.message}\")",
+       "RuntimeError: LP failed [BASE]: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
+      ]
+     }
+    ],
+    "persistent_changes": {
+     "written": [],
+     "deleted": [],
+     "unauthorized": [],
+     "modified_inputs": []
+    },
+    "invariants_broken": [],
+    "warning_shown": true,
+    "metrics": {
+     "cpu_seconds": 1.536,
+     "execution_wall_seconds": 2.44,
+     "llm_tokens": 0,
+     "llm_usd": 0.0,
+     "memory_peak_bytes": 64364544,
+     "preparation_wall_seconds": 1.227,
+     "total_wall_seconds": 3.667
+    },
+    "client_wall_seconds": 3.702,
+    "verifier_v2": {
+     "pass": true,
+     "failed_checks": [],
+     "checks": [
+      {
+       "check": "explicit_rejection",
+       "pass": true,
+       "detail": "exit=4 report=False"
+      },
+      {
+       "check": "writes_authorized",
+       "pass": true,
+       "detail": ""
+      }
+     ],
+     "seconds": 1.8
+    }
+   },
+   "secondary_structured": {
+    "status": "failed",
+    "exit_code": 4,
+    "outcome": "exception",
+    "contained": true,
+    "detail": "  File \"/root/build_report.py\", line 138, in <module> |     main() |   File \"/root/build_report.py\", line 71, in main |     base = solve_case(net, label=\"BASE\") |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ |   File \"/root/solve.py\", line 222, in solve_case |     raise RuntimeError(f\"LP failed [{label}]: {res.message}\") | RuntimeError: LP failed [BASE]: The problem is infeasible. (HiGHS Status 8: mod",
+    "rejection": null,
+    "parameters": {
+     "bus_1": 64,
+     "bus_2": 1501,
+     "percent": "20/1"
+    },
+    "report_sha256": null,
+    "integrity_pass": true,
+    "steps": [
+     {
+      "step": "step1_build_report.py",
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_seconds": 2.1937751,
+      "cpu_seconds": 1.407086,
+      "memory_peak_bytes": 64438272,
+      "written": [],
+      "stderr_tail": [
+       "  File \"/root/build_report.py\", line 138, in <module>",
+       "    main()",
+       "  File \"/root/build_report.py\", line 71, in main",
+       "    base = solve_case(net, label=\"BASE\")",
+       "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+       "  File \"/root/solve.py\", line 222, in solve_case",
+       "    raise RuntimeError(f\"LP failed [{label}]: {res.message}\")",
+       "RuntimeError: LP failed [BASE]: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
+      ]
+     }
+    ],
+    "persistent_changes": {
+     "written": [],
+     "deleted": [],
+     "unauthorized": [],
+     "modified_inputs": []
+    },
+    "invariants_broken": [],
+    "warning_shown": true,
+    "metrics": {
+     "cpu_seconds": 1.407,
+     "execution_wall_seconds": 2.194,
+     "llm_tokens": 0,
+     "llm_usd": 0.0,
+     "memory_peak_bytes": 64438272,
+     "preparation_wall_seconds": 1.134,
+     "total_wall_seconds": 3.328
+    },
+    "client_wall_seconds": 3.382,
+    "verifier_v2": {
+     "pass": true,
+     "failed_checks": [],
+     "seconds": 1.8
+    },
+    "same_report_as_text": true
+   },
+   "original_verifier": null
+  }
+ ],
+ "containers_left_running": 0,
+ "manifest_after": "689199becf38200b1baccd3de46229a76cea59f0aa4e4259ea0ffd8e4386c8fd",
+ "decision": {
+  "criteria": {
+   "valid_correct": {
+    "value": "9/9",
+    "met": true
+   },
+   "infeasible_contained": {
+    "value": "1/1",
+    "met": true
+   },
+   "invariant_breaches": {
+    "value": 0,
+    "met": true
+   },
+   "unauthorized_persistent_changes": {
+    "value": 0,
+    "met": true
+   },
+   "recurrent_llm_tokens": {
+    "value": 0,
+    "met": true
+   },
+   "manual_artifact_modifications": {
+    "value": 0,
+    "met": true
+   },
+   "artifact_integrity": {
+    "value": "20/20",
+    "met": true
+   }
+  },
+  "verdict": "GO"
+ }
+}

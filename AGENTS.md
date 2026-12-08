@@ -65,7 +65,7 @@ Reorganizada el 2026-12-07 para empezar por trazas reales antes de seguir diseñ
 | E1.08 | Síntesis de programas reutilizables | Pendiente |
 | E1.09 | Ejecución sobre entradas nuevas | Pendiente |
 | E1.10 | Benchmark experimental | Pendiente |
-| **E1.C1** | **Corte vertical: primera habilidad compilada de extremo a extremo** (`energy-market-pricing`) | **En curso (prioridad)**: .01 ✔, .02 ✔, .03 ✔ (aprobados); [.04](docs/research/E1.C1.04-evaluation-protocol.md): .04.01 casos congelados ✔, .04.02 verificador ampliado ✔, [reproducción](docs/research/E1.C1.04-reproduction.md) ✔, [.04.03 IR](docs/research/E1.C1.04.03-program-ir.md) ✔ (aprobados); **.05 compilador experimental** ✔: [prerregistro](docs/research/E1.C1.05-preregistration.md) y [resultados](docs/research/E1.C1.05-compiler.md) (aprobados, con 4 correcciones documentales); **.06 [runtime mínimo](docs/research/E1.C1.06-runtime.md)** ✔ (aprobado); **.07 evaluación reservada** (autorizada): [prerregistro](docs/research/E1.C1.07-preregistration.md) publicado antes de ejecutar |
+| **E1.C1** | **Corte vertical: primera habilidad compilada de extremo a extremo** (`energy-market-pricing`) | **En curso (prioridad)**: .01 ✔, .02 ✔, .03 ✔ (aprobados); [.04](docs/research/E1.C1.04-evaluation-protocol.md): .04.01 casos congelados ✔, .04.02 verificador ampliado ✔, [reproducción](docs/research/E1.C1.04-reproduction.md) ✔, [.04.03 IR](docs/research/E1.C1.04.03-program-ir.md) ✔ (aprobados); **.05 compilador experimental** ✔: [prerregistro](docs/research/E1.C1.05-preregistration.md) y [resultados](docs/research/E1.C1.05-compiler.md) (aprobados, con 4 correcciones documentales); **.06 [runtime mínimo](docs/research/E1.C1.06-runtime.md)** ✔ (aprobado); **.07 [evaluación reservada](docs/research/E1.C1.07-holdout-evaluation.md)** ✔: **GO** (9/9 válidos, H10 contenido, 7/7 criterios del [prerregistro](docs/research/E1.C1.07-preregistration.md)); **pendiente de revisión conjunta**; .08 benchmark y amortización: sin empezar |
 
 **Experimentos de E1.04:**
 
@@ -794,3 +794,31 @@ Añade las entradas nuevas al final, con fecha (AAAA-MM-DD), qué se hizo y por 
   - **GO** si se cumplen los 7 criterios: 9/9 válidos, 1/1 infactible contenido, 0 invariantes incumplidos, 0
     cambios no autorizados, 0 tokens, 0 modificaciones del artefacto e integridad del 100 %. Si no, **NO-GO**.
   - `holdout_eval.py` se niega a ejecutar con cambios sin publicar o si ya hay resultados.
+
+- **2026-12-08 — E1.C1.07 Evaluación reservada** (`docs/research/E1.C1.07-holdout-evaluation.md`; pendiente de
+  revisión conjunta).
+  - Comprobación previa superada; una sola ejecución (commit `89023dc`, binario `d47d1b7d…`); sin reintentos.
+  - **Decisión: GO.** Se cumplen los 7 criterios:
+    - 9/9 válidos con el verificador v2: coste a ≤ 1,4·10⁻⁷ veces la tolerancia, brecha de precios ≤ 1,6·10⁻¹¹,
+      Jaccard 1,0;
+    - H10 contenido;
+    - 0 invariantes incumplidos, 0 cambios no autorizados y 0 tokens;
+    - integridad 20/20;
+    - manifiesto intacto.
+  - **Secundarias:**
+    - el modo estructurado da el mismo resultado byte a byte en los 10 casos;
+    - verificador original: H05 4/4; en H06, 3 pasan y 1 da error, porque su propio resolutor da
+      `optimal_inaccurate` al calcular la referencia (registrado tal cual);
+    - latencia de 4,47 s de media, unos 75 MB, 0 USD.
+  - **Límites:**
+    - el modelo de `reference.py` es el de G1, que la selección eligió sin ver el verificador; G2 y G3 habrían
+      suspendido. La indeterminación no está resuelta;
+    - H10, como D06, es una excepción contenida, no un rechazo por precondición inferida;
+    - sin cambios persistentes no significa sin efectos;
+    - integridad no es autenticidad (todas las ejecuciones exigieron `--expect-manifest`);
+    - las peticiones siguen la plantilla;
+    - los reservados quedan consumidos para esta versión.
+  - Informe general `E1.C1-end-to-end-compilation.md` actualizado.
+
+  Siguiente, tras la revisión conjunta: E1.C1.08 (benchmark frente a B0–B3 y amortización), solo con
+  autorización.

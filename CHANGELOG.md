@@ -92,6 +92,9 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 - E1.C1.07, prerregistro de la evaluación reservada (`docs/research/E1.C1.07-preregistration.md`) y
   `experiments/e1_c1/runtime/holdout_eval.py`: comprobación previa de hashes, una ejecución por caso, clasificación
   de resultados y decisión GO/NO-GO con los criterios fijados.
+- E1.C1.07, resultados de la evaluación reservada (`experiments/e1_c1/results/holdout/holdout_eval.{json,md}`,
+  decisión GO) e informe `docs/research/E1.C1.07-holdout-evaluation.md`. El informe general
+  `E1.C1-end-to-end-compilation.md` recoge el estado tras E1.C1.07.
 
 ### Changed
 
