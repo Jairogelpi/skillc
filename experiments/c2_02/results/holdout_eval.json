@@ -1,0 +1,604 @@
+{
+ "split": "holdout_51_docs",
+ "holdout_count": 51,
+ "neural_holdout_cost_usd": 0.26991,
+ "results": [
+  {
+   "method": "X1_rules",
+   "evaluation_mode": "real_execution",
+   "correct": 51,
+   "total": 51,
+   "doc_accuracy": 1.0,
+   "directory_exact_success": true,
+   "covered": 51,
+   "coverage": 1.0,
+   "api_cost_usd": 0.0,
+   "latency_p50_ms": 10.55,
+   "latency_p95_ms": 15.71,
+   "total_classify_ms": 569.81,
+   "per_category": {
+    "LLM": {
+     "correct": 10,
+     "total": 10
+    },
+    "trapped_ion_and_qc": {
+     "correct": 11,
+     "total": 11
+    },
+    "black_hole": {
+     "correct": 10,
+     "total": 10
+    },
+    "DNA": {
+     "correct": 10,
+     "total": 10
+    },
+    "music_history": {
+     "correct": 10,
+     "total": 10
+    }
+   },
+   "errors": []
+  },
+  {
+   "method": "X2a_tfidf_zeroshot",
+   "evaluation_mode": "real_execution",
+   "correct": 50,
+   "total": 51,
+   "doc_accuracy": 0.9804,
+   "directory_exact_success": false,
+   "covered": 51,
+   "coverage": 1.0,
+   "api_cost_usd": 0.0,
+   "latency_p50_ms": 3.78,
+   "latency_p95_ms": 5.29,
+   "total_classify_ms": 188.88,
+   "per_category": {
+    "LLM": {
+     "correct": 10,
+     "total": 10
+    },
+    "trapped_ion_and_qc": {
+     "correct": 11,
+     "total": 11
+    },
+    "black_hole": {
+     "correct": 10,
+     "total": 10
+    },
+    "DNA": {
+     "correct": 9,
+     "total": 10
+    },
+    "music_history": {
+     "correct": 10,
+     "total": 10
+    }
+   },
+   "errors": [
+    {
+     "filename": "1909.05563v1.pdf",
+     "true": "DNA",
+     "pred": "trapped_ion_and_qc"
+    }
+   ]
+  },
+  {
+   "method": "X2a_tfidf_logreg",
+   "evaluation_mode": "real_execution",
+   "correct": 51,
+   "total": 51,
+   "doc_accuracy": 1.0,
+   "directory_exact_success": true,
+   "covered": 51,
+   "coverage": 1.0,
+   "api_cost_usd": 0.0,
+   "latency_p50_ms": 4.04,
+   "latency_p95_ms": 5.69,
+   "total_classify_ms": 205.93,
+   "per_category": {
+    "LLM": {
+     "correct": 10,
+     "total": 10
+    },
+    "trapped_ion_and_qc": {
+     "correct": 11,
+     "total": 11
+    },
+    "black_hole": {
+     "correct": 10,
+     "total": 10
+    },
+    "DNA": {
+     "correct": 10,
+     "total": 10
+    },
+    "music_history": {
+     "correct": 10,
+     "total": 10
+    }
+   },
+   "errors": []
+  },
+  {
+   "method": "X2b_lsa_embed",
+   "evaluation_mode": "real_execution",
+   "correct": 51,
+   "total": 51,
+   "doc_accuracy": 1.0,
+   "directory_exact_success": true,
+   "covered": 51,
+   "coverage": 1.0,
+   "api_cost_usd": 0.0,
+   "latency_p50_ms": 6.28,
+   "latency_p95_ms": 9.35,
+   "total_classify_ms": 327.84,
+   "per_category": {
+    "LLM": {
+     "correct": 10,
+     "total": 10
+    },
+    "trapped_ion_and_qc": {
+     "correct": 11,
+     "total": 11
+    },
+    "black_hole": {
+     "correct": 10,
+     "total": 10
+    },
+    "DNA": {
+     "correct": 10,
+     "total": 10
+    },
+    "music_history": {
+     "correct": 10,
+     "total": 10
+    }
+   },
+   "errors": []
+  },
+  {
+   "method": "B2_gen_1",
+   "evaluation_mode": "real_execution",
+   "correct": 50,
+   "total": 51,
+   "doc_accuracy": 0.9804,
+   "directory_exact_success": false,
+   "covered": 51,
+   "coverage": 1.0,
+   "api_cost_usd": 0.0,
+   "latency_p50_ms": 44.18,
+   "latency_p95_ms": 44.18,
+   "total_classify_ms": 2253.33,
+   "per_category": {
+    "LLM": {
+     "correct": 10,
+     "total": 10
+    },
+    "trapped_ion_and_qc": {
+     "correct": 11,
+     "total": 11
+    },
+    "black_hole": {
+     "correct": 10,
+     "total": 10
+    },
+    "DNA": {
+     "correct": 9,
+     "total": 10
+    },
+    "music_history": {
+     "correct": 10,
+     "total": 10
+    }
+   },
+   "errors": [
+    {
+     "filename": "1909.05563v1.pdf",
+     "true": "DNA",
+     "pred": "trapped_ion_and_qc"
+    }
+   ],
+   "batch_total_ms": 2253.33,
+   "build_usd": 0.049718
+  },
+  {
+   "method": "B2_gen_2",
+   "evaluation_mode": "real_execution",
+   "correct": 51,
+   "total": 51,
+   "doc_accuracy": 1.0,
+   "directory_exact_success": true,
+   "covered": 51,
+   "coverage": 1.0,
+   "api_cost_usd": 0.0,
+   "latency_p50_ms": 49.57,
+   "latency_p95_ms": 49.57,
+   "total_classify_ms": 2528.13,
+   "per_category": {
+    "LLM": {
+     "correct": 10,
+     "total": 10
+    },
+    "trapped_ion_and_qc": {
+     "correct": 11,
+     "total": 11
+    },
+    "black_hole": {
+     "correct": 10,
+     "total": 10
+    },
+    "DNA": {
+     "correct": 10,
+     "total": 10
+    },
+    "music_history": {
+     "correct": 10,
+     "total": 10
+    }
+   },
+   "errors": [],
+   "batch_total_ms": 2528.13,
+   "build_usd": 0.051308
+  },
+  {
+   "method": "B2_gen_3",
+   "evaluation_mode": "real_execution",
+   "correct": 51,
+   "total": 51,
+   "doc_accuracy": 1.0,
+   "directory_exact_success": true,
+   "covered": 51,
+   "coverage": 1.0,
+   "api_cost_usd": 0.0,
+   "latency_p50_ms": 84.53,
+   "latency_p95_ms": 84.53,
+   "total_classify_ms": 4310.88,
+   "per_category": {
+    "LLM": {
+     "correct": 10,
+     "total": 10
+    },
+    "trapped_ion_and_qc": {
+     "correct": 11,
+     "total": 11
+    },
+    "black_hole": {
+     "correct": 10,
+     "total": 10
+    },
+    "DNA": {
+     "correct": 10,
+     "total": 10
+    },
+    "music_history": {
+     "correct": 10,
+     "total": 10
+    }
+   },
+   "errors": [],
+   "batch_total_ms": 4310.88,
+   "build_usd": 0.025408
+  },
+  {
+   "method": "X3_haiku_4_5",
+   "evaluation_mode": "real_execution",
+   "correct": 51,
+   "total": 51,
+   "doc_accuracy": 1.0,
+   "directory_exact_success": true,
+   "covered": 51,
+   "coverage": 1.0,
+   "api_cost_usd": 0.073333,
+   "latency_p50_ms": 797.73,
+   "latency_p95_ms": 1000.77,
+   "total_classify_ms": 42067.72,
+   "per_category": {
+    "LLM": {
+     "correct": 10,
+     "total": 10
+    },
+    "trapped_ion_and_qc": {
+     "correct": 11,
+     "total": 11
+    },
+    "black_hole": {
+     "correct": 10,
+     "total": 10
+    },
+    "DNA": {
+     "correct": 10,
+     "total": 10
+    },
+    "music_history": {
+     "correct": 10,
+     "total": 10
+    }
+   },
+   "errors": []
+  },
+  {
+   "method": "X4_sonnet_5_5",
+   "evaluation_mode": "real_execution",
+   "correct": 50,
+   "total": 51,
+   "doc_accuracy": 0.9804,
+   "directory_exact_success": false,
+   "covered": 51,
+   "coverage": 1.0,
+   "api_cost_usd": 0.196582,
+   "latency_p50_ms": 794.19,
+   "latency_p95_ms": 1121.81,
+   "total_classify_ms": 41779.21,
+   "per_category": {
+    "LLM": {
+     "correct": 10,
+     "total": 10
+    },
+    "trapped_ion_and_qc": {
+     "correct": 11,
+     "total": 11
+    },
+    "black_hole": {
+     "correct": 10,
+     "total": 10
+    },
+    "DNA": {
+     "correct": 9,
+     "total": 10
+    },
+    "music_history": {
+     "correct": 10,
+     "total": 10
+    }
+   },
+   "errors": [
+    {
+     "filename": "1909.05563v1.pdf",
+     "true": "DNA",
+     "pred": "trapped_ion_and_qc"
+    }
+   ]
+  },
+  {
+   "method": "cascade:X2a_zs_t002_to_X3_haiku_4_5",
+   "evaluation_mode": "counterfactual_simulation",
+   "correct": 51,
+   "total": 51,
+   "doc_accuracy": 1.0,
+   "directory_exact_success": true,
+   "covered": 51,
+   "coverage": 1.0,
+   "api_cost_usd": 0.001248,
+   "latency_p50_ms": 3.78,
+   "latency_p95_ms": 5.29,
+   "total_classify_ms": 928.03,
+   "per_category": {
+    "LLM": {
+     "correct": 10,
+     "total": 10
+    },
+    "trapped_ion_and_qc": {
+     "correct": 11,
+     "total": 11
+    },
+    "black_hole": {
+     "correct": 10,
+     "total": 10
+    },
+    "DNA": {
+     "correct": 10,
+     "total": 10
+    },
+    "music_history": {
+     "correct": 10,
+     "total": 10
+    }
+   },
+   "errors": [],
+   "escalated_docs": 1
+  },
+  {
+   "method": "cascade:X2a_zs_t002_to_X4_sonnet_5_5",
+   "evaluation_mode": "counterfactual_simulation",
+   "correct": 50,
+   "total": 51,
+   "doc_accuracy": 0.9804,
+   "directory_exact_success": false,
+   "covered": 51,
+   "coverage": 1.0,
+   "api_cost_usd": 0.003982,
+   "latency_p50_ms": 3.78,
+   "latency_p95_ms": 5.29,
+   "total_classify_ms": 1199.46,
+   "per_category": {
+    "LLM": {
+     "correct": 10,
+     "total": 10
+    },
+    "trapped_ion_and_qc": {
+     "correct": 11,
+     "total": 11
+    },
+    "black_hole": {
+     "correct": 10,
+     "total": 10
+    },
+    "DNA": {
+     "correct": 9,
+     "total": 10
+    },
+    "music_history": {
+     "correct": 10,
+     "total": 10
+    }
+   },
+   "errors": [
+    {
+     "filename": "1909.05563v1.pdf",
+     "true": "DNA",
+     "pred": "trapped_ion_and_qc"
+    }
+   ],
+   "escalated_docs": 1
+  },
+  {
+   "method": "cascade:X2a_zs_t005_to_X3_haiku_4_5",
+   "evaluation_mode": "counterfactual_simulation",
+   "correct": 51,
+   "total": 51,
+   "doc_accuracy": 1.0,
+   "directory_exact_success": true,
+   "covered": 51,
+   "coverage": 1.0,
+   "api_cost_usd": 0.004038,
+   "latency_p50_ms": 3.83,
+   "latency_p95_ms": 744.72,
+   "total_classify_ms": 2522.51,
+   "per_category": {
+    "LLM": {
+     "correct": 10,
+     "total": 10
+    },
+    "trapped_ion_and_qc": {
+     "correct": 11,
+     "total": 11
+    },
+    "black_hole": {
+     "correct": 10,
+     "total": 10
+    },
+    "DNA": {
+     "correct": 10,
+     "total": 10
+    },
+    "music_history": {
+     "correct": 10,
+     "total": 10
+    }
+   },
+   "errors": [],
+   "escalated_docs": 3
+  },
+  {
+   "method": "cascade:X2a_zs_t005_to_X4_sonnet_5_5",
+   "evaluation_mode": "counterfactual_simulation",
+   "correct": 50,
+   "total": 51,
+   "doc_accuracy": 0.9804,
+   "directory_exact_success": false,
+   "covered": 51,
+   "coverage": 1.0,
+   "api_cost_usd": 0.011406,
+   "latency_p50_ms": 3.83,
+   "latency_p95_ms": 795.84,
+   "total_classify_ms": 2953.71,
+   "per_category": {
+    "LLM": {
+     "correct": 10,
+     "total": 10
+    },
+    "trapped_ion_and_qc": {
+     "correct": 11,
+     "total": 11
+    },
+    "black_hole": {
+     "correct": 10,
+     "total": 10
+    },
+    "DNA": {
+     "correct": 9,
+     "total": 10
+    },
+    "music_history": {
+     "correct": 10,
+     "total": 10
+    }
+   },
+   "errors": [
+    {
+     "filename": "1909.05563v1.pdf",
+     "true": "DNA",
+     "pred": "trapped_ion_and_qc"
+    }
+   ],
+   "escalated_docs": 3
+  },
+  {
+   "method": "cascade:X3_haiku_c090_to_X4_sonnet",
+   "evaluation_mode": "counterfactual_simulation",
+   "correct": 51,
+   "total": 51,
+   "doc_accuracy": 1.0,
+   "directory_exact_success": true,
+   "covered": 51,
+   "coverage": 1.0,
+   "api_cost_usd": 0.073333,
+   "latency_p50_ms": 797.73,
+   "latency_p95_ms": 1000.77,
+   "total_classify_ms": 42067.72,
+   "per_category": {
+    "LLM": {
+     "correct": 10,
+     "total": 10
+    },
+    "trapped_ion_and_qc": {
+     "correct": 11,
+     "total": 11
+    },
+    "black_hole": {
+     "correct": 10,
+     "total": 10
+    },
+    "DNA": {
+     "correct": 10,
+     "total": 10
+    },
+    "music_history": {
+     "correct": 10,
+     "total": 10
+    }
+   },
+   "errors": [],
+   "escalated_docs": 0
+  }
+ ],
+ "e2e_effects_verification": {
+  "X2a_tfidf_logreg": {
+   "apply_ms": 2420.72,
+   "missing_files": 0,
+   "overwrites": 0,
+   "sha_mismatches": 0,
+   "extra_residual_files": 0,
+   "all_dir_removed": true,
+   "effects_contract_ok": true
+  },
+  "X1_rules": {
+   "apply_ms": 2152.42,
+   "missing_files": 0,
+   "overwrites": 0,
+   "sha_mismatches": 0,
+   "extra_residual_files": 0,
+   "all_dir_removed": true,
+   "effects_contract_ok": true
+  },
+  "X3_haiku_4_5": {
+   "apply_ms": 2200.5,
+   "missing_files": 0,
+   "overwrites": 0,
+   "sha_mismatches": 0,
+   "extra_residual_files": 0,
+   "all_dir_removed": true,
+   "effects_contract_ok": true
+  },
+  "B2_gen_1": {
+   "apply_ms": 2004.0,
+   "missing_files": 0,
+   "overwrites": 0,
+   "sha_mismatches": 0,
+   "extra_residual_files": 0,
+   "all_dir_removed": true,
+   "effects_contract_ok": true
+  }
+ }
+}

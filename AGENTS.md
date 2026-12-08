@@ -89,7 +89,7 @@ Reorganizada el 2026-12-07 para empezar por trazas reales antes de seguir diseñ
 
 | **C2.01** | **Diagnóstico de unidades de ejecución** ([prerregistro](docs/research/C2.01-preregistration.md), [guía v1.0](docs/research/C2.01-annotation-guide.md), [resultados](docs/research/C2.01-execution-units.md)) | **Cerrado (NO-GO)**: 15 trazas × 2 pasadas, 0 USD. 4/5 puertas pasan; falla `effects_agreement` global `core+support` 84,6 % < 90 % (`core` 93,0 %). Resultados y guía v1.0 conservados intactos |
 | **C2.01-R1** | **Validación correctiva de la guía v1.1** ([prerregistro](docs/research/C2.01-R1-preregistration.md), [guía v1.1](docs/research/C2.01-R1-annotation-guide.md), [resultados](docs/research/C2.01-R1-execution-units.md)) | **Aprobado (GO)**: 15 trazas nuevas disjuntas × 2 pasadas, 0 USD. **5/5 puertas pasan**: F1 `core` 0,808, κ `nature` 1,000, `effects_agreement` **96,28 %** (`core` 95,08 %, `support` 96,85 %), 2 tareas mixtas, 6 pares con alternativa más barata |
-| **C2.02** | **Capability Registry y Strategy Optimizer genérico** ([prerregistro](docs/research/C2.02-preregistration.md), [validación](docs/research/C2.02-optimizer-validation.md), [protocolo .05](docs/research/C2.02.05-preregistration.md), [resultados .05](docs/research/C2.02.05-profiling-results.md)) | **C2.02.01–.05 completados (pendiente de revisión antes de .06 holdout)**: `skillc-optimize` ejecutado sobre perfiles reales medidos en `dev` (`organize-messy-files` + control `energy-market-pricing`). Gasto total API: **0,5465 USD** de 2,60 USD (reserva de 1,50 USD intacta). `holdout` (51 docs) sin tocar |
+| **C2.02** | **Capability Registry y Strategy Optimizer genérico** ([prerregistro](docs/research/C2.02-preregistration.md), [validación](docs/research/C2.02-optimizer-validation.md), [resultados .05](docs/research/C2.02.05-profiling-results.md), [holdout .06](docs/research/C2.02.06-holdout-evaluation.md)) | **Cerrado (pendiente de revisión antes de C3)**: viabilidad y calibración demostradas (todas las estrategias elegidas por `skillc-optimize` lograron **51/51** y 0 violaciones de efectos en `holdout`); utilidad frente a B1 demostrada en coste (−100 % API, amortizado en 4 ejecuciones) y parcial en latencia E2E (−35,4 % por `pypdf`); diferenciación frente a B2 parcial (calidad similar, ventaja en adaptación automática a restricciones y abstención). Gasto total C2.02: **0,8991 USD** (reserva de 1,50 USD intacta) |
 
 **Hoja de ruta posterior a E1** (propuesta, sujeta a los resultados de cada etapa):
 
@@ -1100,3 +1100,21 @@ Añade las entradas nuevas al final, con fecha (AAAA-MM-DD), qué se hizo y por 
     `X2a_tfidf_logreg_cv` ($N=10000$ o `NETWORK` prohibido), `B2_generated_code` (control `energy-market-pricing`) y
     `ABSTAIN` ($Q_{\min} \ge 0{,}90$ con $n=52$).
   - **Detenido antes de C2.02.06 (evaluación en `holdout`).**
+- **2026-12-09 — C2.02.06: evaluación reservada de `organize-messy-files` y cierre de C2.02**
+  (`experiments/c2_02/{run_optimizer_matrix_v2.py,eval_holdout.py,run_b1_holdout.py}`,
+  `docs/research/C2.02.06-preregistration.md`, `docs/research/C2.02.06-holdout-evaluation.md`).
+  - **Enmienda pre-holdout publicada (`cfc9283`):** 5 correcciones de perfiles en `optimizer_matrix_v2` (`U_extract`
+    solo sobre 52 `dev`, percentiles reales de `B2_gen_1`, cobertura real de cascadas, separación coste API vs
+    económico, y control `energy-market-pricing` corregido a `n = 10` tanto para B2 como para C1).
+  - **Evaluación única sobre los 51 documentos de `holdout` (0,3526 USD de 1,50 USD; acumulado C2.02: 0,8991 USD;
+    reserva de 1,50 USD intacta):**
+    - estrategias elegidas por `skillc-optimize` (`X2a_tfidf_logreg`, `X1_rules`, `X3_haiku_4_5`): **51/51 (100 %)**,
+      directorio perfecto y 0 violaciones de efectos reales (`effects_contract_ok: true`);
+    - `B2` (3 generaciones congeladas): `gen_1` 50/51, `gen_2` 51/51, `gen_3` 51/51 (media 99,3 %, 2/3 directorios);
+    - `X4_sonnet_5_5`: 50/51 (0,197 USD); `B1` (Claude Code Sonnet 5.5 en Docker): 51/51, efectos limpios, 33,9 s,
+      143 108 tokens, 0,0827 USD;
+    - todos los errores emparejados ocurren en el mismo único documento (`1909.05563v1.pdf`).
+  - **Veredicto de cierre de C2.02:** viabilidad/calibración demostrada; utilidad frente a B1 demostrada en coste
+    (−100 % API, amortizado en 4 directorios) y parcial en latencia E2E (−35,4 % por cuello de botella de `pypdf`);
+    diferenciación frente a B2 parcial (adaptación automática a restricciones/horizonte/abstención, con efecto techo
+    en calidad nominal). **Detenido antes de C3.**

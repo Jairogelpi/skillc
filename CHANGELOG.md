@@ -162,6 +162,10 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
   - `experiments/c2_02/{profile_neural.py,run_b2.py,run_optimizer_matrix.py}` y resultados congelados en
     `experiments/c2_02/results/{pilot_neural.json,neural_profiles.json,b2_dev.json,b2_programs/,optimizer_matrix.{json,md}}`;
   - informe completo en `docs/research/C2.02.05-profiling-results.md` (`holdout` intacto para C2.02.06).
+- C2.02.06, evaluación reservada de `organize-messy-files` y cierre de C2.02 (0,3526 USD de 1,50 USD):
+  - `run_optimizer_matrix_v2.py` (`optimizer_matrix_v2.{json,md}`) y prerregistro `docs/research/C2.02.06-preregistration.md`;
+  - `eval_holdout.py` (`results/holdout_eval.json`) y `run_b1_holdout.py` (`results/b1_holdout.json`);
+  - informe de cierre con calibración, *regret* económico y veredicto en `docs/research/C2.02.06-holdout-evaluation.md`.
 
 ### Changed
 

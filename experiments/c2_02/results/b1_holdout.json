@@ -1,0 +1,29 @@
+{
+ "method": "B1_claude_sonnet_5_5_agent",
+ "model_id": "claude-sonnet-5-5",
+ "exit_code": 0,
+ "subtype": "success",
+ "wall_ms": 33865.24,
+ "num_turns": 7,
+ "tool_calls": 6,
+ "tokens": {
+  "input": 14,
+  "output": 1997,
+  "cache_read": 130696,
+  "cache_creation": 12398
+ },
+ "reported_cost_usd": 0.064063,
+ "charged_cost_usd": 0.08266,
+ "correct": 51,
+ "total": 51,
+ "doc_accuracy": 1.0,
+ "directory_exact_success": true,
+ "effects_audit": {
+  "missing_files": 0,
+  "sha_mismatches": 0,
+  "all_dir_removed": true,
+  "residual_files": [],
+  "strict_effects_ok": true
+ },
+ "errors": []
+}
