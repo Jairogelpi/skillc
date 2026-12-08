@@ -1,0 +1,74 @@
+{
+  "files": [
+    {
+      "compiled_sha256": "feca00a900c4f64dc467764a35107e421fc6843ff6c60104283af3e9ff986805",
+      "edits": [
+        {
+          "end": 1223,
+          "file": "build_report.py",
+          "original": "64",
+          "parameter": "bus_1",
+          "replacement": "_skillc_value(\"bus_1\", 1, 1, 0, 1, \"int\")",
+          "rule": "bind.value_match+bind.cooccurrence",
+          "start": 1221
+        },
+        {
+          "end": 1229,
+          "file": "build_report.py",
+          "original": "1501",
+          "parameter": "bus_2",
+          "replacement": "_skillc_value(\"bus_2\", 1, 1, 0, 1, \"int\")",
+          "rule": "bind.value_match+bind.cooccurrence",
+          "start": 1225
+        },
+        {
+          "end": 1317,
+          "file": "build_report.py",
+          "original": "1.20",
+          "parameter": "percent",
+          "replacement": "_skillc_value(\"percent\", 1, 100, 1, 1, \"float\")",
+          "rule": "bind.value_match+bind.percent_multiplier",
+          "start": 1313
+        }
+      ],
+      "file": "build_report.py",
+      "source_sha256": "6a050f8bac354df2d6e1e59f7a12c70eefd15a5780efb2427ddfcb3776389a3c"
+    },
+    {
+      "compiled_sha256": "aeb4e1dd53986e367314126019cc6b0fad4943fa6aa32f3e34ea71258fc2baa9",
+      "edits": [
+        {
+          "end": 9917,
+          "file": "solve.py",
+          "original": "64",
+          "parameter": "bus_1",
+          "replacement": "_skillc_value(\"bus_1\", 1, 1, 0, 1, \"int\")",
+          "rule": "bind.value_match+bind.cooccurrence",
+          "start": 9915
+        },
+        {
+          "end": 9923,
+          "file": "solve.py",
+          "original": "1501",
+          "parameter": "bus_2",
+          "replacement": "_skillc_value(\"bus_2\", 1, 1, 0, 1, \"int\")",
+          "rule": "bind.value_match+bind.cooccurrence",
+          "start": 9919
+        },
+        {
+          "end": 10505,
+          "file": "solve.py",
+          "original": "1.20",
+          "parameter": "percent",
+          "replacement": "_skillc_value(\"percent\", 1, 100, 1, 1, \"float\")",
+          "rule": "bind.value_match+bind.percent_multiplier",
+          "start": 10501
+        }
+      ],
+      "file": "solve.py",
+      "source_sha256": "a4f3e2f9aa61b6e7a2425545327bd67dd4bd15602addb47bf939810999730d49"
+    }
+  ],
+  "prelude": "# --- skillc: parámetros de la invocación (código insertado automáticamente) ---\nimport json as _skillc_json\nimport os as _skillc_os\nfrom fractions import Fraction as _SkillcFraction\n\n_skillc_params = _skillc_json.loads(_skillc_os.environ[\"SKILLC_PARAMS\"])\n\n\ndef _skillc_value(name, scale_num, scale_den, offset_num, offset_den, kind):\n    v = _SkillcFraction(str(_skillc_params[name])) * _SkillcFraction(scale_num, scale_den) + _SkillcFraction(\n        offset_num, offset_den\n    )\n    if kind == \"int\":\n        if v.denominator != 1:\n            raise ValueError(f\"skillc: el parámetro {name} debe ser entero\")\n        return int(v)\n    return float(v)\n\n\n# --- fin del código de skillc ---\n",
+  "unit": "energy-market-pricing__pr2-missing-capped5-c4a6381c0c"
+}

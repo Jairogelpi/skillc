@@ -1,0 +1,932 @@
+{
+  "data_file": "network.json",
+  "inputs": [
+    {
+      "name": "observed",
+      "property": null,
+      "eps": 0.0,
+      "deltas": []
+    }
+  ],
+  "runs": [
+    {
+      "id": "energy-market-pricing__pr2-c16x5-0aa12b42-0002__R0",
+      "unit": "energy-market-pricing__pr2-c16x5-0aa12b42-0002",
+      "code": "original",
+      "input": "observed",
+      "params": {},
+      "depends_on": [],
+      "purpose": {
+        "kind": "reference"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-c16x5-0aa12b42-0002__R1",
+      "unit": "energy-market-pricing__pr2-c16x5-0aa12b42-0002",
+      "code": "compiled",
+      "input": "observed",
+      "params": {
+        "bus_1": 64,
+        "bus_2": 1501,
+        "percent": 20
+      },
+      "depends_on": [
+        "energy-market-pricing__pr2-c16x5-0aa12b42-0002__R0"
+      ],
+      "purpose": {
+        "kind": "preservation"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-c16x5-0aa12b42-0002__S1",
+      "unit": "energy-market-pricing__pr2-c16x5-0aa12b42-0002",
+      "code": "compiled",
+      "input": "observed",
+      "params": {
+        "bus_1": 64,
+        "bus_2": 1501,
+        "percent": 0
+      },
+      "depends_on": [
+        "energy-market-pricing__pr2-c16x5-0aa12b42-0002__R0",
+        "energy-market-pricing__pr2-c16x5-0aa12b42-0002__R1"
+      ],
+      "purpose": {
+        "kind": "sensitivity",
+        "changed": [
+          "percent"
+        ],
+        "rule": "sensitivity.percent_zero",
+        "rule_kind": "generic"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-c16x5-20a6d2c2-0001__R0",
+      "unit": "energy-market-pricing__pr2-c16x5-20a6d2c2-0001",
+      "code": "original",
+      "input": "observed",
+      "params": {},
+      "depends_on": [],
+      "purpose": {
+        "kind": "reference"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-c16x5-20a6d2c2-0001__R1",
+      "unit": "energy-market-pricing__pr2-c16x5-20a6d2c2-0001",
+      "code": "compiled",
+      "input": "observed",
+      "params": {
+        "bus_1": 64,
+        "bus_2": 1501,
+        "percent": 20
+      },
+      "depends_on": [
+        "energy-market-pricing__pr2-c16x5-20a6d2c2-0001__R0"
+      ],
+      "purpose": {
+        "kind": "preservation"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-c16x5-20a6d2c2-0001__S1",
+      "unit": "energy-market-pricing__pr2-c16x5-20a6d2c2-0001",
+      "code": "compiled",
+      "input": "observed",
+      "params": {
+        "bus_1": 64,
+        "bus_2": 1501,
+        "percent": 0
+      },
+      "depends_on": [
+        "energy-market-pricing__pr2-c16x5-20a6d2c2-0001__R0",
+        "energy-market-pricing__pr2-c16x5-20a6d2c2-0001__R1"
+      ],
+      "purpose": {
+        "kind": "sensitivity",
+        "changed": [
+          "percent"
+        ],
+        "rule": "sensitivity.percent_zero",
+        "rule_kind": "generic"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-c16x5-3d6e04a1-0003__R0",
+      "unit": "energy-market-pricing__pr2-c16x5-3d6e04a1-0003",
+      "code": "original",
+      "input": "observed",
+      "params": {},
+      "depends_on": [],
+      "purpose": {
+        "kind": "reference"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-c16x5-3d6e04a1-0003__R1",
+      "unit": "energy-market-pricing__pr2-c16x5-3d6e04a1-0003",
+      "code": "compiled",
+      "input": "observed",
+      "params": {
+        "bus_1": 64,
+        "bus_2": 1501,
+        "percent": 20
+      },
+      "depends_on": [
+        "energy-market-pricing__pr2-c16x5-3d6e04a1-0003__R0"
+      ],
+      "purpose": {
+        "kind": "preservation"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-c16x5-3d6e04a1-0003__S1",
+      "unit": "energy-market-pricing__pr2-c16x5-3d6e04a1-0003",
+      "code": "compiled",
+      "input": "observed",
+      "params": {
+        "bus_1": 64,
+        "bus_2": 1501,
+        "percent": 0
+      },
+      "depends_on": [
+        "energy-market-pricing__pr2-c16x5-3d6e04a1-0003__R0",
+        "energy-market-pricing__pr2-c16x5-3d6e04a1-0003__R1"
+      ],
+      "purpose": {
+        "kind": "sensitivity",
+        "changed": [
+          "percent"
+        ],
+        "rule": "sensitivity.percent_zero",
+        "rule_kind": "generic"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-c16x5-4f555688-0002__R0",
+      "unit": "energy-market-pricing__pr2-c16x5-4f555688-0002",
+      "code": "original",
+      "input": "observed",
+      "params": {},
+      "depends_on": [],
+      "purpose": {
+        "kind": "reference"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-c16x5-4f555688-0002__R1",
+      "unit": "energy-market-pricing__pr2-c16x5-4f555688-0002",
+      "code": "compiled",
+      "input": "observed",
+      "params": {
+        "bus_1": 64,
+        "bus_2": 1501,
+        "percent": 20
+      },
+      "depends_on": [
+        "energy-market-pricing__pr2-c16x5-4f555688-0002__R0"
+      ],
+      "purpose": {
+        "kind": "preservation"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-c16x5-4f555688-0002__S1",
+      "unit": "energy-market-pricing__pr2-c16x5-4f555688-0002",
+      "code": "compiled",
+      "input": "observed",
+      "params": {
+        "bus_1": 64,
+        "bus_2": 1501,
+        "percent": 0
+      },
+      "depends_on": [
+        "energy-market-pricing__pr2-c16x5-4f555688-0002__R0",
+        "energy-market-pricing__pr2-c16x5-4f555688-0002__R1"
+      ],
+      "purpose": {
+        "kind": "sensitivity",
+        "changed": [
+          "percent"
+        ],
+        "rule": "sensitivity.percent_zero",
+        "rule_kind": "generic"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-c16x5-b5860038-0003__R0",
+      "unit": "energy-market-pricing__pr2-c16x5-b5860038-0003",
+      "code": "original",
+      "input": "observed",
+      "params": {},
+      "depends_on": [],
+      "purpose": {
+        "kind": "reference"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-c16x5-b5860038-0003__R1",
+      "unit": "energy-market-pricing__pr2-c16x5-b5860038-0003",
+      "code": "compiled",
+      "input": "observed",
+      "params": {
+        "bus_1": 64,
+        "bus_2": 1501,
+        "percent": 20
+      },
+      "depends_on": [
+        "energy-market-pricing__pr2-c16x5-b5860038-0003__R0"
+      ],
+      "purpose": {
+        "kind": "preservation"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-c16x5-b5860038-0003__S1",
+      "unit": "energy-market-pricing__pr2-c16x5-b5860038-0003",
+      "code": "compiled",
+      "input": "observed",
+      "params": {
+        "bus_1": 64,
+        "bus_2": 1501,
+        "percent": 0
+      },
+      "depends_on": [
+        "energy-market-pricing__pr2-c16x5-b5860038-0003__R0",
+        "energy-market-pricing__pr2-c16x5-b5860038-0003__R1"
+      ],
+      "purpose": {
+        "kind": "sensitivity",
+        "changed": [
+          "percent"
+        ],
+        "rule": "sensitivity.percent_zero",
+        "rule_kind": "generic"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-c16x5-d8c533ff-0001__R0",
+      "unit": "energy-market-pricing__pr2-c16x5-d8c533ff-0001",
+      "code": "original",
+      "input": "observed",
+      "params": {},
+      "depends_on": [],
+      "purpose": {
+        "kind": "reference"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-c16x5-d8c533ff-0001__R1",
+      "unit": "energy-market-pricing__pr2-c16x5-d8c533ff-0001",
+      "code": "compiled",
+      "input": "observed",
+      "params": {
+        "bus_1": 64,
+        "bus_2": 1501,
+        "percent": 20
+      },
+      "depends_on": [
+        "energy-market-pricing__pr2-c16x5-d8c533ff-0001__R0"
+      ],
+      "purpose": {
+        "kind": "preservation"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-c16x5-d8c533ff-0001__S1",
+      "unit": "energy-market-pricing__pr2-c16x5-d8c533ff-0001",
+      "code": "compiled",
+      "input": "observed",
+      "params": {
+        "bus_1": 64,
+        "bus_2": 1501,
+        "percent": 0
+      },
+      "depends_on": [
+        "energy-market-pricing__pr2-c16x5-d8c533ff-0001__R0",
+        "energy-market-pricing__pr2-c16x5-d8c533ff-0001__R1"
+      ],
+      "purpose": {
+        "kind": "sensitivity",
+        "changed": [
+          "percent"
+        ],
+        "rule": "sensitivity.percent_zero",
+        "rule_kind": "generic"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-c16x5-edf4d3be-0003__R0",
+      "unit": "energy-market-pricing__pr2-c16x5-edf4d3be-0003",
+      "code": "original",
+      "input": "observed",
+      "params": {},
+      "depends_on": [],
+      "purpose": {
+        "kind": "reference"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-c16x5-edf4d3be-0003__R1",
+      "unit": "energy-market-pricing__pr2-c16x5-edf4d3be-0003",
+      "code": "compiled",
+      "input": "observed",
+      "params": {
+        "bus_1": 64,
+        "bus_2": 1501,
+        "percent": 20
+      },
+      "depends_on": [
+        "energy-market-pricing__pr2-c16x5-edf4d3be-0003__R0"
+      ],
+      "purpose": {
+        "kind": "preservation"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-c16x5-edf4d3be-0003__S1",
+      "unit": "energy-market-pricing__pr2-c16x5-edf4d3be-0003",
+      "code": "compiled",
+      "input": "observed",
+      "params": {
+        "bus_1": 64,
+        "bus_2": 1501,
+        "percent": 0
+      },
+      "depends_on": [
+        "energy-market-pricing__pr2-c16x5-edf4d3be-0003__R0",
+        "energy-market-pricing__pr2-c16x5-edf4d3be-0003__R1"
+      ],
+      "purpose": {
+        "kind": "sensitivity",
+        "changed": [
+          "percent"
+        ],
+        "rule": "sensitivity.percent_zero",
+        "rule_kind": "generic"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-c16x5-ee1f4164-0001__R0",
+      "unit": "energy-market-pricing__pr2-c16x5-ee1f4164-0001",
+      "code": "original",
+      "input": "observed",
+      "params": {},
+      "depends_on": [],
+      "purpose": {
+        "kind": "reference"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-c16x5-ee1f4164-0001__R1",
+      "unit": "energy-market-pricing__pr2-c16x5-ee1f4164-0001",
+      "code": "compiled",
+      "input": "observed",
+      "params": {
+        "bus_1": 64,
+        "bus_2": 1501,
+        "percent": 20
+      },
+      "depends_on": [
+        "energy-market-pricing__pr2-c16x5-ee1f4164-0001__R0"
+      ],
+      "purpose": {
+        "kind": "preservation"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-c16x5-ee1f4164-0001__S1",
+      "unit": "energy-market-pricing__pr2-c16x5-ee1f4164-0001",
+      "code": "compiled",
+      "input": "observed",
+      "params": {
+        "bus_1": 64,
+        "bus_2": 1501,
+        "percent": 0
+      },
+      "depends_on": [
+        "energy-market-pricing__pr2-c16x5-ee1f4164-0001__R0",
+        "energy-market-pricing__pr2-c16x5-ee1f4164-0001__R1"
+      ],
+      "purpose": {
+        "kind": "sensitivity",
+        "changed": [
+          "percent"
+        ],
+        "rule": "sensitivity.percent_zero",
+        "rule_kind": "generic"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-c16x5-fb0ef13e-0002__R0",
+      "unit": "energy-market-pricing__pr2-c16x5-fb0ef13e-0002",
+      "code": "original",
+      "input": "observed",
+      "params": {},
+      "depends_on": [],
+      "purpose": {
+        "kind": "reference"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-c16x5-fb0ef13e-0002__R1",
+      "unit": "energy-market-pricing__pr2-c16x5-fb0ef13e-0002",
+      "code": "compiled",
+      "input": "observed",
+      "params": {
+        "bus_1": 64,
+        "bus_2": 1501,
+        "percent": 20
+      },
+      "depends_on": [
+        "energy-market-pricing__pr2-c16x5-fb0ef13e-0002__R0"
+      ],
+      "purpose": {
+        "kind": "preservation"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-c16x5-fb0ef13e-0002__S1",
+      "unit": "energy-market-pricing__pr2-c16x5-fb0ef13e-0002",
+      "code": "compiled",
+      "input": "observed",
+      "params": {
+        "bus_1": 64,
+        "bus_2": 1501,
+        "percent": 0
+      },
+      "depends_on": [
+        "energy-market-pricing__pr2-c16x5-fb0ef13e-0002__R0",
+        "energy-market-pricing__pr2-c16x5-fb0ef13e-0002__R1"
+      ],
+      "purpose": {
+        "kind": "sensitivity",
+        "changed": [
+          "percent"
+        ],
+        "rule": "sensitivity.percent_zero",
+        "rule_kind": "generic"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-missing-capped5-0df133a793__R0",
+      "unit": "energy-market-pricing__pr2-missing-capped5-0df133a793",
+      "code": "original",
+      "input": "observed",
+      "params": {},
+      "depends_on": [],
+      "purpose": {
+        "kind": "reference"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-missing-capped5-0df133a793__R1",
+      "unit": "energy-market-pricing__pr2-missing-capped5-0df133a793",
+      "code": "compiled",
+      "input": "observed",
+      "params": {
+        "bus_1": 64,
+        "bus_2": 1501,
+        "percent": 20
+      },
+      "depends_on": [
+        "energy-market-pricing__pr2-missing-capped5-0df133a793__R0"
+      ],
+      "purpose": {
+        "kind": "preservation"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-missing-capped5-0df133a793__S1",
+      "unit": "energy-market-pricing__pr2-missing-capped5-0df133a793",
+      "code": "compiled",
+      "input": "observed",
+      "params": {
+        "bus_1": 64,
+        "bus_2": 1501,
+        "percent": 0
+      },
+      "depends_on": [
+        "energy-market-pricing__pr2-missing-capped5-0df133a793__R0",
+        "energy-market-pricing__pr2-missing-capped5-0df133a793__R1"
+      ],
+      "purpose": {
+        "kind": "sensitivity",
+        "changed": [
+          "percent"
+        ],
+        "rule": "sensitivity.percent_zero",
+        "rule_kind": "generic"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-missing-capped5-2d63dc8940__R0",
+      "unit": "energy-market-pricing__pr2-missing-capped5-2d63dc8940",
+      "code": "original",
+      "input": "observed",
+      "params": {},
+      "depends_on": [],
+      "purpose": {
+        "kind": "reference"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-missing-capped5-2d63dc8940__R1",
+      "unit": "energy-market-pricing__pr2-missing-capped5-2d63dc8940",
+      "code": "compiled",
+      "input": "observed",
+      "params": {
+        "bus_1": 64,
+        "bus_2": 1501,
+        "percent": 20
+      },
+      "depends_on": [
+        "energy-market-pricing__pr2-missing-capped5-2d63dc8940__R0"
+      ],
+      "purpose": {
+        "kind": "preservation"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-missing-capped5-2d63dc8940__S1",
+      "unit": "energy-market-pricing__pr2-missing-capped5-2d63dc8940",
+      "code": "compiled",
+      "input": "observed",
+      "params": {
+        "bus_1": 64,
+        "bus_2": 1501,
+        "percent": 0
+      },
+      "depends_on": [
+        "energy-market-pricing__pr2-missing-capped5-2d63dc8940__R0",
+        "energy-market-pricing__pr2-missing-capped5-2d63dc8940__R1"
+      ],
+      "purpose": {
+        "kind": "sensitivity",
+        "changed": [
+          "percent"
+        ],
+        "rule": "sensitivity.percent_zero",
+        "rule_kind": "generic"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-missing-capped5-30a0751504__R0",
+      "unit": "energy-market-pricing__pr2-missing-capped5-30a0751504",
+      "code": "original",
+      "input": "observed",
+      "params": {},
+      "depends_on": [],
+      "purpose": {
+        "kind": "reference"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-missing-capped5-30a0751504__R1",
+      "unit": "energy-market-pricing__pr2-missing-capped5-30a0751504",
+      "code": "compiled",
+      "input": "observed",
+      "params": {
+        "bus_1": 64,
+        "bus_2": 1501,
+        "percent": 20
+      },
+      "depends_on": [
+        "energy-market-pricing__pr2-missing-capped5-30a0751504__R0"
+      ],
+      "purpose": {
+        "kind": "preservation"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-missing-capped5-30a0751504__S1",
+      "unit": "energy-market-pricing__pr2-missing-capped5-30a0751504",
+      "code": "compiled",
+      "input": "observed",
+      "params": {
+        "bus_1": 64,
+        "bus_2": 1501,
+        "percent": 0
+      },
+      "depends_on": [
+        "energy-market-pricing__pr2-missing-capped5-30a0751504__R0",
+        "energy-market-pricing__pr2-missing-capped5-30a0751504__R1"
+      ],
+      "purpose": {
+        "kind": "sensitivity",
+        "changed": [
+          "percent"
+        ],
+        "rule": "sensitivity.percent_zero",
+        "rule_kind": "generic"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-missing-capped5-54d14d3b90__R0",
+      "unit": "energy-market-pricing__pr2-missing-capped5-54d14d3b90",
+      "code": "original",
+      "input": "observed",
+      "params": {},
+      "depends_on": [],
+      "purpose": {
+        "kind": "reference"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-missing-capped5-54d14d3b90__R1",
+      "unit": "energy-market-pricing__pr2-missing-capped5-54d14d3b90",
+      "code": "compiled",
+      "input": "observed",
+      "params": {
+        "bus_1": 64,
+        "bus_2": 1501,
+        "percent": 20
+      },
+      "depends_on": [
+        "energy-market-pricing__pr2-missing-capped5-54d14d3b90__R0"
+      ],
+      "purpose": {
+        "kind": "preservation"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-missing-capped5-54d14d3b90__S1",
+      "unit": "energy-market-pricing__pr2-missing-capped5-54d14d3b90",
+      "code": "compiled",
+      "input": "observed",
+      "params": {
+        "bus_1": 64,
+        "bus_2": 1501,
+        "percent": 0
+      },
+      "depends_on": [
+        "energy-market-pricing__pr2-missing-capped5-54d14d3b90__R0",
+        "energy-market-pricing__pr2-missing-capped5-54d14d3b90__R1"
+      ],
+      "purpose": {
+        "kind": "sensitivity",
+        "changed": [
+          "percent"
+        ],
+        "rule": "sensitivity.percent_zero",
+        "rule_kind": "generic"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-missing-capped5-c284f1f922__R0",
+      "unit": "energy-market-pricing__pr2-missing-capped5-c284f1f922",
+      "code": "original",
+      "input": "observed",
+      "params": {},
+      "depends_on": [],
+      "purpose": {
+        "kind": "reference"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-missing-capped5-c284f1f922__R1",
+      "unit": "energy-market-pricing__pr2-missing-capped5-c284f1f922",
+      "code": "compiled",
+      "input": "observed",
+      "params": {
+        "bus_1": 64,
+        "bus_2": 1501,
+        "percent": 20
+      },
+      "depends_on": [
+        "energy-market-pricing__pr2-missing-capped5-c284f1f922__R0"
+      ],
+      "purpose": {
+        "kind": "preservation"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-missing-capped5-c284f1f922__S1",
+      "unit": "energy-market-pricing__pr2-missing-capped5-c284f1f922",
+      "code": "compiled",
+      "input": "observed",
+      "params": {
+        "bus_1": 64,
+        "bus_2": 1501,
+        "percent": 0
+      },
+      "depends_on": [
+        "energy-market-pricing__pr2-missing-capped5-c284f1f922__R0",
+        "energy-market-pricing__pr2-missing-capped5-c284f1f922__R1"
+      ],
+      "purpose": {
+        "kind": "sensitivity",
+        "changed": [
+          "percent"
+        ],
+        "rule": "sensitivity.percent_zero",
+        "rule_kind": "generic"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-missing-capped5-c4a6381c0c__R0",
+      "unit": "energy-market-pricing__pr2-missing-capped5-c4a6381c0c",
+      "code": "original",
+      "input": "observed",
+      "params": {},
+      "depends_on": [],
+      "purpose": {
+        "kind": "reference"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-missing-capped5-c4a6381c0c__R1",
+      "unit": "energy-market-pricing__pr2-missing-capped5-c4a6381c0c",
+      "code": "compiled",
+      "input": "observed",
+      "params": {
+        "bus_1": 64,
+        "bus_2": 1501,
+        "percent": 20
+      },
+      "depends_on": [
+        "energy-market-pricing__pr2-missing-capped5-c4a6381c0c__R0"
+      ],
+      "purpose": {
+        "kind": "preservation"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-missing-capped5-c4a6381c0c__S1",
+      "unit": "energy-market-pricing__pr2-missing-capped5-c4a6381c0c",
+      "code": "compiled",
+      "input": "observed",
+      "params": {
+        "bus_1": 64,
+        "bus_2": 1501,
+        "percent": 0
+      },
+      "depends_on": [
+        "energy-market-pricing__pr2-missing-capped5-c4a6381c0c__R0",
+        "energy-market-pricing__pr2-missing-capped5-c4a6381c0c__R1"
+      ],
+      "purpose": {
+        "kind": "sensitivity",
+        "changed": [
+          "percent"
+        ],
+        "rule": "sensitivity.percent_zero",
+        "rule_kind": "generic"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-missing-capped5-cdced48563__R0",
+      "unit": "energy-market-pricing__pr2-missing-capped5-cdced48563",
+      "code": "original",
+      "input": "observed",
+      "params": {},
+      "depends_on": [],
+      "purpose": {
+        "kind": "reference"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-missing-capped5-cdced48563__R1",
+      "unit": "energy-market-pricing__pr2-missing-capped5-cdced48563",
+      "code": "compiled",
+      "input": "observed",
+      "params": {
+        "bus_1": 64,
+        "bus_2": 1501,
+        "percent": 20
+      },
+      "depends_on": [
+        "energy-market-pricing__pr2-missing-capped5-cdced48563__R0"
+      ],
+      "purpose": {
+        "kind": "preservation"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-missing-capped5-cdced48563__S1",
+      "unit": "energy-market-pricing__pr2-missing-capped5-cdced48563",
+      "code": "compiled",
+      "input": "observed",
+      "params": {
+        "bus_1": 64,
+        "bus_2": 1501,
+        "percent": 0
+      },
+      "depends_on": [
+        "energy-market-pricing__pr2-missing-capped5-cdced48563__R0",
+        "energy-market-pricing__pr2-missing-capped5-cdced48563__R1"
+      ],
+      "purpose": {
+        "kind": "sensitivity",
+        "changed": [
+          "percent"
+        ],
+        "rule": "sensitivity.percent_zero",
+        "rule_kind": "generic"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-missing-capped5-f934679d2b__R0",
+      "unit": "energy-market-pricing__pr2-missing-capped5-f934679d2b",
+      "code": "original",
+      "input": "observed",
+      "params": {},
+      "depends_on": [],
+      "purpose": {
+        "kind": "reference"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-missing-capped5-f934679d2b__R1",
+      "unit": "energy-market-pricing__pr2-missing-capped5-f934679d2b",
+      "code": "compiled",
+      "input": "observed",
+      "params": {
+        "bus_1": 64,
+        "bus_2": 1501,
+        "percent": 20
+      },
+      "depends_on": [
+        "energy-market-pricing__pr2-missing-capped5-f934679d2b__R0"
+      ],
+      "purpose": {
+        "kind": "preservation"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-missing-capped5-f934679d2b__S1",
+      "unit": "energy-market-pricing__pr2-missing-capped5-f934679d2b",
+      "code": "compiled",
+      "input": "observed",
+      "params": {
+        "bus_1": 64,
+        "bus_2": 1501,
+        "percent": 0
+      },
+      "depends_on": [
+        "energy-market-pricing__pr2-missing-capped5-f934679d2b__R0",
+        "energy-market-pricing__pr2-missing-capped5-f934679d2b__R1"
+      ],
+      "purpose": {
+        "kind": "sensitivity",
+        "changed": [
+          "percent"
+        ],
+        "rule": "sensitivity.percent_zero",
+        "rule_kind": "generic"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-missing-capped5-fda1aa167e__R0",
+      "unit": "energy-market-pricing__pr2-missing-capped5-fda1aa167e",
+      "code": "original",
+      "input": "observed",
+      "params": {},
+      "depends_on": [],
+      "purpose": {
+        "kind": "reference"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-missing-capped5-fda1aa167e__R1",
+      "unit": "energy-market-pricing__pr2-missing-capped5-fda1aa167e",
+      "code": "compiled",
+      "input": "observed",
+      "params": {
+        "bus_1": 64,
+        "bus_2": 1501,
+        "percent": 20
+      },
+      "depends_on": [
+        "energy-market-pricing__pr2-missing-capped5-fda1aa167e__R0"
+      ],
+      "purpose": {
+        "kind": "preservation"
+      }
+    },
+    {
+      "id": "energy-market-pricing__pr2-missing-capped5-fda1aa167e__S1",
+      "unit": "energy-market-pricing__pr2-missing-capped5-fda1aa167e",
+      "code": "compiled",
+      "input": "observed",
+      "params": {
+        "bus_1": 64,
+        "bus_2": 1501,
+        "percent": 0
+      },
+      "depends_on": [
+        "energy-market-pricing__pr2-missing-capped5-fda1aa167e__R0",
+        "energy-market-pricing__pr2-missing-capped5-fda1aa167e__R1"
+      ],
+      "purpose": {
+        "kind": "sensitivity",
+        "changed": [
+          "percent"
+        ],
+        "rule": "sensitivity.percent_zero",
+        "rule_kind": "generic"
+      }
+    }
+  ],
+  "run_timeout_s": 3600
+}

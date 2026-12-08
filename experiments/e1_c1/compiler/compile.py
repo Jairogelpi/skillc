@@ -136,7 +136,8 @@ def stage(variant: str) -> Path:
             dst.write_bytes(skill.read_bytes().replace(b"\r\n", b"\n"))
     programs = json.loads((EXP / "results" / "programs.json").read_text(encoding="utf-8"))
     candidates = []
-    for p in sorted(programs, key=lambda p: p["unit"]):
+    # Solo las unidades con programa recuperado (18 de 23), como en reproduce.py.
+    for p in sorted((p for p in programs if p["final_program"]), key=lambda p: p["unit"]):
         if admitted == "no_skills" and p["skills"]:
             continue
         parts = p["final_program"]["parts"]

@@ -1,0 +1,750 @@
+[
+  {
+    "unit": "energy-market-pricing__pr2-c16x5-0aa12b42-0002",
+    "status": "verified",
+    "checks": [
+      {
+        "id": "K1",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K2",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K3",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K4",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K5",
+        "outcome": "pass",
+        "details": [
+          "energy-market-pricing__pr2-c16x5-0aa12b42-0002__S1: cambiar [\"percent\"] cambia la salida (sensitivity.percent_zero)"
+        ]
+      },
+      {
+        "id": "K6",
+        "outcome": "skipped",
+        "details": [
+          "ninguna propiedad activada"
+        ]
+      }
+    ],
+    "r1_seconds": 46.89
+  },
+  {
+    "unit": "energy-market-pricing__pr2-c16x5-20a6d2c2-0001",
+    "status": "verified",
+    "checks": [
+      {
+        "id": "K1",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K2",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K3",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K4",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K5",
+        "outcome": "pass",
+        "details": [
+          "energy-market-pricing__pr2-c16x5-20a6d2c2-0001__S1: cambiar [\"percent\"] cambia la salida (sensitivity.percent_zero)"
+        ]
+      },
+      {
+        "id": "K6",
+        "outcome": "skipped",
+        "details": [
+          "ninguna propiedad activada"
+        ]
+      }
+    ],
+    "r1_seconds": 2.69
+  },
+  {
+    "unit": "energy-market-pricing__pr2-c16x5-3d6e04a1-0003",
+    "status": "verified",
+    "checks": [
+      {
+        "id": "K1",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K2",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K3",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K4",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K5",
+        "outcome": "pass",
+        "details": [
+          "energy-market-pricing__pr2-c16x5-3d6e04a1-0003__S1: cambiar [\"percent\"] cambia la salida (sensitivity.percent_zero)"
+        ]
+      },
+      {
+        "id": "K6",
+        "outcome": "skipped",
+        "details": [
+          "ninguna propiedad activada"
+        ]
+      }
+    ],
+    "r1_seconds": 2.49
+  },
+  {
+    "unit": "energy-market-pricing__pr2-c16x5-4f555688-0002",
+    "status": "invalid",
+    "checks": [
+      {
+        "id": "K1",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K2",
+        "outcome": "fail",
+        "details": [
+          "step1_dcopf_final.py: escritura no permitida por el contrato: results.pkl"
+        ]
+      },
+      {
+        "id": "K3",
+        "outcome": "fail",
+        "details": [
+          "energy-market-pricing__pr2-c16x5-4f555688-0002__R0: escribe [\"report.json\", \"results.pkl\"]; la petición pide [\"report.json\"]",
+          "energy-market-pricing__pr2-c16x5-4f555688-0002__R1: escribe [\"report.json\", \"results.pkl\"]; la petición pide [\"report.json\"]"
+        ]
+      },
+      {
+        "id": "K4",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K5",
+        "outcome": "fail",
+        "details": [
+          "no evaluada: falla K3"
+        ]
+      },
+      {
+        "id": "K6",
+        "outcome": "skipped",
+        "details": [
+          "ninguna propiedad activada"
+        ]
+      }
+    ],
+    "r1_seconds": 4.62
+  },
+  {
+    "unit": "energy-market-pricing__pr2-c16x5-b5860038-0003",
+    "status": "verified",
+    "checks": [
+      {
+        "id": "K1",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K2",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K3",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K4",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K5",
+        "outcome": "pass",
+        "details": [
+          "energy-market-pricing__pr2-c16x5-b5860038-0003__S1: cambiar [\"percent\"] cambia la salida (sensitivity.percent_zero)"
+        ]
+      },
+      {
+        "id": "K6",
+        "outcome": "skipped",
+        "details": [
+          "ninguna propiedad activada"
+        ]
+      }
+    ],
+    "r1_seconds": 40.68
+  },
+  {
+    "unit": "energy-market-pricing__pr2-c16x5-d8c533ff-0001",
+    "status": "verified",
+    "checks": [
+      {
+        "id": "K1",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K2",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K3",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K4",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K5",
+        "outcome": "pass",
+        "details": [
+          "energy-market-pricing__pr2-c16x5-d8c533ff-0001__S1: cambiar [\"percent\"] cambia la salida (sensitivity.percent_zero)"
+        ]
+      },
+      {
+        "id": "K6",
+        "outcome": "skipped",
+        "details": [
+          "ninguna propiedad activada"
+        ]
+      }
+    ],
+    "r1_seconds": 39.64
+  },
+  {
+    "unit": "energy-market-pricing__pr2-c16x5-edf4d3be-0003",
+    "status": "verified",
+    "checks": [
+      {
+        "id": "K1",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K2",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K3",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K4",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K5",
+        "outcome": "pass",
+        "details": [
+          "energy-market-pricing__pr2-c16x5-edf4d3be-0003__S1: cambiar [\"percent\"] cambia la salida (sensitivity.percent_zero)"
+        ]
+      },
+      {
+        "id": "K6",
+        "outcome": "skipped",
+        "details": [
+          "ninguna propiedad activada"
+        ]
+      }
+    ],
+    "r1_seconds": 2.54
+  },
+  {
+    "unit": "energy-market-pricing__pr2-c16x5-ee1f4164-0001",
+    "status": "verified",
+    "checks": [
+      {
+        "id": "K1",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K2",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K3",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K4",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K5",
+        "outcome": "pass",
+        "details": [
+          "energy-market-pricing__pr2-c16x5-ee1f4164-0001__S1: cambiar [\"percent\"] cambia la salida (sensitivity.percent_zero)"
+        ]
+      },
+      {
+        "id": "K6",
+        "outcome": "skipped",
+        "details": [
+          "ninguna propiedad activada"
+        ]
+      }
+    ],
+    "r1_seconds": 2.61
+  },
+  {
+    "unit": "energy-market-pricing__pr2-c16x5-fb0ef13e-0002",
+    "status": "invalid",
+    "checks": [
+      {
+        "id": "K1",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K2",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K3",
+        "outcome": "fail",
+        "details": [
+          "energy-market-pricing__pr2-c16x5-fb0ef13e-0002__R0: estado failed (código Some(1)):   File \"/usr/lib/python3.12/json/encoder.py\", line 180, in default |     raise TypeError(f'Object of type {o.__class__.__name__} ' | TypeError: Object of type bool is not JSON serializable",
+          "energy-market-pricing__pr2-c16x5-fb0ef13e-0002__R1: estado skipped (código None): dependencia fallida"
+        ]
+      },
+      {
+        "id": "K4",
+        "outcome": "fail",
+        "details": [
+          "R1 no produjo salida"
+        ]
+      },
+      {
+        "id": "K5",
+        "outcome": "fail",
+        "details": [
+          "no evaluada: falla K3"
+        ]
+      },
+      {
+        "id": "K6",
+        "outcome": "skipped",
+        "details": [
+          "ninguna propiedad activada"
+        ]
+      }
+    ],
+    "r1_seconds": 0.0
+  },
+  {
+    "unit": "energy-market-pricing__pr2-missing-capped5-0df133a793",
+    "status": "verified",
+    "checks": [
+      {
+        "id": "K1",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K2",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K3",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K4",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K5",
+        "outcome": "pass",
+        "details": [
+          "energy-market-pricing__pr2-missing-capped5-0df133a793__S1: cambiar [\"percent\"] cambia la salida (sensitivity.percent_zero)"
+        ]
+      },
+      {
+        "id": "K6",
+        "outcome": "skipped",
+        "details": [
+          "ninguna propiedad activada"
+        ]
+      }
+    ],
+    "r1_seconds": 41.79
+  },
+  {
+    "unit": "energy-market-pricing__pr2-missing-capped5-2d63dc8940",
+    "status": "verified",
+    "checks": [
+      {
+        "id": "K1",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K2",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K3",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K4",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K5",
+        "outcome": "pass",
+        "details": [
+          "energy-market-pricing__pr2-missing-capped5-2d63dc8940__S1: cambiar [\"percent\"] cambia la salida (sensitivity.percent_zero)"
+        ]
+      },
+      {
+        "id": "K6",
+        "outcome": "skipped",
+        "details": [
+          "ninguna propiedad activada"
+        ]
+      }
+    ],
+    "r1_seconds": 4.56
+  },
+  {
+    "unit": "energy-market-pricing__pr2-missing-capped5-30a0751504",
+    "status": "verified",
+    "checks": [
+      {
+        "id": "K1",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K2",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K3",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K4",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K5",
+        "outcome": "pass",
+        "details": [
+          "energy-market-pricing__pr2-missing-capped5-30a0751504__S1: cambiar [\"percent\"] cambia la salida (sensitivity.percent_zero)"
+        ]
+      },
+      {
+        "id": "K6",
+        "outcome": "skipped",
+        "details": [
+          "ninguna propiedad activada"
+        ]
+      }
+    ],
+    "r1_seconds": 53.97
+  },
+  {
+    "unit": "energy-market-pricing__pr2-missing-capped5-54d14d3b90",
+    "status": "verified",
+    "checks": [
+      {
+        "id": "K1",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K2",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K3",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K4",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K5",
+        "outcome": "pass",
+        "details": [
+          "energy-market-pricing__pr2-missing-capped5-54d14d3b90__S1: cambiar [\"percent\"] cambia la salida (sensitivity.percent_zero)"
+        ]
+      },
+      {
+        "id": "K6",
+        "outcome": "skipped",
+        "details": [
+          "ninguna propiedad activada"
+        ]
+      }
+    ],
+    "r1_seconds": 2.91
+  },
+  {
+    "unit": "energy-market-pricing__pr2-missing-capped5-c284f1f922",
+    "status": "verified",
+    "checks": [
+      {
+        "id": "K1",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K2",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K3",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K4",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K5",
+        "outcome": "pass",
+        "details": [
+          "energy-market-pricing__pr2-missing-capped5-c284f1f922__S1: cambiar [\"percent\"] cambia la salida (sensitivity.percent_zero)"
+        ]
+      },
+      {
+        "id": "K6",
+        "outcome": "skipped",
+        "details": [
+          "ninguna propiedad activada"
+        ]
+      }
+    ],
+    "r1_seconds": 2.7
+  },
+  {
+    "unit": "energy-market-pricing__pr2-missing-capped5-c4a6381c0c",
+    "status": "verified",
+    "checks": [
+      {
+        "id": "K1",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K2",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K3",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K4",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K5",
+        "outcome": "pass",
+        "details": [
+          "energy-market-pricing__pr2-missing-capped5-c4a6381c0c__S1: cambiar [\"percent\"] cambia la salida (sensitivity.percent_zero)"
+        ]
+      },
+      {
+        "id": "K6",
+        "outcome": "skipped",
+        "details": [
+          "ninguna propiedad activada"
+        ]
+      }
+    ],
+    "r1_seconds": 2.44
+  },
+  {
+    "unit": "energy-market-pricing__pr2-missing-capped5-cdced48563",
+    "status": "verified",
+    "checks": [
+      {
+        "id": "K1",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K2",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K3",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K4",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K5",
+        "outcome": "pass",
+        "details": [
+          "energy-market-pricing__pr2-missing-capped5-cdced48563__S1: cambiar [\"percent\"] cambia la salida (sensitivity.percent_zero)"
+        ]
+      },
+      {
+        "id": "K6",
+        "outcome": "skipped",
+        "details": [
+          "ninguna propiedad activada"
+        ]
+      }
+    ],
+    "r1_seconds": 55.13
+  },
+  {
+    "unit": "energy-market-pricing__pr2-missing-capped5-f934679d2b",
+    "status": "verified",
+    "checks": [
+      {
+        "id": "K1",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K2",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K3",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K4",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K5",
+        "outcome": "pass",
+        "details": [
+          "energy-market-pricing__pr2-missing-capped5-f934679d2b__S1: cambiar [\"percent\"] cambia la salida (sensitivity.percent_zero)"
+        ]
+      },
+      {
+        "id": "K6",
+        "outcome": "skipped",
+        "details": [
+          "ninguna propiedad activada"
+        ]
+      }
+    ],
+    "r1_seconds": 129.54
+  },
+  {
+    "unit": "energy-market-pricing__pr2-missing-capped5-fda1aa167e",
+    "status": "verified",
+    "checks": [
+      {
+        "id": "K1",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K2",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K3",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K4",
+        "outcome": "pass",
+        "details": []
+      },
+      {
+        "id": "K5",
+        "outcome": "pass",
+        "details": [
+          "energy-market-pricing__pr2-missing-capped5-fda1aa167e__S1: cambiar [\"percent\"] cambia la salida (sensitivity.percent_zero)"
+        ]
+      },
+      {
+        "id": "K6",
+        "outcome": "skipped",
+        "details": [
+          "ninguna propiedad activada"
+        ]
+      }
+    ],
+    "r1_seconds": 3.05
+  }
+]

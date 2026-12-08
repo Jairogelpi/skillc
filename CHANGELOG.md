@@ -79,6 +79,9 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
     `docs/research/E1.C1.05-preregistration.md`.
 - Enmienda 1 del protocolo: verificador ampliado v2 (`verify.py --version`), regresiones de precios en
   `selftest.py` y re-juicio con `reproduce.py --extended-v2` (`results/reproduction_v2.{json,md}`).
+- E1.C1.05, resultados del compilador en C1, C1−S y C1−S0 (`experiments/e1_c1/results/compile/`: IR, código
+  compilado (registro), decisiones, comprobaciones, selección y coste) e informe
+  `docs/research/E1.C1.05-compiler.md`.
 
 ### Changed
 

@@ -65,7 +65,7 @@ Reorganizada el 2026-12-07 para empezar por trazas reales antes de seguir diseñ
 | E1.08 | Síntesis de programas reutilizables | Pendiente |
 | E1.09 | Ejecución sobre entradas nuevas | Pendiente |
 | E1.10 | Benchmark experimental | Pendiente |
-| **E1.C1** | **Corte vertical: primera habilidad compilada de extremo a extremo** (`energy-market-pricing`) | **En curso (prioridad)**: .01 ✔, .02 ✔, .03 ✔ (aprobados); [.04](docs/research/E1.C1.04-evaluation-protocol.md): .04.01 casos congelados ✔, .04.02 verificador ampliado ✔, [reproducción](docs/research/E1.C1.04-reproduction.md) ✔, [.04.03 IR](docs/research/E1.C1.04.03-program-ir.md) ✔ (aprobados); **.05 compilador experimental**: código y [prerregistro](docs/research/E1.C1.05-preregistration.md) ✔, ejecución en curso |
+| **E1.C1** | **Corte vertical: primera habilidad compilada de extremo a extremo** (`energy-market-pricing`) | **En curso (prioridad)**: .01 ✔, .02 ✔, .03 ✔ (aprobados); [.04](docs/research/E1.C1.04-evaluation-protocol.md): .04.01 casos congelados ✔, .04.02 verificador ampliado ✔, [reproducción](docs/research/E1.C1.04-reproduction.md) ✔, [.04.03 IR](docs/research/E1.C1.04.03-program-ir.md) ✔ (aprobados); **.05 compilador experimental** ✔: [prerregistro](docs/research/E1.C1.05-preregistration.md) y [resultados](docs/research/E1.C1.05-compiler.md) (**pendientes de revisión**; evaluación reservada sin ejecutar) |
 
 **Experimentos de E1.04:**
 
@@ -699,3 +699,36 @@ Añade las entradas nuevas al final, con fecha (AAAA-MM-DD), qué se hizo y por 
     - 10 pruebas nuevas (51 en total); clippy pedantic, fmt y MSRV 1.85 sin avisos.
   - **Prerregistro** (`docs/research/E1.C1.05-preregistration.md`): reglas, ε, semilla, tolerancias, selección y
     abstención, fijadas antes de ejecutar. Traza de B3 sorteada: `f934679d2b`.
+
+- **2026-12-08 — E1.C1.05 Resultados del compilador** (`docs/research/E1.C1.05-compiler.md`; pendientes de
+  revisión).
+  - Los 18 programas se parametrizaron automáticamente: 107 sustituciones, todas por reglas genéricas, sin
+    intervenciones manuales.
+  - **C1:** 11 `verified`, 7 `invalid`.
+    - K6 (subgradiente) rechaza exactamente los 5 programas con el signo de los LMP mezclado: violaciones de 222
+      a 806 veces la tolerancia, frente a ≤ 0,006 en los demás.
+    - K2/K3 rechazan `results.pkl` y el código de salida 1.
+    - R1 es idéntico byte a byte a R0 en los 16 que llegan a K3.
+  - **Selección:** 3 grupos de salidas equivalentes, por tanto `underdetermined`. Se elige `c4a6381c0c`, del
+    grupo de 6, que coincide a posteriori con los 6 que pasan ambos verificadores. Los otros dos grupos son el
+    modelo con tomas y desfasadores, separado en dos por una ambigüedad nueva: el signo de `flow_MW`.
+  - **Ablaciones:**
+    - C1−S: 16 `verified`;
+    - C1−S0: 7 `verified`;
+    - las dos eligen el mismo programa, porque la mayoría era correcta y no porque detectaran el error. Sin las
+      citas del SKILL.md no hay K6.
+  - **Coste:** 0 tokens y 0 USD. Cómputo: 4 591 s en C1 (C1−S y C1−S0 salen de la caché). Pared: 27 min.
+  - **Desviación:** el primer lanzamiento falló al preparar la entrada, porque había unidades sin programa
+    (`final_program: null`). Se filtraron como en `reproduce.py`; ningún criterio cambió.
+  - **Conceptos de Rust:**
+    - aritmética `wrapping_*` (SplitMix64, SHA-256);
+    - alias de tipo para tuplas complejas;
+    - `#[expect(lint, reason)]`;
+    - `serde(tag = ...)` para enums con datos;
+    - `std::fmt::Write` con `write!` sobre `String`;
+    - `Box<dyn Error>` y `?` en el binario;
+    - `ExitCode`;
+    - `Command` para el frontend;
+    - binarios en `src/bin/`.
+
+  Siguiente, tras la revisión: evaluación reservada (B0–B3, C1 y ablaciones), solo con autorización.

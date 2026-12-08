@@ -1,0 +1,34 @@
+{
+  "decision": "selected",
+  "unit": "energy-market-pricing__pr2-missing-capped5-c4a6381c0c",
+  "underdetermined": true,
+  "clusters": [
+    {
+      "members": [
+        "energy-market-pricing__pr2-c16x5-20a6d2c2-0001",
+        "energy-market-pricing__pr2-c16x5-edf4d3be-0003",
+        "energy-market-pricing__pr2-missing-capped5-c284f1f922"
+      ],
+      "median_r1_seconds": 2.69
+    },
+    {
+      "members": [
+        "energy-market-pricing__pr2-c16x5-3d6e04a1-0003",
+        "energy-market-pricing__pr2-c16x5-b5860038-0003",
+        "energy-market-pricing__pr2-c16x5-ee1f4164-0001",
+        "energy-market-pricing__pr2-missing-capped5-54d14d3b90",
+        "energy-market-pricing__pr2-missing-capped5-c4a6381c0c",
+        "energy-market-pricing__pr2-missing-capped5-fda1aa167e"
+      ],
+      "median_r1_seconds": 2.76
+    },
+    {
+      "members": [
+        "energy-market-pricing__pr2-missing-capped5-2d63dc8940",
+        "energy-market-pricing__pr2-missing-capped5-f934679d2b"
+      ],
+      "median_r1_seconds": 67.05
+    }
+  ],
+  "reason": "11 candidato(s) verificados en 3 grupo(s) de salidas equivalentes; grupo elegido: 6 miembro(s), mediana R1 2.8 s; dentro del grupo, el de menor tiempo de R1"
+}
