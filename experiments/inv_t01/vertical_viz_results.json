@@ -1,0 +1,39 @@
+{
+  "phase": "INV-T01-Vertical-StockViz",
+  "status": "STOPPED_TEACHER_FAILED_INST1",
+  "total_spent_usd": 0.173626,
+  "teacher_inst1": {
+    "run": {
+      "turns": 15,
+      "stop_reason": "budget_or_api_stop",
+      "error_note": "BLOCKED_PHASE_PREFLIGHT(phase1a_teacher): phase_spent=0.173626 + est=0.248569 > 0.4",
+      "tokens": {
+        "input_tokens": 16,
+        "cache_creation": 12310,
+        "cache_read": 94559,
+        "output_tokens": 6603
+      },
+      "cost_usd": 0.173626,
+      "latency_s": 104.07
+    },
+    "verifier": {
+      "reward": 0,
+      "passed": false,
+      "ctrf_summary": {
+        "tests": 15,
+        "passed": 7,
+        "failed": 8,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "flaky": 0,
+        "suites": 1,
+        "start": 1796848138502,
+        "stop": 1796848142494,
+        "duration": 3992
+      },
+      "has_screenshot": false,
+      "verifier_tail": "\nPASSED ../tests/test_outputs.py::test_output_structure_and_files[/root/output/js/visualization.js-custom visualization.js]\nPASSED ../tests/test_outputs.py::test_output_structure_and_files[/root/output/css/style.css-style.css]\nPASSED ../tests/test_outputs.py::test_output_structure_and_files[/root/output/data/stock-descriptions.csv-stock-descriptions.csv]\nPASSED ../tests/test_outputs.py::test_output_structure_and_files[/root/output/data/indiv-stock-indiv-stock/ directory]\nPASSED ../tests/test_outputs.py::test_data_integrity\nERROR ../tests/test_outputs.py::test_bubble_chart_rendering - Failed: index.h...\nERROR ../tests/test_outputs.py::test_data_table - Failed: index.html not foun...\nERROR ../tests/test_outputs.py::test_tooltips_non_etf_and_etf - Failed: index...\nERROR ../tests/test_outputs.py::test_interactive_linking - Failed: index.html...\nERROR ../tests/test_outputs.py::test_market_cap_formatting - Failed: index.ht...\nERROR ../tests/test_outputs.py::test_sector_clustering - Failed: index.html n...\nERROR ../tests/test_outputs.py::test_legend_completeness - Failed: index.html...\nFAILED ../tests/test_outputs.py::test_output_structure_and_files[/root/output/index.html-index.html]\n==================== 1 failed, 7 passed, 7 errors in 3.98s =====================\n\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv"
+    }
+  }
+}

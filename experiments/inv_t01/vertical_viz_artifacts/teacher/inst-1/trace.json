@@ -1,0 +1,511 @@
+{
+  "turns": 15,
+  "stop_reason": "budget_or_api_stop",
+  "error_note": "BLOCKED_PHASE_PREFLIGHT(phase1a_teacher): phase_spent=0.173626 + est=0.248569 > 0.4",
+  "tokens": {
+    "input_tokens": 16,
+    "cache_creation": 12310,
+    "cache_read": 94559,
+    "output_tokens": 6603
+  },
+  "cost_usd": 0.173626,
+  "latency_s": 104.07,
+  "messages": [
+    {
+      "role": "user",
+      "content": "An expert reference skill is available at `/root/.claude/skills/d3-visualization/` (containing `SKILL.md` and helper scripts in `scripts/`). Read `SKILL.md` and relevant scripts first, then solve the task below and verify your generated web app with Playwright before finishing.\n\nPlease use D3.js (v6) to visualize input data stored at `/root/data/stock-descriptions.csv` and `/root/data/indiv-stock/` for company stock details and individual stock price histories.\nPlease return the output as a single-page web app at `/root/output/index.html`. I should be able to open it in a web browser.\nAlso make sure to generate files organized in the paths below to support this web app:\n- `/root/output/js/d3.v6.min.js`\n- `/root/output/js/visualization.js`\n- `/root/output/css/style.css`\n- `/root/output/data/`: copy the provided input data\n\nThis web-app should visualize the below two charts arranged side by side horizontally:\n- A bubble chart where each bubble maps to one stock:\n   1. The bubbles should be sized by market capitalization (use larger bubble for larger market cap). ETFs don't have market cap data, so size them uniformly\n   2. The bubbles should be colored by their corresponding sector, positioned by D3.js force simulation for clusters by sector: bubbles belonging to the same sector should be close together and organized into the same cluster by using forceX/forceY. Add legends to show the sector name of each color.\n   3. The clusters for each sector should be close together and centered reasonably in the chart (not scattered far away).\n   4. Use forceCollide to make sure there's no overlap of bubbles.\n   5. Each bubble should be labeled by its ticker symbol inside\n   6. When I hover over bubbles, it should show a tooltip with the bubble's ticker, name, and sector. (Note: ETF entries have no marketCap, country, or website data, so do not show tooltip for them)\n- A data table next to the bubble chart listing all 50 stocks with these columns: \"Ticker symbol\", \"Full company name\", \"Sector\", and \"Market cap\" (it should be formatted as an easy-to-read number e.g., \"1.64T\")\n- Also add functionality to connect the bubble chart and table: when user clicks a bubble, its row should be at the same time highlighted in the table, and vice versa.\n- ** All SVG <circle> elements must represent individual stock bubbles only. No auxiliary or decorative SVG circles are allowed. **\n- ** It is important to include a legend for the bubble chart, and the legend should be implemented as a div element.**\n- All text must be displayed in full without truncation."
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "I'll start by reading the skill documentation and examining the data files."
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_017vzxjiETWXb8duXQZXkdJ5",
+          "name": "run_bash",
+          "input": {
+            "command": "cat /root/.claude/skills/d3-visualization/SKILL.md"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_0165n6zBMpAqvy1vctzocd1w",
+          "name": "run_bash",
+          "input": {
+            "command": "ls /root/data/ && head -5 /root/data/stock-descriptions.csv && ls /root/data/indiv-stock/ | head -10"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_017vzxjiETWXb8duXQZXkdJ5",
+          "content": "EXIT_CODE=0\nSTDOUT:\n---\nname: d3js-visualization\ndescription: Build deterministic, verifiable data visualizations with D3.js (v6). Generate standalone HTML/SVG (and optional PNG) from local data files without external network dependencies. Use when tasks require charts, plots, axes/scales, legends, tooltips, or data-driven SVG output.\n---\n\n# D3.js Visualization Skill\n\nUse this skill to turn structured data (CSV/TSV/JSON) into **clean, reproducible** visualizations using **D3.js**. The goal is to produce **stable outputs** that can be verified by diffing files or hashing.\n\n## When to use\n\nActivate this skill when the user asks for any of the following:\n\n- “Make a chart/plot/graph/visualization”\n- bar/line/scatter/area/histogram/box/violin/heatmap\n- timelines, small multiples, faceting\n- axis ticks, scales, legends, tooltips\n- data-driven SVG output for a report or web page\n- converting data to a static SVG or HTML visualization\n\nIf the user only needs a quick table or summary, **don’t** use D3—use a spreadsheet or plain markdown instead.\n\n---\n\n## Inputs you should expect\n\n- One or more local data files: `*.csv`, `*.tsv`, `*.json`\n- A chart intent:\n  - chart type (or you infer the best type)\n  - x/y fields and aggregation rules\n  - sorting/filtering rules\n  - dimensions (width/height) and margins\n  - color rules (categorical / sequential)\n  - any labeling requirements (title, axis labels, units)\n- Output constraints:\n  - “static only”, “no animation”, “must be deterministic”, “offline”, etc.\n\nIf details are missing, **make reasonable defaults** and document them in comments near the top of the output file.\n\n---\n\n## Outputs you should produce\n\nPrefer producing **all of** the following when feasible:\n\n1. `dist/chart.html` — standalone HTML that renders the visualization\n2. `dist/chart.svg` — exported SVG (stable and diff-friendly)\n3. (Optional) `dist/chart.png` — if the task explicitly needs a raster image\n\nAlways keep outputs in a predictable folder (default: `dist/`), unless the task specifies paths.\n\n---\n\n## Determinism rules (non-negotiable)\n\nTo keep results stable across runs and machines:\n\n### Data determinism\n- **Sort** input rows deterministically before binding to marks (e.g., by x then by category).\n- Use stable grouping order (explicit `Array.from(grouped.keys()).sort()`).\n- Avoid locale-dependent formatting unless fixed (use `d3.format`, `d3.timeFormat` with explicit formats).\n\n### Rendering determinism\n- **No randomness**: do not use `Math.random()` or `d3-random`.\n- **No transitions/animations** by default (transitions can introduce timing variance).\n- **Fixed** `width`, `height`, `margin`, `viewBox`.\n- Use **explicit tick counts** only when needed; otherwise rely on D3 defaults but keep domains fixed.\n- Avoid layout algorithms with non-deterministic iteration unless you control seeds/iterations (e.g., force simulation). If a force layout is required:\n  - fix the tick count,\n  - fix initial positions deterministically (e.g., sorted node\n...[truncated]"
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_0165n6zBMpAqvy1vctzocd1w",
+          "content": "EXIT_CODE=0\nSTDOUT:\nindiv-stock\nstock-descriptions.csv\n,ticker,sector,full name,marketCap,fullTimeEmployees,longBusinessSummary,country,website,returnOnEquity,revenuePerShare,bookValue,yield,beta\n0,AMZN,Information Technology,\"Amazon.com, Inc.\",1641026945024.0,1608000.0,\"Amazon.com, Inc. engages in the retail sale of consumer products and subscriptions in North America and internationally. The company operates through three segments: North America, International, and Amazon Web Services (AWS). It sells merchandise and content purchased for resale from third-party sellers through physical and online stores. The company also manufactures and sells electronic devices, including Kindle, Fire tablets, Fire TVs, Rings, and Echo and other devices; provides Kindle Direct Publishing, an online service that allows independent authors and publishers to make their books available in the Kindle Store; and develops and produces media content. In addition, it offers programs that enable sellers to sell their products on its websites, as well as its stores; and programs that allow authors, musicians, filmmakers, Twitch streamers, skill and app developers, and others to publish and sell content. Further, the company provides compute, storage, database, analytics, machine learning, and other services, as well as fulfillment, advertising, publishing, and digital content subscriptions. Additionally, it offers Amazon Prime, a membership program, which provides free shipping of various items; access to streaming of movies and series; and other services. The company serves consumers, sellers, developers, enterprises, and content creators. Amazon.com, Inc. was incorporated in 1994 and is headquartered in Seattle, Washington.\",United States,https://www.amazon.com,0.28806,928.502,271.601,,1.114665\n1,MSFT,Information Technology,Microsoft Corporation,2252284624896.0,181000.0,\"Microsoft Corporation develops, licenses, and supports software, services, devices, and solutions worldwide. Its Productivity and Business Processes segment offers Office, Exchange, SharePoint, Microsoft Teams, Office 365 Security and Compliance, and Skype for Business, as well as related Client Access Licenses (CAL); Skype, Outlook.com, OneDrive, and LinkedIn; and Dynamics 365, a set of cloud-based and on-premises business solutions for organizations and enterprise divisions. Its Intelligent Cloud segment licenses SQL, Windows Servers, Visual Studio, System Center, and related CALs; GitHub that provides a collaboration platform and code hosting service for developers; and Azure, a cloud platform. It also offers support services and Microsoft consulting services to assist customers in developing, deploying, and managing Microsoft server and desktop solutions; and training and certification on Microsoft products. Its More Personal Computing segment provides Windows original equipment manufacturer (OEM) licensing and other non-volume licensing of the Windows operating system; Windows Commercial, such as \n...[truncated]"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01AHG1tdC8NdfChwnSCAZfAg",
+          "name": "run_bash",
+          "input": {
+            "command": "cat /root/data/stock-descriptions.csv | head -60"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_01FQkwv5frLxDBFijhKBnWdd",
+          "name": "run_bash",
+          "input": {
+            "command": "ls /root/data/indiv-stock/ | head -20 && cat /root/data/indiv-stock/AMZN.csv | head -5"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01AHG1tdC8NdfChwnSCAZfAg",
+          "content": "EXIT_CODE=0\nSTDOUT:\n,ticker,sector,full name,marketCap,fullTimeEmployees,longBusinessSummary,country,website,returnOnEquity,revenuePerShare,bookValue,yield,beta\n0,AMZN,Information Technology,\"Amazon.com, Inc.\",1641026945024.0,1608000.0,\"Amazon.com, Inc. engages in the retail sale of consumer products and subscriptions in North America and internationally. The company operates through three segments: North America, International, and Amazon Web Services (AWS). It sells merchandise and content purchased for resale from third-party sellers through physical and online stores. The company also manufactures and sells electronic devices, including Kindle, Fire tablets, Fire TVs, Rings, and Echo and other devices; provides Kindle Direct Publishing, an online service that allows independent authors and publishers to make their books available in the Kindle Store; and develops and produces media content. In addition, it offers programs that enable sellers to sell their products on its websites, as well as its stores; and programs that allow authors, musicians, filmmakers, Twitch streamers, skill and app developers, and others to publish and sell content. Further, the company provides compute, storage, database, analytics, machine learning, and other services, as well as fulfillment, advertising, publishing, and digital content subscriptions. Additionally, it offers Amazon Prime, a membership program, which provides free shipping of various items; access to streaming of movies and series; and other services. The company serves consumers, sellers, developers, enterprises, and content creators. Amazon.com, Inc. was incorporated in 1994 and is headquartered in Seattle, Washington.\",United States,https://www.amazon.com,0.28806,928.502,271.601,,1.114665\n1,MSFT,Information Technology,Microsoft Corporation,2252284624896.0,181000.0,\"Microsoft Corporation develops, licenses, and supports software, services, devices, and solutions worldwide. Its Productivity and Business Processes segment offers Office, Exchange, SharePoint, Microsoft Teams, Office 365 Security and Compliance, and Skype for Business, as well as related Client Access Licenses (CAL); Skype, Outlook.com, OneDrive, and LinkedIn; and Dynamics 365, a set of cloud-based and on-premises business solutions for organizations and enterprise divisions. Its Intelligent Cloud segment licenses SQL, Windows Servers, Visual Studio, System Center, and related CALs; GitHub that provides a collaboration platform and code hosting service for developers; and Azure, a cloud platform. It also offers support services and Microsoft consulting services to assist customers in developing, deploying, and managing Microsoft server and desktop solutions; and training and certification on Microsoft products. Its More Personal Computing segment provides Windows original equipment manufacturer (OEM) licensing and other non-volume licensing of the Windows operating system; Windows Commercial, such as volume licensing of the Windows ope\n...[truncated]"
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01FQkwv5frLxDBFijhKBnWdd",
+          "content": "EXIT_CODE=0\nSTDOUT:\nAAPL.csv\nAMD.csv\nAMZN.csv\nBA.csv\nBAC.csv\nBLK.csv\nC.csv\nCLR.csv\nCSCO.csv\nCSL.csv\nDVN.csv\nEOG.csv\nFB.csv\nFDX.csv\nGE.csv\nHFC.csv\nHON.csv\nINTC.csv\nJPM.csv\nMA.csv\n,Date,Low,Open,Volume,High,Close,Adjusted Close\n4689,2016-01-04,627.510009765625,656.2899780273438,9314500,657.719970703125,636.989990234375,636.989990234375\n4690,2016-01-05,627.6500244140625,646.8599853515625,5822600,646.9099731445312,633.7899780273438,633.7899780273438\n4691,2016-01-06,620.3099975585938,622.0,5329200,639.7899780273438,632.6500244140625,632.6500244140625\n4692,2016-01-07,605.2100219726562,621.7999877929688,7074900,630.0,607.9400024414062,607.9400024414062\n\n"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01HmNnnDTHGZWmRxcueaMuK5",
+          "name": "run_bash",
+          "input": {
+            "command": "python3 -c \"\nimport csv\nwith open('/root/data/stock-descriptions.csv') as f:\n    reader = csv.DictReader(f)\n    rows = list(reader)\n    print(f'Total rows: {len(rows)}')\n    sectors = set()\n    etfs = []\n    for r in rows:\n        sectors.add(r['sector'])\n        if not r['marketCap'] or r['marketCap'] == '':\n            etfs.append(r['ticker'])\n    print(f'Sectors: {sorted(sectors)}')\n    print(f'ETFs (no marketCap): {etfs}')\n    print()\n    for r in rows[:5]:\n        print(r['ticker'], r['sector'], r['marketCap'][:10] if r['marketCap'] else 'N/A')\n\"\n"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_013ARmNQ1ndZpTTt4iYmSXQU",
+          "name": "run_bash",
+          "input": {
+            "command": "ls /root/data/indiv-stock/"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01HmNnnDTHGZWmRxcueaMuK5",
+          "content": "EXIT_CODE=0\nSTDOUT:\nTotal rows: 50\nSectors: ['ETF', 'Energy', 'Financial', 'Industry', 'Information Technology']\nETFs (no marketCap): ['SPY', 'VOO', 'QQQ', 'GLD', 'XLF', 'VWO', 'XLU', 'XLV', 'VEA', 'VTV']\n\nAMZN Information Technology 1641026945\nMSFT Information Technology 2252284624\nAAPL Information Technology 2676055080\nINTC Information Technology 1932163973\nNFLX Information Technology 1689723207\n\n"
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_013ARmNQ1ndZpTTt4iYmSXQU",
+          "content": "EXIT_CODE=0\nSTDOUT:\nAAPL.csv\nAMD.csv\nAMZN.csv\nBA.csv\nBAC.csv\nBLK.csv\nC.csv\nCLR.csv\nCSCO.csv\nCSL.csv\nDVN.csv\nEOG.csv\nFB.csv\nFDX.csv\nGE.csv\nHFC.csv\nHON.csv\nINTC.csv\nJPM.csv\nMA.csv\nMET.csv\nMMM.csv\nMPC.csv\nMRO.csv\nMSFT.csv\nNEE.csv\nNFLX.csv\nNLSN.csv\nNVDA.csv\nPXD.csv\nRHI.csv\nRY.csv\nSCHW.csv\nTRGP.csv\nTSLA.csv\nTSM.csv\nUPS.csv\nV.csv\nWFC.csv\nXOM.csv\ngld.csv\nqqq.csv\nspy.csv\nvea.csv\nvoo.csv\nvtv.csv\nvwo.csv\nxlf.csv\nxlu.csv\nxlv.csv\n\n"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_017x8HA6hFr8YWmcUxQEhcrD",
+          "name": "run_bash",
+          "input": {
+            "command": "python3 -c \"\nimport csv\nwith open('/root/data/stock-descriptions.csv') as f:\n    reader = csv.DictReader(f)\n    rows = list(reader)\n    for r in rows:\n        print(r['ticker'], '|', r['sector'], '|', r['full name'], '|', r['marketCap'][:15] if r['marketCap'] else 'N/A')\n\"\n"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_017x8HA6hFr8YWmcUxQEhcrD",
+          "content": "EXIT_CODE=0\nSTDOUT:\nAMZN | Information Technology | Amazon.com, Inc. | 1641026945024.0\nMSFT | Information Technology | Microsoft Corporation | 2252284624896.0\nAAPL | Information Technology | Apple Inc. | 2676055080960.0\nINTC | Information Technology | Intel Corporation | 193216397312.0\nNFLX | Information Technology | Netflix, Inc. | 168972320768.0\nCSCO | Information Technology | Cisco Systems, Inc. | 232508899328.0\nAMD | Information Technology | Advanced Micro Devices, Inc. | 184640258048.0\nFB | Information Technology | Meta Platforms, Inc. | 589272776704.0\nNVDA | Information Technology | NVIDIA Corporation | 659208732672.0\nTSM | Information Technology | Taiwan Semiconductor Manufacturing Company Limited | 553428582400.0\nBA | Industry | The Boeing Company | 113843945472.0\nTSLA | Industry | Tesla, Inc. | 935729627136.0\nCSL | Industry | Carlisle Companies Incorporated | 12796552192.0\nFDX | Industry | FedEx Corporation | 58004361216.0\nGE | Industry | General Electric Company | 105084002304.0\nHON | Industry | Honeywell International Inc. | 133542674432.0\nMMM | Industry | 3M Company | 84705558528.0\nNLSN | Industry | Nielsen Holdings plc | 8785813504.0\nRHI | Industry | Robert Half International Inc. | 13321060352.0\nUPS | Industry | United Parcel Service, Inc. | 175445098496.0\nMPC | Energy | Marathon Petroleum Corporation | 45047865344.0\nCLR | Energy | Continental Resources, Inc. | 22289037312.0\nHFC | Energy | HF Sinclair Corporation | 5931642880.0\nMRO | Energy | Marathon Oil Corporation | 16939173888.0\nPXD | Energy | Pioneer Natural Resources Company | 58258157568.0\nTRGP | Energy | Targa Resources Corp. | 16051697664.0\nDVN | Energy | Devon Energy Corporation | 39456538624.0\nNEE | Energy | NextEra Energy, Inc. | 161670889472.0\nEOG | Energy | EOG Resources, Inc. | 67788046336.0\nXOM | Energy | Exxon Mobil Corporation | 358105841664.0\nJPM | Financial | JPMorgan Chase & Co. | 413688692736.0\nV | Financial | Visa Inc. | 425984884736.0\nMA | Financial | Mastercard Incorporated | 339492438016.0\nC | Financial | Citigroup Inc. | 113604034560.0\nBAC | Financial | Bank of America Corporation | 345982500864.0\nWFC | Financial | Wells Fargo & Company | 196144660480.0\nSCHW | Financial | The Charles Schwab Corporation | 163315810304.0\nMET | Financial | MetLife, Inc. | 56476585984.0\nBLK | Financial | BlackRock, Inc. | 112296706048.0\nRY | Financial | Royal Bank of Canada | 159908069376.0\nSPY | ETF | SPDR S&P 500 ETF Trust | N/A\nVOO | ETF | Vanguard S&P 500 ETF | N/A\nQQQ | ETF | Invesco QQQ Trust | N/A\nGLD | ETF | SPDR Gold Shares | N/A\nXLF | ETF | Financial Select Sector SPDR Fund | N/A\nVWO | ETF | Vanguard FTSE Emerging Markets Index Fund ETF Shares | N/A\nXLU | ETF | Utilities Select Sector SPDR Fund | N/A\nXLV | ETF | The Select Sector SPDR Trust - The Health Care Select Sector SPDR Fund | N/A\nVEA | ETF | Vanguard FTSE Developed Markets Index Fund ETF Shares | N/A\nVTV | ETF | Vanguard Value Index Fund ETF Shares | N/A\n\n"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01LsyC168vDhuYRf5SWymxX9",
+          "name": "run_bash",
+          "input": {
+            "command": "cat /root/.claude/skills/d3-visualization/scripts/setup_d3.sh"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_01SYHmbJJTtreHpj5GnpBxhJ",
+          "name": "run_bash",
+          "input": {
+            "command": "ls /root/.claude/skills/d3-visualization/scripts/"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01LsyC168vDhuYRf5SWymxX9",
+          "content": "EXIT_CODE=1\nSTDERR:\ncat: /root/.claude/skills/d3-visualization/scripts/setup_d3.sh: No such file or directory\n\n"
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01SYHmbJJTtreHpj5GnpBxhJ",
+          "content": "EXIT_CODE=0\nSTDOUT:\nbubble_chart_example.js\ncheck_tooltip.js\ninteractive_table_example.js\ntooltip_handler.js\n\n"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01F83sQU6Rq3UZaNXcEVHZvK",
+          "name": "run_bash",
+          "input": {
+            "command": "cat /root/.claude/skills/d3-visualization/scripts/bubble_chart_example.js"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_015WcxMzZDaP4g53d5WusyfZ",
+          "name": "run_bash",
+          "input": {
+            "command": "cat /root/.claude/skills/d3-visualization/scripts/tooltip_handler.js && cat /root/.claude/skills/d3-visualization/scripts/interactive_table_example.js"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01F83sQU6Rq3UZaNXcEVHZvK",
+          "content": "EXIT_CODE=0\nSTDOUT:\n/**\n * Complete Bubble Chart Example with Force Simulation\n *\n * This example shows how to create a clustered bubble chart with:\n * - Force-directed layout\n * - Collision detection\n * - Color coding by category\n * - Size scaling by value\n */\n\n// Configuration\nconst width = 800;\nconst height = 600;\nconst margin = {top: 20, right: 20, bottom: 20, left: 20};\n\n// Create SVG\nconst svg = d3.select('#chart')\n    .append('svg')\n    .attr('width', width)\n    .attr('height', height);\n\n// Load and process data\nd3.csv('/data/stocks.csv').then(data => {\n    // Parse numbers\n    data.forEach(d => {\n        d.value = d.marketCap ? +d.marketCap : null;\n        d.ticker = d.ticker;\n        d.sector = d.sector;\n    });\n\n    createBubbleChart(data);\n});\n\nfunction createBubbleChart(data) {\n    // Setup scales\n    const radiusScale = d3.scaleSqrt()\n        .domain([0, d3.max(data, d => d.value || 0)])\n        .range([5, 50]);\n\n    const colorScale = d3.scaleOrdinal()\n        .domain([...new Set(data.map(d => d.sector))])\n        .range(d3.schemeCategory10);\n\n    // Calculate radius for each data point\n    data.forEach(d => {\n        if (d.value === null || isNaN(d.value)) {\n            d.radius = 10; // Uniform size for missing data\n            d.hasValue = false;\n        } else {\n            d.radius = radiusScale(d.value);\n            d.hasValue = true;\n        }\n    });\n\n    // Create force simulation\n    const simulation = d3.forceSimulation(data)\n        .force('center', d3.forceCenter(width / 2, height / 2))\n        .force('collide', d3.forceCollide(d => d.radius + 2))\n        .force('charge', d3.forceManyBody().strength(-30));\n\n    // Optional: Cluster by sector\n    const sectors = [...new Set(data.map(d => d.sector))];\n    const sectorPositions = {};\n    sectors.forEach((sector, i) => {\n        const angle = (i / sectors.length) * 2 * Math.PI;\n        sectorPositions[sector] = {\n            x: width / 2 + Math.cos(angle) * 150,\n            y: height / 2 + Math.sin(angle) * 150\n        };\n    });\n\n    simulation\n        .force('x', d3.forceX(d => sectorPositions[d.sector].x).strength(0.5))\n        .force('y', d3.forceY(d => sectorPositions[d.sector].y).strength(0.5));\n\n    // Create bubbles\n    const bubbles = svg.selectAll('circle')\n        .data(data)\n        .join('circle')\n        .attr('class', 'bubble')\n        .attr('r', d => d.radius)\n        .attr('fill', d => colorScale(d.sector))\n        .attr('opacity', 0.7)\n        .on('mouseover', function(event, d) {\n            // Only show tooltip if has complete data\n            if (d.sector !== 'ETF') {\n                showTooltip(event, d);\n            }\n        })\n        .on('mouseout', hideTooltip)\n        .on('click', function(event, d) {\n            selectBubble(d.ticker);\n        });\n\n    // Update positions on each tick\n    simulation.on('tick', () => {\n        bubbles\n            .attr('cx', d => d.x)\n            .attr('cy', d => d.y);\n    });\n}\n\nfunction showTooltip(event, d) {\n\n...[truncated]"
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_015WcxMzZDaP4g53d5WusyfZ",
+          "content": "EXIT_CODE=0\nSTDOUT:\n/**\n * Reusable Tooltip Handler for D3.js Visualizations\n *\n * Provides a flexible tooltip system with:\n * - Conditional display based on data properties\n * - Customizable content templates\n * - Automatic positioning\n * - CSS class-based visibility\n */\n\nclass TooltipHandler {\n    constructor(options = {}) {\n        this.selector = options.selector || '#tooltip';\n        this.offsetX = options.offsetX || 10;\n        this.offsetY = options.offsetY || -10;\n        this.shouldShow = options.shouldShow || (() => true);\n        this.formatContent = options.formatContent || this.defaultFormat;\n\n        this.tooltip = d3.select(this.selector);\n\n        // Create tooltip if it doesn't exist\n        if (this.tooltip.empty()) {\n            this.tooltip = d3.select('body')\n                .append('div')\n                .attr('id', this.selector.replace('#', ''))\n                .attr('class', 'tooltip');\n        }\n    }\n\n    /**\n     * Show tooltip for a data point\n     * @param {Event} event - Mouse event\n     * @param {Object} data - Data point\n     */\n    show(event, data) {\n        // Check if tooltip should be shown for this data\n        if (!this.shouldShow(data)) {\n            return;\n        }\n\n        const content = this.formatContent(data);\n\n        this.tooltip\n            .classed('visible', true)\n            .html(content)\n            .style('left', (event.pageX + this.offsetX) + 'px')\n            .style('top', (event.pageY + this.offsetY) + 'px');\n    }\n\n    /**\n     * Hide tooltip\n     */\n    hide() {\n        this.tooltip.classed('visible', false);\n    }\n\n    /**\n     * Move tooltip to follow mouse\n     * @param {Event} event - Mouse event\n     */\n    move(event) {\n        if (this.tooltip.classed('visible')) {\n            this.tooltip\n                .style('left', (event.pageX + this.offsetX) + 'px')\n                .style('top', (event.pageY + this.offsetY) + 'px');\n        }\n    }\n\n    /**\n     * Default content formatter\n     * @param {Object} data - Data point\n     * @returns {string} HTML content\n     */\n    defaultFormat(data) {\n        return `\n            <strong>${data.name || data.id}</strong><br/>\n            ${data.value ? 'Value: ' + data.value : ''}\n        `;\n    }\n\n    /**\n     * Attach tooltip handlers to D3 selection\n     * @param {d3.Selection} selection - D3 selection\n     */\n    attach(selection) {\n        const self = this;\n\n        selection\n            .on('mouseover', function(event, d) {\n                self.show(event, d);\n            })\n            .on('mousemove', function(event) {\n                self.move(event);\n            })\n            .on('mouseout', function() {\n                self.hide();\n            });\n\n        return selection;\n    }\n}\n\n// Example usage patterns\n\n/**\n * Example 1: Basic tooltip\n */\nfunction example1() {\n    const tooltip = new TooltipHandler();\n\n    d3.selectAll('circle')\n        .on('mouseover', (event, d) => tooltip.show(event, d))\n        .on('mouseout', () =>\n...[truncated]"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01SXRdRKxe9J7qGvwjQHqd1T",
+          "name": "run_bash",
+          "input": {
+            "command": "cat /root/.claude/skills/d3-visualization/scripts/check_tooltip.js && cat /root/.claude/skills/d3-visualization/scripts/interactive_table_example.js"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01SXRdRKxe9J7qGvwjQHqd1T",
+          "content": "EXIT_CODE=0\nSTDOUT:\n/**\n * Tooltip Implementation Checker\n *\n * This script helps verify tooltip implementation follows best practices:\n * 1. Tooltips use CSS class for visibility\n * 2. Tooltips are conditionally displayed\n * 3. Tooltip content matches data\n */\n\n// Example: Check if tooltip element exists\nfunction checkTooltipSetup() {\n    const tooltip = document.getElementById('tooltip');\n\n    if (!tooltip) {\n        console.error('❌ Tooltip element not found');\n        return false;\n    }\n\n    console.log('✓ Tooltip element exists');\n\n    // Check CSS classes\n    const classes = window.getComputedStyle(tooltip).cssText;\n    console.log('Tooltip computed styles:', classes);\n\n    return true;\n}\n\n// Example: Verify tooltip has .visible class mechanism\nfunction checkTooltipVisibility() {\n    const tooltip = document.getElementById('tooltip');\n    const hasVisibleClass = tooltip.classList.contains('visible');\n\n    console.log('Tooltip has .visible class:', hasVisibleClass);\n    console.log('Tooltip opacity:', window.getComputedStyle(tooltip).opacity);\n\n    return true;\n}\n\n// Example: Test tooltip content\nfunction testTooltipContent(sampleData) {\n    const tooltip = document.getElementById('tooltip');\n\n    // Simulate showing tooltip\n    tooltip.classList.add('visible');\n    tooltip.innerHTML = `\n        <strong>${sampleData.ticker}</strong><br/>\n        ${sampleData.name}<br/>\n        Sector: ${sampleData.sector}\n    `;\n\n    console.log('Tooltip content:', tooltip.innerHTML);\n\n    // Clean up\n    setTimeout(() => {\n        tooltip.classList.remove('visible');\n    }, 1000);\n}\n\n// Run checks\nif (typeof document !== 'undefined') {\n    console.log('=== Tooltip Implementation Check ===');\n    checkTooltipSetup();\n    checkTooltipVisibility();\n}\n/**\n * Interactive Data Table Example\n *\n * Creates a sortable, filterable data table that links with charts.\n * Features:\n * - Two-way highlighting (click table row -> highlight chart element)\n * - Formatted numbers\n * - Click to sort columns\n */\n\nfunction createInteractiveTable(data) {\n    const container = d3.select('#table-container');\n\n    // Create table structure\n    const table = container.append('table')\n        .attr('id', 'data-table');\n\n    // Define columns\n    const columns = [\n        {key: 'ticker', label: 'Ticker', format: d => d},\n        {key: 'name', label: 'Company Name', format: d => d},\n        {key: 'sector', label: 'Sector', format: d => d},\n        {key: 'marketCap', label: 'Market Cap', format: formatNumber}\n    ];\n\n    // Create header\n    const thead = table.append('thead');\n    const headerRow = thead.append('tr');\n\n    headerRow.selectAll('th')\n        .data(columns)\n        .join('th')\n        .text(d => d.label)\n        .on('click', function(event, col) {\n            sortTable(data, col.key);\n        })\n        .style('cursor', 'pointer');\n\n    // Create body\n    const tbody = table.append('tbody');\n\n    function renderTable(data) {\n        const rows = tbody.selectAll('tr')\n     \n...[truncated]"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Now I have a good understanding of the data and skill. Let me set up the output directory structure and copy the data:"
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_01HgLZHNCxP8EvoB462m2aYo",
+          "name": "run_bash",
+          "input": {
+            "command": "mkdir -p /root/output/js /root/output/css /root/output/data/indiv-stock\ncp -r /root/data/stock-descriptions.csv /root/output/data/\ncp -r /root/data/indiv-stock/* /root/output/data/indiv-stock/\nls /root/output/data/"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_0151dLWVs1pxxhKwGd3JKotF",
+          "name": "run_bash",
+          "input": {
+            "command": "# Get D3 v6\nfind / -name \"d3.v6.min.js\" 2>/dev/null | head -5"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01HgLZHNCxP8EvoB462m2aYo",
+          "content": "EXIT_CODE=0\nSTDOUT:\nindiv-stock\nstock-descriptions.csv\n\n"
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_0151dLWVs1pxxhKwGd3JKotF",
+          "content": "EXIT_CODE=0\n"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01GLGGyQY73zfg6juNKRt4Li",
+          "name": "run_bash",
+          "input": {
+            "command": "find / -name \"d3*.js\" 2>/dev/null | head -10"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_01E1Pt7ykJGZ5GrmZPvKjSwq",
+          "name": "run_bash",
+          "input": {
+            "command": "which npm node && node --version"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01GLGGyQY73zfg6juNKRt4Li",
+          "content": "EXIT_CODE=0\n"
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01E1Pt7ykJGZ5GrmZPvKjSwq",
+          "content": "EXIT_CODE=0\nSTDOUT:\n/usr/bin/npm\n/usr/bin/node\nv18.19.1\n\n"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01NNxQjo7Uv2VAGPWLj6jA95",
+          "name": "run_bash",
+          "input": {
+            "command": "cd /tmp && npm pack d3@6 2>/dev/null | tail -3 || echo \"trying cdn download\"\n# Try to get d3 v6 from npm cache or download\nnpm install d3@6 --prefix /tmp/d3pkg 2>&1 | tail -5"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01NNxQjo7Uv2VAGPWLj6jA95",
+          "content": "EXIT_CODE=0\nSTDOUT:\nd3-6.7.0.tgz\n\nadded 37 packages in 3s\n\n"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01Ai8acZLGEoxwyFP6NqNQpk",
+          "name": "run_bash",
+          "input": {
+            "command": "find /tmp/d3pkg -name \"d3.min.js\" 2>/dev/null | head -5"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01Ai8acZLGEoxwyFP6NqNQpk",
+          "content": "EXIT_CODE=0\nSTDOUT:\n/tmp/d3pkg/node_modules/d3/dist/d3.min.js\n\n"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01M8sLxNR4LddXyJwHv2U4yi",
+          "name": "run_bash",
+          "input": {
+            "command": "cp /tmp/d3pkg/node_modules/d3/dist/d3.min.js /root/output/js/d3.v6.min.js\nls -la /root/output/js/"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01M8sLxNR4LddXyJwHv2U4yi",
+          "content": "EXIT_CODE=0\nSTDOUT:\ntotal 276\ndrwxr-xr-x 2 root root   4096 Dec  9 20:27 .\ndrwxr-xr-x 5 root root   4096 Dec  9 20:27 ..\n-rw-r--r-- 1 root root 270687 Dec  9 20:27 d3.v6.min.js\n\n"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Now let me create the CSS file:"
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_01TjyPjGBc9EkUarQQEfh8G8",
+          "name": "run_bash",
+          "input": {
+            "command": "cat > /root/output/css/style.css << 'EOF'\n/* ===== Global Reset & Base ===== */\n* {\n  box-sizing: border-box;\n  margin: 0;\n  padding: 0;\n}\n\nbody {\n  font-family: 'Segoe UI', Arial, sans-serif;\n  background: #f0f2f5;\n  color: #222;\n  min-height: 100vh;\n}\n\nh1 {\n  text-align: center;\n  padding: 18px 0 10px;\n  font-size: 1.6rem;\n  color: #1a2340;\n  letter-spacing: 0.5px;\n}\n\n/* ===== Layout ===== */\n#app {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  padding: 0 16px 32px;\n}\n\n#main-content {\n  display: flex;\n  flex-direction: row;\n  align-items: flex-start;\n  gap: 24px;\n  width: 100%;\n  max-width: 1600px;\n  margin-top: 12px;\n}\n\n/* ===== Bubble Chart Panel ===== */\n#chart-panel {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  background: #fff;\n  border-radius: 12px;\n  box-shadow: 0 2px 12px rgba(0,0,0,0.10);\n  padding: 18px 16px 14px;\n  flex: 0 0 auto;\n  min-width: 560px;\n}\n\n#chart-panel h2 {\n  font-size: 1.05rem;\n  color: #1a2340;\n  margin-bottom: 10px;\n  font-weight: 600;\n}\n\n#bubble-chart {\n  display: block;\n}\n\n/* ===== Legend (div-based) ===== */\n#legend {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px 18px;\n  margin-top: 12px;\n  justify-content: center;\n  padding: 8px 10px;\n  background: #f7f8fa;\n  border-radius: 8px;\n  width: 100%;\n}\n\n.legend-item {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 0.82rem;\n  color: #333;\n  white-space: nowrap;\n}\n\n.legend-swatch {\n  width: 14px;\n  height: 14px;\n  border-radius: 50%;\n  flex-shrink: 0;\n  border: 1.5px solid rgba(0,0,0,0.15);\n}\n\n/* ===== Table Panel ===== */\n#table-panel {\n  flex: 1 1 0;\n  background: #fff;\n  border-radius: 12px;\n  box-shadow: 0 2px 12px rgba(0,0,0,0.10);\n  padding: 18px 16px 14px;\n  overflow: hidden;\n  min-width: 0;\n}\n\n#table-panel h2 {\n  font-size: 1.05rem;\n  color: #1a2340;\n  margin-bottom: 10px;\n  font-weight: 600;\n}\n\n#table-wrapper {\n  overflow-y: auto;\n  max-height: 680px;\n  border-radius: 6px;\n  border: 1px solid #e0e4ea;\n}\n\n#stock-table {\n  width: 100%;\n  border-collapse: collapse;\n  font-size: 0.85rem;\n}\n\n#stock-table thead {\n  position: sticky;\n  top: 0;\n  z-index: 2;\n  background: #1a2340;\n  color: #fff;\n}\n\n#stock-table thead th {\n  padding: 10px 12px;\n  text-align: left;\n  font-weight: 600;\n  white-space: nowrap;\n  letter-spacing: 0.3px;\n}\n\n#stock-table tbody tr {\n  border-bottom: 1px solid #eef0f4;\n  cursor: pointer;\n  transition: background 0.15s;\n}\n\n#stock-table tbody tr:hover {\n  background: #eef3ff;\n}\n\n#stock-table tbody tr.highlighted {\n  background: #ffd966 !important;\n  font-weight: 600;\n}\n\n#stock-table tbody td {\n  padding: 8px 12px;\n  white-space: nowrap;\n}\n\n#stock-table tbody td:nth-child(2) {\n  white-space: normal;\n  min-width: 160px;\n}\n\n/* ===== Bubble Chart SVG ===== */\n.bubble {\n  cursor: pointer;\n  stroke-width: 1.5px;\n  transition: opacity 0.2s;\n}\n\n.bubble:hover {\n  stroke-width: 2.5px;\n  opacity: 1 !important;\n}\n\n.bubble.selected {\n  stroke: #222 !important;\n  stroke-width: 3px;\n  opacity: 1 !important;\n}\n\n.bubble-label {\n  pointer-events: none;\n  font-size: 10px;\n  font-weight: 700;\n  fill: #fff;\n  text-anchor: middle;\n  dominant-baseline: central;\n  text-shadow: 0 1px 2px rgba(0,0,0,0.4);\n}\n\n/* ===== Tooltip ===== */\n#tooltip {\n  position: fixed;\n  background: rgba(20, 30, 60, 0.93);\n  color: #fff;\n  padding: 10px 14px;\n  border-radius: 8px;\n  font-size: 0.82rem;\n  pointer-events: none;\n  opacity: 0;\n  transition: opacity 0.15s;\n  z-index: 9999;\n  max-width: 260px;\n  line-height: 1.6;\n  box-shadow: 0 4px 16px rgba(0,0,0,0.25);\n}\n\n#tooltip.visible {\n  opacity: 1;\n}\n\n#tooltip .tt-ticker {\n  font-size: 1rem;\n  font-weight: 700;\n  margin-bottom: 2px;\n}\n\n#tooltip .tt-name {\n  font-size: 0.8rem;\n  color: #c8d4f0;\n  margin-bottom: 4px;\n}\n\n#tooltip .tt-sector {\n  font-size: 0.78rem;\n  color: #a0b4d8;\n}\nEOF\necho \"CSS created\""
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01TjyPjGBc9EkUarQQEfh8G8",
+          "content": "EXIT_CODE=0\nSTDOUT:\nCSS created\n\n"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Now let me create the main visualization JavaScript:"
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_01Ao15aekZYz3G48YBeArDdH",
+          "name": "run_bash",
+          "input": {
+            "command": "cat > /root/output/js/visualization.js << 'JSEOF'\n/**\n * Stock Bubble Chart + Interactive Table\n * D3.js v6 — deterministic, no external network calls\n */\n\n(function () {\n  \"use strict\";\n\n  /* ── dimensions ── */\n  const W = 620, H = 640;\n  const PAD = 18;\n\n  /* ── colour palette (one per sector, deterministic) ── */\n  const SECTOR_ORDER = [\n    \"Information Technology\",\n    \"Industry\",\n    \"Energy\",\n    \"Financial\",\n    \"ETF\"\n  ];\n\n  const SECTOR_COLORS = {\n    \"Information Technology\": \"#4e79a7\",\n    \"Industry\":               \"#f28e2b\",\n    \"Energy\":                 \"#e15759\",\n    \"Financial\":              \"#76b7b2\",\n    \"ETF\":                    \"#b07aa1\"\n  };\n\n  /* ── radius constants ── */\n  const ETF_RADIUS   = 18;\n  const MIN_RADIUS   = 12;\n  const MAX_RADIUS   = 58;\n\n  /* ── state ── */\n  let selectedTicker = null;\n\n  /* ── format market cap ── */\n  function formatMarketCap(v) {\n    if (!v || isNaN(+v)) return \"—\";\n    const n = +v;\n    if (n >= 1e12) return (n / 1e12).toFixed(2) + \"T\";\n    if (n >= 1e9)  return (n / 1e9).toFixed(2)  + \"B\";\n    if (n >= 1e6)  return (n / 1e6).toFixed(2)  + \"M\";\n    return n.toLocaleString();\n  }\n\n  /* ════════════════════════════════════════════\n     MAIN ENTRY\n  ════════════════════════════════════════════ */\n  d3.csv(\"data/stock-descriptions.csv\").then(function (raw) {\n\n    /* ── parse ── */\n    const data = raw.map(function (d) {\n      return {\n        ticker:    d[\"ticker\"].trim(),\n        sector:    d[\"sector\"].trim(),\n        name:      d[\"full name\"].trim(),\n        marketCap: d[\"marketCap\"] ? +d[\"marketCap\"] : null\n      };\n    });\n\n    /* ── sort deterministically ── */\n    data.sort(function (a, b) {\n      const si = SECTOR_ORDER.indexOf(a.sector) - SECTOR_ORDER.indexOf(b.sector);\n      if (si !== 0) return si;\n      return a.ticker.localeCompare(b.ticker);\n    });\n\n    /* ── radius scale (only for non-ETF stocks with marketCap) ── */\n    const capValues = data\n      .filter(function (d) { return d.marketCap !== null; })\n      .map(function (d) { return d.marketCap; });\n\n    const radiusScale = d3.scaleSqrt()\n      .domain([0, d3.max(capValues)])\n      .range([MIN_RADIUS, MAX_RADIUS]);\n\n    data.forEach(function (d) {\n      if (d.sector === \"ETF\" || d.marketCap === null) {\n        d.radius = ETF_RADIUS;\n      } else {\n        d.radius = radiusScale(d.marketCap);\n      }\n    });\n\n    /* ── sector cluster positions (arranged in a circle) ── */\n    const cx = W / 2, cy = H / 2;\n    const clusterR = 190;\n\n    const sectorPositions = {};\n    SECTOR_ORDER.forEach(function (s, i) {\n      const angle = (i / SECTOR_ORDER.length) * 2 * Math.PI - Math.PI / 2;\n      sectorPositions[s] = {\n        x: cx + Math.cos(angle) * clusterR,\n        y: cy + Math.sin(angle) * clusterR\n      };\n    });\n\n    /* ── build SVG ── */\n    const svg = d3.select(\"#bubble-chart\")\n      .attr(\"width\",  W)\n      .attr(\"height\", H)\n      .attr(\"viewBox\", \"0 0 \" + W + \" \" + H);\n\n    /* ── tooltip ── */\n    const tooltip = d3.select(\"#tooltip\");\n\n    /* ── force simulation ── */\n    const nodes = data.map(function (d) { return Object.assign({}, d); });\n\n    // Deterministic initial positions\n    nodes.forEach(function (d) {\n      const sp = sectorPositions[d.sector];\n      d.x = sp.x;\n      d.y = sp.y;\n    });\n\n    const simulation = d3.forceSimulation(nodes)\n      .force(\"x\", d3.forceX(function (d) {\n        return sectorPositions[d.sector].x;\n      }).strength(0.55))\n      .force(\"y\", d3.forceY(function (d) {\n        return sectorPositions[d.sector].y;\n      }).strength(0.55))\n      .force(\"collide\", d3.forceCollide(function (d) {\n        return d.radius + 2.5;\n      }).strength(1).iterations(4))\n      .force(\"charge\", d3.forceManyBody().strength(-8))\n      .stop();\n\n    /* run fixed number of ticks for determinism */\n    for (let i = 0; i < 300; i++) simulation.tick();\n\n    /* clamp to SVG bounds */\n    nodes.forEach(function (d) {\n      d.x = Math.max(d.radius + PAD, Math.min(W - d.radius - PAD, d.x));\n      d.y = Math.max(d.radius + PAD, Math.min(H - d.radius - PAD, d.y));\n    });\n\n    /* ── draw bubbles ── */\n    const bubbleGroup = svg.append(\"g\").attr(\"class\", \"bubbles\");\n\n    const circles = bubbleGroup.selectAll(\"circle.bubble\")\n      .data(nodes, function (d) { return d.ticker; })\n      .join(\"circle\")\n      .attr(\"class\", \"bubble\")\n      .attr(\"r\",  function (d) { return d.radius; })\n      .attr(\"cx\", function (d) { return d.x; })\n      .attr(\"cy\", function (d) { return d.y; })\n      .attr(\"fill\",   function (d) { return SECTOR_COLORS[d.sector]; })\n      .attr(\"stroke\", function (d) { return d3.color(SECTOR_COLORS[d.sector]).darker(0.6); })\n      .attr(\"opacity\", 0.88)\n      .on(\"mouseover\", function (event, d) {\n        if (d.sector === \"ETF\") return;\n        tooltip\n          .classed(\"visible\", true)\n          .html(\n            '<div class=\"tt-ticker\">' + d.ticker + '</div>' +\n            '<div class=\"tt-name\">'   + d.name   + '</div>' +\n            '<div class=\"tt-sector\">Sector: ' + d.sector + '</div>'\n          );\n        moveTooltip(event);\n      })\n      .on(\"mousemove\", function (event) {\n        moveTooltip(event);\n      })\n      .on(\"mouseout\", function () {\n        tooltip.classed(\"visible\", false);\n      })\n      .on(\"click\", function (event, d) {\n        selectStock(d.ticker);\n      });\n\n    /* ── bubble labels ── */\n    const labelGroup = svg.append(\"g\").attr(\"class\", \"labels\");\n\n    labelGroup.selectAll(\"text.bubble-label\")\n      .data(nodes, function (d) { return d.ticker; })\n      .join(\"text\")\n      .attr(\"class\", \"bubble-label\")\n      .attr(\"x\", function (d) { return d.x; })\n      .attr(\"y\", function (d) { return d.y; })\n      .text(function (d) { return d.ticker; })\n      .style(\"font-size\", function (d) {\n        // scale font to fit inside bubble\n        const fs = Math.min(11, Math.max(7, d.radius * 0.42));\n        return fs + \"px\";\n      });\n\n    /* ── legend (div) ── */\n    const legendEl = d3.select(\"#legend\");\n    SECTOR_ORDER.forEach(function (s) {\n      const item = legendEl.append(\"div\").attr(\"class\", \"legend-item\");\n      item.append(\"div\")\n        .attr(\"class\", \"legend-swatch\")\n        .style(\"background-color\", SECTOR_COLORS[s]);\n      item.append(\"span\").text(s);\n    });\n\n    /* ── build table ── */\n    const tbody = d3.select(\"#stock-table tbody\");\n\n    const rows = tbody.selectAll(\"tr\")\n      .data(data, function (d) { return d.ticker; })\n      .join(\"tr\")\n      .attr(\"data-ticker\", function (d) { return d.ticker; })\n      .on(\"click\", function (event, d) {\n        selectStock(d.ticker);\n      });\n\n    rows.append(\"td\").text(function (d) { return d.ticker; });\n    rows.append(\"td\").text(function (d) { return d.name; });\n    rows.append(\"td\").text(function (d) { return d.sector; });\n    rows.append(\"td\").text(function (d) { return formatMarketCap(d.marketCap); });\n\n    /* ════════════════════════════════════════════\n       INTERACTION\n    ════════════════════════════════════════════ */\n    function selectStock(ticker) {\n      if (selectedTicker === ticker) {\n        /* deselect */\n        selectedTicker = null;\n        circles.classed(\"selected\", false).attr(\"opacity\", 0.88);\n        d3.selectAll(\"#stock-table tbody tr\").classed(\"highlighted\", false);\n        return;\n      }\n\n      selectedTicker = ticker;\n\n      /* update bubbles */\n      circles\n        .classed(\"selected\", function (d) { return d.ticker === ticker; })\n        .attr(\"opacity\", function (d) { return d.ticker === ticker ? 1 : 0.45; });\n\n      /* update table rows */\n      const allRows = d3.selectAll(\"#stock-table tbody tr\");\n      allRows.classed(\"highlighted\", function (d) { return d.ticker === ticker; });\n\n      /* scroll highlighted row into view */\n      const highlightedRow = document.querySelector(\n        \"#stock-table tbody tr[data-ticker='\" + ticker + \"']\"\n      );\n      if (highlightedRow) {\n        highlightedRow.scrollIntoView({ block: \"nearest\", behavior: \"smooth\" });\n      }\n    }\n\n    /* ── tooltip positioning ── */\n    function moveTooltip(event) {\n      const ttNode = tooltip.node();\n      const ttW = ttNode.offsetWidth  || 200;\n      const ttH = ttNode.offsetHeight || 80;\n      let left = event.clientX + 14;\n      let top  = event.clientY - 14;\n      if (left + ttW > window.innerWidth  - 8) left = event.clientX - ttW - 14;\n      if (top  + ttH > window.innerHeight - 8) top  = event.clientY - ttH - 14;\n      tooltip.style(\"left\", left + \"px\").style(\"top\", top + \"px\");\n    }\n\n  }).catch(function (err) {\n    console.error(\"Failed to load data:\", err);\n    document.getElementById(\"bubble-chart\").insertAdjacentHTML(\n      \"afterend\",\n      '<p style=\"color:red;padding:20px\">Error loading data: ' + err.message + '</p>'\n    );\n  });\n\n}());\nJSEOF\necho \"JS created\""
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01Ao15aekZYz3G48YBeArDdH",
+          "content": "EXIT_CODE=0\nSTDOUT:\nJS created\n\n"
+        }
+      ]
+    }
+  ]
+}

@@ -79,3 +79,21 @@ Tarifas Anthropic: `Sonnet 4.6` (`\$3,00/M` in, `\$3,75/M` cache_w, `\$15,00/M` 
 | **Total demostración vertical única** | **`10` ensayos + `2` extracciones** | **`~\$0,72 USD`** | **`\$1,30 USD`** |
 
 *(Nota: si Fase 1A fallara en `inst-1` dentro de `\$0,30`, el experimento se detiene inmediatamente sin gastar Fase 1B ni Fase 2.)*
+
+---
+
+## 6. Enmienda 1 (Prerregistro vinculante pre-ejecución)
+
+Antes de iniciar cualquier llamada API se fijan las siguientes reglas vinculantes:
+
+1. **Criterio de éxito GO prerregistrado:**
+   - `3/3` instancias reservadas (`inst-3`, `inst-4`, `inst-5`) superadas por `Brazo B` (`skillc`) según el verificador oficial de `SkillLearnBench` (`reward == 1`),
+   - `0` llamadas al Teacher (`Sonnet 4.6`) durante toda la Fase 2 (transferencia),
+   - `0` intervenciones manuales,
+   - **Ventaja sobre `Brazo A` (Herramientas directas fuertes):** mayor tasa de éxito (`passed_B > passed_A`) **o** reducción de al menos **`≥ 25 %` del coste recurrente** a igual calidad (`passed_B == passed_A == 3`).
+2. **Cota presupuestaria pre-flight corregida (garantizada sin descuentos de caché):**
+   - `est_in_tok = utf8_bytes(messages + system + tools) + 512` (cota conservadora `1 byte/token`),
+   - `est_cost_usd = (est_in_tok * rate_cache_write + max_output_tokens * rate_output) / 1e6`,
+   - tope duro global absoluto: **`\$1,30 USD`**.
+3. **Parada temprana obligatoria:** si el Teacher (`Sonnet 4.6`) no supera el verificador oficial de `stock-data-visualization-1` en Fase 1A, el experimento se detiene inmediatamente sin gastar Fase 1B ni Fase 2.
+4. **Igualdad estricta entre `Brazo A` y `Brazo B`:** ambos parten de la misma experiencia verificada del Teacher en `inst-1`, disponen del mismo entorno Docker con Playwright y tienen plena capacidad de verificación en navegador y recuperación ante fallos.

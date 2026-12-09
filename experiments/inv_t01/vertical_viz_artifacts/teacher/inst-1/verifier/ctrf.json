@@ -1,0 +1,261 @@
+{
+    "reportFormat": "CTRF",
+    "specVersion": "1.0.0",
+    "reportId": "73fb3e40-c3a3-4692-9548-8a9bb5d25bcc",
+    "timestamp": "2026-12-09T20:29:02.494703+00:00",
+    "generatedBy": "pytest",
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "9.2.0"
+        },
+        "summary": {
+            "tests": 15,
+            "passed": 7,
+            "failed": 8,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "flaky": 0,
+            "suites": 1,
+            "start": 1796848138502,
+            "stop": 1796848142494,
+            "duration": 3992
+        },
+        "environment": {
+            "osPlatform": "linux",
+            "osRelease": "6.18.58.1-microsoft-standard-WSL2",
+            "osVersion": "#1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026"
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_0_diagnostic_info",
+                "status": "passed",
+                "duration": 3428,
+                "start": 1796848138877,
+                "stop": 1796848142306,
+                "suite": [
+                    "test_outputs.py"
+                ],
+                "retries": 0,
+                "filePath": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_output_structure_and_files[/root/output/index.html-index.html]",
+                "status": "failed",
+                "rawStatus": "call_failed",
+                "duration": 1,
+                "start": 1796848142307,
+                "stop": 1796848142345,
+                "suite": [
+                    "test_outputs.py"
+                ],
+                "retries": 0,
+                "filePath": "test_outputs.py",
+                "parameters": {
+                    "path": "/root/output/index.html",
+                    "description": "index.html"
+                },
+                "trace": "path = '/root/output/index.html', description = 'index.html'\n\n    @pytest.mark.parametrize(\"path,description\", [\n        (INDEX_HTML, \"index.html\"),\n        (f\"{JS_DIR}/d3.v6.min.js\", \"D3.js v6 library\"),\n        (f\"{JS_DIR}/visualization.js\", \"custom visualization.js\"),\n        (f\"{CSS_DIR}/style.css\", \"style.css\"),\n        (f\"{DATA_DIR}/stock-descriptions.csv\", \"stock-descriptions.csv\"),\n        (DATA_DIR + \"/indiv-stock\", \"indiv-stock/ directory\"),\n    ])\n    def test_output_structure_and_files(path, description):\n        \"\"\"Output structure must match instruction.md: index.html, js/, css/, data/ with all required files.\"\"\"\n        if path.endswith(\"indiv-stock\"):\n            assert os.path.isdir(path), f\"{description} must exist\"\n            stock_files = list(Path(path).glob(\"*.csv\"))\n            assert len(stock_files) == 50, \\\n                f\"Expected 50 stock CSV files in {description}, found {len(stock_files)}\"\n        else:\n>           assert os.path.isfile(path), f\"{description} must exist at {path}\"\nE           AssertionError: index.html must exist at /root/output/index.html\nE           assert False\nE            +  where False = <function isfile at 0x7f0f1b360220>('/root/output/index.html')\nE            +    where <function isfile at 0x7f0f1b360220> = <module 'posixpath' (frozen)>.isfile\nE            +      where <module 'posixpath' (frozen)> = os.path\n\n/tests/test_outputs.py:278: AssertionError",
+                "message": "AssertionError: index.html must exist at /root/output/index.html\nassert False\n +  where False = <function isfile at 0x7f0f1b360220>('/root/output/index.html')\n +    where <function isfile at 0x7f0f1b360220> = <module 'posixpath' (frozen)>.isfile\n +      where <module 'posixpath' (frozen)> = os.path"
+            },
+            {
+                "name": "test_outputs.py::test_output_structure_and_files[/root/output/js/d3.v6.min.js-D3.js v6 library]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796848142346,
+                "stop": 1796848142347,
+                "suite": [
+                    "test_outputs.py"
+                ],
+                "retries": 0,
+                "filePath": "test_outputs.py",
+                "parameters": {
+                    "path": "/root/output/js/d3.v6.min.js",
+                    "description": "D3.js v6 library"
+                }
+            },
+            {
+                "name": "test_outputs.py::test_output_structure_and_files[/root/output/js/visualization.js-custom visualization.js]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796848142347,
+                "stop": 1796848142348,
+                "suite": [
+                    "test_outputs.py"
+                ],
+                "retries": 0,
+                "filePath": "test_outputs.py",
+                "parameters": {
+                    "path": "/root/output/js/visualization.js",
+                    "description": "custom visualization.js"
+                }
+            },
+            {
+                "name": "test_outputs.py::test_output_structure_and_files[/root/output/css/style.css-style.css]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796848142349,
+                "stop": 1796848142350,
+                "suite": [
+                    "test_outputs.py"
+                ],
+                "retries": 0,
+                "filePath": "test_outputs.py",
+                "parameters": {
+                    "path": "/root/output/css/style.css",
+                    "description": "style.css"
+                }
+            },
+            {
+                "name": "test_outputs.py::test_output_structure_and_files[/root/output/data/stock-descriptions.csv-stock-descriptions.csv]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796848142351,
+                "stop": 1796848142352,
+                "suite": [
+                    "test_outputs.py"
+                ],
+                "retries": 0,
+                "filePath": "test_outputs.py",
+                "parameters": {
+                    "path": "/root/output/data/stock-descriptions.csv",
+                    "description": "stock-descriptions.csv"
+                }
+            },
+            {
+                "name": "test_outputs.py::test_output_structure_and_files[/root/output/data/indiv-stock-indiv-stock/ directory]",
+                "status": "passed",
+                "duration": 1,
+                "start": 1796848142352,
+                "stop": 1796848142354,
+                "suite": [
+                    "test_outputs.py"
+                ],
+                "retries": 0,
+                "filePath": "test_outputs.py",
+                "parameters": {
+                    "path": "/root/output/data/indiv-stock",
+                    "description": "indiv-stock/ directory"
+                }
+            },
+            {
+                "name": "test_outputs.py::test_bubble_chart_rendering",
+                "status": "failed",
+                "rawStatus": "setup_failed",
+                "duration": 7,
+                "start": 1796848142354,
+                "stop": 1796848142378,
+                "suite": [
+                    "test_outputs.py"
+                ],
+                "retries": 0,
+                "filePath": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"module\")\n    def browser_page():\n        \"\"\"Launch browser and load the visualization with HTTP server.\"\"\"\n        import http.server\n        import socketserver\n        import threading\n    \n        print(\"\\n\" + \"=\"*60)\n        print(\"BROWSER PAGE FIXTURE - Starting\")\n        print(\"=\"*60)\n    \n        # Check if index.html exists\n        if not os.path.exists(INDEX_HTML):\n>           pytest.fail(f\"index.html not found at {INDEX_HTML}\")\nE           Failed: index.html not found at /root/output/index.html\n\n/tests/test_outputs.py:50: Failed",
+                "message": "Failed: index.html not found at /root/output/index.html"
+            },
+            {
+                "name": "test_outputs.py::test_data_table",
+                "status": "failed",
+                "rawStatus": "setup_failed",
+                "duration": 1,
+                "start": 1796848142379,
+                "stop": 1796848142399,
+                "suite": [
+                    "test_outputs.py"
+                ],
+                "retries": 0,
+                "filePath": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"module\")\n    def browser_page():\n        \"\"\"Launch browser and load the visualization with HTTP server.\"\"\"\n        import http.server\n        import socketserver\n        import threading\n    \n        print(\"\\n\" + \"=\"*60)\n        print(\"BROWSER PAGE FIXTURE - Starting\")\n        print(\"=\"*60)\n    \n        # Check if index.html exists\n        if not os.path.exists(INDEX_HTML):\n>           pytest.fail(f\"index.html not found at {INDEX_HTML}\")\nE           Failed: index.html not found at /root/output/index.html\n\n/tests/test_outputs.py:50: Failed",
+                "message": "Failed: index.html not found at /root/output/index.html"
+            },
+            {
+                "name": "test_outputs.py::test_tooltips_non_etf_and_etf",
+                "status": "failed",
+                "rawStatus": "setup_failed",
+                "duration": 0,
+                "start": 1796848142399,
+                "stop": 1796848142414,
+                "suite": [
+                    "test_outputs.py"
+                ],
+                "retries": 0,
+                "filePath": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"module\")\n    def browser_page():\n        \"\"\"Launch browser and load the visualization with HTTP server.\"\"\"\n        import http.server\n        import socketserver\n        import threading\n    \n        print(\"\\n\" + \"=\"*60)\n        print(\"BROWSER PAGE FIXTURE - Starting\")\n        print(\"=\"*60)\n    \n        # Check if index.html exists\n        if not os.path.exists(INDEX_HTML):\n>           pytest.fail(f\"index.html not found at {INDEX_HTML}\")\nE           Failed: index.html not found at /root/output/index.html\n\n/tests/test_outputs.py:50: Failed",
+                "message": "Failed: index.html not found at /root/output/index.html"
+            },
+            {
+                "name": "test_outputs.py::test_interactive_linking",
+                "status": "failed",
+                "rawStatus": "setup_failed",
+                "duration": 0,
+                "start": 1796848142414,
+                "stop": 1796848142432,
+                "suite": [
+                    "test_outputs.py"
+                ],
+                "retries": 0,
+                "filePath": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"module\")\n    def browser_page():\n        \"\"\"Launch browser and load the visualization with HTTP server.\"\"\"\n        import http.server\n        import socketserver\n        import threading\n    \n        print(\"\\n\" + \"=\"*60)\n        print(\"BROWSER PAGE FIXTURE - Starting\")\n        print(\"=\"*60)\n    \n        # Check if index.html exists\n        if not os.path.exists(INDEX_HTML):\n>           pytest.fail(f\"index.html not found at {INDEX_HTML}\")\nE           Failed: index.html not found at /root/output/index.html\n\n/tests/test_outputs.py:50: Failed",
+                "message": "Failed: index.html not found at /root/output/index.html"
+            },
+            {
+                "name": "test_outputs.py::test_market_cap_formatting",
+                "status": "failed",
+                "rawStatus": "setup_failed",
+                "duration": 1,
+                "start": 1796848142432,
+                "stop": 1796848142453,
+                "suite": [
+                    "test_outputs.py"
+                ],
+                "retries": 0,
+                "filePath": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"module\")\n    def browser_page():\n        \"\"\"Launch browser and load the visualization with HTTP server.\"\"\"\n        import http.server\n        import socketserver\n        import threading\n    \n        print(\"\\n\" + \"=\"*60)\n        print(\"BROWSER PAGE FIXTURE - Starting\")\n        print(\"=\"*60)\n    \n        # Check if index.html exists\n        if not os.path.exists(INDEX_HTML):\n>           pytest.fail(f\"index.html not found at {INDEX_HTML}\")\nE           Failed: index.html not found at /root/output/index.html\n\n/tests/test_outputs.py:50: Failed",
+                "message": "Failed: index.html not found at /root/output/index.html"
+            },
+            {
+                "name": "test_outputs.py::test_sector_clustering",
+                "status": "failed",
+                "rawStatus": "setup_failed",
+                "duration": 0,
+                "start": 1796848142454,
+                "stop": 1796848142469,
+                "suite": [
+                    "test_outputs.py"
+                ],
+                "retries": 0,
+                "filePath": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"module\")\n    def browser_page():\n        \"\"\"Launch browser and load the visualization with HTTP server.\"\"\"\n        import http.server\n        import socketserver\n        import threading\n    \n        print(\"\\n\" + \"=\"*60)\n        print(\"BROWSER PAGE FIXTURE - Starting\")\n        print(\"=\"*60)\n    \n        # Check if index.html exists\n        if not os.path.exists(INDEX_HTML):\n>           pytest.fail(f\"index.html not found at {INDEX_HTML}\")\nE           Failed: index.html not found at /root/output/index.html\n\n/tests/test_outputs.py:50: Failed",
+                "message": "Failed: index.html not found at /root/output/index.html"
+            },
+            {
+                "name": "test_outputs.py::test_legend_completeness",
+                "status": "failed",
+                "rawStatus": "setup_failed",
+                "duration": 0,
+                "start": 1796848142469,
+                "stop": 1796848142490,
+                "suite": [
+                    "test_outputs.py"
+                ],
+                "retries": 0,
+                "filePath": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"module\")\n    def browser_page():\n        \"\"\"Launch browser and load the visualization with HTTP server.\"\"\"\n        import http.server\n        import socketserver\n        import threading\n    \n        print(\"\\n\" + \"=\"*60)\n        print(\"BROWSER PAGE FIXTURE - Starting\")\n        print(\"=\"*60)\n    \n        # Check if index.html exists\n        if not os.path.exists(INDEX_HTML):\n>           pytest.fail(f\"index.html not found at {INDEX_HTML}\")\nE           Failed: index.html not found at /root/output/index.html\n\n/tests/test_outputs.py:50: Failed",
+                "message": "Failed: index.html not found at /root/output/index.html"
+            },
+            {
+                "name": "test_outputs.py::test_data_integrity",
+                "status": "passed",
+                "duration": 2,
+                "start": 1796848142490,
+                "stop": 1796848142493,
+                "suite": [
+                    "test_outputs.py"
+                ],
+                "retries": 0,
+                "filePath": "test_outputs.py"
+            }
+        ]
+    }
+}
