@@ -1,0 +1,49 @@
+{
+  "note": "Matriz v2 corregida (solo perfiles medidos en dev; la reutilización real se mide en C3.04).",
+  "human_prep_minutes": 75,
+  "scenarios": [
+    {
+      "scenario": "E1_empirical_c2_no_c3_q019",
+      "profile_origin": "measured_only",
+      "decision": "selected",
+      "strategy": {
+        "type": "single",
+        "executor_id": "x3_haiku_std"
+      },
+      "total_usd": 8.5543,
+      "q_low": 0.1982
+    },
+    {
+      "scenario": "E2_empirical_context_q030",
+      "profile_origin": "measured_only",
+      "decision": "selected",
+      "strategy": {
+        "type": "single",
+        "executor_id": "x3_haiku_compiled"
+      },
+      "total_usd": 1.7199,
+      "q_low": 0.3012
+    },
+    {
+      "scenario": "E3_empirical_context_q035_sonnet",
+      "profile_origin": "measured_only",
+      "decision": "selected",
+      "strategy": {
+        "type": "single",
+        "executor_id": "x4_sonnet_compiled"
+      },
+      "total_usd": 9.5816,
+      "q_low": 0.3575
+    },
+    {
+      "scenario": "E4_empirical_q085_abstains_n15",
+      "profile_origin": "measured_only",
+      "decision": "abstain",
+      "strategy": {
+        "type": "abstain"
+      },
+      "total_usd": null,
+      "q_low": null
+    }
+  ]
+}
