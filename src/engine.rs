@@ -14,33 +14,40 @@ pub mod adapters;
 mod tests;
 
 use std::collections::{BTreeMap, BTreeSet};
+use std::fs;
 use std::path::Path;
-use std::time::{SystemTime, UNIX_EPOCH};
+use std::time::{Instant, SystemTime, UNIX_EPOCH};
 
 use serde_json::Value;
 
 use crate::compiler::sha256;
 use crate::manifest::{
-    AuthorizedManifestView, ExecutionMode, ExecutionStatus, ManifestError, ManifestExecutor,
-    PlanBinding, PlanConstraintsDigestInput, PolicyViolation, RuntimePolicy, SkillManifest,
-    SkillRequest,
+    AuthorizedManifestView, ExecutionMode, ExecutionStatus, IsolationCapability, ManifestError,
+    ManifestExecutor, PlanBinding, PlanConstraintsDigestInput, PolicyViolation, RuntimePolicy,
+    SkillManifest, SkillRequest,
 };
 use crate::optimizer::{
     Decision, OptimizationOutcome, OptimizationProblem, ReuseSpec, UnitStrategy, optimize,
 };
-use crate::registry::{CapabilityRegistry, Effect, ExecutionUnit, ExecutorId, UnitId};
+use crate::registry::{
+    CapabilityRegistry, Effect, EffectEnforcement, ExecutionUnit, ExecutorId, UnitId,
+};
 use crate::reuse::{
-    ContextClass, ContractVerificationReceipt, ExactCacheStore, LookupResult,
+    ChangeEvent, ContextClass, ContractVerificationReceipt, ExactCacheStore, LookupResult,
     RuntimeVerifierRegistry, SnapshotToken, ValidityKeyInput, VerifiedInsertRequest,
     canonical_validity_key,
 };
-use crate::state::{ExecutionAttempt, ExecutionRecord, RegisteredSkill, StateError, StateStore};
+use crate::runtime::effects::Snapshot;
+use crate::state::{
+    CostAccounting, EffectsAuditSummary, ExecutionAttempt, ExecutionRecord, PhaseTimingsMs,
+    RegisteredSkill, StateError, StateStore,
+};
 
 pub use adapters::{
     AdapterError, AgentX5Adapter, C1IsolatedRunner, DEFAULT_SUBPROCESS_TIMEOUT_MS,
     DockerC1RuntimeRunner, IsolatedSubprocessRunner, LlmAdapter, LocalC1ProgramRunner,
     MaterializedContext, SkillProgramAdapter, SubprocessAdapter, UnitExecutionInput,
-    UnitExecutionOutput, UnitExecutorAdapter,
+    UnitExecutionOutput, UnitExecutorAdapter, strict_replay_key,
 };
 
 /// Proveedor de observaciones del estado externo para comprobación TOCTOU real (C4.03 P1).
@@ -137,6 +144,8 @@ struct TopologicalRun {
     status: ExecutionStatus,
     outputs: BTreeMap<UnitId, UnitExecutionOutput>,
     attempts: Vec<ExecutionAttempt>,
+    timings: PhaseTimingsMs,
+    effects_audit: EffectsAuditSummary,
     notes: Vec<String>,
 }
 
@@ -230,6 +239,35 @@ impl SkillEngine {
             })
             .map_err(EngineError::State)?;
         Ok(registered)
+    }
+
+    /// Aplica un evento de invalidación selectiva sobre la caché exacta de `skill_id` (o todas si `None`).
+    ///
+    /// # Errors
+    /// Devuelve [`EngineError::State`] si falla el bloqueo o la escritura atómica.
+    pub fn invalidate_cache(
+        &self,
+        skill_id: Option<&str>,
+        event: &ChangeEvent,
+    ) -> Result<usize, EngineError> {
+        self.state_store
+            .update(|st| {
+                let mut total = 0usize;
+                match skill_id {
+                    Some(id) => {
+                        if let Some(cache) = st.caches.get_mut(id) {
+                            total += cache.apply_change(event);
+                        }
+                    }
+                    None => {
+                        for cache in st.caches.values_mut() {
+                            total += cache.apply_change(event);
+                        }
+                    }
+                }
+                total
+            })
+            .map_err(EngineError::State)
     }
 
     /// Planifica la estrategia óptima admisible para `skill_id` bajo `policy`, `horizon` y la
@@ -373,8 +411,11 @@ impl SkillEngine {
         )?;
 
         let total_tokens: u64 = topo_run.attempts.iter().map(|a| a.tokens_used).sum();
-        let total_cost_usd: f64 = topo_run.attempts.iter().map(|a| a.cost_usd).sum();
-        let latency_ms: u64 = topo_run.attempts.iter().map(|a| a.latency_ms).sum();
+        let cost = aggregate_costs(&topo_run.attempts);
+        let latency_ms: u64 = topo_run.timings.context_materialization_ms
+            + topo_run.timings.cache_lookup_ms
+            + topo_run.timings.verification_ms
+            + topo_run.timings.execution_ms;
         let execution_mode = dominant_mode(&topo_run.outputs, &topo_run.attempts);
 
         let record = ExecutionRecord {
@@ -390,7 +431,10 @@ impl SkillEngine {
             strategies: binding.selected_strategies,
             attempts: topo_run.attempts,
             total_tokens,
-            total_cost_usd,
+            total_cost_usd: cost.incurred_usd,
+            cost,
+            phase_timings_ms: topo_run.timings,
+            effects_audit: topo_run.effects_audit,
             latency_ms,
             explanation: topo_run.notes.join("; "),
         };
@@ -441,7 +485,7 @@ impl SkillEngine {
         let semantic_key = request.semantic_sha256().map_err(EngineError::Manifest)?;
         let observed_all = provider.observe_all();
 
-        let filtered_view = self.filter_by_availability(
+        let (mut filtered_view, cache_only_backings) = self.filter_by_availability(
             registered,
             &policy_view,
             request,
@@ -450,10 +494,11 @@ impl SkillEngine {
             &observed_all,
             cache,
             now_epoch_secs,
+            true,
         )?;
 
         let units: Vec<UnitId> = manifest.units.iter().map(|u| u.id.clone()).collect();
-        let problem = OptimizationProblem {
+        let mut problem = OptimizationProblem {
             units,
             horizon: horizon.max(1),
             min_quality: manifest.default_constraints.min_quality,
@@ -466,8 +511,34 @@ impl SkillEngine {
             interactions: Vec::new(),
         };
 
-        let outcome = optimize(&filtered_view.registry, &problem)
+        let mut outcome = optimize(&filtered_view.registry, &problem)
             .map_err(|e| EngineError::Optimizer(e.to_string()))?;
+
+        // C4.04 §5: impedir que un ejecutor disponible SOLO por hit de caché sea elegido como Single/Cascade
+        if !cache_only_backings.is_empty()
+            && uses_cache_only_directly(&outcome, &cache_only_backings)
+        {
+            let (strict_view, _) = self.filter_by_availability(
+                registered,
+                &policy_view,
+                request,
+                &semantic_key,
+                policy,
+                &observed_all,
+                cache,
+                now_epoch_secs,
+                false,
+            )?;
+            problem
+                .cascades
+                .clone_from(&strict_view.admissible_cascades);
+            problem
+                .reuse_specs
+                .clone_from(&strict_view.admissible_reuse_specs);
+            outcome = optimize(&strict_view.registry, &problem)
+                .map_err(|e| EngineError::Optimizer(e.to_string()))?;
+            filtered_view = strict_view;
+        }
 
         match &outcome.decision {
             Decision::Abstain(_) => Ok(PlannedExecution::Abstained { outcome }),
@@ -509,7 +580,8 @@ impl SkillEngine {
         observed_all: &BTreeMap<String, String>,
         cache: Option<&ExactCacheStore>,
         now_epoch_secs: u64,
-    ) -> Result<AuthorizedManifestView, EngineError> {
+        include_cache_only: bool,
+    ) -> Result<(AuthorizedManifestView, BTreeSet<ExecutorId>), EngineError> {
         let mut available_ids = BTreeSet::new();
         let mut cache_hit_backings = BTreeSet::new();
 
@@ -530,31 +602,33 @@ impl SkillEngine {
             }
         }
 
-        // Distinguir hit de caché válido cuando el backing no está disponible
-        if let Some(store) = cache {
-            let mut probe_store = store.clone();
-            for reuse in &policy_view.admissible_reuse_specs {
-                if available_ids.contains(&reuse.backing_executor) {
-                    continue;
-                }
-                if let Some(unit) = policy_view.registry.unit(&reuse.unit_id) {
-                    let rel_deps = relevant_dep_ids(unit, reuse);
-                    let rel_state = filter_state_map(observed_all, &rel_deps);
-                    if let Ok(ki) = build_validity_key_input(
-                        registered,
-                        unit,
-                        &reuse.backing_executor,
-                        request,
-                        policy,
-                        &BTreeMap::new(),
-                        &rel_state,
-                    ) {
-                        let key_sha = canonical_validity_key(&ki);
-                        if matches!(
-                            probe_store.lookup_and_verify(&key_sha, &rel_state, now_epoch_secs),
-                            LookupResult::Hit { .. }
+        // Distinguir hit de caché válido cuando el backing no está disponible directamente
+        if include_cache_only {
+            if let Some(store) = cache {
+                let mut probe_store = store.clone();
+                for reuse in &policy_view.admissible_reuse_specs {
+                    if available_ids.contains(&reuse.backing_executor) {
+                        continue;
+                    }
+                    if let Some(unit) = policy_view.registry.unit(&reuse.unit_id) {
+                        let rel_deps = relevant_dep_ids(unit, reuse);
+                        let rel_state = filter_state_map(observed_all, &rel_deps);
+                        if let Ok(ki) = build_validity_key_input(
+                            registered,
+                            unit,
+                            &reuse.backing_executor,
+                            request,
+                            policy,
+                            &BTreeMap::new(),
+                            &rel_state,
                         ) {
-                            cache_hit_backings.insert(reuse.backing_executor.clone());
+                            let key_sha = canonical_validity_key(&ki);
+                            if matches!(
+                                probe_store.lookup_and_verify(&key_sha, &rel_state, now_epoch_secs),
+                                LookupResult::Hit { .. }
+                            ) {
+                                cache_hit_backings.insert(reuse.backing_executor.clone());
+                            }
                         }
                     }
                 }
@@ -593,13 +667,16 @@ impl SkillEngine {
             .cloned()
             .collect();
 
-        Ok(AuthorizedManifestView {
-            registry: reg,
-            admissible_executors: kept_executors,
-            excluded_executors: policy_view.excluded_executors.clone(),
-            admissible_cascades,
-            admissible_reuse_specs,
-        })
+        Ok((
+            AuthorizedManifestView {
+                registry: reg,
+                admissible_executors: kept_executors,
+                excluded_executors: policy_view.excluded_executors.clone(),
+                admissible_cascades,
+                admissible_reuse_specs,
+            },
+            cache_hit_backings,
+        ))
     }
 
     #[allow(clippy::too_many_arguments)]
@@ -620,9 +697,11 @@ impl SkillEngine {
             .map_err(|e| EngineError::Optimizer(e.to_string()))?;
         let semantic_key = request.semantic_sha256().map_err(EngineError::Manifest)?;
 
+        let before_snap = snapshot_directory(&registered.source_dir);
         let mut outputs: BTreeMap<UnitId, UnitExecutionOutput> = BTreeMap::new();
         let mut upstream_payloads: BTreeMap<UnitId, String> = BTreeMap::new();
         let mut attempts: Vec<ExecutionAttempt> = Vec::new();
+        let mut timings = PhaseTimingsMs::default();
         let mut final_status = ExecutionStatus::Completed;
         let mut notes = Vec::new();
 
@@ -648,6 +727,7 @@ impl SkillEngine {
                 now_epoch_secs,
                 cache,
                 &mut attempts,
+                &mut timings,
             );
 
             match step_res {
@@ -663,10 +743,14 @@ impl SkillEngine {
                 }
             }
         }
+        let after_snap = snapshot_directory(&registered.source_dir);
+        let effects_audit = build_effects_audit(policy, &before_snap, &after_snap, &outputs);
         Ok(TopologicalRun {
             status: final_status,
             outputs,
             attempts,
+            timings,
+            effects_audit,
             notes,
         })
     }
@@ -685,6 +769,7 @@ impl SkillEngine {
         now_epoch_secs: u64,
         cache: &mut ExactCacheStore,
         attempts: &mut Vec<ExecutionAttempt>,
+        timings: &mut PhaseTimingsMs,
     ) -> Result<UnitExecutionOutput, (ExecutionStatus, String)> {
         match strategy {
             UnitStrategy::Single { executor_id } => {
@@ -697,11 +782,15 @@ impl SkillEngine {
                     policy,
                     all_upstream,
                     provider,
+                    timings,
                 );
                 match res {
                     Ok(out) => {
-                        let ver = self
-                            .verify_payload_against_manifest(&registered.manifest, &out.payload);
+                        let ver = self.verify_payload_against_manifest(
+                            &registered.manifest,
+                            &out.payload,
+                            timings,
+                        );
                         let st = if ver.is_ok() {
                             ExecutionStatus::Completed
                         } else {
@@ -739,6 +828,7 @@ impl SkillEngine {
                 all_upstream,
                 provider,
                 attempts,
+                timings,
             ),
             UnitStrategy::Cached { cache_id, backing } => self.run_cached_strategy(
                 registered,
@@ -753,6 +843,7 @@ impl SkillEngine {
                 now_epoch_secs,
                 cache,
                 attempts,
+                timings,
             ),
         }
     }
@@ -771,6 +862,7 @@ impl SkillEngine {
         all_upstream: &BTreeMap<UnitId, String>,
         provider: &dyn ExternalStateProvider,
         attempts: &mut Vec<ExecutionAttempt>,
+        timings: &mut PhaseTimingsMs,
     ) -> Result<UnitExecutionOutput, (ExecutionStatus, String)> {
         let primary_may_mutate = registered
             .manifest
@@ -786,11 +878,12 @@ impl SkillEngine {
             policy,
             all_upstream,
             provider,
+            timings,
         );
         match primary_res {
             Ok(mut out) => {
                 if self
-                    .verify_payload_against_manifest(&registered.manifest, &out.payload)
+                    .verify_payload_against_manifest(&registered.manifest, &out.payload, timings)
                     .is_ok()
                 {
                     out.notes
@@ -850,6 +943,7 @@ impl SkillEngine {
             all_upstream,
             provider,
             attempts,
+            timings,
         )
     }
 
@@ -866,6 +960,7 @@ impl SkillEngine {
         all_upstream: &BTreeMap<UnitId, String>,
         provider: &dyn ExternalStateProvider,
         attempts: &mut Vec<ExecutionAttempt>,
+        timings: &mut PhaseTimingsMs,
     ) -> Result<UnitExecutionOutput, (ExecutionStatus, String)> {
         let fb_res = self.run_single_executor(
             registered,
@@ -876,11 +971,15 @@ impl SkillEngine {
             policy,
             all_upstream,
             provider,
+            timings,
         );
         match fb_res {
             Ok(mut fb_out) => {
-                let ver =
-                    self.verify_payload_against_manifest(&registered.manifest, &fb_out.payload);
+                let ver = self.verify_payload_against_manifest(
+                    &registered.manifest,
+                    &fb_out.payload,
+                    timings,
+                );
                 let st = if ver.is_ok() {
                     ExecutionStatus::Completed
                 } else {
@@ -927,6 +1026,7 @@ impl SkillEngine {
         now_epoch_secs: u64,
         cache: &mut ExactCacheStore,
         attempts: &mut Vec<ExecutionAttempt>,
+        timings: &mut PhaseTimingsMs,
     ) -> Result<UnitExecutionOutput, (ExecutionStatus, String)> {
         let reuse_spec: &ReuseSpec = registered
             .manifest
@@ -956,7 +1056,6 @@ impl SkillEngine {
         .map_err(|e| (ExecutionStatus::Rejected, e.to_string()))?;
         let key_sha = canonical_validity_key(&key_input);
 
-        // 1. Consulta en caché + nueva observación real para TOCTOU + re-verificación contractual vigente
         if let Some(hit_out) = self.try_cache_hit(
             registered,
             unit,
@@ -969,11 +1068,11 @@ impl SkillEngine {
             now_epoch_secs,
             cache,
             attempts,
+            timings,
         ) {
             return Ok(hit_out);
         }
 
-        // 2. Miss (o TOCTOU detectado) -> ejecutar backing, verificar y registrar resultado de insert_verified
         let backing_res = self.run_single_executor(
             registered,
             unit,
@@ -983,6 +1082,7 @@ impl SkillEngine {
             policy,
             all_upstream,
             provider,
+            timings,
         );
         let mut out = match backing_res {
             Ok(o) => o,
@@ -992,20 +1092,21 @@ impl SkillEngine {
             }
         };
 
-        let receipt = match self.verify_payload_against_manifest(&registered.manifest, &out.payload)
-        {
-            Ok(r) => r,
-            Err((st, msg)) => {
-                attempts.push(attempt_from_output(
-                    unit,
-                    backing,
-                    "cache_backing",
-                    st,
-                    &out,
-                ));
-                return Err((st, msg));
-            }
-        };
+        let receipt =
+            match self.verify_payload_against_manifest(&registered.manifest, &out.payload, timings)
+            {
+                Ok(r) => r,
+                Err((st, msg)) => {
+                    attempts.push(attempt_from_output(
+                        unit,
+                        backing,
+                        "cache_backing",
+                        st,
+                        &out,
+                    ));
+                    return Err((st, msg));
+                }
+            };
 
         if let Some(first_receipt) = receipt {
             store_cache_entry(
@@ -1013,6 +1114,7 @@ impl SkillEngine {
                 unit,
                 reuse_spec,
                 &key_input,
+                &obs_check,
                 policy,
                 first_receipt,
                 &mut out,
@@ -1047,28 +1149,40 @@ impl SkillEngine {
         now_epoch_secs: u64,
         cache: &mut ExactCacheStore,
         attempts: &mut Vec<ExecutionAttempt>,
+        timings: &mut PhaseTimingsMs,
     ) -> Option<UnitExecutionOutput> {
+        let t_lookup = Instant::now();
         let LookupResult::Hit {
             payload,
             source_mode,
             snapshot,
         } = cache.lookup_and_verify(key_sha, obs_check, now_epoch_secs)
         else {
+            timings.cache_lookup_ms = timings
+                .cache_lookup_ms
+                .saturating_add(u64::try_from(t_lookup.elapsed().as_millis()).unwrap_or(u64::MAX));
             return None;
         };
         let obs_use = provider.observe(rel_deps);
-        if cache.reverify_before_commit(&snapshot, &obs_use).is_ok()
+        let toctou_ok = cache.reverify_before_commit(&snapshot, &obs_use).is_ok();
+        let lookup_ms = u64::try_from(t_lookup.elapsed().as_millis()).unwrap_or(u64::MAX);
+        timings.cache_lookup_ms = timings.cache_lookup_ms.saturating_add(lookup_ms);
+
+        if toctou_ok
             && self
-                .verify_payload_against_manifest(&registered.manifest, &payload)
+                .verify_payload_against_manifest(&registered.manifest, &payload, timings)
                 .is_ok()
         {
             let hit_out = UnitExecutionOutput {
                 payload,
                 mode: source_mode,
                 tokens_used: 0,
+                historical_replayed_tokens: 0,
                 cost_usd: 0.0,
-                latency_ms: 0,
+                historical_replayed_usd: 0.0,
+                latency_ms: lookup_ms,
                 cache_hit: true,
+                effects_audit: None,
                 notes: vec![format!("x0_cache_hit:{cache_id}:origin={source_mode:?}")],
             };
             attempts.push(attempt_from_output(
@@ -1094,6 +1208,7 @@ impl SkillEngine {
         policy: &RuntimePolicy,
         all_upstream: &BTreeMap<UnitId, String>,
         provider: &dyn ExternalStateProvider,
+        timings: &mut PhaseTimingsMs,
     ) -> Result<UnitExecutionOutput, (ExecutionStatus, String)> {
         let mex = registered
             .manifest
@@ -1115,7 +1230,11 @@ impl SkillEngine {
             ));
         };
 
+        let t_ctx = Instant::now();
         let context = materialize_context(unit, mex, request, all_upstream, provider);
+        timings.context_materialization_ms = timings
+            .context_materialization_ms
+            .saturating_add(u64::try_from(t_ctx.elapsed().as_millis()).unwrap_or(u64::MAX));
 
         let input = UnitExecutionInput {
             skill_dir: &registered.source_dir,
@@ -1127,19 +1246,28 @@ impl SkillEngine {
             policy,
         };
 
-        adapter
+        let t_exec = Instant::now();
+        let res = adapter
             .execute(&input)
-            .map_err(|err| (adapter_err_to_status(&err), err.to_string()))
+            .map_err(|err| (adapter_err_to_status(&err), err.to_string()));
+        let elapsed = u64::try_from(t_exec.elapsed().as_millis()).unwrap_or(u64::MAX);
+        timings.execution_ms = timings.execution_ms.saturating_add(elapsed);
+        res
     }
 
     fn verify_payload_against_manifest(
         &self,
         manifest: &SkillManifest,
         payload: &str,
+        timings: &mut PhaseTimingsMs,
     ) -> Result<Option<ContractVerificationReceipt>, (ExecutionStatus, String)> {
+        let t_ver = Instant::now();
         let mut first_receipt = None;
         for vid in &manifest.requested_verifiers {
             let receipt = self.verifiers.verify(vid, payload).map_err(|reason| {
+                timings.verification_ms = timings
+                    .verification_ms
+                    .saturating_add(u64::try_from(t_ver.elapsed().as_millis()).unwrap_or(u64::MAX));
                 (
                     ExecutionStatus::VerificationFailed,
                     format!("verificador '{vid}' rechazó salida: {reason}"),
@@ -1149,6 +1277,9 @@ impl SkillEngine {
                 first_receipt = Some(receipt);
             }
         }
+        timings.verification_ms = timings
+            .verification_ms
+            .saturating_add(u64::try_from(t_ver.elapsed().as_millis()).unwrap_or(u64::MAX));
         Ok(first_receipt)
     }
 
@@ -1250,6 +1381,7 @@ fn store_cache_entry(
     unit: &ExecutionUnit,
     reuse_spec: &ReuseSpec,
     key_input: &ValidityKeyInput,
+    obs_check: &BTreeMap<String, String>,
     policy: &RuntimePolicy,
     receipt: ContractVerificationReceipt,
     out: &mut UnitExecutionOutput,
@@ -1259,6 +1391,12 @@ fn store_cache_entry(
     cache_id: &str,
 ) {
     let obs_commit = provider.observe(rel_deps);
+    // C4.04 §3: impedir vincular una clave calculada sobre v1 con una instantánea observada en v2
+    if obs_commit != *obs_check {
+        out.notes
+            .push(format!("x0_cache_store_aborted_state_drifted:{cache_id}"));
+        return;
+    }
     let snapshot = SnapshotToken {
         captured_at_epoch_secs: now_epoch_secs,
         state_digests: obs_commit,
@@ -1350,7 +1488,14 @@ fn attempt_from_output(
         mode: out.mode,
         status,
         tokens_used: out.tokens_used,
+        historical_replayed_tokens: out.historical_replayed_tokens,
         cost_usd: out.cost_usd,
+        cost: CostAccounting {
+            incurred_usd: out.cost_usd,
+            historical_replayed_usd: out.historical_replayed_usd,
+            estimated_usd: None,
+            unknown_cost: false,
+        },
         latency_ms: out.latency_ms,
         cache_hit: out.cache_hit,
         note: out.notes.join("; "),
@@ -1371,10 +1516,123 @@ fn attempt_from_error(
         mode: ExecutionMode::Unconfigured,
         status,
         tokens_used: 0,
+        historical_replayed_tokens: 0,
         cost_usd: 0.0,
+        cost: CostAccounting {
+            incurred_usd: 0.0,
+            historical_replayed_usd: 0.0,
+            estimated_usd: None,
+            unknown_cost: matches!(
+                status,
+                ExecutionStatus::ExecutorFailed | ExecutionStatus::Timeout
+            ),
+        },
         latency_ms: 0,
         cache_hit: false,
         note: msg.to_string(),
+    }
+}
+
+fn aggregate_costs(attempts: &[ExecutionAttempt]) -> CostAccounting {
+    let mut incurred = 0.0;
+    let mut historical = 0.0;
+    let mut unknown = false;
+    for a in attempts {
+        incurred += a.cost.incurred_usd;
+        historical += a.cost.historical_replayed_usd;
+        if a.cost.unknown_cost {
+            unknown = true;
+        }
+    }
+    CostAccounting {
+        incurred_usd: incurred,
+        historical_replayed_usd: historical,
+        estimated_usd: None,
+        unknown_cost: unknown,
+    }
+}
+
+fn uses_cache_only_directly(
+    outcome: &OptimizationOutcome,
+    cache_only: &BTreeSet<ExecutorId>,
+) -> bool {
+    let Decision::Selected(plan) = &outcome.decision else {
+        return false;
+    };
+    plan.strategy.values().any(|s| match s {
+        UnitStrategy::Single { executor_id } => cache_only.contains(executor_id),
+        UnitStrategy::Cascade {
+            primary, fallback, ..
+        } => cache_only.contains(primary) || cache_only.contains(fallback),
+        UnitStrategy::Cached { .. } => false,
+    })
+}
+
+fn snapshot_directory(dir: &Path) -> Snapshot {
+    let mut snap = Snapshot::new();
+    if let Ok(entries) = fs::read_dir(dir) {
+        for entry in entries.flatten() {
+            let path = entry.path();
+            if path.is_file() {
+                if let (Some(name), Ok(bytes)) = (entry.file_name().to_str(), fs::read(&path)) {
+                    snap.insert(name.to_string(), sha256::hex(&bytes));
+                }
+            }
+        }
+    }
+    snap
+}
+
+fn build_effects_audit(
+    policy: &RuntimePolicy,
+    before: &Snapshot,
+    after: &Snapshot,
+    outputs: &BTreeMap<UnitId, UnitExecutionOutput>,
+) -> EffectsAuditSummary {
+    let mut prevented = Vec::new();
+    let mut observed = Vec::new();
+    let mut unchecked = Vec::new();
+    let mut violations = Vec::new();
+
+    for (uid, out) in outputs {
+        if let Some(sub) = &out.effects_audit {
+            prevented.extend(sub.prevented.iter().cloned());
+            observed.extend(sub.observed.iter().map(|o| format!("{uid}:{o}")));
+            unchecked.extend(sub.unchecked.iter().cloned());
+            violations.extend(sub.violations.iter().cloned());
+        }
+    }
+
+    let mut changed = Vec::new();
+    for (k, v) in after {
+        if before.get(k) != Some(v) {
+            changed.push(k.clone());
+        }
+    }
+    let mut deleted = Vec::new();
+    for k in before.keys() {
+        if !after.contains_key(k) {
+            deleted.push(k.clone());
+        }
+    }
+    observed.push(format!(
+        "skill_dir_snapshot:changed={changed:?},deleted={deleted:?}"
+    ));
+
+    let enforcement_level =
+        if policy.isolation >= IsolationCapability::ContainerIsolated && !prevented.is_empty() {
+            EffectEnforcement::Enforced
+        } else {
+            unchecked.push("host_network_and_process_isolation_not_prevented".to_string());
+            EffectEnforcement::ObservedOnly
+        };
+
+    EffectsAuditSummary {
+        enforcement_level,
+        prevented,
+        observed,
+        unchecked,
+        violations,
     }
 }
 
@@ -1447,6 +1705,7 @@ const fn adapter_err_to_status(err: &AdapterError) -> ExecutionStatus {
         AdapterError::PolicyDenied(_) | AdapterError::IntegrityFailed(_) => {
             ExecutionStatus::Rejected
         }
+        AdapterError::EffectsViolation(_) => ExecutionStatus::EffectsViolation,
         AdapterError::ExecutionFailed(_) => ExecutionStatus::ExecutorFailed,
         AdapterError::Timeout(_) => ExecutionStatus::Timeout,
     }
@@ -1510,6 +1769,9 @@ fn build_non_exec_record(
         attempts: Vec::new(),
         total_tokens: 0,
         total_cost_usd: 0.0,
+        cost: CostAccounting::default(),
+        phase_timings_ms: PhaseTimingsMs::default(),
+        effects_audit: EffectsAuditSummary::default(),
         latency_ms: 0,
         explanation,
     }

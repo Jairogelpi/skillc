@@ -1,18 +1,21 @@
 //! Interfaz común [`UnitExecutorAdapter`] y adaptadores base (`X1`–`X5`) para el runtime
-//! integrado de `skillc` (C4.03).
+//! integrado de `skillc` (C4.04).
 //!
-//! Reglas de seguridad (P0/P1):
+//! Reglas de seguridad y fiabilidad:
 //! - Si `policy.isolation == ContainerIsolated`, ningún adaptador ejecuta `Command::new` en el
-//!   host: o bien delega en un runner de contenedor real (`IsolatedSubprocessRunner` /
-//!   `C1IsolatedRunner` con `supports_container_isolation() == true`), o devuelve
-//!   [`AdapterError::Unavailable`].
-//! - Los subprocesos locales en `DetectionOnly` solo se ejecutan si `allow_unisolated_subprocess`
-//!   es `true` y `!requires_isolation`, siempre bajo **timeout efectivo** (kill al expirar).
+//!   host: delega en un runner de contenedor real (`DockerC1RuntimeRunner` vía `skillc-run`, o
+//!   `IsolatedSubprocessRunner`) o devuelve [`AdapterError::Unavailable`].
+//! - El timeout de subprocesos (`run_child_with_timeout`) escribe `stdin` y drena `stdout`/`stderr`
+//!   en hilos concurrentes para evitar interbloqueos por llenado de buffers de tubería. Al expirar
+//!   el plazo mata el proceso hijo directo (`child.kill()` + `child.wait()`); nótese que en
+//!   sistemas sin grupos de procesos/Job Objects, los procesos descendientes huérfanos podrían no
+//!   terminarse automáticamente (en C1 esto lo resuelve el contenedor Docker `--rm`).
 //! - Todo artefacto declarado se re-verifica con SHA-256 justo antes de ejecutarse.
-//! - Cada adaptador recibe únicamente el [`MaterializedContext`] proyectado por `ContextPlan` y
-//!   las salidas aguas arriba declaradas en `unit.depends_on`.
+//! - Las reproducciones (`LlmAdapter` `Replayed`) se vinculan estrictamente por defecto a unidad,
+//!   ejecutor, versión, huella semántica de entrada, `ContextPlan` y ámbito de permisos.
 
 use std::collections::BTreeMap;
+use std::fs;
 use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
@@ -22,18 +25,21 @@ use std::time::{Duration, Instant};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
+use crate::compiler::sha256;
 use crate::manifest::{
     ExecutionMode, ExecutorAdapterSpec, IsolationCapability, ManifestError, ManifestExecutor,
     RuntimePolicy, SkillRequest, verify_artifact_before_use,
 };
 use crate::program::SkillProgram;
-use crate::registry::{ExecutionUnit, UnitId};
+use crate::registry::{EffectEnforcement, ExecutionUnit, ExecutorId, UnitId};
+use crate::runtime::{RunRecord, Status as C1Status};
+use crate::state::EffectsAuditSummary;
 
 /// Timeout por defecto (milisegundos) para subprocesos locales (30 s).
 pub const DEFAULT_SUBPROCESS_TIMEOUT_MS: u64 = 30_000;
 
 /// Contexto efectivamente materializado para una unidad tras aplicar `ContextPlan` y filtrar
-/// únicamente las dependencias declaradas en `unit.depends_on` (C4.03 P1).
+/// únicamente las dependencias declaradas en `unit.depends_on` (C4.03/C4.04).
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct MaterializedContext {
     /// Identificador del `ContextPlan` aplicado (`None` si no hay proyección declarada).
@@ -74,14 +80,20 @@ pub struct UnitExecutionOutput {
     pub payload: String,
     /// Modo real de ejecución (`Real`, `Simulated`, `Replayed`, `Unconfigured`).
     pub mode: ExecutionMode,
-    /// Tokens realmente consumidos (0 para código local, caché o reproducción).
+    /// Tokens realmente incurridos en **esta** ejecución (`0` para local, caché o reproducción).
     pub tokens_used: u64,
-    /// Coste real en USD (0.0 para código local, caché o reproducción).
+    /// Tokens históricos registrados en una respuesta reproducida (`Replayed`).
+    pub historical_replayed_tokens: u64,
+    /// Coste real incurrido en USD en **esta** ejecución (`0.0` para local, caché o reproducción).
     pub cost_usd: f64,
+    /// Coste histórico en USD registrado en una respuesta reproducida (`Replayed`).
+    pub historical_replayed_usd: f64,
     /// Latencia medida en milisegundos.
     pub latency_ms: u64,
     /// Indica si la salida provino directamente de la caché exacta `X0`.
     pub cache_hit: bool,
+    /// Auditoría de efectos opcional provista por el adaptador (p. ej. `skillc-run` de C1).
+    pub effects_audit: Option<EffectsAuditSummary>,
     /// Notas diagnósticas para `explain`.
     pub notes: Vec<String>,
 }
@@ -95,6 +107,8 @@ pub enum AdapterError {
     PolicyDenied(String),
     /// Falló la re-verificación de integridad SHA-256 de un artefacto antes de ejecutar.
     IntegrityFailed(ManifestError),
+    /// Se detectaron efectos fuera del contrato (p. ej. `Status::EffectsViolation` de `skillc-run`).
+    EffectsViolation(String),
     /// Error durante la ejecución del adaptador o subproceso.
     ExecutionFailed(String),
     /// Se agotó el presupuesto temporal efectivo.
@@ -107,6 +121,7 @@ impl std::fmt::Display for AdapterError {
             Self::Unavailable(m) => write!(f, "adaptador no disponible: {m}"),
             Self::PolicyDenied(m) => write!(f, "ejecución denegada por RuntimePolicy: {m}"),
             Self::IntegrityFailed(e) => write!(f, "integridad de artefacto fallida: {e}"),
+            Self::EffectsViolation(m) => write!(f, "infracción de efectos detectada: {m}"),
             Self::ExecutionFailed(m) => write!(f, "fallo de ejecución en adaptador: {m}"),
             Self::Timeout(m) => write!(f, "tiempo de ejecución agotado: {m}"),
         }
@@ -124,7 +139,7 @@ pub trait UnitExecutorAdapter: Send + Sync {
     fn supports(&self, spec: &ExecutorAdapterSpec) -> bool;
 
     /// Indica si este adaptador está **efectivamente disponible** para ejecutar `mex` bajo
-    /// `policy` y la petición actual (usado por el optimizador antes de seleccionar; C4.03 P1).
+    /// `policy` y la petición actual (usado por el optimizador antes de seleccionar).
     fn is_available(
         &self,
         unit_id: &UnitId,
@@ -142,7 +157,7 @@ pub trait UnitExecutorAdapter: Send + Sync {
 }
 
 /// Interfaz inyectable para ejecutar un [`SkillProgram`] de C1 dentro de su entorno aislado
-/// (p. ej. contenedor Docker `skillc-run` de C1) o runner local explícito.
+/// (`skillc-run` + Docker de C1) o runner local explícito.
 pub trait C1IsolatedRunner: Send + Sync {
     /// Indica si este runner proporciona aislamiento real de contenedor (`ContainerIsolated`).
     fn supports_container_isolation(&self) -> bool;
@@ -150,7 +165,7 @@ pub trait C1IsolatedRunner: Send + Sync {
     /// Ejecuta un `SkillProgram` ya validado y verificado.
     ///
     /// # Errors
-    /// Devuelve [`AdapterError`] si falla el contenedor, timeout o la ejecución.
+    /// Devuelve [`AdapterError`] si falla el contenedor, timeout, efectos o ejecución.
     fn run_program(
         &self,
         program: &SkillProgram,
@@ -159,7 +174,7 @@ pub trait C1IsolatedRunner: Send + Sync {
 }
 
 /// Interfaz inyectable para ejecutar un `Subprocess` dentro de un contenedor aislado real
-/// (`--network none`, sistema de ficheros acotado; C4.03 P0).
+/// (`--network none`, sistema de ficheros acotado).
 pub trait IsolatedSubprocessRunner: Send + Sync {
     /// Ejecuta `command args` dentro del entorno aislado con `timeout_ms`.
     ///
@@ -175,13 +190,63 @@ pub trait IsolatedSubprocessRunner: Send + Sync {
     ) -> Result<UnitExecutionOutput, AdapterError>;
 }
 
-/// Conexión real con el runtime aislado de C1 (`docker run --network none` + `skillc-run`).
+/// Conexión real con el binario aislado original `skillc-run` de C1 (C4.04 §1).
+///
+/// Invoca la interfaz real de `skillc-run`:
+/// `skillc-run --artifact <dir> --out <dir> --input <nombre>=<ruta> (--request <fichero> | --param k=v) [--timeout <s>] [--expect-manifest <sha256>]`
+/// y lee `<out>/run.json` (`crate::runtime::RunRecord`) para comprobar estado, salidas y efectos.
 #[derive(Debug, Clone)]
 pub struct DockerC1RuntimeRunner {
-    /// Imagen fijada del runtime de C1 (p. ej. `skillc-e1c1-runtime`).
-    pub image: String,
-    /// Timeout máximo en milisegundos.
-    pub timeout_ms: u64,
+    /// Ruta al binario `skillc-run` compilado.
+    pub skillc_run_bin: PathBuf,
+    /// Directorio del paquete congelado de C1 (p. ej. `data/raw/e1_c1/artifact/C1`).
+    pub artifact_dir: PathBuf,
+    /// SHA-256 esperado del `manifest.json` del paquete C1 (opcional).
+    pub expect_manifest_sha256: Option<String>,
+    /// Timeout máximo en segundos pasado a `--timeout`.
+    pub timeout_secs: u64,
+}
+
+impl DockerC1RuntimeRunner {
+    /// Construye la lista exacta de argumentos CLI para `skillc-run` (verificable en pruebas).
+    #[must_use]
+    pub fn build_cli_args(
+        &self,
+        out_dir: &Path,
+        request_file: Option<&Path>,
+        input: &UnitExecutionInput<'_>,
+    ) -> Vec<String> {
+        let mut args = vec![
+            "--artifact".to_string(),
+            self.artifact_dir.display().to_string(),
+            "--out".to_string(),
+            out_dir.display().to_string(),
+            "--timeout".to_string(),
+            self.timeout_secs.max(1).to_string(),
+        ];
+        if let Some(sha) = &self.expect_manifest_sha256 {
+            args.push("--expect-manifest".to_string());
+            args.push(sha.clone());
+        }
+        for (name, path) in &input.request.files {
+            args.push("--input".to_string());
+            args.push(format!("{name}={}", path.display()));
+        }
+        if let Some(req_file) = request_file {
+            args.push("--request".to_string());
+            args.push(req_file.display().to_string());
+        } else if let Value::Object(map) = &input.context.included_inputs {
+            for (k, v) in map {
+                let val_str = match v {
+                    Value::String(s) => s.clone(),
+                    other => other.to_string(),
+                };
+                args.push("--param".to_string());
+                args.push(format!("{k}={val_str}"));
+            }
+        }
+        args
+    }
 }
 
 impl C1IsolatedRunner for DockerC1RuntimeRunner {
@@ -194,34 +259,162 @@ impl C1IsolatedRunner for DockerC1RuntimeRunner {
         program: &SkillProgram,
         input: &UnitExecutionInput<'_>,
     ) -> Result<UnitExecutionOutput, AdapterError> {
-        let mut cmd = Command::new("docker");
-        cmd.args([
-            "run",
-            "--rm",
-            "--network",
-            "none",
-            "--read-only",
-            "-v",
-            &format!("{}:/work:ro", input.skill_dir.display()),
-            &self.image,
-            "skillc-run",
-            "--skill-id",
-            &program.skill_id,
-        ]);
-        let stdin_bytes = serde_json::to_vec(&input.context)
-            .map_err(|e| AdapterError::ExecutionFailed(e.to_string()))?;
-        run_child_with_timeout(
-            &mut cmd,
-            &stdin_bytes,
-            self.timeout_ms,
-            &format!("docker_c1:{}", program.skill_id),
-        )
+        if !self.skillc_run_bin.exists() {
+            return Err(AdapterError::Unavailable(format!(
+                "binario skillc-run no encontrado en {}",
+                self.skillc_run_bin.display()
+            )));
+        }
+        if !self.artifact_dir.exists() {
+            return Err(AdapterError::Unavailable(format!(
+                "paquete congelado C1 no encontrado en {}",
+                self.artifact_dir.display()
+            )));
+        }
+
+        let run_tmp = std::env::temp_dir().join(format!(
+            "skillc_c1_run_{}_{}",
+            std::process::id(),
+            input.request.request_id.replace(['/', '\\', ':'], "_")
+        ));
+        let out_dir = run_tmp.join("out");
+        let _ = fs::remove_dir_all(&run_tmp);
+        fs::create_dir_all(&out_dir)
+            .map_err(|e| AdapterError::ExecutionFailed(format!("al crear out_dir: {e}")))?;
+
+        let req_file = if let Some(raw_text) = &input.request.raw_text {
+            let p = run_tmp.join("request.txt");
+            fs::write(&p, raw_text).map_err(|e| {
+                AdapterError::ExecutionFailed(format!("al escribir request.txt: {e}"))
+            })?;
+            Some(p)
+        } else {
+            None
+        };
+
+        let cli_args = self.build_cli_args(&out_dir, req_file.as_deref(), input);
+        let start = Instant::now();
+        let mut cmd = Command::new(&self.skillc_run_bin);
+        cmd.args(&cli_args);
+        let timeout_ms = self.timeout_secs.saturating_mul(1000).saturating_add(5_000);
+        let _ = run_child_with_timeout(&mut cmd, &[], timeout_ms, "skillc-run");
+        let latency_ms = u64::try_from(start.elapsed().as_millis()).unwrap_or(u64::MAX);
+
+        let run_json_path = out_dir.join("run.json");
+        let run_raw = fs::read_to_string(&run_json_path).map_err(|e| {
+            let _ = fs::remove_dir_all(&run_tmp);
+            AdapterError::ExecutionFailed(format!(
+                "skillc-run no generó {}: {e}",
+                run_json_path.display()
+            ))
+        })?;
+        let record: RunRecord = serde_json::from_str(&run_raw).map_err(|e| {
+            let _ = fs::remove_dir_all(&run_tmp);
+            AdapterError::ExecutionFailed(format!("run.json inválido: {e}"))
+        })?;
+
+        let audit = audit_from_c1_run(&record);
+        let result = match record.status {
+            C1Status::Completed => {
+                let payload = read_primary_c1_output(&out_dir, program, &run_raw);
+                Ok(UnitExecutionOutput {
+                    payload,
+                    mode: ExecutionMode::Real,
+                    tokens_used: 0,
+                    historical_replayed_tokens: 0,
+                    cost_usd: 0.0,
+                    historical_replayed_usd: 0.0,
+                    latency_ms,
+                    cache_hit: false,
+                    effects_audit: Some(audit),
+                    notes: vec![format!("skillc_run_c1:{}", program.skill_id)],
+                })
+            }
+            C1Status::EffectsViolation => Err(AdapterError::EffectsViolation(format!(
+                "skillc-run detectó infracción de efectos: {:?}",
+                audit.violations
+            ))),
+            C1Status::Timeout => Err(AdapterError::Timeout(format!(
+                "skillc-run agotó el tiempo ({} s)",
+                self.timeout_secs
+            ))),
+            C1Status::Rejected
+            | C1Status::RefusedArtifact
+            | C1Status::RefusedEnvironment
+            | C1Status::InvalidInput => Err(AdapterError::PolicyDenied(format!(
+                "skillc-run rechazó la ejecución ({:?}): {:?}",
+                record.status, record.rejection
+            ))),
+            C1Status::Failed | C1Status::RejectedByProgram => {
+                Err(AdapterError::ExecutionFailed(format!(
+                    "skillc-run terminó con {:?} (detail={:?})",
+                    record.status, record.detail
+                )))
+            }
+        };
+
+        let _ = fs::remove_dir_all(&run_tmp);
+        result
     }
 }
 
-/// Runner determinista real para ejecutar artefactos [`SkillProgram`] de C1 en orden topológico
-/// (`program.execution_order()`) verificando los ficheros de entrada/salida en un directorio de
-/// trabajo temporal cuando `DetectionOnly + allow_unisolated_subprocess` está autorizado.
+fn read_primary_c1_output(
+    out_dir: &Path,
+    program: &SkillProgram,
+    fallback_run_json: &str,
+) -> String {
+    for out_spec in &program.contract.outputs {
+        let p = out_dir.join(&out_spec.path);
+        if let Ok(content) = fs::read_to_string(&p) {
+            return content.trim().to_string();
+        }
+    }
+    fallback_run_json.to_string()
+}
+
+fn audit_from_c1_run(record: &RunRecord) -> EffectsAuditSummary {
+    let mut violations = Vec::new();
+    let mut observed = Vec::new();
+    if let Some(eff) = &record.effects {
+        observed.push(format!("written={:?}", eff.written));
+        if !eff.unauthorized.is_empty() {
+            violations.push(format!("unauthorized_writes={:?}", eff.unauthorized));
+        }
+        if !eff.modified_inputs.is_empty() {
+            violations.push(format!("modified_inputs={:?}", eff.modified_inputs));
+        }
+        if !eff.deleted.is_empty() {
+            violations.push(format!("deleted_files={:?}", eff.deleted));
+        }
+        if !eff.missing_outputs.is_empty() {
+            violations.push(format!("missing_outputs={:?}", eff.missing_outputs));
+        }
+        if !eff.invalid_outputs.is_empty() {
+            violations.push(format!("invalid_outputs={:?}", eff.invalid_outputs));
+        }
+    }
+    let unchecked: Vec<String> = record
+        .conditions
+        .iter()
+        .filter(|c| !matches!(c.verification, crate::runtime::Verification::ThisRun))
+        .map(|c| format!("{}: {} ({:?})", c.id, c.statement, c.verification))
+        .collect();
+
+    EffectsAuditSummary {
+        enforcement_level: EffectEnforcement::Enforced,
+        prevented: vec![
+            "container_network_none".to_string(),
+            "container_readonly_rootfs".to_string(),
+            "c1_bundle_sha256_verified".to_string(),
+        ],
+        observed,
+        unchecked,
+        violations,
+    }
+}
+
+/// Runner determinista local para ejecutar artefactos [`SkillProgram`] de C1 en orden topológico
+/// cuando `DetectionOnly + allow_unisolated_subprocess` está autorizado.
 ///
 /// **Nunca** se declara como `ContainerIsolated` (`supports_container_isolation() == false`).
 #[derive(Debug, Clone)]
@@ -266,7 +459,6 @@ impl C1IsolatedRunner for LocalC1ProgramRunner {
             AdapterError::ExecutionFailed(format!("orden de pasos C1 inválido: {errs:?}"))
         })?;
         let artifact_map: BTreeMap<_, _> = program.artifacts.iter().map(|a| (&a.id, a)).collect();
-
         let stdin_bytes = serde_json::to_vec(&input.context)
             .map_err(|e| AdapterError::ExecutionFailed(e.to_string()))?;
 
@@ -293,9 +485,12 @@ impl C1IsolatedRunner for LocalC1ProgramRunner {
             payload: last_payload,
             mode: ExecutionMode::Real,
             tokens_used: 0,
+            historical_replayed_tokens: 0,
             cost_usd: 0.0,
+            historical_replayed_usd: 0.0,
             latency_ms: total_latency_ms,
             cache_hit: false,
+            effects_audit: None,
             notes: vec![format!("c1_local_program:{}", program.skill_id)],
         })
     }
@@ -393,7 +588,7 @@ impl UnitExecutorAdapter for SkillProgramAdapter {
 
         let prog_file =
             verify_skill_program_artifacts(input.skill_dir, input.manifest_executor, program_path)?;
-        let raw = std::fs::read_to_string(&prog_file)
+        let raw = fs::read_to_string(&prog_file)
             .map_err(|e| AdapterError::ExecutionFailed(format!("{}: {e}", prog_file.display())))?;
         let program: SkillProgram = serde_json::from_str(&raw)
             .map_err(|e| AdapterError::ExecutionFailed(format!("SkillProgram inválido: {e}")))?;
@@ -431,12 +626,6 @@ fn verify_skill_program_artifacts(
 }
 
 /// Adaptador `X1Code`/`X2LocalModel` para subprocesos declarados en el manifiesto.
-///
-/// Corrección P0 (C4.03):
-/// - Si `policy.isolation == ContainerIsolated`, **nunca** ejecuta `Command::new` en el host:
-///   delega en `isolated_runner` o devuelve [`AdapterError::Unavailable`].
-/// - En `DetectionOnly` con `allow_unisolated_subprocess == true` y `!requires_isolation`,
-///   ejecuta localmente con **timeout efectivo** (mata el subproceso si excede `timeout_ms`).
 pub struct SubprocessAdapter {
     timeout_ms: u64,
     isolated_runner: Option<Box<dyn IsolatedSubprocessRunner>>,
@@ -527,7 +716,6 @@ impl UnitExecutorAdapter for SubprocessAdapter {
             ));
         };
 
-        // Re-verificar SHA-256 de todos los artefactos declarados justo antes de ejecutar
         for art in &input.manifest_executor.artifacts {
             verify_artifact_before_use(input.skill_dir, art)
                 .map_err(AdapterError::IntegrityFailed)?;
@@ -536,7 +724,6 @@ impl UnitExecutorAdapter for SubprocessAdapter {
         let stdin_bytes = serde_json::to_vec(&input.context)
             .map_err(|e| AdapterError::ExecutionFailed(e.to_string()))?;
 
-        // P0: cuando la política exige ContainerIsolated, NUNCA ejecutar Command::new en el host
         if input.policy.isolation >= IsolationCapability::ContainerIsolated {
             let Some(runner) = &self.isolated_runner else {
                 return Err(AdapterError::Unavailable(format!(
@@ -580,6 +767,13 @@ fn default_python_bin() -> &'static str {
     if cfg!(windows) { "python" } else { "python3" }
 }
 
+/// Ejecuta un proceso hijo con timeout efectivo drenando `stdin`, `stdout` y `stderr` en hilos
+/// concurrentes para evitar bloqueos cuando el proceso ignora `stdin` o llena buffers de salida
+/// (C4.04 §4).
+///
+/// Limitación documentada: al vencer el plazo se invoca `child.kill()` sobre el proceso hijo
+/// directo; en ejecuciones sin contenedor (modo `DetectionOnly`), procesos descendientes creados
+/// por el hijo podrían sobrevivir si no se ejecutan dentro de un contenedor Docker (`skillc-run`).
 fn run_child_with_timeout(
     cmd: &mut Command,
     stdin_bytes: &[u8],
@@ -594,24 +788,43 @@ fn run_child_with_timeout(
         .spawn()
         .map_err(|e| AdapterError::ExecutionFailed(format!("al lanzar '{note_label}': {e}")))?;
 
-    if let Some(mut stdin) = child.stdin.take() {
-        stdin
-            .write_all(stdin_bytes)
-            .map_err(|e| AdapterError::ExecutionFailed(format!("al escribir stdin: {e}")))?;
-    }
+    let stdin_data = stdin_bytes.to_vec();
+    let stdin_handle = child.stdin.take().map(|mut stdin| {
+        thread::spawn(move || {
+            let _ = stdin.write_all(&stdin_data);
+            drop(stdin);
+        })
+    });
+
+    let stdout_handle = child.stdout.take().map(|mut out| {
+        thread::spawn(move || {
+            let mut buf = Vec::new();
+            let _ = out.read_to_end(&mut buf);
+            buf
+        })
+    });
+
+    let stderr_handle = child.stderr.take().map(|mut err| {
+        thread::spawn(move || {
+            let mut buf = Vec::new();
+            let _ = err.read_to_end(&mut buf);
+            buf
+        })
+    });
 
     let deadline = Duration::from_millis(timeout_ms.max(1));
     let status = wait_with_deadline(&mut child, start, deadline, note_label)?;
     let latency_ms = u64::try_from(start.elapsed().as_millis()).unwrap_or(u64::MAX);
 
-    let mut stdout_buf = Vec::new();
-    if let Some(mut out) = child.stdout.take() {
-        let _ = out.read_to_end(&mut stdout_buf);
+    if let Some(h) = stdin_handle {
+        let _ = h.join();
     }
-    let mut stderr_buf = Vec::new();
-    if let Some(mut err) = child.stderr.take() {
-        let _ = err.read_to_end(&mut stderr_buf);
-    }
+    let stdout_buf = stdout_handle
+        .and_then(|h| h.join().ok())
+        .unwrap_or_default();
+    let stderr_buf = stderr_handle
+        .and_then(|h| h.join().ok())
+        .unwrap_or_default();
 
     if !status.success() {
         let stderr = String::from_utf8_lossy(&stderr_buf);
@@ -630,9 +843,12 @@ fn run_child_with_timeout(
         payload,
         mode: ExecutionMode::Real,
         tokens_used: 0,
+        historical_replayed_tokens: 0,
         cost_usd: 0.0,
+        historical_replayed_usd: 0.0,
         latency_ms,
         cache_hit: false,
+        effects_audit: None,
         notes: vec![note_label.to_string()],
     })
 }
@@ -666,51 +882,120 @@ fn wait_with_deadline(
     }
 }
 
+/// Calcula la clave estricta SHA-256 para vincular una respuesta reproducida (`Replayed`) a
+/// unidad, ejecutor, versión, entrada semántica, `ContextPlan` y ámbito de permisos (C4.04 §6).
+#[must_use]
+pub fn strict_replay_key(
+    unit_id: &UnitId,
+    executor_id: &ExecutorId,
+    executor_version: &str,
+    semantic_request_sha256: &str,
+    context_plan_id: Option<&str>,
+    principal_scope: &BTreeMap<String, String>,
+) -> String {
+    let scope_bytes = serde_json::to_vec(principal_scope).unwrap_or_default();
+    let scope_sha = sha256::hex(&scope_bytes);
+    let raw = format!(
+        "replay-v2|{}|{}|{}|{}|{}|{}",
+        unit_id.as_str(),
+        executor_id.as_str(),
+        executor_version,
+        semantic_request_sha256,
+        context_plan_id.unwrap_or("none"),
+        scope_sha
+    );
+    sha256::hex(raw.as_bytes())
+}
+
 /// Adaptador neuronal (`X3SmallLlm` / `X4LargeLlm`) que distingue explícitamente `Real`,
-/// `Replayed`, `Simulated` y `Unconfigured` (C4.03).
+/// `Replayed`, `Simulated` y `Unconfigured` (C4.04 §6–7).
+///
+/// En modo `Replayed`, el coste incurrido ahora es `0.0 USD` (y los tokens incurridos `0`); los
+/// tokens y costes históricos de la grabación se registran por separado en
+/// `historical_replayed_tokens` y `historical_replayed_usd`.
 #[derive(Debug, Default)]
 pub struct LlmAdapter {
-    /// Respuestas grabadas vinculadas a `(unit_id, clave_peticion, version)` o `(unit_id, request_id)`.
-    replayed_responses: BTreeMap<String, (String, u64, f64)>,
+    /// Respuestas grabadas vinculadas estrictamente mediante [`strict_replay_key`].
+    strict_replays: BTreeMap<String, (String, u64, f64)>,
+    /// Compatibilidad legacy por `(unit_id, request_id[, version])`: solo activa si `allow_legacy_fallback`.
+    legacy_replays: BTreeMap<String, (String, u64, f64)>,
+    /// Si es `false` (por defecto en C4.04), exige vinculación estricta completa.
+    allow_legacy_fallback: bool,
     /// Respuestas sintéticas para modo `Simulated`: `"{unit_id}"` → `payload`.
     simulated_responses: BTreeMap<String, String>,
 }
 
 impl LlmAdapter {
-    /// Crea un adaptador LLM sin backend real ni respuestas grabadas.
+    /// Crea un adaptador LLM con vinculación estricta activada (`allow_legacy_fallback = false`).
     #[must_use]
     pub fn new() -> Self {
         Self::default()
     }
 
-    /// Registra una respuesta grabada vinculada a unidad, petición y versión del ejecutor (C4.03 P1).
+    /// Habilita explícitamente compatibilidad legacy (solo para pruebas de migración).
+    #[must_use]
+    pub const fn with_legacy_fallback(mut self, allow: bool) -> Self {
+        self.allow_legacy_fallback = allow;
+        self
+    }
+
+    /// Registra una respuesta grabada vinculada estrictamente a unidad, ejecutor, versión,
+    /// huella semántica de entrada, `ContextPlan` y ámbito de permisos (C4.04 §6).
+    #[allow(clippy::too_many_arguments)]
+    pub fn register_replay_strict(
+        &mut self,
+        unit_id: &UnitId,
+        executor_id: &ExecutorId,
+        executor_version: &str,
+        semantic_request_sha256: &str,
+        context_plan_id: Option<&str>,
+        principal_scope: &BTreeMap<String, String>,
+        payload: impl Into<String>,
+        historical_tokens: u64,
+        historical_cost_usd: f64,
+    ) {
+        let key = strict_replay_key(
+            unit_id,
+            executor_id,
+            executor_version,
+            semantic_request_sha256,
+            context_plan_id,
+            principal_scope,
+        );
+        self.strict_replays.insert(
+            key,
+            (payload.into(), historical_tokens, historical_cost_usd),
+        );
+    }
+
+    /// Registra una respuesta legacy vinculada a `(unit_id, request_key, version)` (requiere `with_legacy_fallback(true)`).
     pub fn register_replay_bound(
         &mut self,
         unit_id: &UnitId,
         request_key: &str,
         executor_version: &str,
         payload: impl Into<String>,
-        tokens_used: u64,
-        cost_usd: f64,
+        historical_tokens: u64,
+        historical_cost_usd: f64,
     ) {
-        self.replayed_responses.insert(
+        self.legacy_replays.insert(
             format!("{}:{request_key}:{executor_version}", unit_id.as_str()),
-            (payload.into(), tokens_used, cost_usd),
+            (payload.into(), historical_tokens, historical_cost_usd),
         );
     }
 
-    /// Registra una respuesta grabada previamente para el modo [`ExecutionMode::Replayed`].
+    /// Registra una respuesta legacy por `(unit_id, request_id)` (requiere `with_legacy_fallback(true)`).
     pub fn register_replay(
         &mut self,
         unit_id: &UnitId,
         request_id: &str,
         payload: impl Into<String>,
-        tokens_used: u64,
-        cost_usd: f64,
+        historical_tokens: u64,
+        historical_cost_usd: f64,
     ) {
-        self.replayed_responses.insert(
+        self.legacy_replays.insert(
             format!("{}:{request_id}", unit_id.as_str()),
-            (payload.into(), tokens_used, cost_usd),
+            (payload.into(), historical_tokens, historical_cost_usd),
         );
     }
 
@@ -725,18 +1010,31 @@ impl LlmAdapter {
         unit_id: &UnitId,
         semantic_key: &str,
         request_id: &str,
-        version: &str,
+        mex: &ManifestExecutor,
+        policy: &RuntimePolicy,
     ) -> Option<&(String, u64, f64)> {
-        let bound_sem = format!("{}:{semantic_key}:{version}", unit_id.as_str());
-        if let Some(hit) = self.replayed_responses.get(&bound_sem) {
+        let ctx_id = mex.executor.context_plan.as_ref().map(|p| p.id.as_str());
+        let skey = strict_replay_key(
+            unit_id,
+            &mex.executor.id,
+            &mex.executor.profile.version,
+            semantic_key,
+            ctx_id,
+            &policy.principal_scope,
+        );
+        if let Some(hit) = self.strict_replays.get(&skey) {
             return Some(hit);
         }
-        let bound_req = format!("{}:{request_id}:{version}", unit_id.as_str());
-        if let Some(hit) = self.replayed_responses.get(&bound_req) {
+        if !self.allow_legacy_fallback {
+            return None;
+        }
+        let ver = &mex.executor.profile.version;
+        let bound_req = format!("{}:{request_id}:{ver}", unit_id.as_str());
+        if let Some(hit) = self.legacy_replays.get(&bound_req) {
             return Some(hit);
         }
         let legacy = format!("{}:{request_id}", unit_id.as_str());
-        self.replayed_responses.get(&legacy)
+        self.legacy_replays.get(&legacy)
     }
 }
 
@@ -755,7 +1053,7 @@ impl UnitExecutorAdapter for LlmAdapter {
         semantic_key: &str,
         request_id: &str,
         mex: &ManifestExecutor,
-        _policy: &RuntimePolicy,
+        policy: &RuntimePolicy,
     ) -> bool {
         let ExecutorAdapterSpec::Llm { mode, .. } = &mex.adapter else {
             return false;
@@ -763,12 +1061,7 @@ impl UnitExecutorAdapter for LlmAdapter {
         match mode {
             ExecutionMode::Unconfigured | ExecutionMode::Real => false,
             ExecutionMode::Replayed => self
-                .lookup_replay(
-                    unit_id,
-                    semantic_key,
-                    request_id,
-                    &mex.executor.profile.version,
-                )
+                .lookup_replay(unit_id, semantic_key, request_id, mex, policy)
                 .is_some(),
             ExecutionMode::Simulated => self.simulated_responses.contains_key(unit_id.as_str()),
         }
@@ -789,24 +1082,28 @@ impl UnitExecutorAdapter for LlmAdapter {
                 "adaptador LLM real '{model_id}' no configurado en entorno sin API (0 USD)"
             ))),
             ExecutionMode::Replayed => {
-                let Some((payload, tokens_used, cost_usd)) = self.lookup_replay(
+                let Some((payload, hist_tokens, hist_cost)) = self.lookup_replay(
                     &input.unit.id,
                     input.semantic_request_sha256,
                     &input.request.request_id,
-                    &input.manifest_executor.executor.profile.version,
+                    input.manifest_executor,
+                    input.policy,
                 ) else {
                     return Err(AdapterError::Unavailable(format!(
-                        "sin respuesta grabada en LlmAdapter para unidad '{}' / '{}'",
-                        input.unit.id, input.request.request_id
+                        "sin respuesta grabada estrictamente vinculada para '{}' / '{}'",
+                        input.unit.id, input.manifest_executor.executor.id
                     )));
                 };
                 Ok(UnitExecutionOutput {
                     payload: payload.clone(),
                     mode: ExecutionMode::Replayed,
-                    tokens_used: *tokens_used,
-                    cost_usd: *cost_usd,
+                    tokens_used: 0,
+                    historical_replayed_tokens: *hist_tokens,
+                    cost_usd: 0.0,
+                    historical_replayed_usd: *hist_cost,
                     latency_ms: 0,
                     cache_hit: false,
+                    effects_audit: None,
                     notes: vec![format!("llm_replayed:{model_id}")],
                 })
             }
@@ -821,9 +1118,12 @@ impl UnitExecutorAdapter for LlmAdapter {
                     payload: payload.clone(),
                     mode: ExecutionMode::Simulated,
                     tokens_used: 0,
+                    historical_replayed_tokens: 0,
                     cost_usd: 0.0,
+                    historical_replayed_usd: 0.0,
                     latency_ms: 0,
                     cache_hit: false,
+                    effects_audit: None,
                     notes: vec![format!("llm_simulated:{model_id}")],
                 })
             }

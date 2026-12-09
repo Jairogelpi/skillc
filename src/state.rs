@@ -12,7 +12,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::manifest::{ExecutionMode, ExecutionStatus, PlanBinding, RuntimePolicy, SkillManifest};
 use crate::optimizer::UnitStrategy;
-use crate::registry::{ExecutorId, UnitId};
+use crate::registry::{EffectEnforcement, ExecutorId, UnitId};
 use crate::reuse::{ExactCacheStore, RestoreReport};
 
 /// Versión actual del esquema persistido en `.skillc/`.
@@ -125,7 +125,61 @@ pub struct RegisteredSkill {
     pub manifest: SkillManifest,
 }
 
-/// Registro de un intento individual de ejecución (incluidos primarios rechazados y fallbacks; C4.03).
+/// Contabilidad económica desglosada que separa coste incurrido real, coste histórico de una
+/// reproducción, coste estimado y coste desconocido tras fallo (C4.04 §5).
+#[derive(Debug, Clone, Copy, Default, PartialEq, Serialize, Deserialize)]
+pub struct CostAccounting {
+    /// Coste real incurrido en USD durante **esta** ejecución (`0.0` en `Replayed`, `Simulated` y `X0`).
+    pub incurred_usd: f64,
+    /// Coste histórico de API registrado en una respuesta reproducida (`Replayed`).
+    pub historical_replayed_usd: f64,
+    /// Coste estimado opcional según perfil del ejecutor.
+    pub estimated_usd: Option<f64>,
+    /// `true` si un adaptador falló y no puede determinarse el coste real incurrido.
+    pub unknown_cost: bool,
+}
+
+/// Desglose de latencias por fase del runtime integrado (C4.04 §8).
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct PhaseTimingsMs {
+    /// Tiempo consumido materializando `ContextPlan` y dependencias.
+    pub context_materialization_ms: u64,
+    /// Tiempo consumido consultando y verificando la caché `X0` (incluido TOCTOU).
+    pub cache_lookup_ms: u64,
+    /// Tiempo consumido en verificadores contractuales (`RuntimeVerifierRegistry`).
+    pub verification_ms: u64,
+    /// Tiempo acumulado en ejecución de adaptadores (todos los intentos).
+    pub execution_ms: u64,
+}
+
+/// Auditoría explícita de efectos diferenciando prevención, observación y propiedades no comprobadas (C4.04 §9–10).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct EffectsAuditSummary {
+    /// Nivel efectivo de cumplimiento logrado en esta ejecución.
+    pub enforcement_level: EffectEnforcement,
+    /// Efectos prevenidos técnicamente por el entorno (p. ej. contenedor `--network none` de C1).
+    pub prevented: Vec<String>,
+    /// Efectos comprobados mediante observación antes/después (`runtime::effects`).
+    pub observed: Vec<String>,
+    /// Propiedades que **no** pudieron comprobarse ni prevenirse en el entorno actual.
+    pub unchecked: Vec<String>,
+    /// Infracciones detectadas (vacío si todo cumplió el contrato).
+    pub violations: Vec<String>,
+}
+
+impl Default for EffectsAuditSummary {
+    fn default() -> Self {
+        Self {
+            enforcement_level: EffectEnforcement::Unverified,
+            prevented: Vec::new(),
+            observed: Vec::new(),
+            unchecked: Vec::new(),
+            violations: Vec::new(),
+        }
+    }
+}
+
+/// Registro de un intento individual de ejecución (incluidos primarios rechazados y fallbacks; C4.03/C4.04).
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct ExecutionAttempt {
     /// Unidad ejecutada.
@@ -138,10 +192,16 @@ pub struct ExecutionAttempt {
     pub mode: ExecutionMode,
     /// Resultado de este intento concreto.
     pub status: ExecutionStatus,
-    /// Tokens incurridos en este intento.
+    /// Tokens incurridos en este intento (`0` en `Replayed`/`Simulated`/`X0`).
     pub tokens_used: u64,
-    /// Coste en USD incurrido en este intento.
+    /// Tokens históricos registrados en una reproducción (`Replayed`).
+    #[serde(default)]
+    pub historical_replayed_tokens: u64,
+    /// Coste real incurrido en USD en este intento (compatibilidad; equivale a `cost.incurred_usd`).
     pub cost_usd: f64,
+    /// Desglose económico completo (incurrido, histórico, estimado y desconocido).
+    #[serde(default)]
+    pub cost: CostAccounting,
     /// Latencia medida en milisegundos.
     pub latency_ms: u64,
     /// Indica si este intento fue un acierto de caché `X0`.
@@ -168,10 +228,19 @@ pub struct ExecutionRecord {
     /// Contabilidad detallada por intento (incluidos intentos fallidos, rechazados y escalados).
     #[serde(default)]
     pub attempts: Vec<ExecutionAttempt>,
-    /// Tokens reales acumulados de todos los intentos.
+    /// Tokens reales incurridos en esta ejecución.
     pub total_tokens: u64,
-    /// Coste real acumulado en USD de todos los intentos.
+    /// Coste real incurrido en USD en esta ejecución (equivale a `cost.incurred_usd`).
     pub total_cost_usd: f64,
+    /// Desglose económico completo (incurrido, histórico reproducido, estimado y desconocido).
+    #[serde(default)]
+    pub cost: CostAccounting,
+    /// Latencias desglosadas por fase (contexto, caché, verificación, ejecución).
+    #[serde(default)]
+    pub phase_timings_ms: PhaseTimingsMs,
+    /// Auditoría de efectos (prevenidos, observados, no comprobados e infracciones).
+    #[serde(default)]
+    pub effects_audit: EffectsAuditSummary,
     /// Latencia total acumulada en milisegundos.
     pub latency_ms: u64,
     /// Resumen explicable de decisiones o abstenciones.
@@ -598,6 +667,12 @@ mod tests {
             attempts: Vec::new(),
             total_tokens: 120,
             total_cost_usd: 0.0002,
+            cost: CostAccounting {
+                incurred_usd: 0.0002,
+                ..CostAccounting::default()
+            },
+            phase_timings_ms: PhaseTimingsMs::default(),
+            effects_audit: EffectsAuditSummary::default(),
             latency_ms: 45,
             explanation: "ok".to_string(),
         }

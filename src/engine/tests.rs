@@ -422,7 +422,7 @@ fn optimizer_selects_available_alternative_when_cheaper_executor_is_unavailable(
     let manifest = build_avail_manifest(skill_md);
     write_skill(&skill_dir, &manifest, skill_md);
 
-    let mut llm = LlmAdapter::new();
+    let mut llm = LlmAdapter::new().with_legacy_fallback(true);
     llm.register_replay(
         &uid("u1"),
         "req-avail",
@@ -553,7 +553,7 @@ fn engine_rejects_stale_plan_when_input_file_changes_and_abstains_when_no_execut
     ));
 
     // Con replay cargado -> plan selecciona x3_rep; al mutar el fichero, execute rechaza plan obsoleto
-    let mut llm = LlmAdapter::new();
+    let mut llm = LlmAdapter::new().with_legacy_fallback(true);
     llm.register_replay(&uid("u1"), "req-stale", r#"{"ok":true}"#, 50, 0.005);
     let engine = SkillEngine::with_adapters(
         StateStore::new(&state_dir),
@@ -699,7 +699,7 @@ fn cascade_accounts_all_attempts_and_blocks_escalation_on_mutating_primary() {
     m_pure.executors[1].executor.profile.version = "f1".to_string();
     write_skill(&skill_dir, &m_pure, skill_md);
 
-    let mut llm = LlmAdapter::new();
+    let mut llm = LlmAdapter::new().with_legacy_fallback(true);
     llm.register_replay_bound(&uid("u1"), "req-c", "p1", r#"{"ok":false}"#, 50, 0.003);
     llm.register_replay_bound(
         &uid("u1"),
@@ -740,8 +740,17 @@ fn cascade_accounts_all_attempts_and_blocks_escalation_on_mutating_primary() {
         .expect("exec cascade");
     assert_eq!(res.status, ExecutionStatus::Completed);
     assert_eq!(res.record.attempts.len(), 2);
-    assert_eq!(res.record.total_tokens, 250);
-    assert!((res.record.total_cost_usd - 0.023).abs() < 1e-9);
+    // C4.04 §7: coste incurrido ahora es 0.0 (Replayed), coste histórico acumulado es 0.003 + 0.020 = 0.023
+    assert_eq!(res.record.total_tokens, 0);
+    assert!((res.record.cost.incurred_usd - 0.0).abs() < 1e-9);
+    assert!((res.record.cost.historical_replayed_usd - 0.023).abs() < 1e-9);
+    let hist_tokens: u64 = res
+        .record
+        .attempts
+        .iter()
+        .map(|a| a.historical_replayed_tokens)
+        .sum();
+    assert_eq!(hist_tokens, 250);
 
     // 2. Primario MUTANTE (WriteOutput) falla verificación -> NO escala automáticamente (EffectsViolation)
     let mut m_mut = build_cascade_manifest(skill_md, true);
@@ -1220,6 +1229,417 @@ fn toctou_detects_state_change_between_check_and_use_and_preserves_simulated_ori
         .execute_with_provider("sim-cache", &req, &policy, 100, &flipping, 1020, None)
         .expect("r3");
     assert!(!r3.unit_outputs[&uid("u1")].cache_hit);
+
+    let _ = fs::remove_dir_all(&skill_dir);
+    let _ = fs::remove_dir_all(&state_dir);
+}
+
+#[test]
+fn docker_c1_runtime_runner_uses_real_skillc_run_cli_interface() {
+    let runner = crate::engine::DockerC1RuntimeRunner {
+        skillc_run_bin: PathBuf::from("skillc-run"),
+        artifact_dir: PathBuf::from("data/raw/e1_c1/artifact/C1"),
+        expect_manifest_sha256: Some("abc123".to_string()),
+        timeout_secs: 120,
+    };
+    let unit = ExecutionUnit {
+        id: uid("u1"),
+        description: "c1".to_string(),
+        depends_on: Vec::new(),
+        contract: ExecutionContract {
+            allowed_effects: BTreeSet::from([Effect::ReadTask]),
+            required_enforcement: EffectEnforcement::Enforced,
+            min_quality: None,
+            min_coverage: None,
+        },
+        info_completeness: DependencyCompleteness::Unknown,
+        info_dependencies: Vec::new(),
+    };
+    let mex = ManifestExecutor {
+        executor: Executor {
+            id: eid("c1_x1"),
+            unit_id: uid("u1"),
+            class: ExecutorClass::X1Code,
+            description: "c1".to_string(),
+            output_tags: BTreeSet::new(),
+            required_upstream_tags: BTreeSet::new(),
+            profile: profile_measured(BTreeSet::from([Effect::ReadTask]), 10, 10, 0.0),
+            context_plan: None,
+        },
+        adapter: ExecutorAdapterSpec::SkillProgramX1 {
+            program_path: "program.json".to_string(),
+        },
+        artifacts: Vec::new(),
+    };
+    let policy = policy_local(false, BTreeSet::from([Effect::ReadTask]));
+    let req = SkillRequest {
+        request_id: "r-c1".to_string(),
+        input_json: serde_json::json!({"bus_1": 1979, "percent": 10}),
+        files: BTreeMap::from([("network.json".to_string(), PathBuf::from("net.json"))]),
+        principal_scope: BTreeMap::new(),
+        raw_text: None,
+    };
+    let input = UnitExecutionInput {
+        skill_dir: Path::new("."),
+        unit: &unit,
+        manifest_executor: &mex,
+        request: &req,
+        semantic_request_sha256: "sem",
+        context: MaterializedContext {
+            plan_id: None,
+            included_inputs: req.input_json.clone(),
+            included_external_state: BTreeMap::new(),
+            included_upstream: BTreeMap::new(),
+            omitted_keys: Vec::new(),
+        },
+        policy: &policy,
+    };
+
+    let args = runner.build_cli_args(Path::new("/tmp/out"), None, &input);
+    assert!(args.contains(&"--artifact".to_string()));
+    assert!(args.contains(&"--out".to_string()));
+    assert!(args.contains(&"--input".to_string()));
+    assert!(args.contains(&"network.json=net.json".to_string()));
+    assert!(args.contains(&"--param".to_string()));
+    assert!(args.contains(&"bus_1=1979".to_string()));
+    assert!(args.contains(&"--expect-manifest".to_string()));
+    assert!(!args.contains(&"--skill-id".to_string()));
+}
+
+#[test]
+fn cache_aborts_store_when_state_drifts_during_execution() {
+    let skill_dir = temp_dir("drift_skill");
+    let state_dir = temp_dir("drift_state");
+    let skill_md = b"# Drift Skill\n";
+    let manifest = build_sim_cache_manifest(skill_md);
+    write_skill(&skill_dir, &manifest, skill_md);
+
+    let mut llm = LlmAdapter::new();
+    llm.register_simulated(&uid("u1"), r#"{"ok":true,"sim":1}"#);
+    let engine = SkillEngine::with_adapters(
+        StateStore::new(&state_dir),
+        verifiers_ok(),
+        vec![Box::new(llm)],
+    );
+    engine.register_skill(&skill_dir).expect("register");
+
+    let policy = policy_local(false, BTreeSet::from([Effect::ReadTask, Effect::Network]));
+    let req = SkillRequest {
+        request_id: "req-drift".to_string(),
+        input_json: serde_json::json!({}),
+        files: BTreeMap::new(),
+        principal_scope: policy.principal_scope.clone(),
+        raw_text: None,
+    };
+
+    let flipping = FlippingToctouProvider {
+        calls: AtomicUsize::new(0),
+    };
+    let res = engine
+        .execute_with_provider("sim-cache", &req, &policy, 100, &flipping, 1000, None)
+        .expect("exec");
+    assert_eq!(res.status, ExecutionStatus::Completed);
+    assert!(
+        res.record
+            .explanation
+            .contains("x0_cache_store_aborted_state_drifted"),
+        "debe abortar almacenamiento si cambió el estado durante la ejecución: {}",
+        res.record.explanation
+    );
+    let state = StateStore::new(&state_dir).load().expect("load state");
+    assert_eq!(state.caches["sim-cache"].len(), 0);
+
+    let _ = fs::remove_dir_all(&skill_dir);
+    let _ = fs::remove_dir_all(&state_dir);
+}
+
+#[test]
+fn subprocess_timeout_handles_large_stdout_and_ignored_stdin_without_deadlock() {
+    let dir = temp_dir("pipe_flood_timeout");
+    let script =
+        "import sys, time\nsys.stdout.write('A' * 150000)\nsys.stdout.flush()\ntime.sleep(5)\n";
+    fs::write(dir.join("flood.py"), script).expect("write flood.py");
+
+    let unit = ExecutionUnit {
+        id: uid("u1"),
+        description: "flood".to_string(),
+        depends_on: Vec::new(),
+        contract: ExecutionContract {
+            allowed_effects: BTreeSet::from([Effect::ReadTask]),
+            required_enforcement: EffectEnforcement::ObservedOnly,
+            min_quality: None,
+            min_coverage: None,
+        },
+        info_completeness: DependencyCompleteness::Unknown,
+        info_dependencies: Vec::new(),
+    };
+    let mex = ManifestExecutor {
+        executor: Executor {
+            id: eid("x1_flood"),
+            unit_id: uid("u1"),
+            class: ExecutorClass::X1Code,
+            description: "flood".to_string(),
+            output_tags: BTreeSet::new(),
+            required_upstream_tags: BTreeSet::new(),
+            profile: profile_measured(BTreeSet::from([Effect::ReadTask]), 99, 100, 0.0),
+            context_plan: None,
+        },
+        adapter: ExecutorAdapterSpec::Subprocess {
+            command: "python3".to_string(),
+            args: vec!["flood.py".to_string()],
+            requires_isolation: false,
+        },
+        artifacts: vec![ArtifactRef {
+            path: "flood.py".to_string(),
+            sha256: sha256::hex(script.as_bytes()),
+        }],
+    };
+    let policy = policy_local(true, BTreeSet::from([Effect::ReadTask]));
+    let req = SkillRequest {
+        request_id: "r-flood".to_string(),
+        input_json: serde_json::json!({"big": "B".repeat(100_000)}),
+        files: BTreeMap::new(),
+        principal_scope: BTreeMap::new(),
+        raw_text: None,
+    };
+    let adapter = SubprocessAdapter::new().with_timeout_ms(200);
+    let input = UnitExecutionInput {
+        skill_dir: &dir,
+        unit: &unit,
+        manifest_executor: &mex,
+        request: &req,
+        semantic_request_sha256: "sem",
+        context: MaterializedContext {
+            plan_id: None,
+            included_inputs: req.input_json.clone(),
+            included_external_state: BTreeMap::new(),
+            included_upstream: BTreeMap::new(),
+            omitted_keys: Vec::new(),
+        },
+        policy: &policy,
+    };
+    let err = adapter
+        .execute(&input)
+        .expect_err("debe expirar sin interbloqueo de tuberías");
+    assert!(matches!(err, AdapterError::Timeout(_)));
+
+    let _ = fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn strict_replay_rejects_mismatched_scope_and_accepts_exact_binding() {
+    let mut llm = LlmAdapter::new();
+    let scope_a = BTreeMap::from([("tenant".to_string(), "A".to_string())]);
+    let scope_b = BTreeMap::from([("tenant".to_string(), "B".to_string())]);
+    llm.register_replay_strict(
+        &uid("u1"),
+        &eid("x3"),
+        "v1",
+        "sem_hash_1",
+        None,
+        &scope_a,
+        r#"{"ok":true}"#,
+        100,
+        0.004,
+    );
+
+    let mex = ManifestExecutor {
+        executor: Executor {
+            id: eid("x3"),
+            unit_id: uid("u1"),
+            class: ExecutorClass::X3SmallLlm,
+            description: "x3".to_string(),
+            output_tags: BTreeSet::new(),
+            required_upstream_tags: BTreeSet::new(),
+            profile: profile_measured(BTreeSet::from([Effect::ReadTask]), 98, 100, 0.004),
+            context_plan: None,
+        },
+        adapter: ExecutorAdapterSpec::Llm {
+            model_id: "haiku".to_string(),
+            mode: ExecutionMode::Replayed,
+        },
+        artifacts: Vec::new(),
+    };
+
+    let policy_a = RuntimePolicy {
+        principal_scope: scope_a,
+        ..policy_local(false, BTreeSet::from([Effect::ReadTask]))
+    };
+    let policy_b = RuntimePolicy {
+        principal_scope: scope_b,
+        ..policy_local(false, BTreeSet::from([Effect::ReadTask]))
+    };
+
+    assert!(llm.is_available(&uid("u1"), "sem_hash_1", "r1", &mex, &policy_a));
+    assert!(!llm.is_available(&uid("u1"), "sem_hash_1", "r1", &mex, &policy_b));
+    assert!(!llm.is_available(&uid("u1"), "sem_hash_OTHER", "r1", &mex, &policy_a));
+}
+
+fn build_c1_live_manifest(skill_md: &[u8], prog_bytes: &[u8]) -> SkillManifest {
+    SkillManifest {
+        manifest_version: MANIFEST_VERSION.to_string(),
+        skill_id: "energy-market-pricing-c1".to_string(),
+        origin: ManifestOrigin::Manual,
+        skill_md_sha256: sha256::hex(skill_md),
+        validity_domain: "energy-market-pricing".to_string(),
+        units: vec![ExecutionUnit {
+            id: uid("u_c1"),
+            description: "DC-OPF contrafactual C1 aislado en Docker".to_string(),
+            depends_on: Vec::new(),
+            contract: ExecutionContract {
+                allowed_effects: BTreeSet::from([Effect::ReadTask, Effect::WriteOutput]),
+                required_enforcement: EffectEnforcement::Enforced,
+                min_quality: None,
+                min_coverage: None,
+            },
+            info_completeness: DependencyCompleteness::Unknown,
+            info_dependencies: Vec::new(),
+        }],
+        executors: vec![ManifestExecutor {
+            executor: Executor {
+                id: eid("x1_c1_docker"),
+                unit_id: uid("u_c1"),
+                class: ExecutorClass::X1Code,
+                description: "SkillProgram congelado C1 vía skillc-run + Docker".to_string(),
+                output_tags: BTreeSet::new(),
+                required_upstream_tags: BTreeSet::new(),
+                profile: ExecutorProfile {
+                    origin: ProfileOrigin::Measured,
+                    provenance: "e1_c1_holdout".to_string(),
+                    version: "c1-v1".to_string(),
+                    validity_domain: "energy-market-pricing".to_string(),
+                    quality: ReliabilityEvidence::Empirical(SampleEstimate {
+                        successes: 9,
+                        trials: 9,
+                    }),
+                    coverage: ReliabilityEvidence::Empirical(SampleEstimate {
+                        successes: 9,
+                        trials: 9,
+                    }),
+                    cost: CostModel {
+                        build_usd: 0.0,
+                        exec_usd: 0.0,
+                        verify_usd: 0.0,
+                    },
+                    latency_p50_ms: 4000,
+                    latency_p95_ms: 10000,
+                    effects_potential: BTreeSet::from([Effect::ReadTask, Effect::WriteOutput]),
+                    effect_enforcement: EffectEnforcement::Enforced,
+                },
+                context_plan: None,
+            },
+            adapter: ExecutorAdapterSpec::SkillProgramX1 {
+                program_path: "program.json".to_string(),
+            },
+            artifacts: vec![ArtifactRef {
+                path: "program.json".to_string(),
+                sha256: sha256::hex(prog_bytes),
+            }],
+        }],
+        cascades: Vec::new(),
+        reuse_specs: Vec::new(),
+        requested_verifiers: vec!["c1_report_json".to_string()],
+        default_constraints: DefaultConstraints {
+            min_quality: 0.65,
+            min_coverage: 0.65,
+            max_latency_p95_ms: Some(30_000),
+            confidence_z: 1.96,
+        },
+    }
+}
+
+#[test]
+#[ignore = "requiere Docker local, target/release/skillc-run y el paquete congelado data/raw/e1_c1/artifact/C1"]
+fn c404_real_frozen_c1_artifact_via_docker_skillc_run() {
+    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    let bin_name = if cfg!(windows) {
+        "skillc-run.exe"
+    } else {
+        "skillc-run"
+    };
+    let skillc_run_bin = root.join("target").join("release").join(bin_name);
+    let artifact_dir = root.join("data/raw/e1_c1/artifact/C1");
+    let net_path = root.join("data/raw/e1_c1/cases/dev/D01/network.json");
+    let manifest_bytes = fs::read(root.join("experiments/e1_c1/results/artifact/C1/manifest.json"))
+        .expect("leer manifest C1");
+    let expect_manifest_sha256 = sha256::hex(&manifest_bytes);
+
+    let skill_dir = temp_dir("c1_docker_live");
+    let state_dir = temp_dir("c1_docker_state");
+    let skill_md = b"# C1 Frozen Energy Market Pricing\n";
+    let prog_bytes = fs::read(artifact_dir.join("program.json")).expect("leer program.json");
+    fs::write(skill_dir.join("program.json"), &prog_bytes).expect("copiar program.json");
+
+    let manifest = build_c1_live_manifest(skill_md, &prog_bytes);
+    write_skill(&skill_dir, &manifest, skill_md);
+
+    let mut vreg = RuntimeVerifierRegistry::default();
+    vreg.register("c1_report_json", |p| {
+        let v: serde_json::Value =
+            serde_json::from_str(p).map_err(|e| format!("JSON inválido: {e}"))?;
+        if v.get("impact_analysis").is_some() {
+            Ok(())
+        } else {
+            Err("falta impact_analysis en report.json".to_string())
+        }
+    })
+    .expect("reg verifier");
+
+    let runner = crate::engine::DockerC1RuntimeRunner {
+        skillc_run_bin,
+        artifact_dir,
+        expect_manifest_sha256: Some(expect_manifest_sha256),
+        timeout_secs: 120,
+    };
+    let engine = SkillEngine::with_adapters(
+        StateStore::new(&state_dir),
+        vreg,
+        vec![Box::new(SkillProgramAdapter::with_runner(Box::new(runner)))],
+    );
+    engine.register_skill(&skill_dir).expect("register C1");
+
+    let policy = RuntimePolicy {
+        granted_effects: BTreeSet::from([Effect::ReadTask, Effect::WriteOutput]),
+        authorized_verifiers: BTreeSet::from(["c1_report_json".to_string()]),
+        isolation: IsolationCapability::ContainerIsolated,
+        allow_unisolated_subprocess: false,
+        principal_scope: BTreeMap::new(),
+    };
+    let req = SkillRequest {
+        request_id: "c1-d01-live".to_string(),
+        input_json: serde_json::json!({
+            "bus_1": 64,
+            "bus_2": 1501,
+            "percent": 20
+        }),
+        files: BTreeMap::from([("network.json".to_string(), net_path)]),
+        principal_scope: BTreeMap::new(),
+        raw_text: None,
+    };
+
+    let res = engine
+        .execute(
+            "energy-market-pricing-c1",
+            &req,
+            &policy,
+            10,
+            &BTreeMap::new(),
+            1000,
+            None,
+        )
+        .expect("ejecución C1 real en Docker");
+    assert_eq!(res.status, ExecutionStatus::Completed);
+    assert_eq!(res.execution_mode, ExecutionMode::Real);
+    assert_eq!(
+        res.record.effects_audit.enforcement_level,
+        EffectEnforcement::Enforced
+    );
+    assert_eq!(res.record.effects_audit.violations.len(), 0);
+    assert!(
+        res.unit_outputs[&uid("u_c1")]
+            .payload
+            .contains("congestion_relieved")
+    );
 
     let _ = fs::remove_dir_all(&skill_dir);
     let _ = fs::remove_dir_all(&state_dir);
