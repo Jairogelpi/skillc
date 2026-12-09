@@ -16,6 +16,8 @@ categories = ["compilers", "development-tools"]
 serde = { version = "1.0.229", features = ["derive"] }
 # El compilador (E1.C1.05) lee y escribe JSON: datos visibles, hechos del frontend, informes de los candidatos.
 serde_json = "1.0.157"
+# Parser CommonMark/GFM consolidado para análisis estructural determinista de SKILL.md (C5.01). MSRV <= 1.85.
+pulldown-cmark = { version = "0.13", default-features = false }
 
 [lints.rust]
 unsafe_code = "forbid"

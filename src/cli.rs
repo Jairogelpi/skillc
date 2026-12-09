@@ -114,6 +114,10 @@ pub fn run_cli_with_exit(args: &[String]) -> Result<CliOutput, String> {
             stdout: cmd_invalidate(rest)?,
             exit_code: 0,
         }),
+        "analyze" => Ok(CliOutput {
+            stdout: cmd_analyze(rest)?,
+            exit_code: 0,
+        }),
         other => Err(format!("subcomando desconocido: '{other}'\n\n{USAGE}")),
     }
 }
@@ -581,4 +585,17 @@ fn cmd_invalidate(args: &[String]) -> Result<String, String> {
         "event": format!("{event:?}"),
     }))
     .map_err(|e| e.to_string())
+}
+
+fn cmd_analyze(args: &[String]) -> Result<String, String> {
+    let target = first_positional(args).ok_or_else(|| {
+        "uso: skillc analyze <SKILL.md|skill_dir> [--out <semantic.json>]".to_string()
+    })?;
+    let model = crate::semantic::analyzer::analyze_skill_path(Path::new(target))
+        .map_err(|e| e.to_string())?;
+    let json = serde_json::to_string_pretty(&model).map_err(|e| e.to_string())?;
+    if let Some(out_path) = parse_flag_value(args, "--out")? {
+        fs::write(&out_path, format!("{json}\n")).map_err(|e| format!("{out_path}: {e}"))?;
+    }
+    Ok(json)
 }

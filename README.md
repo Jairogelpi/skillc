@@ -50,7 +50,7 @@ Ejemplo completo con la habilidad multi-unidad `examples/skills/c4-integrated-de
 # 3. Planificar estrategia óptima y guardar el plan vinculado (PlanBinding)
 ./target/release/skillc plan c4-integrated-demo --allow-host --out-plan plan.json --state .skillc
 
-# 4. Ejecutar (primera ejecución: miss en X0; segunda ejecución: hit persistente en X0)
+# 4. Ejecutar (opcionalmente pasando --request <req.json> y --ext <ext.json>; primera ejecución: miss; segunda: hit persistente en X0)
 ./target/release/skillc execute c4-integrated-demo --allow-host --state .skillc
 ./target/release/skillc execute c4-integrated-demo --allow-host --state .skillc
 

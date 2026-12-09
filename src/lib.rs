@@ -12,6 +12,7 @@ pub mod program;
 pub mod registry;
 pub mod reuse;
 pub mod runtime;
+pub mod semantic;
 pub mod state;
 pub mod syntax;
 pub mod trace;

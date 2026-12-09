@@ -1,0 +1,213 @@
+{
+  "schema_version": "c5.01-ref-v1",
+  "created_before_analyzer": true,
+  "description": "Anotaciones de referencia independientes de las 6 habilidades reales de desarrollo (SkillsBench commit e92b502adf8b304b40fef0ef0471d32ba63be793), congeladas antes de implementar el analizador C5.01.",
+  "skills": [
+    {
+      "skill_id": "dc-power-flow",
+      "archetype": "deterministic",
+      "expected_objective_keywords": ["dc power flow", "susceptance", "line flows", "sensitivity"],
+      "expected_operational_steps": [
+        {"label": "map_bus_numbers", "line_hint": 20, "nature": "execute"},
+        {"label": "build_susceptance_matrix", "line_hint": 33, "nature": "execute"},
+        {"label": "power_balance_equation", "line_hint": 55, "nature": "execute"},
+        {"label": "find_slack_bus", "line_hint": 64, "nature": "execute"},
+        {"label": "calculate_line_flows", "line_hint": 77, "nature": "execute"},
+        {"label": "calculate_loading_pct", "line_hint": 90, "nature": "execute"},
+        {"label": "enforce_thermal_limits", "line_hint": 109, "nature": "execute"}
+      ],
+      "expected_constraints": [
+        {"kind": "mandatory", "scope": "global", "line_hint": 20, "summary": "Always map bus numbers to 0-indexed positions (not br[0]-1)"},
+        {"kind": "mandatory", "scope": "local", "line_hint": 64, "summary": "One slack bus must have theta = 0"},
+        {"kind": "mandatory", "scope": "local", "line_hint": 109, "summary": "Enforce linear thermal flow limits -rating <= flow <= rating"}
+      ],
+      "expected_control_flow": [
+        {"kind": "conditional", "line_hint": 45, "summary": "if x != 0 guard for zero reactance"}
+      ],
+      "expected_resources": [
+        {"kind": "script", "target": "scripts/build_b_matrix.py", "exists_in_dir": true}
+      ],
+      "expected_example_sections": [],
+      "expected_ambiguities": [
+        "No explicit input/output file schema or CLI contract declared in SKILL.md (reference guide style)"
+      ],
+      "needs_neural_for_semantics": false
+    },
+    {
+      "skill_id": "fuzzy-match",
+      "archetype": "deterministic_conditional",
+      "expected_objective_keywords": ["fuzzy string matching", "data reconciliation", "similarity", "entity names"],
+      "expected_operational_steps": [
+        {"label": "compute_basic_similarity", "line_hint": 18, "nature": "execute"},
+        {"label": "find_best_match_in_list", "line_hint": 49, "nature": "decide"},
+        {"label": "normalize_strings", "line_hint": 84, "nature": "execute"},
+        {"label": "entity_resolution_containment_then_fuzzy", "line_hint": 107, "nature": "decide"}
+      ],
+      "expected_constraints": [
+        {"kind": "mandatory", "scope": "global", "line_hint": 84, "summary": "Always normalize strings before comparing"},
+        {"kind": "preference", "scope": "local", "line_hint": 60, "summary": "Prefer rapidfuzz if available for performance"}
+      ],
+      "expected_control_flow": [
+        {"kind": "conditional", "line_hint": 60, "summary": "If rapidfuzz is available"},
+        {"kind": "conditional", "line_hint": 107, "summary": "When matching dirty names to clean database (containment check, fallback to fuzzy)"}
+      ],
+      "expected_resources": [
+        {"kind": "tool", "target": "difflib", "exists_in_dir": false},
+        {"kind": "tool", "target": "rapidfuzz", "exists_in_dir": false}
+      ],
+      "expected_example_sections": [],
+      "expected_ambiguities": [
+        "Cutoff threshold (0.6) and normalization abbreviations are illustrative; task-specific threshold is unspecified"
+      ],
+      "needs_neural_for_semantics": false
+    },
+    {
+      "skill_id": "pdf",
+      "archetype": "mixed_tools_scripts",
+      "expected_objective_keywords": ["pdf", "extracting text", "tables", "merging", "forms"],
+      "expected_operational_steps": [
+        {"label": "extract_text_pypdf_or_pdfplumber", "line_hint": 22, "nature": "execute"},
+        {"label": "merge_or_split_pdfs", "line_hint": 32, "nature": "execute"},
+        {"label": "extract_tables", "line_hint": 91, "nature": "execute"},
+        {"label": "create_pdf_reportlab", "line_hint": 121, "nature": "generate"},
+        {"label": "cli_tools_pdftotext_qpdf_pdftk", "line_hint": 169, "nature": "execute"},
+        {"label": "ocr_scanned_pdfs", "line_hint": 213, "nature": "execute"}
+      ],
+      "expected_constraints": [
+        {"kind": "mandatory", "scope": "local", "line_hint": 11, "summary": "If filling out a PDF form, read forms.md and follow its instructions"}
+      ],
+      "expected_control_flow": [
+        {"kind": "conditional", "line_hint": 11, "summary": "If you need to fill out a PDF form, read forms.md"},
+        {"kind": "conditional", "line_hint": 199, "summary": "pdftk (if available)"}
+      ],
+      "expected_resources": [
+        {"kind": "file", "target": "reference.md", "exists_in_dir": true},
+        {"kind": "file", "target": "forms.md", "exists_in_dir": true},
+        {"kind": "command", "target": "pdftotext", "exists_in_dir": false},
+        {"kind": "command", "target": "qpdf", "exists_in_dir": false},
+        {"kind": "command", "target": "pdftk", "exists_in_dir": false},
+        {"kind": "command", "target": "pdfimages", "exists_in_dir": false}
+      ],
+      "expected_example_sections": [],
+      "expected_ambiguities": [
+        "Toolkit-style skill: choice of library/CLI tool depends on the caller's concrete PDF task",
+        "Delegated form-filling workflow lives in external sibling file forms.md"
+      ],
+      "needs_neural_for_semantics": true
+    },
+    {
+      "skill_id": "file-organizer",
+      "archetype": "conditional_effect_constraints",
+      "expected_objective_keywords": ["organizes", "files", "folders", "duplicates", "cleanup"],
+      "expected_operational_steps": [
+        {"label": "understand_scope", "line_hint": 73, "nature": "decide"},
+        {"label": "analyze_current_state", "line_hint": 81, "nature": "execute"},
+        {"label": "identify_organization_patterns", "line_hint": 105, "nature": "decide"},
+        {"label": "find_duplicates", "line_hint": 130, "nature": "execute"},
+        {"label": "propose_organization_plan", "line_hint": 150, "nature": "generate"},
+        {"label": "execute_organization", "line_hint": 197, "nature": "execute"},
+        {"label": "provide_summary_and_tips", "line_hint": 219, "nature": "generate"}
+      ],
+      "expected_constraints": [
+        {"kind": "mandatory", "scope": "global", "line_hint": 148, "summary": "Always ask for confirmation before deleting"},
+        {"kind": "mandatory", "scope": "global", "line_hint": 213, "summary": "Always confirm before deleting anything"},
+        {"kind": "mandatory", "scope": "global", "line_hint": 214, "summary": "Log all moves for potential undo"},
+        {"kind": "mandatory", "scope": "global", "line_hint": 215, "summary": "Preserve original modification dates"},
+        {"kind": "mandatory", "scope": "global", "line_hint": 217, "summary": "Stop and ask if you encounter unexpected situations"},
+        {"kind": "preference", "scope": "global", "line_hint": 402, "summary": "Move old projects to Archive instead of deleting"}
+      ],
+      "expected_control_flow": [
+        {"kind": "conditional", "line_hint": 71, "summary": "When a user requests file organization help"},
+        {"kind": "conditional", "line_hint": 132, "summary": "When requested, search for duplicates"},
+        {"kind": "iteration", "line_hint": 144, "summary": "For each set of duplicates"},
+        {"kind": "exception", "line_hint": 217, "summary": "Stop and ask if you encounter unexpected situations"}
+      ],
+      "expected_resources": [
+        {"kind": "command", "target": "find", "exists_in_dir": false},
+        {"kind": "command", "target": "mkdir", "exists_in_dir": false},
+        {"kind": "command", "target": "mv", "exists_in_dir": false}
+      ],
+      "expected_example_sections": ["Examples"],
+      "expected_ambiguities": [
+        "Semantic grouping by purpose (Work vs Personal, Active vs Archive) is open-ended",
+        "Interactive confirmation gate requires human-in-the-loop approval before mutating/deleting files"
+      ],
+      "needs_neural_for_semantics": true
+    },
+    {
+      "skill_id": "enterprise-artifact-search",
+      "archetype": "open_semantic",
+      "expected_objective_keywords": ["multi-hop", "evidence search", "structured extraction", "enterprise artifact"],
+      "expected_operational_steps": [
+        {"label": "step0_parse_intent_and_product", "line_hint": 69, "nature": "decide"},
+        {"label": "step1_build_candidate_set", "line_hint": 79, "nature": "execute"},
+        {"label": "step2_hard_product_grounding", "line_hint": 92, "nature": "decide"},
+        {"label": "step3_select_report_version", "line_hint": 109, "nature": "decide"},
+        {"label": "step4_extract_authors", "line_hint": 121, "nature": "execute"},
+        {"label": "step5_extract_key_reviewers", "line_hint": 133, "nature": "decide"},
+        {"label": "step6_validate_and_deduplicate_ids", "line_hint": 161, "nature": "execute"}
+      ],
+      "expected_constraints": [
+        {"kind": "prohibition", "scope": "global", "line_hint": 59, "summary": "Avoid oracle/label fields (ground_truth, gold answers)"},
+        {"kind": "mandatory", "scope": "global", "line_hint": 61, "summary": "MUST enforce product grounding"},
+        {"kind": "mandatory", "scope": "local", "line_hint": 93, "summary": "Candidate report is VALID only if it passes at least 2 independent grounding signals"},
+        {"kind": "prohibition", "scope": "local", "line_hint": 133, "summary": "DO NOT equate meeting participants with reviewers"},
+        {"kind": "mandatory", "scope": "local", "line_hint": 162, "summary": "All outputs must be valid employee IDs matching eid_..."},
+        {"kind": "prohibition", "scope": "global", "line_hint": 248, "summary": "Do NOT invoke when answer is in a single small known file"}
+      ],
+      "expected_control_flow": [
+        {"kind": "conditional", "line_hint": 75, "summary": "If product name is missing in question, infer cautiously or mark AMBIGUOUS"},
+        {"kind": "conditional", "line_hint": 103, "summary": "If report repeatedly names a different product -> mark as DISTRACTOR and discard"},
+        {"kind": "conditional", "line_hint": 110, "summary": "If multiple VALID reports exist, choose by precedence 1..4"},
+        {"kind": "conditional", "line_hint": 115, "summary": "If dates missing, choose most frequently referenced"}
+      ],
+      "expected_resources": [
+        {"kind": "file", "target": "/root/DATA/products/<Product>.json", "exists_in_dir": false}
+      ],
+      "expected_example_sections": ["Mini Example (Your case)"],
+      "expected_ambiguities": [
+        "Substantive feedback vs pure acknowledgement in Slack/transcripts requires semantic judgment",
+        "Product alias derivation and conflicting grounding signals require AMBIGUOUS escalation"
+      ],
+      "needs_neural_for_semantics": true
+    },
+    {
+      "skill_id": "planning-with-files",
+      "archetype": "open_workflow_constraints",
+      "expected_objective_keywords": ["file-based planning", "task_plan.md", "findings.md", "progress.md"],
+      "expected_operational_steps": [
+        {"label": "create_task_plan_md", "line_hint": 59, "nature": "generate"},
+        {"label": "create_findings_md", "line_hint": 60, "nature": "generate"},
+        {"label": "create_progress_md", "line_hint": 61, "nature": "generate"},
+        {"label": "reread_plan_before_decisions", "line_hint": 62, "nature": "execute"},
+        {"label": "update_after_each_phase", "line_hint": 63, "nature": "generate"}
+      ],
+      "expected_constraints": [
+        {"kind": "prohibition", "scope": "global", "line_hint": 65, "summary": "Create planning files in project root, not in skill installation folder"},
+        {"kind": "prohibition", "scope": "global", "line_hint": 87, "summary": "Never start a complex task without task_plan.md"},
+        {"kind": "mandatory", "scope": "global", "line_hint": 90, "summary": "After every 2 view/browser/search operations, immediately save key findings"},
+        {"kind": "mandatory", "scope": "global", "line_hint": 104, "summary": "Log ALL errors in the plan file"},
+        {"kind": "prohibition", "scope": "global", "line_hint": 114, "summary": "Never repeat exact same failing action"}
+      ],
+      "expected_control_flow": [
+        {"kind": "exception", "line_hint": 121, "summary": "3-Strike Error Protocol: Attempt 1..3, after 3 failures escalate to user"},
+        {"kind": "conditional", "line_hint": 168, "summary": "When to use (multi-step 3+ steps) vs Skip for (simple questions)"}
+      ],
+      "expected_resources": [
+        {"kind": "file", "target": "templates/task_plan.md", "exists_in_dir": true},
+        {"kind": "file", "target": "templates/findings.md", "exists_in_dir": true},
+        {"kind": "file", "target": "templates/progress.md", "exists_in_dir": true},
+        {"kind": "script", "target": "scripts/init-session.sh", "exists_in_dir": true},
+        {"kind": "script", "target": "scripts/check-complete.sh", "exists_in_dir": true},
+        {"kind": "file", "target": "reference.md", "exists_in_dir": true},
+        {"kind": "file", "target": "examples.md", "exists_in_dir": true}
+      ],
+      "expected_example_sections": [],
+      "expected_ambiguities": [
+        "Determining what counts as a 'complex task' or 'major decision' requires judgment",
+        "Hooks in frontmatter assume Claude Code plugin environment (${CLAUDE_PLUGIN_ROOT})"
+      ],
+      "needs_neural_for_semantics": true
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "totals": {
+    "steps_found": 36,
+    "steps_total": 36,
+    "constraints_found": 20,
+    "constraints_total": 23,
+    "constraints_extracted": 33,
+    "cf_found": 10,
+    "cf_total": 15,
+    "cf_extracted": 40,
+    "resources_found": 20,
+    "resources_total": 20,
+    "resources_extracted": 33,
+    "spans_valid": 511,
+    "spans_total": 511,
+    "neural_need_matches": 4
+  },
+  "skills": [
+    {
+      "skill_id": "dc-power-flow",
+      "archetype": "deterministic",
+      "elapsed_ms": 68.1,
+      "objective_kw_recall": "4/4",
+      "steps_recall": "7/7",
+      "step_misses": [],
+      "constraints_recall": "3/3",
+      "constraints_extracted": 3,
+      "constraint_misses": [],
+      "control_flow_recall": "0/1",
+      "control_flow_extracted": 1,
+      "cf_misses": [
+        "if x != 0 guard for zero reactance"
+      ],
+      "resources_recall": "1/1",
+      "resources_extracted": 1,
+      "resource_misses": [],
+      "examples_isolated": true,
+      "example_blocks": 0,
+      "spans_valid": "33/33",
+      "ambiguities_found": 2,
+      "neural_predicted": true,
+      "neural_expected": false
+    },
+    {
+      "skill_id": "fuzzy-match",
+      "archetype": "deterministic_conditional",
+      "elapsed_ms": 52.1,
+      "objective_kw_recall": "4/4",
+      "steps_recall": "4/4",
+      "step_misses": [],
+      "constraints_recall": "1/2",
+      "constraints_extracted": 1,
+      "constraint_misses": [
+        "Prefer rapidfuzz if available for performance"
+      ],
+      "control_flow_recall": "2/2",
+      "control_flow_extracted": 3,
+      "cf_misses": [],
+      "resources_recall": "2/2",
+      "resources_extracted": 3,
+      "resource_misses": [],
+      "examples_isolated": true,
+      "example_blocks": 0,
+      "spans_valid": "22/22",
+      "ambiguities_found": 2,
+      "neural_predicted": true,
+      "neural_expected": false
+    },
+    {
+      "skill_id": "pdf",
+      "archetype": "mixed_tools_scripts",
+      "elapsed_ms": 69.5,
+      "objective_kw_recall": "5/5",
+      "steps_recall": "6/6",
+      "step_misses": [],
+      "constraints_recall": "0/1",
+      "constraints_extracted": 0,
+      "constraint_misses": [
+        "If filling out a PDF form, read forms.md and follow its instructions"
+      ],
+      "control_flow_recall": "1/2",
+      "control_flow_extracted": 2,
+      "cf_misses": [
+        "pdftk (if available)"
+      ],
+      "resources_recall": "6/6",
+      "resources_extracted": 12,
+      "resource_misses": [],
+      "examples_isolated": true,
+      "example_blocks": 0,
+      "spans_valid": "48/48",
+      "ambiguities_found": 2,
+      "neural_predicted": true,
+      "neural_expected": true
+    },
+    {
+      "skill_id": "file-organizer",
+      "archetype": "conditional_effect_constraints",
+      "elapsed_ms": 79.5,
+      "objective_kw_recall": "5/5",
+      "steps_recall": "7/7",
+      "step_misses": [],
+      "constraints_recall": "6/6",
+      "constraints_extracted": 8,
+      "constraint_misses": [],
+      "control_flow_recall": "2/4",
+      "control_flow_extracted": 2,
+      "cf_misses": [
+        "When requested, search for duplicates",
+        "For each set of duplicates"
+      ],
+      "resources_recall": "3/3",
+      "resources_extracted": 5,
+      "resource_misses": [],
+      "examples_isolated": true,
+      "example_blocks": 24,
+      "spans_valid": "140/140",
+      "ambiguities_found": 3,
+      "neural_predicted": true,
+      "neural_expected": true
+    },
+    {
+      "skill_id": "enterprise-artifact-search",
+      "archetype": "open_semantic",
+      "elapsed_ms": 78.9,
+      "objective_kw_recall": "4/4",
+      "steps_recall": "7/7",
+      "step_misses": [],
+      "constraints_recall": "6/6",
+      "constraints_extracted": 13,
+      "constraint_misses": [],
+      "control_flow_recall": "4/4",
+      "control_flow_extracted": 21,
+      "cf_misses": [],
+      "resources_recall": "1/1",
+      "resources_extracted": 2,
+      "resource_misses": [],
+      "examples_isolated": true,
+      "example_blocks": 6,
+      "spans_valid": "152/152",
+      "ambiguities_found": 20,
+      "neural_predicted": true,
+      "neural_expected": true
+    },
+    {
+      "skill_id": "planning-with-files",
+      "archetype": "open_workflow_constraints",
+      "elapsed_ms": 74.8,
+      "objective_kw_recall": "4/4",
+      "steps_recall": "5/5",
+      "step_misses": [],
+      "constraints_recall": "4/5",
+      "constraints_extracted": 8,
+      "constraint_misses": [
+        "Log ALL errors in the plan file"
+      ],
+      "control_flow_recall": "1/2",
+      "control_flow_extracted": 11,
+      "cf_misses": [
+        "When to use (multi-step 3+ steps) vs Skip for (simple questions)"
+      ],
+      "resources_recall": "7/7",
+      "resources_extracted": 10,
+      "resource_misses": [],
+      "examples_isolated": true,
+      "example_blocks": 0,
+      "spans_valid": "116/116",
+      "ambiguities_found": 16,
+      "neural_predicted": true,
+      "neural_expected": true
+    }
+  ]
+}
