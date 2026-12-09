@@ -1,0 +1,945 @@
+{
+  "phase": "INV-R02-R1",
+  "real_api_cost_usd": 0.0,
+  "holdout_v2_opened": false,
+  "n_seeds": 30,
+  "cost_disclaimer": "Costes API simulados; no representan ahorros reales en vivo.",
+  "scenarios": [
+    {
+      "scenario": "A1_risk_asymmetric_multifidelity",
+      "n_hypotheses": 5,
+      "n_probes": 15,
+      "n_independent_eval_cases": 24,
+      "policies": {
+        "P0": {
+          "mean_acq_api_usd_sim": 0.0864,
+          "mean_acq_compute_ms": 21526.77,
+          "mean_queries": 9.57,
+          "mean_e2e_queries": 4,
+          "mean_partial_queries": 5.57,
+          "compile_coverage": 0.8,
+          "abstain_rate": 0.2,
+          "mean_compiled_functional_quality": 1.0,
+          "silent_error_per_compiled_req": 0.0,
+          "silent_error_per_total_req": 0.0,
+          "assumed_recurrent_cost_per_req_usd": 0.0108
+        },
+        "P1": {
+          "mean_acq_api_usd_sim": 0.003933,
+          "mean_acq_compute_ms": 1620.33,
+          "mean_queries": 9.97,
+          "mean_e2e_queries": 1.97,
+          "mean_partial_queries": 8,
+          "compile_coverage": 0.8667,
+          "abstain_rate": 0.1333,
+          "mean_compiled_functional_quality": 0.9423,
+          "silent_error_per_compiled_req": 0.0577,
+          "silent_error_per_total_req": 0.05,
+          "assumed_recurrent_cost_per_req_usd": 0.007433
+        },
+        "P1+": {
+          "mean_acq_api_usd_sim": 0.040533,
+          "mean_acq_compute_ms": 10632.17,
+          "mean_queries": 5.83,
+          "mean_e2e_queries": 3.47,
+          "mean_partial_queries": 2.37,
+          "compile_coverage": 0.6667,
+          "abstain_rate": 0.3333,
+          "mean_compiled_functional_quality": 1.0,
+          "silent_error_per_compiled_req": 0.0,
+          "silent_error_per_total_req": 0.0,
+          "assumed_recurrent_cost_per_req_usd": 0.017333
+        },
+        "P2": {
+          "mean_acq_api_usd_sim": 0.143267,
+          "mean_acq_compute_ms": 34657.67,
+          "mean_queries": 5.77,
+          "mean_e2e_queries": 3.63,
+          "mean_partial_queries": 2.13,
+          "compile_coverage": 0.8,
+          "abstain_rate": 0.2,
+          "mean_compiled_functional_quality": 1.0,
+          "silent_error_per_compiled_req": 0.0,
+          "silent_error_per_total_req": 0.0,
+          "assumed_recurrent_cost_per_req_usd": 0.0108
+        },
+        "P3": {
+          "mean_acq_api_usd_sim": 0.004,
+          "mean_acq_compute_ms": 1647.0,
+          "mean_queries": 10,
+          "mean_e2e_queries": 2,
+          "mean_partial_queries": 8,
+          "compile_coverage": 0.7667,
+          "abstain_rate": 0.2333,
+          "mean_compiled_functional_quality": 1.0,
+          "silent_error_per_compiled_req": 0.0,
+          "silent_error_per_total_req": 0.0,
+          "assumed_recurrent_cost_per_req_usd": 0.012433
+        },
+        "P4": {
+          "mean_acq_api_usd_sim": 0.062,
+          "mean_acq_compute_ms": 15466.67,
+          "mean_queries": 3,
+          "mean_e2e_queries": 3,
+          "mean_partial_queries": 0,
+          "compile_coverage": 0.8333,
+          "abstain_rate": 0.1667,
+          "mean_compiled_functional_quality": 0.96,
+          "silent_error_per_compiled_req": 0.04,
+          "silent_error_per_total_req": 0.0333,
+          "assumed_recurrent_cost_per_req_usd": 0.0091
+        }
+      },
+      "key_comparisons": {
+        "P4_acq_savings_vs_P1plus_pct": -52.96,
+        "P4_acq_savings_vs_P2_pct": 56.72,
+        "P3_acq_savings_vs_P1plus_pct": 90.13,
+        "P3_acq_savings_vs_P2_pct": 97.21
+      }
+    },
+    {
+      "scenario": "A2_missing_true_hypothesis",
+      "n_hypotheses": 4,
+      "n_probes": 15,
+      "n_independent_eval_cases": 24,
+      "policies": {
+        "P0": {
+          "mean_acq_api_usd_sim": 0.061933,
+          "mean_acq_compute_ms": 15464.93,
+          "mean_queries": 7.07,
+          "mean_e2e_queries": 2.97,
+          "mean_partial_queries": 4.1,
+          "compile_coverage": 0.1,
+          "abstain_rate": 0.9,
+          "mean_compiled_functional_quality": 0.5,
+          "silent_error_per_compiled_req": 0.5,
+          "silent_error_per_total_req": 0.05,
+          "assumed_recurrent_cost_per_req_usd": 0.045
+        },
+        "P1": {
+          "mean_acq_api_usd_sim": 0.002867,
+          "mean_acq_compute_ms": 1193.67,
+          "mean_queries": 9.43,
+          "mean_e2e_queries": 1.43,
+          "mean_partial_queries": 8,
+          "compile_coverage": 0.1,
+          "abstain_rate": 0.9,
+          "mean_compiled_functional_quality": 0.5,
+          "silent_error_per_compiled_req": 0.5,
+          "silent_error_per_total_req": 0.05,
+          "assumed_recurrent_cost_per_req_usd": 0.045
+        },
+        "P1+": {
+          "mean_acq_api_usd_sim": 0.0,
+          "mean_acq_compute_ms": 18.83,
+          "mean_queries": 2.37,
+          "mean_e2e_queries": 0,
+          "mean_partial_queries": 2.37,
+          "compile_coverage": 0.0,
+          "abstain_rate": 1.0,
+          "mean_compiled_functional_quality": null,
+          "silent_error_per_compiled_req": null,
+          "silent_error_per_total_req": 0.0,
+          "assumed_recurrent_cost_per_req_usd": 0.05
+        },
+        "P2": {
+          "mean_acq_api_usd_sim": 0.075,
+          "mean_acq_compute_ms": 18047.0,
+          "mean_queries": 9.5,
+          "mean_e2e_queries": 1.5,
+          "mean_partial_queries": 8,
+          "compile_coverage": 0.0333,
+          "abstain_rate": 0.9667,
+          "mean_compiled_functional_quality": 0.5,
+          "silent_error_per_compiled_req": 0.5,
+          "silent_error_per_total_req": 0.0167,
+          "assumed_recurrent_cost_per_req_usd": 0.048333
+        },
+        "P3": {
+          "mean_acq_api_usd_sim": 0.002867,
+          "mean_acq_compute_ms": 1193.67,
+          "mean_queries": 9.43,
+          "mean_e2e_queries": 1.43,
+          "mean_partial_queries": 8,
+          "compile_coverage": 0.1,
+          "abstain_rate": 0.9,
+          "mean_compiled_functional_quality": 0.5,
+          "silent_error_per_compiled_req": 0.5,
+          "silent_error_per_total_req": 0.05,
+          "assumed_recurrent_cost_per_req_usd": 0.045
+        },
+        "P4": {
+          "mean_acq_api_usd_sim": 0.0954,
+          "mean_acq_compute_ms": 23226.67,
+          "mean_queries": 2.9,
+          "mean_e2e_queries": 2.9,
+          "mean_partial_queries": 0,
+          "compile_coverage": 0.8333,
+          "abstain_rate": 0.1667,
+          "mean_compiled_functional_quality": 0.5,
+          "silent_error_per_compiled_req": 0.5,
+          "silent_error_per_total_req": 0.4167,
+          "assumed_recurrent_cost_per_req_usd": 0.008333
+        }
+      },
+      "key_comparisons": {
+        "P4_acq_savings_vs_P1plus_pct": 0.0,
+        "P4_acq_savings_vs_P2_pct": -27.2,
+        "P3_acq_savings_vs_P1plus_pct": 0.0,
+        "P3_acq_savings_vs_P2_pct": 96.18
+      }
+    },
+    {
+      "scenario": "A3_noisy_and_correlated_evidence",
+      "n_hypotheses": 5,
+      "n_probes": 8,
+      "n_independent_eval_cases": 24,
+      "policies": {
+        "P0": {
+          "mean_acq_api_usd_sim": 0.107667,
+          "mean_acq_compute_ms": 27083.33,
+          "mean_queries": 7.77,
+          "mean_e2e_queries": 5.83,
+          "mean_partial_queries": 1.93,
+          "compile_coverage": 0.7333,
+          "abstain_rate": 0.2667,
+          "mean_compiled_functional_quality": 1.0,
+          "silent_error_per_compiled_req": 0.0,
+          "silent_error_per_total_req": 0.0,
+          "assumed_recurrent_cost_per_req_usd": 0.014067
+        },
+        "P1": {
+          "mean_acq_api_usd_sim": 0.108,
+          "mean_acq_compute_ms": 27217.0,
+          "mean_queries": 8,
+          "mean_e2e_queries": 6,
+          "mean_partial_queries": 2,
+          "compile_coverage": 0.7333,
+          "abstain_rate": 0.2667,
+          "mean_compiled_functional_quality": 1.0,
+          "silent_error_per_compiled_req": 0.0,
+          "silent_error_per_total_req": 0.0,
+          "assumed_recurrent_cost_per_req_usd": 0.014067
+        },
+        "P1+": {
+          "mean_acq_api_usd_sim": 0.106,
+          "mean_acq_compute_ms": 26417.0,
+          "mean_queries": 7,
+          "mean_e2e_queries": 5,
+          "mean_partial_queries": 2,
+          "compile_coverage": 0.8,
+          "abstain_rate": 0.2,
+          "mean_compiled_functional_quality": 1.0,
+          "silent_error_per_compiled_req": 0.0,
+          "silent_error_per_total_req": 0.0,
+          "assumed_recurrent_cost_per_req_usd": 0.0108
+        },
+        "P2": {
+          "mean_acq_api_usd_sim": 0.105867,
+          "mean_acq_compute_ms": 26363.67,
+          "mean_queries": 6.93,
+          "mean_e2e_queries": 4.93,
+          "mean_partial_queries": 2,
+          "compile_coverage": 0.8667,
+          "abstain_rate": 0.1333,
+          "mean_compiled_functional_quality": 1.0,
+          "silent_error_per_compiled_req": 0.0,
+          "silent_error_per_total_req": 0.0,
+          "assumed_recurrent_cost_per_req_usd": 0.007533
+        },
+        "P3": {
+          "mean_acq_api_usd_sim": 0.106,
+          "mean_acq_compute_ms": 26417.0,
+          "mean_queries": 7,
+          "mean_e2e_queries": 5,
+          "mean_partial_queries": 2,
+          "compile_coverage": 0.8,
+          "abstain_rate": 0.2,
+          "mean_compiled_functional_quality": 1.0,
+          "silent_error_per_compiled_req": 0.0,
+          "silent_error_per_total_req": 0.0,
+          "assumed_recurrent_cost_per_req_usd": 0.0108
+        },
+        "P4": {
+          "mean_acq_api_usd_sim": 0.0,
+          "mean_acq_compute_ms": 0.0,
+          "mean_queries": 0,
+          "mean_e2e_queries": 0,
+          "mean_partial_queries": 0,
+          "compile_coverage": 0.0,
+          "abstain_rate": 1.0,
+          "mean_compiled_functional_quality": null,
+          "silent_error_per_compiled_req": null,
+          "silent_error_per_total_req": 0.0,
+          "assumed_recurrent_cost_per_req_usd": 0.05
+        }
+      },
+      "key_comparisons": {
+        "P4_acq_savings_vs_P1plus_pct": 100.0,
+        "P4_acq_savings_vs_P2_pct": 100.0,
+        "P3_acq_savings_vs_P1plus_pct": 0.0,
+        "P3_acq_savings_vs_P2_pct": -0.13
+      }
+    },
+    {
+      "scenario": "A4_distribution_shift_independent",
+      "n_hypotheses": 5,
+      "n_probes": 15,
+      "n_independent_eval_cases": 24,
+      "policies": {
+        "P0": {
+          "mean_acq_api_usd_sim": 0.0864,
+          "mean_acq_compute_ms": 21526.77,
+          "mean_queries": 9.57,
+          "mean_e2e_queries": 4,
+          "mean_partial_queries": 5.57,
+          "compile_coverage": 0.8,
+          "abstain_rate": 0.2,
+          "mean_compiled_functional_quality": 1.0,
+          "silent_error_per_compiled_req": 0.0,
+          "silent_error_per_total_req": 0.0,
+          "assumed_recurrent_cost_per_req_usd": 0.0108
+        },
+        "P1": {
+          "mean_acq_api_usd_sim": 0.003933,
+          "mean_acq_compute_ms": 1620.33,
+          "mean_queries": 9.97,
+          "mean_e2e_queries": 1.97,
+          "mean_partial_queries": 8,
+          "compile_coverage": 0.8667,
+          "abstain_rate": 0.1333,
+          "mean_compiled_functional_quality": 0.9423,
+          "silent_error_per_compiled_req": 0.0577,
+          "silent_error_per_total_req": 0.05,
+          "assumed_recurrent_cost_per_req_usd": 0.007433
+        },
+        "P1+": {
+          "mean_acq_api_usd_sim": 0.040533,
+          "mean_acq_compute_ms": 10632.17,
+          "mean_queries": 5.83,
+          "mean_e2e_queries": 3.47,
+          "mean_partial_queries": 2.37,
+          "compile_coverage": 0.6667,
+          "abstain_rate": 0.3333,
+          "mean_compiled_functional_quality": 1.0,
+          "silent_error_per_compiled_req": 0.0,
+          "silent_error_per_total_req": 0.0,
+          "assumed_recurrent_cost_per_req_usd": 0.017333
+        },
+        "P2": {
+          "mean_acq_api_usd_sim": 0.143267,
+          "mean_acq_compute_ms": 34657.67,
+          "mean_queries": 5.77,
+          "mean_e2e_queries": 3.63,
+          "mean_partial_queries": 2.13,
+          "compile_coverage": 0.8,
+          "abstain_rate": 0.2,
+          "mean_compiled_functional_quality": 1.0,
+          "silent_error_per_compiled_req": 0.0,
+          "silent_error_per_total_req": 0.0,
+          "assumed_recurrent_cost_per_req_usd": 0.0108
+        },
+        "P3": {
+          "mean_acq_api_usd_sim": 0.004,
+          "mean_acq_compute_ms": 1647.0,
+          "mean_queries": 10,
+          "mean_e2e_queries": 2,
+          "mean_partial_queries": 8,
+          "compile_coverage": 0.7667,
+          "abstain_rate": 0.2333,
+          "mean_compiled_functional_quality": 1.0,
+          "silent_error_per_compiled_req": 0.0,
+          "silent_error_per_total_req": 0.0,
+          "assumed_recurrent_cost_per_req_usd": 0.012433
+        },
+        "P4": {
+          "mean_acq_api_usd_sim": 0.062,
+          "mean_acq_compute_ms": 15466.67,
+          "mean_queries": 3,
+          "mean_e2e_queries": 3,
+          "mean_partial_queries": 0,
+          "compile_coverage": 0.8333,
+          "abstain_rate": 0.1667,
+          "mean_compiled_functional_quality": 0.96,
+          "silent_error_per_compiled_req": 0.04,
+          "silent_error_per_total_req": 0.0333,
+          "assumed_recurrent_cost_per_req_usd": 0.0091
+        }
+      },
+      "key_comparisons": {
+        "P4_acq_savings_vs_P1plus_pct": -52.96,
+        "P4_acq_savings_vs_P2_pct": 56.72,
+        "P3_acq_savings_vs_P1plus_pct": 90.13,
+        "P3_acq_savings_vs_P2_pct": 97.21
+      }
+    },
+    {
+      "scenario": "B1_real_enterprise_search_independent_refs",
+      "n_hypotheses": 5,
+      "n_probes": 20,
+      "n_independent_eval_cases": 7,
+      "policies": {
+        "P0": {
+          "mean_acq_api_usd_sim": 0.1134,
+          "mean_acq_compute_ms": 28493.67,
+          "mean_queries": 8.7,
+          "mean_e2e_queries": 5.5,
+          "mean_partial_queries": 3.2,
+          "compile_coverage": 0.7333,
+          "abstain_rate": 0.2667,
+          "mean_compiled_functional_quality": 0.8435,
+          "silent_error_per_compiled_req": 0.2857,
+          "silent_error_per_total_req": 0.2095,
+          "assumed_recurrent_cost_per_req_usd": 0.013333
+        },
+        "P1": {
+          "mean_acq_api_usd_sim": 0.003733,
+          "mean_acq_compute_ms": 1666.67,
+          "mean_queries": 9.87,
+          "mean_e2e_queries": 1.87,
+          "mean_partial_queries": 8,
+          "compile_coverage": 0.6333,
+          "abstain_rate": 0.3667,
+          "mean_compiled_functional_quality": 0.8435,
+          "silent_error_per_compiled_req": 0.2857,
+          "silent_error_per_total_req": 0.181,
+          "assumed_recurrent_cost_per_req_usd": 0.018333
+        },
+        "P1+": {
+          "mean_acq_api_usd_sim": 0.071,
+          "mean_acq_compute_ms": 18168.0,
+          "mean_queries": 6.1,
+          "mean_e2e_queries": 4.3,
+          "mean_partial_queries": 1.8,
+          "compile_coverage": 0.9667,
+          "abstain_rate": 0.0333,
+          "mean_compiled_functional_quality": 0.8435,
+          "silent_error_per_compiled_req": 0.2857,
+          "silent_error_per_total_req": 0.2762,
+          "assumed_recurrent_cost_per_req_usd": 0.001667
+        },
+        "P2": {
+          "mean_acq_api_usd_sim": 0.1,
+          "mean_acq_compute_ms": 24080.0,
+          "mean_queries": 10,
+          "mean_e2e_queries": 2,
+          "mean_partial_queries": 8,
+          "compile_coverage": 0.7667,
+          "abstain_rate": 0.2333,
+          "mean_compiled_functional_quality": 0.8435,
+          "silent_error_per_compiled_req": 0.2857,
+          "silent_error_per_total_req": 0.219,
+          "assumed_recurrent_cost_per_req_usd": 0.011667
+        },
+        "P3": {
+          "mean_acq_api_usd_sim": 0.004,
+          "mean_acq_compute_ms": 1780.0,
+          "mean_queries": 10,
+          "mean_e2e_queries": 2,
+          "mean_partial_queries": 8,
+          "compile_coverage": 0.7667,
+          "abstain_rate": 0.2333,
+          "mean_compiled_functional_quality": 0.8435,
+          "silent_error_per_compiled_req": 0.2857,
+          "silent_error_per_total_req": 0.219,
+          "assumed_recurrent_cost_per_req_usd": 0.011667
+        },
+        "P4": {
+          "mean_acq_api_usd_sim": 0.065533,
+          "mean_acq_compute_ms": 16443.33,
+          "mean_queries": 3.17,
+          "mean_e2e_queries": 3.17,
+          "mean_partial_queries": 0,
+          "compile_coverage": 0.9333,
+          "abstain_rate": 0.0667,
+          "mean_compiled_functional_quality": 0.8435,
+          "silent_error_per_compiled_req": 0.2857,
+          "silent_error_per_total_req": 0.2667,
+          "assumed_recurrent_cost_per_req_usd": 0.003333
+        }
+      },
+      "key_comparisons": {
+        "P4_acq_savings_vs_P1plus_pct": 7.7,
+        "P4_acq_savings_vs_P2_pct": 34.47,
+        "P3_acq_savings_vs_P1plus_pct": 94.37,
+        "P3_acq_savings_vs_P2_pct": 96.0
+      }
+    },
+    {
+      "scenario": "B2_real_enterprise_search_missing_h5",
+      "n_hypotheses": 4,
+      "n_probes": 20,
+      "n_independent_eval_cases": 7,
+      "policies": {
+        "P0": {
+          "mean_acq_api_usd_sim": 0.104533,
+          "mean_acq_compute_ms": 26265.0,
+          "mean_queries": 8.07,
+          "mean_e2e_queries": 5.07,
+          "mean_partial_queries": 3,
+          "compile_coverage": 0.6667,
+          "abstain_rate": 0.3333,
+          "mean_compiled_functional_quality": 0.8435,
+          "silent_error_per_compiled_req": 0.2857,
+          "silent_error_per_total_req": 0.1905,
+          "assumed_recurrent_cost_per_req_usd": 0.016667
+        },
+        "P1": {
+          "mean_acq_api_usd_sim": 0.003733,
+          "mean_acq_compute_ms": 1666.67,
+          "mean_queries": 9.87,
+          "mean_e2e_queries": 1.87,
+          "mean_partial_queries": 8,
+          "compile_coverage": 0.6333,
+          "abstain_rate": 0.3667,
+          "mean_compiled_functional_quality": 0.8435,
+          "silent_error_per_compiled_req": 0.2857,
+          "silent_error_per_total_req": 0.181,
+          "assumed_recurrent_cost_per_req_usd": 0.018333
+        },
+        "P1+": {
+          "mean_acq_api_usd_sim": 0.071,
+          "mean_acq_compute_ms": 18168.0,
+          "mean_queries": 6.1,
+          "mean_e2e_queries": 4.3,
+          "mean_partial_queries": 1.8,
+          "compile_coverage": 0.9667,
+          "abstain_rate": 0.0333,
+          "mean_compiled_functional_quality": 0.8435,
+          "silent_error_per_compiled_req": 0.2857,
+          "silent_error_per_total_req": 0.2762,
+          "assumed_recurrent_cost_per_req_usd": 0.001667
+        },
+        "P2": {
+          "mean_acq_api_usd_sim": 0.1398,
+          "mean_acq_compute_ms": 33851.33,
+          "mean_queries": 6.3,
+          "mean_e2e_queries": 3.5,
+          "mean_partial_queries": 2.8,
+          "compile_coverage": 0.7333,
+          "abstain_rate": 0.2667,
+          "mean_compiled_functional_quality": 0.8435,
+          "silent_error_per_compiled_req": 0.2857,
+          "silent_error_per_total_req": 0.2095,
+          "assumed_recurrent_cost_per_req_usd": 0.013333
+        },
+        "P3": {
+          "mean_acq_api_usd_sim": 0.004,
+          "mean_acq_compute_ms": 1780.0,
+          "mean_queries": 10,
+          "mean_e2e_queries": 2,
+          "mean_partial_queries": 8,
+          "compile_coverage": 0.7667,
+          "abstain_rate": 0.2333,
+          "mean_compiled_functional_quality": 0.8435,
+          "silent_error_per_compiled_req": 0.2857,
+          "silent_error_per_total_req": 0.219,
+          "assumed_recurrent_cost_per_req_usd": 0.011667
+        },
+        "P4": {
+          "mean_acq_api_usd_sim": 0.0536,
+          "mean_acq_compute_ms": 13530.0,
+          "mean_queries": 2.8,
+          "mean_e2e_queries": 2.8,
+          "mean_partial_queries": 0,
+          "compile_coverage": 0.8,
+          "abstain_rate": 0.2,
+          "mean_compiled_functional_quality": 0.8435,
+          "silent_error_per_compiled_req": 0.2857,
+          "silent_error_per_total_req": 0.2286,
+          "assumed_recurrent_cost_per_req_usd": 0.01
+        }
+      },
+      "key_comparisons": {
+        "P4_acq_savings_vs_P1plus_pct": 24.51,
+        "P4_acq_savings_vs_P2_pct": 61.66,
+        "P3_acq_savings_vs_P1plus_pct": 94.37,
+        "P3_acq_savings_vs_P2_pct": 97.14
+      }
+    },
+    {
+      "scenario": "C1_real_fuzzy_match_unlabeled_partial",
+      "n_hypotheses": 5,
+      "n_probes": 9,
+      "n_independent_eval_cases": 5,
+      "policies": {
+        "P0": {
+          "mean_acq_api_usd_sim": 0.030833,
+          "mean_acq_compute_ms": 8134.93,
+          "mean_queries": 4.9,
+          "mean_e2e_queries": 4.37,
+          "mean_partial_queries": 0.53,
+          "compile_coverage": 0.8667,
+          "abstain_rate": 0.1333,
+          "mean_compiled_functional_quality": 0.6,
+          "silent_error_per_compiled_req": 0.4,
+          "silent_error_per_total_req": 0.3467,
+          "assumed_recurrent_cost_per_req_usd": 0.002
+        },
+        "P1": {
+          "mean_acq_api_usd_sim": 0.012733,
+          "mean_acq_compute_ms": 3269.67,
+          "mean_queries": 5.2,
+          "mean_e2e_queries": 4.2,
+          "mean_partial_queries": 1,
+          "compile_coverage": 0.8667,
+          "abstain_rate": 0.1333,
+          "mean_compiled_functional_quality": 0.6,
+          "silent_error_per_compiled_req": 0.4,
+          "silent_error_per_total_req": 0.3467,
+          "assumed_recurrent_cost_per_req_usd": 0.002
+        },
+        "P1+": {
+          "mean_acq_api_usd_sim": 0.017533,
+          "mean_acq_compute_ms": 4586.33,
+          "mean_queries": 4.57,
+          "mean_e2e_queries": 3.57,
+          "mean_partial_queries": 1,
+          "compile_coverage": 0.7,
+          "abstain_rate": 0.3,
+          "mean_compiled_functional_quality": 0.6,
+          "silent_error_per_compiled_req": 0.4,
+          "silent_error_per_total_req": 0.28,
+          "assumed_recurrent_cost_per_req_usd": 0.0045
+        },
+        "P2": {
+          "mean_acq_api_usd_sim": 0.0443,
+          "mean_acq_compute_ms": 11786.33,
+          "mean_queries": 4.73,
+          "mean_e2e_queries": 3.73,
+          "mean_partial_queries": 1,
+          "compile_coverage": 0.8,
+          "abstain_rate": 0.2,
+          "mean_compiled_functional_quality": 0.6,
+          "silent_error_per_compiled_req": 0.4,
+          "silent_error_per_total_req": 0.32,
+          "assumed_recurrent_cost_per_req_usd": 0.003
+        },
+        "P3": {
+          "mean_acq_api_usd_sim": 0.008067,
+          "mean_acq_compute_ms": 2036.33,
+          "mean_queries": 4.6,
+          "mean_e2e_queries": 3.6,
+          "mean_partial_queries": 1,
+          "compile_coverage": 0.7333,
+          "abstain_rate": 0.2667,
+          "mean_compiled_functional_quality": 0.6,
+          "silent_error_per_compiled_req": 0.4,
+          "silent_error_per_total_req": 0.2933,
+          "assumed_recurrent_cost_per_req_usd": 0.004
+        },
+        "P4": {
+          "mean_acq_api_usd_sim": 0.0,
+          "mean_acq_compute_ms": 0.0,
+          "mean_queries": 0,
+          "mean_e2e_queries": 0,
+          "mean_partial_queries": 0,
+          "compile_coverage": 0.0,
+          "abstain_rate": 1.0,
+          "mean_compiled_functional_quality": null,
+          "silent_error_per_compiled_req": null,
+          "silent_error_per_total_req": 0.0,
+          "assumed_recurrent_cost_per_req_usd": 0.015
+        }
+      },
+      "key_comparisons": {
+        "P4_acq_savings_vs_P1plus_pct": 100.0,
+        "P4_acq_savings_vs_P2_pct": 100.0,
+        "P3_acq_savings_vs_P1plus_pct": 53.99,
+        "P3_acq_savings_vs_P2_pct": 81.79
+      }
+    },
+    {
+      "scenario": "C2_real_fuzzy_match_missing_f5",
+      "n_hypotheses": 4,
+      "n_probes": 9,
+      "n_independent_eval_cases": 5,
+      "policies": {
+        "P0": {
+          "mean_acq_api_usd_sim": 0.0138,
+          "mean_acq_compute_ms": 3633.53,
+          "mean_queries": 2.2,
+          "mean_e2e_queries": 2.13,
+          "mean_partial_queries": 0.07,
+          "compile_coverage": 0.0,
+          "abstain_rate": 1.0,
+          "mean_compiled_functional_quality": null,
+          "silent_error_per_compiled_req": null,
+          "silent_error_per_total_req": 0.0,
+          "assumed_recurrent_cost_per_req_usd": 0.015
+        },
+        "P1": {
+          "mean_acq_api_usd_sim": 0.003067,
+          "mean_acq_compute_ms": 769.67,
+          "mean_queries": 2.53,
+          "mean_e2e_queries": 1.53,
+          "mean_partial_queries": 1,
+          "compile_coverage": 0.0,
+          "abstain_rate": 1.0,
+          "mean_compiled_functional_quality": null,
+          "silent_error_per_compiled_req": null,
+          "silent_error_per_total_req": 0.0,
+          "assumed_recurrent_cost_per_req_usd": 0.015
+        },
+        "P1+": {
+          "mean_acq_api_usd_sim": 0.0,
+          "mean_acq_compute_ms": 3.0,
+          "mean_queries": 1,
+          "mean_e2e_queries": 0,
+          "mean_partial_queries": 1,
+          "compile_coverage": 0.0,
+          "abstain_rate": 1.0,
+          "mean_compiled_functional_quality": null,
+          "silent_error_per_compiled_req": null,
+          "silent_error_per_total_req": 0.0,
+          "assumed_recurrent_cost_per_req_usd": 0.015
+        },
+        "P2": {
+          "mean_acq_api_usd_sim": 0.017,
+          "mean_acq_compute_ms": 4536.33,
+          "mean_queries": 2.13,
+          "mean_e2e_queries": 1.13,
+          "mean_partial_queries": 1,
+          "compile_coverage": 0.0,
+          "abstain_rate": 1.0,
+          "mean_compiled_functional_quality": null,
+          "silent_error_per_compiled_req": null,
+          "silent_error_per_total_req": 0.0,
+          "assumed_recurrent_cost_per_req_usd": 0.015
+        },
+        "P3": {
+          "mean_acq_api_usd_sim": 0.003,
+          "mean_acq_compute_ms": 753.0,
+          "mean_queries": 2.5,
+          "mean_e2e_queries": 1.5,
+          "mean_partial_queries": 1,
+          "compile_coverage": 0.0,
+          "abstain_rate": 1.0,
+          "mean_compiled_functional_quality": null,
+          "silent_error_per_compiled_req": null,
+          "silent_error_per_total_req": 0.0,
+          "assumed_recurrent_cost_per_req_usd": 0.015
+        },
+        "P4": {
+          "mean_acq_api_usd_sim": 0.0051,
+          "mean_acq_compute_ms": 1283.33,
+          "mean_queries": 2.33,
+          "mean_e2e_queries": 2.33,
+          "mean_partial_queries": 0,
+          "compile_coverage": 0.0,
+          "abstain_rate": 1.0,
+          "mean_compiled_functional_quality": null,
+          "silent_error_per_compiled_req": null,
+          "silent_error_per_total_req": 0.0,
+          "assumed_recurrent_cost_per_req_usd": 0.015
+        }
+      },
+      "key_comparisons": {
+        "P4_acq_savings_vs_P1plus_pct": 0.0,
+        "P4_acq_savings_vs_P2_pct": 70.0,
+        "P3_acq_savings_vs_P1plus_pct": 0.0,
+        "P3_acq_savings_vs_P2_pct": 82.35
+      }
+    }
+  ],
+  "sensitivity_analysis_A1": {
+    "L=0.05_N=10": {
+      "P1+": {
+        "acq_usd": 0.0388,
+        "cov": 1.0,
+        "sil_err_comp": 0.1333
+      },
+      "P2": {
+        "acq_usd": 0.138,
+        "cov": 1.0,
+        "sil_err_comp": 0.1333
+      },
+      "P3": {
+        "acq_usd": 0.004,
+        "cov": 1.0,
+        "sil_err_comp": 0.1333
+      },
+      "P4": {
+        "acq_usd": 0.004,
+        "cov": 1.0,
+        "sil_err_comp": 0.1333
+      }
+    },
+    "L=0.05_N=50": {
+      "P1+": {
+        "acq_usd": 0.0388,
+        "cov": 1.0,
+        "sil_err_comp": 0.1333
+      },
+      "P2": {
+        "acq_usd": 0.138,
+        "cov": 1.0,
+        "sil_err_comp": 0.1333
+      },
+      "P3": {
+        "acq_usd": 0.004,
+        "cov": 1.0,
+        "sil_err_comp": 0.1333
+      },
+      "P4": {
+        "acq_usd": 0.017467,
+        "cov": 1.0,
+        "sil_err_comp": 0.1333
+      }
+    },
+    "L=0.05_N=200": {
+      "P1+": {
+        "acq_usd": 0.0388,
+        "cov": 1.0,
+        "sil_err_comp": 0.1333
+      },
+      "P2": {
+        "acq_usd": 0.138,
+        "cov": 1.0,
+        "sil_err_comp": 0.1333
+      },
+      "P3": {
+        "acq_usd": 0.004,
+        "cov": 1.0,
+        "sil_err_comp": 0.1333
+      },
+      "P4": {
+        "acq_usd": 0.064267,
+        "cov": 1.0,
+        "sil_err_comp": 0.0667
+      }
+    },
+    "L=0.2_N=10": {
+      "P1+": {
+        "acq_usd": 0.0388,
+        "cov": 0.6,
+        "sil_err_comp": 0.0
+      },
+      "P2": {
+        "acq_usd": 0.138,
+        "cov": 0.6667,
+        "sil_err_comp": 0.0
+      },
+      "P3": {
+        "acq_usd": 0.004,
+        "cov": 0.7333,
+        "sil_err_comp": 0.0
+      },
+      "P4": {
+        "acq_usd": 0.0264,
+        "cov": 0.8667,
+        "sil_err_comp": 0.0
+      }
+    },
+    "L=0.2_N=50": {
+      "P1+": {
+        "acq_usd": 0.0388,
+        "cov": 0.6,
+        "sil_err_comp": 0.0
+      },
+      "P2": {
+        "acq_usd": 0.138,
+        "cov": 0.6667,
+        "sil_err_comp": 0.0
+      },
+      "P3": {
+        "acq_usd": 0.004,
+        "cov": 0.7333,
+        "sil_err_comp": 0.0
+      },
+      "P4": {
+        "acq_usd": 0.0668,
+        "cov": 0.7333,
+        "sil_err_comp": 0.0455
+      }
+    },
+    "L=0.2_N=200": {
+      "P1+": {
+        "acq_usd": 0.0388,
+        "cov": 0.6,
+        "sil_err_comp": 0.0
+      },
+      "P2": {
+        "acq_usd": 0.138,
+        "cov": 0.6667,
+        "sil_err_comp": 0.0
+      },
+      "P3": {
+        "acq_usd": 0.004,
+        "cov": 0.7333,
+        "sil_err_comp": 0.0
+      },
+      "P4": {
+        "acq_usd": 0.107067,
+        "cov": 0.7333,
+        "sil_err_comp": 0.0455
+      }
+    },
+    "L=1.0_N=10": {
+      "P1+": {
+        "acq_usd": 0.0388,
+        "cov": 0.6,
+        "sil_err_comp": 0.0
+      },
+      "P2": {
+        "acq_usd": 0.138,
+        "cov": 0.6,
+        "sil_err_comp": 0.0
+      },
+      "P3": {
+        "acq_usd": 0.004,
+        "cov": 0.0,
+        "sil_err_comp": null
+      },
+      "P4": {
+        "acq_usd": 0.0,
+        "cov": 0.0,
+        "sil_err_comp": null
+      }
+    },
+    "L=1.0_N=50": {
+      "P1+": {
+        "acq_usd": 0.0388,
+        "cov": 0.6,
+        "sil_err_comp": 0.0
+      },
+      "P2": {
+        "acq_usd": 0.138,
+        "cov": 0.6,
+        "sil_err_comp": 0.0
+      },
+      "P3": {
+        "acq_usd": 0.004,
+        "cov": 0.0,
+        "sil_err_comp": null
+      },
+      "P4": {
+        "acq_usd": 0.0,
+        "cov": 0.0,
+        "sil_err_comp": null
+      }
+    },
+    "L=1.0_N=200": {
+      "P1+": {
+        "acq_usd": 0.0388,
+        "cov": 0.6,
+        "sil_err_comp": 0.0
+      },
+      "P2": {
+        "acq_usd": 0.138,
+        "cov": 0.6,
+        "sil_err_comp": 0.0
+      },
+      "P3": {
+        "acq_usd": 0.004,
+        "cov": 0.0,
+        "sil_err_comp": null
+      },
+      "P4": {
+        "acq_usd": 0.0,
+        "cov": 0.0,
+        "sil_err_comp": null
+      }
+    }
+  }
+}
