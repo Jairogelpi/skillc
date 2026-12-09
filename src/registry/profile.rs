@@ -6,6 +6,7 @@ use serde::{Deserialize, Serialize};
 
 use super::error::RegistryError;
 use super::types::{Effect, EffectEnforcement, ExecutorClass, ExecutorId, ProfileOrigin, UnitId};
+use crate::reuse::ContextPlan;
 
 /// Estimación muestral binomial (`successes` éxitos en `trials` pruebas).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -265,4 +266,7 @@ pub struct Executor {
     pub required_upstream_tags: BTreeSet<String>,
     /// Perfil medido o sintético del ejecutor.
     pub profile: ExecutorProfile,
+    /// Plan opcional de compilación/selección de contexto para este ejecutor (C3.01.2).
+    #[serde(default)]
+    pub context_plan: Option<ContextPlan>,
 }

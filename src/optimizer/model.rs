@@ -6,8 +6,10 @@ use std::fmt;
 use serde::{Deserialize, Serialize};
 
 use crate::registry::{
-    Effect, EffectEnforcement, ExecutorId, RegistryError, SampleEstimate, UnitId,
+    Effect, EffectEnforcement, ExecutorId, RegistryError, ReliabilityEvidence, SampleEstimate,
+    UnitId,
 };
+use crate::reuse::{DependencyCompleteness, ValidityContract};
 
 /// Especificación de una cascada de dos etapas (`primary` → guarda → `fallback`) para una unidad.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -42,6 +44,82 @@ pub struct CascadeSpec {
     pub fallback_coverage_on_escalated: SampleEstimate,
 }
 
+/// Modelo completo de costes de la reutilización exacta (`X0`, C3.01.2).
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+pub struct ReuseCostModel {
+    /// Coste único de configurar el contrato de validez y el índice inverso (USD).
+    pub build_usd: f64,
+    /// Coste recurrente de calcular la clave canónica y consultar el almacén (USD/petición).
+    pub retrieve_usd: f64,
+    /// Coste recurrente de comprobar huellas externas, permisos y vigencia (USD/petición).
+    pub validate_usd: f64,
+    /// Coste de serializar, persistir e indexar tras un fallo de caché (USD/miss).
+    pub write_usd: f64,
+    /// Coste opcional de verificación ligera tras un acierto (USD/hit).
+    pub hit_verify_usd: f64,
+    /// Coste amortizado de almacenamiento del almacén e índice inverso (USD/petición).
+    pub storage_usd_per_run: f64,
+    /// Coste amortizado de mantenimiento, compactación e invalidación (USD/petición).
+    pub maintenance_usd_per_run: f64,
+}
+
+impl ReuseCostModel {
+    /// Valida que todos los costes sean finitos y no negativos.
+    ///
+    /// # Errors
+    /// Devuelve [`OptimizerError::InvalidProblem`] si algún coste es negativo o no finito.
+    pub fn validate(&self, context: &str) -> Result<(), OptimizerError> {
+        for (name, val) in [
+            ("build_usd", self.build_usd),
+            ("retrieve_usd", self.retrieve_usd),
+            ("validate_usd", self.validate_usd),
+            ("write_usd", self.write_usd),
+            ("hit_verify_usd", self.hit_verify_usd),
+            ("storage_usd_per_run", self.storage_usd_per_run),
+            ("maintenance_usd_per_run", self.maintenance_usd_per_run),
+        ] {
+            if !val.is_finite() || val < 0.0 {
+                return Err(OptimizerError::InvalidProblem(format!(
+                    "{context}.{name} debe ser finito y >= 0.0, recibido {val}"
+                )));
+            }
+        }
+        Ok(())
+    }
+}
+
+/// Especificación de reutilización exacta (`X0 -> backing_executor`) para una unidad (C3.01.2).
+///
+/// Modela explícitamente la calidad condicionada a aciertos y fallos (`Q = h*Q_hit + (1-h)*Q_miss`),
+/// el riesgo de obsolescencia si la validación no es `Enforced` y la dependencia temporal de `hit_rate`.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct ReuseSpec {
+    /// Identificador único de esta política de reutilización candidata.
+    pub id: String,
+    /// Unidad de ejecución a la que aplica.
+    pub unit_id: UnitId,
+    /// Ejecutor de respaldo utilizado cuando la caché falla o invalida (`miss`).
+    pub backing_executor: ExecutorId,
+    /// Contrato de validez exacta exigible a la entrada almacenada.
+    pub validity: ValidityContract,
+    /// Tasa de acierto efectivo observada sobre una secuencia de desarrollo (aprox. Wilson).
+    pub hit_rate: SampleEstimate,
+    /// Calidad condicionada a los casos resueltos por acierto de caché (`P(correcto | hit)`).
+    pub hit_quality: ReliabilityEvidence,
+    /// Cobertura condicionada a los casos resueltos por acierto de caché (`P(cubierto | hit)`).
+    pub hit_coverage: ReliabilityEvidence,
+    /// Calidad condicionada a los casos de fallo de caché (`P(correcto | miss)`).
+    pub miss_quality: ReliabilityEvidence,
+    /// Cobertura condicionada a los casos de fallo de caché (`P(cubierto | miss)`).
+    pub miss_coverage: ReliabilityEvidence,
+    /// Riesgo residual de acierto obsoleto (solo relevante si `validity.enforcement < Enforced`).
+    pub stale_risk: ReliabilityEvidence,
+    /// Desglose completo de costes de consulta, validación, escritura, almacenamiento y mantenimiento.
+    pub reuse_cost: ReuseCostModel,
+    /// Latencia p95 en caso de acierto validado (ms).
+    pub hit_latency_p95_ms: u64,
+}
+
 /// Estrategia elegida para una unidad individual.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(tag = "type", rename_all = "snake_case")]
@@ -60,6 +138,13 @@ pub enum UnitStrategy {
         /// Ejecutor de respaldo.
         fallback: ExecutorId,
     },
+    /// Reutilización exacta (`X0`) respaldada por un ejecutor en caso de fallo o invalidación.
+    Cached {
+        /// Identificador de la política de reutilización elegida.
+        cache_id: String,
+        /// Ejecutor de respaldo en caso de *miss*.
+        backing: ExecutorId,
+    },
 }
 
 impl UnitStrategy {
@@ -77,6 +162,9 @@ impl UnitStrategy {
                 primary.as_str(),
                 fallback.as_str()
             ),
+            Self::Cached { cache_id, backing } => {
+                format!("cached:{cache_id}(X0->{})", backing.as_str())
+            }
         }
     }
 }
@@ -123,6 +211,9 @@ pub struct OptimizationProblem {
     pub required_validity_domain: Option<String>,
     /// Cascadas candidatas a evaluar junto a los ejecutores individuales.
     pub cascades: Vec<CascadeSpec>,
+    /// Políticas candidatas de reutilización exacta (`X0 -> backing`, C3.01.2).
+    #[serde(default)]
+    pub reuse_specs: Vec<ReuseSpec>,
     /// Penalizaciones de interacción entre pares de ejecutores dependientes.
     pub interactions: Vec<InteractionPenalty>,
 }
@@ -174,6 +265,30 @@ pub enum RejectionReason {
         latency_p95_ms: u64,
         /// Presupuesto máximo (ms).
         budget_ms: u64,
+    },
+    /// La unidad no tiene completitud de dependencias verificada para habilitar `X0`.
+    IncompleteDependencyProof {
+        /// Estado de completitud encontrado.
+        found: DependencyCompleteness,
+    },
+    /// La unidad tiene efectos de mutación o indeterminados incompatibles con caché directa.
+    UncacheableSideEffects {
+        /// Efectos incompatibles detectados.
+        effects: Vec<Effect>,
+    },
+    /// Una dependencia es `Unknown`, `Unobservable`, `Opaque` o falta en el contrato.
+    UncacheableDependency {
+        /// Dependencia o contrato afectado.
+        dep_id: String,
+        /// Motivo concreto.
+        detail: String,
+    },
+    /// Un `ContextPlan` excluye dependencias sin evidencia válida o fuera de dominio.
+    UnprovenContextExclusion {
+        /// Identificador del plan de contexto.
+        plan_id: String,
+        /// Motivo concreto.
+        detail: String,
     },
 }
 

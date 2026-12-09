@@ -6,6 +6,7 @@ use std::fmt;
 use serde::{Deserialize, Serialize};
 
 use super::error::RegistryError;
+use crate::reuse::{DependencyCompleteness, InformationDependency};
 
 /// Identificador tipado de una unidad de ejecución (*newtype*).
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
@@ -214,4 +215,13 @@ pub struct ExecutionUnit {
     pub depends_on: Vec<UnitId>,
     /// Contrato de efectos, cumplimiento y cotas locales.
     pub contract: ExecutionContract,
+    /// Estado de completitud de las dependencias de información (C3.01.2).
+    ///
+    /// Por defecto es [`DependencyCompleteness::Unknown`] para mantener compatibilidad con C1/C2
+    /// sin habilitar reutilización insegura.
+    #[serde(default)]
+    pub info_completeness: DependencyCompleteness,
+    /// Dependencias de información declaradas o inferidas para esta unidad (C3.01.2).
+    #[serde(default)]
+    pub info_dependencies: Vec<InformationDependency>,
 }

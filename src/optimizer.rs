@@ -10,6 +10,6 @@ mod tests;
 pub use model::{
     AbstentionReport, CascadeSpec, CostBreakdown, Decision, InteractionPenalty,
     OptimizationOutcome, OptimizationProblem, OptimizerError, RejectedCandidate, RejectionReason,
-    SelectedPlan, UnitStrategy,
+    ReuseCostModel, ReuseSpec, SelectedPlan, UnitStrategy,
 };
 pub use solver::{optimize, optimize_exhaustive};

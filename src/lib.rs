@@ -7,6 +7,7 @@ pub mod compiler;
 pub mod optimizer;
 pub mod program;
 pub mod registry;
+pub mod reuse;
 pub mod runtime;
 pub mod syntax;
 pub mod trace;

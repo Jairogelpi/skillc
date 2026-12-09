@@ -90,7 +90,8 @@ Reorganizada el 2026-12-07 para empezar por trazas reales antes de seguir diseñ
 | **C2.01** | **Diagnóstico de unidades de ejecución** ([prerregistro](docs/research/C2.01-preregistration.md), [guía v1.0](docs/research/C2.01-annotation-guide.md), [resultados](docs/research/C2.01-execution-units.md)) | **Cerrado (NO-GO)**: 15 trazas × 2 pasadas, 0 USD. 4/5 puertas pasan; falla `effects_agreement` global `core+support` 84,6 % < 90 % (`core` 93,0 %). Resultados y guía v1.0 conservados intactos |
 | **C2.01-R1** | **Validación correctiva de la guía v1.1** ([prerregistro](docs/research/C2.01-R1-preregistration.md), [guía v1.1](docs/research/C2.01-R1-annotation-guide.md), [resultados](docs/research/C2.01-R1-execution-units.md)) | **Aprobado (GO)**: 15 trazas nuevas disjuntas × 2 pasadas, 0 USD. **5/5 puertas pasan**: F1 `core` 0,808, κ `nature` 1,000, `effects_agreement` **96,28 %** (`core` 95,08 %, `support` 96,85 %), 2 tareas mixtas, 6 pares con alternativa más barata |
 | **C2.02** | **Capability Registry y Strategy Optimizer genérico** ([prerregistro](docs/research/C2.02-preregistration.md), [validación](docs/research/C2.02-optimizer-validation.md), [resultados .05](docs/research/C2.02.05-profiling-results.md), [holdout .06](docs/research/C2.02.06-holdout-evaluation.md)) | **Aprobado y cerrado definitivamente (2026-12-09)**: viabilidad algorítmica demostrada dentro del modelo evaluado; validación empírica inicial favorable (sin afirmar calibración estadística universal); utilidad frente a B1 demostrada en coste recurrente de API (−100 %) y parcial en latencia E2E (−35,4 % por `pypdf`, oportunidad `pdftotext` registrada sin ejecutar); diferenciación frente a B2 parcial (adaptación a restricciones/volumen/red/abstención); rentabilidad económica total pendiente. Gasto total C2.02: **0,8991 USD** (reserva de 1,50 USD intacta). `organize-messy-files` congelada |
-| **C3.00** | **Arquitectura de Context Compiler y Reuse Engine** ([documento](docs/research/C3.00-context-reuse-architecture.md)) | **En revisión (0 USD de API, sin código nuevo)**: capacidades de INV-00 recuperadas; modelo formal de dependencias de información (5 clases de contexto); contrato de validez exacta (`ValidityContract`) e invalidación conservadora; modelo económico extendido; propuesta de interfaz genérica compatible con `CapabilityRegistry` y `StrategyOptimizer`; selección objetiva de nueva habilidad (`invoice-fraud-detection` #1, `enterprise-information-search` #2); comparadores fuertes (`B2-equal`) e hipótesis `C3-H1`–`C3-H5`. Detenido a la espera de aprobación antes de C3.01 |
+| **C3.00** | **Arquitectura de Context Compiler y Reuse Engine** ([documento](docs/research/C3.00-context-reuse-architecture.md)) | **Aprobado con 6 correcciones (2026-12-09, 0 USD)**: completitud explícita de dependencias, búsquedas negativas/conjuntos, protección TOCTOU, calidad condicionada a *hits*/*misses*, redundancia estructural vs. empírica y dependencia temporal de $h$ |
+| **C3.01** | **Selección de tarea e implementación genérica en Rust** ([informe](docs/research/C3.01-task-and-reuse-engine.md)) | **Completado (0 USD, detenido antes de C3.02)**: `invoice-fraud-detection` descartada (100 % determinista); **`enterprise-information-search`** seleccionada (`C3-S1`–`C3-S6`); módulos `src/reuse/` e integración en `registry/` + `optimizer/` con 92/92 tests y `clippy` pedantic limpio |
 
 **Hoja de ruta posterior a E1** (propuesta, sujeta a los resultados de cada etapa):
 
@@ -423,6 +424,8 @@ skillc/
 │   ├── lib.rs     # Biblioteca `skillc`: `pub mod compiler; optimizer; program; registry; runtime; syntax; trace; value;`
 │   ├── registry.rs # Capability Registry (C2.02.02): catálogo tipado de unidades, contratos y perfiles (Wilson)
 │   ├── registry/  # error, types (UnitId, ExecutorId, Effect, EffectEnforcement, ExecutorClass), profile (SampleEstimate, CostModel)
+│   ├── reuse.rs   # Context Compiler y Reuse Engine genéricos (C3.01.2): dependencias, contrato SHA-256, TOCTOU e índice inverso
+│   ├── reuse/     # types (DependencyCompleteness, NegativeLookup, ContextPlan), contract, store (ExactCacheStore), tests (7 suites)
 │   ├── optimizer.rs # Strategy Optimizer genérico (C2.02.03–04): Branch-and-Bound exacto + enumerador exhaustivo
 │   ├── optimizer/ # model (CascadeSpec, InteractionPenalty, OptimizationOutcome), solver, tests (10 suites, 50 casos aleatorios)
 │   ├── compiler.rs # Compilador experimental (E1.C1.05): Config, Candidate, Analysis, Logged
@@ -1136,3 +1139,19 @@ Añade las entradas nuevas al final, con fecha (AAAA-MM-DD), qué se hizo y por 
     puerta de no degeneración en C3.01.1 y `enterprise-information-search` respaldo #2); comparadores fuertes
     (`B1`, `B2-plain`, `B2-equal`, ablaciones) e hipótesis `C3-H1`–`C3-H5` admitiendo resultados negativos.
   - **Detenido para revisión y aprobación del usuario antes de abrir C3.01.**
+- **2026-12-09 — C3.01: selección de `enterprise-information-search` e implementación genérica en Rust (0 USD)**
+  (`experiments/c3/fetch_task.py`, `data/manifests/c3_{invoice-fraud-detection,enterprise-information-search}.json`,
+  `src/reuse/`, `src/registry/`, `src/optimizer/`, `docs/research/C3.01-task-and-reuse-engine.md`).
+  - **C3.00 aprobado con 6 correcciones** (incorporadas en §12 de `C3.00` antes de implementar).
+  - **C3.01.1 (selección de tarea, 0 USD):** `invoice-fraud-detection` (25 ficheros) inspeccionada y **descartada**
+    por ser 100 % determinista (`regex` + `rapidfuzz` umbral 80 + comparaciones exactas). **`enterprise-information-search`**
+    (40 ficheros, ~26 MB en 30 JSON de producto + metadatos, verificador `pytest` de IDs/URLs y cota de tokens `< 70 000`)
+    cumple `C3-S1`–`C3-S6` con necesidad semántica real y queda seleccionada como tarea principal de C3.
+  - **C3.01.2 (implementación genérica en Rust, 0 USD):** nuevo módulo `skillc::reuse` (`DependencyCompleteness` con
+    `Unknown` por defecto para compatibilidad segura con C1/C2; `DependencyTarget` con `NegativeLookup` y `ExistenceSet`;
+    `ValidityContract` + clave canónica SHA-256 de 7 dimensiones; `ExactCacheStore` con índice inverso y guarda TOCTOU
+    `reverify_before_commit`; `ContextPlan` con `RedundancyEvidence`; `ReuseSpec` con calidad condicionada
+    $Q = h\,Q_{\text{hit}} + (1 - h)\,Q_{\text{miss}}$ y `ReuseCostModel` completo). `cargo fmt --check`,
+    `cargo clippy --all-targets --locked -- -D warnings` (pedantic) y **92/92 tests en verde** (incluyendo 7 suites
+    nuevas de mutaciones y referencia económica independiente).
+  - **Detenido antes de C3.02 y sin consumo de API.**

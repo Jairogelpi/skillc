@@ -75,6 +75,7 @@ fn make_exec(
             effects_potential: effects(eff),
             effect_enforcement: enf,
         },
+        context_plan: None,
     }
 }
 
@@ -89,6 +90,8 @@ fn base_unit(id: &str, deps: &[&str], allowed: &[Effect], enf: EffectEnforcement
             min_quality: None,
             min_coverage: None,
         },
+        info_completeness: crate::reuse::DependencyCompleteness::Unknown,
+        info_dependencies: Vec::new(),
     }
 }
 
@@ -145,6 +148,7 @@ fn selects_deterministic_code_when_optimal() {
         confidence_z: 1.96,
         required_validity_domain: None,
         cascades: vec![],
+        reuse_specs: vec![],
         interactions: vec![],
     };
 
@@ -232,6 +236,7 @@ fn selects_small_llm_over_large_llm_when_admissible() {
         confidence_z: 1.96,
         required_validity_domain: None,
         cascades: vec![],
+        reuse_specs: vec![],
         interactions: vec![],
     };
 
@@ -333,6 +338,7 @@ fn rejects_all_constraint_violations_and_explains_reasons() {
         confidence_z: 1.96,
         required_validity_domain: None,
         cascades: vec![],
+        reuse_specs: vec![],
         interactions: vec![],
     };
 
@@ -437,6 +443,7 @@ fn selects_cascade_when_cheaper_than_all_single_executors() {
         confidence_z: 1.96,
         required_validity_domain: None,
         cascades: vec![cascade],
+        reuse_specs: vec![],
         interactions: vec![],
     };
 
@@ -507,6 +514,7 @@ fn optimal_strategy_shifts_with_amortization_horizon() {
         confidence_z: 1.96,
         required_validity_domain: None,
         cascades: vec![],
+        reuse_specs: vec![],
         interactions: vec![],
     };
 
@@ -587,6 +595,7 @@ fn conservative_wilson_bound_rejects_small_sample_perfect_score() {
         confidence_z: 1.96,
         required_validity_domain: None,
         cascades: vec![],
+        reuse_specs: vec![],
         interactions: vec![],
     };
 
@@ -645,6 +654,7 @@ fn abstains_explicitly_when_no_admissible_strategy_exists() {
         confidence_z: 1.96,
         required_validity_domain: None,
         cascades: vec![],
+        reuse_specs: vec![],
         interactions: vec![],
     };
 
@@ -739,6 +749,7 @@ fn global_optimizer_accounts_for_upstream_downstream_interaction_and_tags() {
         confidence_z: 1.96,
         required_validity_domain: None,
         cascades: vec![],
+        reuse_specs: vec![],
         interactions: vec![InteractionPenalty {
             upstream_unit: uid("u1"),
             upstream_executor: eid("u1_cheap"),
@@ -873,6 +884,7 @@ fn generate_synthetic_case(rng: &mut Lcg, case: u64) -> (CapabilityRegistry, Opt
             fallback_quality_on_escalated: SampleEstimate::new(180 + rng.range(20), 200).unwrap(),
             fallback_coverage_on_escalated: SampleEstimate::new(195 + rng.range(6), 200).unwrap(),
         }],
+        reuse_specs: vec![],
         interactions: vec![InteractionPenalty {
             upstream_unit: uid("u0"),
             upstream_executor: eid("e_0_0"),
@@ -953,6 +965,7 @@ fn registry_and_outcome_roundtrip_json() {
         confidence_z: 1.96,
         required_validity_domain: None,
         cascades: vec![],
+        reuse_specs: vec![],
         interactions: vec![],
     };
     let outcome = optimize(&reg, &problem).unwrap();
@@ -1042,6 +1055,7 @@ fn cascade_rejects_overconfident_fallback_on_hard_escalated_cases() {
         confidence_z: 1.96,
         required_validity_domain: None,
         cascades: vec![cascade],
+        reuse_specs: vec![],
         interactions: vec![],
     };
 
@@ -1132,6 +1146,7 @@ fn cascade_rejects_forbidden_guard_effects() {
         confidence_z: 1.96,
         required_validity_domain: None,
         cascades: vec![cascade],
+        reuse_specs: vec![],
         interactions: vec![],
     };
 
@@ -1257,6 +1272,7 @@ fn independent_reference_validates_cascade_cost_and_wilson_formula() {
         confidence_z: 1.96,
         required_validity_domain: Some("synthetic-bench".to_string()),
         cascades: vec![cascade],
+        reuse_specs: vec![],
         interactions: vec![],
     };
 
@@ -1315,6 +1331,7 @@ fn deterministic_reliability_guarantee_is_not_shrunk_by_wilson() {
         confidence_z: 1.96,
         required_validity_domain: None,
         cascades: vec![],
+        reuse_specs: vec![],
         interactions: vec![],
     };
 

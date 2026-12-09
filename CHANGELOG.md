@@ -176,6 +176,16 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
     y propuesta de interfaz genérica compatible con `CapabilityRegistry` y `StrategyOptimizer`;
   - selección objetiva de nueva habilidad (`invoice-fraud-detection` #1 / `enterprise-information-search` #2),
     comparadores fuertes (`B2-equal`) e hipótesis prerregistradas `C3-H1`–`C3-H5`.
+- C3.01, selección objetiva de tarea e implementación genérica de *Context Compiler* y *Reuse Engine* en Rust (0 USD):
+  - `experiments/c3/fetch_task.py` y manifiestos SHA-256 (`data/manifests/c3_invoice-fraud-detection.json`,
+    `data/manifests/c3_enterprise-information-search.json`); descartada `invoice-fraud-detection` (determinista) y
+    seleccionada `enterprise-information-search`;
+  - nuevo módulo `skillc::reuse` (`src/reuse/{types,contract,store,tests}.rs`) con `DependencyCompleteness`,
+    `DependencyTarget` (`NegativeLookup`, `ExistenceSet`), `ValidityContract` (SHA-256 de 7 dimensiones), `SnapshotToken`
+    y `reverify_before_commit` (TOCTOU), `ExactCacheStore` con índice inverso y `ContextPlan` (`RedundancyEvidence`);
+  - integración en `skillc::registry` (`#[serde(default)]` seguro para C1/C2) y `skillc::optimizer` (`ReuseSpec` con
+    $Q = h\,Q_{\text{hit}} + (1 - h)\,Q_{\text{miss}}$, `ReuseCostModel` completo, `UnitStrategy::Cached`);
+  - informe `docs/research/C3.01-task-and-reuse-engine.md` y 92/92 tests en verde.
 
 ### Changed
 

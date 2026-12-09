@@ -1,0 +1,134 @@
+{
+ "repo": "benchflow-ai/skillsbench",
+ "commit": "e92b502adf8b304b40fef0ef0471d32ba63be793",
+ "task": "invoice-fraud-detection",
+ "license": "Apache-2.0",
+ "purpose": "C3.01.1 — Selección objetiva de tarea para Context Compiler y Reuse Engine.",
+ "files": [
+  {
+   "path": "environment/Dockerfile",
+   "bytes": 785,
+   "sha256": "971f8682d9505d0bae1a83faffda2891e15a3cf162738aae6b3128aa910135b9"
+  },
+  {
+   "path": "environment/invoices.pdf",
+   "bytes": 29461,
+   "sha256": "a76ee7651a4e088ba566d3e5d5d9f499e773f1166cb2d7f888ea19291c4a813e"
+  },
+  {
+   "path": "environment/purchase_orders.csv",
+   "bytes": 52085,
+   "sha256": "6f84df07d8195331d71940dbcd65e4369094063acece2fe86ca4883a50e35be8"
+  },
+  {
+   "path": "environment/skills/fuzzy-match/SKILL.md",
+   "bytes": 3173,
+   "sha256": "531e4f484546b24db8a2aa76143e488b487ce4619f9f331bedb5d84751da6907"
+  },
+  {
+   "path": "environment/skills/pdf/LICENSE.txt",
+   "bytes": 1467,
+   "sha256": "79f6d8f5b427252fa3b1c11ecdbdb6bf610b944f7530b4de78f770f38741cfaa"
+  },
+  {
+   "path": "environment/skills/pdf/SKILL.md",
+   "bytes": 7068,
+   "sha256": "38d8559d4899602f82f3560052132aa0c40cfca80203037729756bdb4fb8e0cb"
+  },
+  {
+   "path": "environment/skills/pdf/forms.md",
+   "bytes": 9438,
+   "sha256": "0ab10e9095deb1c1f9f79eb04254589f55c1d16e095cb53191e03f9fc3184449"
+  },
+  {
+   "path": "environment/skills/pdf/reference.md",
+   "bytes": 16573,
+   "sha256": "3c6e7c055461d28c2047556dcc65185f542805b0a3198d2fe24236ac07699696"
+  },
+  {
+   "path": "environment/skills/pdf/scripts/check_bounding_boxes.py",
+   "bytes": 3277,
+   "sha256": "c5a6c5c418252965eb3b2ed26bb4206f102118805a9d314ab8e7992faf487016"
+  },
+  {
+   "path": "environment/skills/pdf/scripts/check_bounding_boxes_test.py",
+   "bytes": 8351,
+   "sha256": "c9614e2dee1f614318985c9bcabb24e4bea6326b866d7dae7494940047f38461"
+  },
+  {
+   "path": "environment/skills/pdf/scripts/check_fillable_fields.py",
+   "bytes": 360,
+   "sha256": "9842bf09975f2cc2bd2e1f7a413ecd0d4a7823b09653278bfc59d84af3b0aeb9"
+  },
+  {
+   "path": "environment/skills/pdf/scripts/convert_pdf_to_images.py",
+   "bytes": 1114,
+   "sha256": "4fdb00d3042f6c995ad5994a43e306a2b13c3e5b94eef2088dd6db6200476e58"
+  },
+  {
+   "path": "environment/skills/pdf/scripts/create_validation_image.py",
+   "bytes": 1581,
+   "sha256": "7a58f04c3607897f9491513e4f5f624cfdf7dd8521ce5eaf7b5707c2581e4594"
+  },
+  {
+   "path": "environment/skills/pdf/scripts/extract_form_field_info.py",
+   "bytes": 6264,
+   "sha256": "683228c1b909e821739f138e753d00c8f514e7bb54d3686045e38426fc813d46"
+  },
+  {
+   "path": "environment/skills/pdf/scripts/fill_fillable_fields.py",
+   "bytes": 4850,
+   "sha256": "c5f7602e1b14d12457bb42812da80cfb22b0bbdbe8b70da4035a69b73e5160fe"
+  },
+  {
+   "path": "environment/skills/pdf/scripts/fill_pdf_form_with_annotations.py",
+   "bytes": 3465,
+   "sha256": "503fc5a22080b2343cbcf9795fe37c7b2afd49a5a5840115d01c9f83afa45f97"
+  },
+  {
+   "path": "environment/skills/xlsx/LICENSE.txt",
+   "bytes": 1467,
+   "sha256": "79f6d8f5b427252fa3b1c11ecdbdb6bf610b944f7530b4de78f770f38741cfaa"
+  },
+  {
+   "path": "environment/skills/xlsx/SKILL.md",
+   "bytes": 10631,
+   "sha256": "9bdc1fee81f3be9cb34ac49f8890c094a3855d3d0236783d10e0ea6df1515e01"
+  },
+  {
+   "path": "environment/skills/xlsx/recalc.py",
+   "bytes": 6210,
+   "sha256": "f0833720e26fa894c9c1ccf0bd71dfc4609f8a310360fb2de2071efb64fbd409"
+  },
+  {
+   "path": "environment/vendors.xlsx",
+   "bytes": 14744,
+   "sha256": "19ff6138112d84c2c695c8369fa315d0de42bd966dfdbd95d5a9553e8e9a08d3"
+  },
+  {
+   "path": "oracle/solve.sh",
+   "bytes": 3673,
+   "sha256": "62a8bc6fc7a6ccf23476a0aa15aaa2156b877e06364c36658fcacc8146073621"
+  },
+  {
+   "path": "task.md",
+   "bytes": 2401,
+   "sha256": "f37803e2c0221b47fe2cd206ea1c995a4c320de3d4ece97cf36d6f3ef88fc44b"
+  },
+  {
+   "path": "verifier/ground_truth.json",
+   "bytes": 10138,
+   "sha256": "1e8e6cf9bd28298f5bb4a8c8e07fcdc8199cb877bdbc9def87d9541f596d385d"
+  },
+  {
+   "path": "verifier/test.sh",
+   "bytes": 292,
+   "sha256": "dfb59780bbce55de353a8c7f25ad136e7c0fc75da3744bd54b273aed42a8bb16"
+  },
+  {
+   "path": "verifier/test_outputs.py",
+   "bytes": 3832,
+   "sha256": "51365f014273d149a67c19484dadb9f494083fd82f242d524a15014838fd8649"
+  }
+ ]
+}

@@ -3,13 +3,15 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use crate::registry::{
-    CapabilityRegistry, Effect, EffectEnforcement, ExecutorId, ProfileOrigin, UnitId,
+    CapabilityRegistry, Effect, EffectEnforcement, Executor, ExecutorId, ProfileOrigin,
+    ReliabilityEvidence, UnitId,
 };
+use crate::reuse::{RedundancyEvidence, ReuseRejection, can_safely_reuse};
 
 use super::model::{
     AbstentionReport, CascadeSpec, CostBreakdown, Decision, OptimizationOutcome,
-    OptimizationProblem, OptimizerError, RejectedCandidate, RejectionReason, SelectedPlan,
-    UnitStrategy,
+    OptimizationProblem, OptimizerError, RejectedCandidate, RejectionReason, ReuseSpec,
+    SelectedPlan, UnitStrategy,
 };
 
 /// Tolerancia numérica pequeña para comparaciones de error acumulado en coma flotante.
@@ -113,6 +115,7 @@ fn validate_problem(
     }
 
     validate_cascades_and_interactions(registry, problem, &selected_set)?;
+    validate_reuse_specs(registry, problem, &selected_set)?;
 
     Ok(full_order
         .into_iter()
@@ -201,6 +204,48 @@ fn validate_cascades_and_interactions(
     Ok(())
 }
 
+fn validate_reuse_specs(
+    registry: &CapabilityRegistry,
+    problem: &OptimizationProblem,
+    selected_set: &BTreeSet<UnitId>,
+) -> Result<(), OptimizerError> {
+    let mut reuse_ids = BTreeSet::new();
+    for r in &problem.reuse_specs {
+        if r.id.trim().is_empty() || !reuse_ids.insert(r.id.clone()) {
+            return Err(OptimizerError::InvalidProblem(format!(
+                "reuse_id vacío o duplicado: {}",
+                r.id
+            )));
+        }
+        if !selected_set.contains(&r.unit_id) {
+            return Err(OptimizerError::UnknownUnit(r.unit_id.clone()));
+        }
+        let backing = registry
+            .executor(&r.backing_executor)
+            .ok_or_else(|| OptimizerError::UnknownExecutor(r.backing_executor.clone()))?;
+        if backing.unit_id != r.unit_id {
+            return Err(OptimizerError::InvalidProblem(format!(
+                "reuse_spec {} usa ejecutor de respaldo de otra unidad",
+                r.id
+            )));
+        }
+        r.reuse_cost
+            .validate(&format!("reuse({}).reuse_cost", r.id))?;
+        r.hit_rate.validate(&format!("reuse({}).hit_rate", r.id))?;
+        r.hit_quality
+            .validate(&format!("reuse({}).hit_quality", r.id))?;
+        r.hit_coverage
+            .validate(&format!("reuse({}).hit_coverage", r.id))?;
+        r.miss_quality
+            .validate(&format!("reuse({}).miss_quality", r.id))?;
+        r.miss_coverage
+            .validate(&format!("reuse({}).miss_coverage", r.id))?;
+        r.stale_risk
+            .validate(&format!("reuse({}).stale_risk", r.id))?;
+    }
+    Ok(())
+}
+
 #[allow(clippy::cast_precision_loss)]
 fn build_candidates(
     registry: &CapabilityRegistry,
@@ -225,6 +270,8 @@ fn build_candidates(
             let p = &exec.profile;
             let q_low = p.quality.conservative_lower(z);
             let cov_low = p.coverage.conservative_lower(z);
+            let (ctx_cost, ctx_lat_ms) = context_plan_overhead(exec);
+            let latency_p95_ms = p.latency_p95_ms.saturating_add(ctx_lat_ms);
             let mut reasons = check_local_constraints(
                 &p.effects_potential,
                 p.effect_enforcement,
@@ -232,10 +279,11 @@ fn build_candidates(
                 p.coverage.is_unmeasured(),
                 q_low,
                 cov_low,
-                p.latency_p95_ms,
+                latency_p95_ms,
                 &unit.contract,
                 problem,
             );
+            check_context_plan(exec, problem, &mut reasons);
             if let Some(req_dom) = &problem.required_validity_domain {
                 if &p.validity_domain != req_dom {
                     reasons.push(RejectionReason::ValidityDomainMismatch {
@@ -250,7 +298,7 @@ fn build_candidates(
             let label = strategy.label();
             if reasons.is_empty() {
                 let build_usd = p.cost.build_usd;
-                let exec_usd = n * p.cost.exec_usd;
+                let exec_usd = n * (p.cost.exec_usd + ctx_cost);
                 let verify_usd = n * p.cost.verify_usd;
                 admitted.push(EvaluatedCandidate {
                     strategy,
@@ -263,7 +311,7 @@ fn build_candidates(
                     total_usd: build_usd + exec_usd + verify_usd,
                     quality_low: q_low,
                     coverage_low: cov_low,
-                    latency_p95_ms: p.latency_p95_ms,
+                    latency_p95_ms,
                     output_tags: exec.output_tags.clone(),
                     required_upstream_tags: exec.required_upstream_tags.clone(),
                 });
@@ -285,6 +333,10 @@ fn build_candidates(
                 &mut admitted,
                 &mut rejected,
             );
+        }
+
+        for reuse in problem.reuse_specs.iter().filter(|r| &r.unit_id == uid) {
+            eval_reuse(registry, problem, unit, reuse, &mut admitted, &mut rejected);
         }
 
         // Ordenar por coste ascendente mejora las podas en Branch-and-Bound sin alterar la optimalidad.
@@ -442,6 +494,229 @@ fn eval_cascade(
             candidate_label: label,
             reasons,
         });
+    }
+}
+
+fn context_plan_overhead(exec: &Executor) -> (f64, u64) {
+    exec.context_plan.as_ref().map_or((0.0, 0), |plan| {
+        (plan.select_cost_usd, plan.select_latency_p95_ms)
+    })
+}
+
+fn check_context_plan(
+    exec: &Executor,
+    problem: &OptimizationProblem,
+    reasons: &mut Vec<RejectionReason>,
+) {
+    let Some(plan) = &exec.context_plan else {
+        return;
+    };
+    if plan.excluded_deps.is_empty() {
+        return;
+    }
+    match &plan.redundancy_evidence {
+        RedundancyEvidence::StructurallyProven { .. } => {}
+        RedundancyEvidence::EmpiricallyEstimated {
+            validity_domain, ..
+        } => {
+            if validity_domain != &exec.profile.validity_domain {
+                reasons.push(RejectionReason::UnprovenContextExclusion {
+                    plan_id: plan.id.clone(),
+                    detail: format!(
+                        "dominio de redundancia empírica '{}' != dominio del ejecutor '{}'",
+                        validity_domain, exec.profile.validity_domain
+                    ),
+                });
+            }
+            if let Some(req_dom) = &problem.required_validity_domain {
+                if validity_domain != req_dom {
+                    reasons.push(RejectionReason::UnprovenContextExclusion {
+                        plan_id: plan.id.clone(),
+                        detail: format!(
+                            "dominio de redundancia empírica '{validity_domain}' != dominio exigido '{req_dom}'"
+                        ),
+                    });
+                }
+            }
+        }
+        RedundancyEvidence::Assumed => {
+            reasons.push(RejectionReason::UnprovenContextExclusion {
+                plan_id: plan.id.clone(),
+                detail: "exclusión de contexto respaldada solo por evidencia Assumed".to_string(),
+            });
+        }
+    }
+}
+
+fn stale_risk_upper(stale: &ReliabilityEvidence, enforcement: EffectEnforcement, z: f64) -> f64 {
+    if enforcement >= EffectEnforcement::Enforced {
+        return 0.0;
+    }
+    match stale {
+        ReliabilityEvidence::Deterministic { guaranteed_min, .. } => *guaranteed_min,
+        ReliabilityEvidence::Empirical(est) => est.wilson_upper(z),
+    }
+}
+
+#[allow(clippy::cast_precision_loss)]
+fn reuse_worst_case_cost(
+    backing: &Executor,
+    r: &ReuseSpec,
+    h_low: f64,
+    h_high: f64,
+    horizon: u64,
+) -> (f64, f64, f64) {
+    let n = horizon as f64;
+    let (ctx_cost, _) = context_plan_overhead(backing);
+    let build_usd = backing.profile.cost.build_usd + r.reuse_cost.build_usd;
+    let miss_exec = backing.profile.cost.exec_usd + ctx_cost + r.reuse_cost.write_usd;
+    let miss_verify = backing.profile.cost.verify_usd;
+    let fixed_per_run = r.reuse_cost.retrieve_usd
+        + r.reuse_cost.validate_usd
+        + r.reuse_cost.storage_usd_per_run
+        + r.reuse_cost.maintenance_usd_per_run;
+
+    let per_run_at = |h: f64| -> (f64, f64) {
+        let exec_u = fixed_per_run + (1.0 - h) * miss_exec;
+        let ver_u = h * r.reuse_cost.hit_verify_usd + (1.0 - h) * miss_verify;
+        (exec_u, ver_u)
+    };
+    let (exec_lo, ver_lo) = per_run_at(h_low);
+    let (exec_hi, ver_hi) = per_run_at(h_high);
+    let (exec_u, ver_u) = if (exec_lo + ver_lo) >= (exec_hi + ver_hi) {
+        (exec_lo, ver_lo)
+    } else {
+        (exec_hi, ver_hi)
+    };
+    (build_usd, n * exec_u, n * ver_u)
+}
+
+fn eval_reuse(
+    registry: &CapabilityRegistry,
+    problem: &OptimizationProblem,
+    unit: &crate::registry::ExecutionUnit,
+    r: &ReuseSpec,
+    admitted: &mut Vec<EvaluatedCandidate>,
+    rejected: &mut Vec<RejectedCandidate>,
+) {
+    let backing = registry
+        .executor(&r.backing_executor)
+        .expect("respaldo validado");
+    let z = problem.confidence_z;
+
+    let h_low = r.hit_rate.wilson_lower(z);
+    let h_high = r.hit_rate.wilson_upper(z);
+    let q_hit_low = r.hit_quality.conservative_lower(z);
+    let q_miss_low = r.miss_quality.conservative_lower(z);
+    let cov_hit_low = r.hit_coverage.conservative_lower(z);
+    let cov_miss_low = r.miss_coverage.conservative_lower(z);
+    let stale_upper = stale_risk_upper(&r.stale_risk, r.validity.enforcement, z);
+
+    let err_at = |h: f64| h * (1.0 - q_hit_low) + (1.0 - h) * (1.0 - q_miss_low);
+    let err_bound = (err_at(h_low).max(err_at(h_high)) + stale_upper).clamp(0.0, 1.0);
+    let q_low = (1.0 - err_bound).clamp(0.0, 1.0);
+
+    let noncov_at = |h: f64| h * (1.0 - cov_hit_low) + (1.0 - h) * (1.0 - cov_miss_low);
+    let noncov_bound = noncov_at(h_low).max(noncov_at(h_high)).clamp(0.0, 1.0);
+    let cov_low = (1.0 - noncov_bound).clamp(0.0, 1.0);
+
+    let (_, ctx_lat_ms) = context_plan_overhead(backing);
+    let latency_p95_ms = r
+        .hit_latency_p95_ms
+        .max(backing.profile.latency_p95_ms.saturating_add(ctx_lat_ms));
+
+    let quality_unmeasured =
+        r.hit_rate.trials == 0 || r.hit_quality.is_unmeasured() || r.miss_quality.is_unmeasured();
+    let cov_unmeasured =
+        r.hit_rate.trials == 0 || r.hit_coverage.is_unmeasured() || r.miss_coverage.is_unmeasured();
+
+    let enforcement = backing
+        .profile
+        .effect_enforcement
+        .min(r.validity.enforcement);
+    let mut reasons = check_local_constraints(
+        &backing.profile.effects_potential,
+        enforcement,
+        quality_unmeasured,
+        cov_unmeasured,
+        q_low,
+        cov_low,
+        latency_p95_ms,
+        &unit.contract,
+        problem,
+    );
+    check_context_plan(backing, problem, &mut reasons);
+    if let Some(req_dom) = &problem.required_validity_domain {
+        if &backing.profile.validity_domain != req_dom {
+            reasons.push(RejectionReason::ValidityDomainMismatch {
+                found: backing.profile.validity_domain.clone(),
+                required: req_dom.clone(),
+            });
+        }
+    }
+    push_reuse_safety_reasons(unit, &r.validity, &mut reasons);
+
+    let strategy = UnitStrategy::Cached {
+        cache_id: r.id.clone(),
+        backing: r.backing_executor.clone(),
+    };
+    let label = strategy.label();
+
+    if reasons.is_empty() {
+        let (build_usd, exec_usd, verify_usd) =
+            reuse_worst_case_cost(backing, r, h_low, h_high, problem.horizon);
+        admitted.push(EvaluatedCandidate {
+            strategy,
+            label,
+            primary_id: r.backing_executor.clone(),
+            fallback_id: None,
+            build_usd,
+            exec_usd,
+            verify_usd,
+            total_usd: build_usd + exec_usd + verify_usd,
+            quality_low: q_low,
+            coverage_low: cov_low,
+            latency_p95_ms,
+            output_tags: backing.output_tags.clone(),
+            required_upstream_tags: backing.required_upstream_tags.clone(),
+        });
+    } else {
+        rejected.push(RejectedCandidate {
+            unit_id: unit.id.clone(),
+            candidate_label: label,
+            reasons,
+        });
+    }
+}
+
+fn push_reuse_safety_reasons(
+    unit: &crate::registry::ExecutionUnit,
+    validity: &crate::reuse::ValidityContract,
+    reasons: &mut Vec<RejectionReason>,
+) {
+    if let Err(reuse_errs) = can_safely_reuse(unit, validity) {
+        for err in reuse_errs {
+            match err {
+                ReuseRejection::IncompleteDependencyProof(found) => {
+                    reasons.push(RejectionReason::IncompleteDependencyProof { found });
+                }
+                ReuseRejection::UncacheableSideEffects(effects) => {
+                    reasons.push(RejectionReason::UncacheableSideEffects { effects });
+                }
+                ReuseRejection::UncacheableDependency { dep_id, reason } => {
+                    reasons.push(RejectionReason::UncacheableDependency {
+                        dep_id,
+                        detail: reason,
+                    });
+                }
+                ReuseRejection::InsufficientContract(reason) => {
+                    reasons.push(RejectionReason::UncacheableDependency {
+                        dep_id: "validity_contract".to_string(),
+                        detail: reason,
+                    });
+                }
+            }
+        }
     }
 }
 
@@ -726,6 +1001,12 @@ fn uncertainty_notes(
     }
     if measured_count > 0 {
         notes.push(format!("Contiene {measured_count} perfiles medidos."));
+    }
+    if !problem.reuse_specs.is_empty() {
+        notes.push(
+            "Las cotas de Wilson sobre hit_rate asumen independencia; en caché real deben complementarse con evaluación sobre secuencias temporales de peticiones."
+                .to_string(),
+        );
     }
     notes
 }

@@ -42,6 +42,12 @@ impl CapabilityRegistry {
         }
         unit.contract
             .validate(&format!("unit({})", unit.id.as_str()))?;
+        for (idx, dep) in unit.info_dependencies.iter().enumerate() {
+            dep.validate(&format!(
+                "unit({}).info_dependencies[{idx}]",
+                unit.id.as_str()
+            ))?;
+        }
         self.units.insert(unit.id.clone(), unit);
         Ok(())
     }
@@ -60,6 +66,9 @@ impl CapabilityRegistry {
         executor
             .profile
             .validate(&format!("executor({})", executor.id.as_str()))?;
+        if let Some(plan) = &executor.context_plan {
+            plan.validate(&format!("executor({}).context_plan", executor.id.as_str()))?;
+        }
         self.executors.insert(executor.id.clone(), executor);
         Ok(())
     }
@@ -100,6 +109,12 @@ impl CapabilityRegistry {
         for unit in self.units.values() {
             unit.contract
                 .validate(&format!("unit({})", unit.id.as_str()))?;
+            for (idx, dep) in unit.info_dependencies.iter().enumerate() {
+                dep.validate(&format!(
+                    "unit({}).info_dependencies[{idx}]",
+                    unit.id.as_str()
+                ))?;
+            }
             for dep in &unit.depends_on {
                 if !self.units.contains_key(dep) {
                     return Err(RegistryError::UnknownUnit(dep.clone()));
@@ -112,6 +127,9 @@ impl CapabilityRegistry {
             }
             exec.profile
                 .validate(&format!("executor({})", exec.id.as_str()))?;
+            if let Some(plan) = &exec.context_plan {
+                plan.validate(&format!("executor({}).context_plan", exec.id.as_str()))?;
+            }
         }
 
         // Algoritmo de Kahn con BTreeSet para orden determinista.

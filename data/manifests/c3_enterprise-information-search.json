@@ -1,0 +1,209 @@
+{
+ "repo": "benchflow-ai/skillsbench",
+ "commit": "e92b502adf8b304b40fef0ef0471d32ba63be793",
+ "task": "enterprise-information-search",
+ "license": "Apache-2.0",
+ "purpose": "C3.01.1 — Selección objetiva de tarea para Context Compiler y Reuse Engine.",
+ "files": [
+  {
+   "path": "environment/DATA/metadata/customers_data.json",
+   "bytes": 16342,
+   "sha256": "d17fbfa2d9071000cfcf9a4f9112cd679862f482a3df37b60006448333d3696c"
+  },
+  {
+   "path": "environment/DATA/metadata/employee.json",
+   "bytes": 89394,
+   "sha256": "85c7be7ca8f554f27cd84f354dc588aa4abd70ff4e995ca7aa8fd9dd42290747"
+  },
+  {
+   "path": "environment/DATA/metadata/salesforce_team.json",
+   "bytes": 112053,
+   "sha256": "549f8aa4f5c4e84dfd28750de212e5d5aadf0751568ae58522796141f0dcb947"
+  },
+  {
+   "path": "environment/DATA/products/ActionGenie.json",
+   "bytes": 901156,
+   "sha256": "c2e4df1afce15f1c316931be4d29f03427b4e717abe3a92a02aedd2f1ab4e1b7"
+  },
+  {
+   "path": "environment/DATA/products/AnomalyForce.json",
+   "bytes": 751276,
+   "sha256": "a8dc42a5fa24f2b3fad990c84c920f94e6373d0cdb0483a67d2a74dbdcec4208"
+  },
+  {
+   "path": "environment/DATA/products/AutoTuneForce.json",
+   "bytes": 896620,
+   "sha256": "265f75d59eaef142e5cea20753d9b0fe0046f48be2707735575d3ed6490920b0"
+  },
+  {
+   "path": "environment/DATA/products/CoachForce.json",
+   "bytes": 905275,
+   "sha256": "0cb04f4eab7eb354549bcf15d055db1e9af4dd668dafead226513358a61ba00f"
+  },
+  {
+   "path": "environment/DATA/products/CollaborateForce.json",
+   "bytes": 1180079,
+   "sha256": "a241bb4b3a4e49e4c382359ef1cdf4e687d9c2201afba02defc5695655374acd"
+  },
+  {
+   "path": "environment/DATA/products/CollaborationForce.json",
+   "bytes": 735909,
+   "sha256": "de1ada63979c2b5a2f6d1cbaff91e2c3975d866f6d1a26ef74b5e8593883a3eb"
+  },
+  {
+   "path": "environment/DATA/products/ConnectForce.json",
+   "bytes": 818474,
+   "sha256": "b33ae36a126f00c1187642a42c537a49e1ebdd85fae056e035b44957acc6e6d4"
+  },
+  {
+   "path": "environment/DATA/products/ContentForce.json",
+   "bytes": 821109,
+   "sha256": "822b0dee4c664c1f568fe2ed2d55371d265b49a3b96cbde5eb76d33d62685f3c"
+  },
+  {
+   "path": "environment/DATA/products/ContextForce.json",
+   "bytes": 813341,
+   "sha256": "697898e6b1a8c34c2419d94353d0d177b69c129b58f71ad77897075d0f0bc544"
+  },
+  {
+   "path": "environment/DATA/products/EdgeForce.json",
+   "bytes": 801415,
+   "sha256": "3fb69893a45ae6b3c01aa1a5aede34ddb4fd33b6ef0629cf5aa39324a9a121f6"
+  },
+  {
+   "path": "environment/DATA/products/ExplainabilityForce.json",
+   "bytes": 1040075,
+   "sha256": "8999bdb6ca31af3dfc55687e1c0df918b68cf522f7ccd5e30d89bb39ee74c7e4"
+  },
+  {
+   "path": "environment/DATA/products/FeedbackForce.json",
+   "bytes": 853618,
+   "sha256": "243f7ac4938c5e799124f2fb36542425270a88879997d5f234a4e66cab9f0e04"
+  },
+  {
+   "path": "environment/DATA/products/FlowForce.json",
+   "bytes": 723457,
+   "sha256": "e18d930986b32a483c0f67de76a8479f3f65db8c7483a174066243dbdc13586a"
+  },
+  {
+   "path": "environment/DATA/products/ForecastForce.json",
+   "bytes": 875601,
+   "sha256": "c36b26b9931c95f7fa5c8787773563bc00fe28ad9390bfb456d6549ce632bcdb"
+  },
+  {
+   "path": "environment/DATA/products/InsightForce.json",
+   "bytes": 1021476,
+   "sha256": "2c8e81a2028ed98ca1a3b2d115bbf54a8a7bc4d10fa3b9e85969b8331738486c"
+  },
+  {
+   "path": "environment/DATA/products/KnowledgeForce.json",
+   "bytes": 877060,
+   "sha256": "d66d7547e5f85002fd708827366737dfadd67a6af71a9181f92939637205c305"
+  },
+  {
+   "path": "environment/DATA/products/LeadForce.json",
+   "bytes": 971915,
+   "sha256": "95c491d2bf3755a5ab622a1dcb203c5bb15ed05f89bf456b46da9027236710ea"
+  },
+  {
+   "path": "environment/DATA/products/MonitorForce.json",
+   "bytes": 742595,
+   "sha256": "56da3cace0deefd499f9d0ffbbab70b2576d000857a447e9b10d1c18f2a46478"
+  },
+  {
+   "path": "environment/DATA/products/PersonalizeForce.json",
+   "bytes": 783340,
+   "sha256": "c5a6c78c1877b7fe911b8d5d30175b4236bdec689b8ac85a27af605499e44066"
+  },
+  {
+   "path": "environment/DATA/products/PitchForce.json",
+   "bytes": 954508,
+   "sha256": "4d6edfa17a6867a033dbbd32096333ace936054c541ff7d37e223017a7744463"
+  },
+  {
+   "path": "environment/DATA/products/ProposalForce.json",
+   "bytes": 835920,
+   "sha256": "644056b202ae3ade532c195da0173cc3750e512cd94079e6cb2578e95fbd2168"
+  },
+  {
+   "path": "environment/DATA/products/SearchFlow.json",
+   "bytes": 975122,
+   "sha256": "797acac1f4ee0972922434bd72d80e41a522bc46c7d2d5b7cce68ac52b27ca2e"
+  },
+  {
+   "path": "environment/DATA/products/SearchForce.json",
+   "bytes": 931155,
+   "sha256": "725841ce88567b2fa2b5a1192c4fc80e1c049be212b94f62e17f33ec575743b1"
+  },
+  {
+   "path": "environment/DATA/products/SecurityForce.json",
+   "bytes": 825487,
+   "sha256": "d6967bdbe26592802187bebaaaea95aeab48306f353ea559fe10c9e8111c1086"
+  },
+  {
+   "path": "environment/DATA/products/SentimentForce.json",
+   "bytes": 914188,
+   "sha256": "505c75f75c944061e42a4915c4634c5fbf9664b5dd0d2268b2eea40b416320f1"
+  },
+  {
+   "path": "environment/DATA/products/SummarizeForce.json",
+   "bytes": 907007,
+   "sha256": "bd60e0a025507a9e05f236d913fd3c58c644d022eba68e3f4dd97d8f76a39060"
+  },
+  {
+   "path": "environment/DATA/products/SupportForce.json",
+   "bytes": 795957,
+   "sha256": "ab45db62eb825a2f46d0e669d31d52a5b541504a43a20be00d8c2c4f3b01d05a"
+  },
+  {
+   "path": "environment/DATA/products/TrendForce.json",
+   "bytes": 786206,
+   "sha256": "9a32561c5e44a4668f2ca2e1f9c45ec559933b403418e8c9ecc79cd46dccbd40"
+  },
+  {
+   "path": "environment/DATA/products/VizForce.json",
+   "bytes": 1087509,
+   "sha256": "47b1fa4091e03e640f760c7eaa4fb0e10f6b86e52452f95faed3607b8d6d6614"
+  },
+  {
+   "path": "environment/DATA/products/WorkFlowGenie.json",
+   "bytes": 880667,
+   "sha256": "53f8b4ec3fc3685e8ef8ea449f0fb9b6a614455e5996c8bfa808af12f1342145"
+  },
+  {
+   "path": "environment/Dockerfile",
+   "bytes": 234,
+   "sha256": "a6a94ba6b0abd62366d3f7a391fb32c0b106d09e181b04bd77080ee38befd391"
+  },
+  {
+   "path": "environment/question.txt",
+   "bytes": 361,
+   "sha256": "e9ecbfb37e459f5e0faa66794c409fc803e23c1b71f7945d2d23839b786b2dbf"
+  },
+  {
+   "path": "environment/skills/enterprise-artifact-search/SKILL.md",
+   "bytes": 10126,
+   "sha256": "00e31df6ee3a502e9636cdbd3ce45350a8bb307c1840e7aa75823f6da4e0ef41"
+  },
+  {
+   "path": "oracle/solve.sh",
+   "bytes": 10881,
+   "sha256": "3a906b9fef2cc227cb5902540092cb254514c538d249deeb0df1bf8927ca1ccc"
+  },
+  {
+   "path": "task.md",
+   "bytes": 1549,
+   "sha256": "c5331e604c2dcf021d5fd43c7c1cb90ae0869008f12f74c900dc852d59f467ac"
+  },
+  {
+   "path": "verifier/test.sh",
+   "bytes": 604,
+   "sha256": "fe7195562321b71ace6e1f6858994939238cc7ce0ec2d0ae3b610278489a42b7"
+  },
+  {
+   "path": "verifier/test_outputs.py",
+   "bytes": 2880,
+   "sha256": "0bafd48a1eba0a43ccff93dba5ab3a4f75dc3455c9ba602cd73f2f862acd88d1"
+  }
+ ]
+}
