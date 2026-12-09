@@ -1,0 +1,678 @@
+{
+  "phase": "INV-R02",
+  "real_api_cost_usd": 0.0,
+  "cost_disclaimer": "Todos los costes `api_cost_usd_simulated` son simulados con tarifas de referencia y NO representan ahorros reales en vivo.",
+  "holdout_v2_opened": false,
+  "n_seeds_per_scenario": 30,
+  "scenarios": [
+    {
+      "scenario": "A1_multifidelity_with_redundancy",
+      "true_hyp_id": "H_true",
+      "n_hypotheses": 6,
+      "n_probes": 18,
+      "policies": {
+        "P0": {
+          "n_seeds": 30,
+          "mean_api_cost_usd_simulated": 0.131,
+          "median_api_cost_usd_simulated": 0.134,
+          "mean_compute_ms": 32425.33,
+          "mean_queries": 9.17,
+          "mean_wall_ms": 5.557,
+          "compile_rate": 0.7,
+          "abstain_rate": 0.3,
+          "correct_compile_rate": 0.7,
+          "correct_abstain_rate": 0.0,
+          "silent_error_rate": 0.0,
+          "mean_compiled_quality_independent": 1.0,
+          "mean_effective_quality_with_fallback": 0.97
+        },
+        "P1": {
+          "n_seeds": 30,
+          "mean_api_cost_usd_simulated": 0.003933,
+          "median_api_cost_usd_simulated": 0.004,
+          "mean_compute_ms": 1618.33,
+          "mean_queries": 8.97,
+          "mean_wall_ms": 5.019,
+          "compile_rate": 1.0,
+          "abstain_rate": 0.0,
+          "correct_compile_rate": 0.9333,
+          "correct_abstain_rate": 0.0,
+          "silent_error_rate": 0.0667,
+          "mean_compiled_quality_independent": 0.9667,
+          "mean_effective_quality_with_fallback": 0.9667
+        },
+        "P2": {
+          "n_seeds": 30,
+          "mean_api_cost_usd_simulated": 0.107067,
+          "median_api_cost_usd_simulated": 0.1,
+          "mean_compute_ms": 25781.67,
+          "mean_queries": 4.67,
+          "mean_wall_ms": 3.584,
+          "compile_rate": 1.0,
+          "abstain_rate": 0.0,
+          "correct_compile_rate": 1.0,
+          "correct_abstain_rate": 0.0,
+          "silent_error_rate": 0.0,
+          "mean_compiled_quality_independent": 1.0,
+          "mean_effective_quality_with_fallback": 1.0
+        },
+        "P3": {
+          "n_seeds": 30,
+          "mean_api_cost_usd_simulated": 0.002,
+          "median_api_cost_usd_simulated": 0.002,
+          "mean_compute_ms": 845.0,
+          "mean_queries": 8,
+          "mean_wall_ms": 4.127,
+          "compile_rate": 1.0,
+          "abstain_rate": 0.0,
+          "correct_compile_rate": 0.9,
+          "correct_abstain_rate": 0.0,
+          "silent_error_rate": 0.1,
+          "mean_compiled_quality_independent": 0.95,
+          "mean_effective_quality_with_fallback": 0.95
+        }
+      },
+      "p3_simulated_api_cost_savings": {
+        "vs_P0_pct": 98.47,
+        "vs_P1_pct": 49.15,
+        "vs_P2_pct": 98.13
+      }
+    },
+    {
+      "scenario": "A2_missing_true_hypothesis",
+      "true_hyp_id": null,
+      "n_hypotheses": 5,
+      "n_probes": 18,
+      "policies": {
+        "P0": {
+          "n_seeds": 30,
+          "mean_api_cost_usd_simulated": 0.099933,
+          "median_api_cost_usd_simulated": 0.104,
+          "mean_compute_ms": 24793.67,
+          "mean_queries": 7.43,
+          "mean_wall_ms": 4.04,
+          "compile_rate": 0.5333,
+          "abstain_rate": 0.4667,
+          "correct_compile_rate": 0.0,
+          "correct_abstain_rate": 0.4667,
+          "silent_error_rate": 0.5333,
+          "mean_compiled_quality_independent": 0.6562,
+          "mean_effective_quality_with_fallback": 0.77
+        },
+        "P1": {
+          "n_seeds": 30,
+          "mean_api_cost_usd_simulated": 0.0,
+          "median_api_cost_usd_simulated": 0.0,
+          "mean_compute_ms": 37.67,
+          "mean_queries": 5.53,
+          "mean_wall_ms": 3.431,
+          "compile_rate": 1.0,
+          "abstain_rate": 0.0,
+          "correct_compile_rate": 0.0,
+          "correct_abstain_rate": 0.0,
+          "silent_error_rate": 1.0,
+          "mean_compiled_quality_independent": 0.5,
+          "mean_effective_quality_with_fallback": 0.5
+        },
+        "P2": {
+          "n_seeds": 30,
+          "mean_api_cost_usd_simulated": 0.0,
+          "median_api_cost_usd_simulated": 0.0,
+          "mean_compute_ms": 25.0,
+          "mean_queries": 3,
+          "mean_wall_ms": 1.746,
+          "compile_rate": 1.0,
+          "abstain_rate": 0.0,
+          "correct_compile_rate": 0.0,
+          "correct_abstain_rate": 0.0,
+          "silent_error_rate": 1.0,
+          "mean_compiled_quality_independent": 0.5,
+          "mean_effective_quality_with_fallback": 0.5
+        },
+        "P3": {
+          "n_seeds": 30,
+          "mean_api_cost_usd_simulated": 0.0,
+          "median_api_cost_usd_simulated": 0.0,
+          "mean_compute_ms": 25.0,
+          "mean_queries": 3,
+          "mean_wall_ms": 1.639,
+          "compile_rate": 1.0,
+          "abstain_rate": 0.0,
+          "correct_compile_rate": 0.0,
+          "correct_abstain_rate": 0.0,
+          "silent_error_rate": 1.0,
+          "mean_compiled_quality_independent": 0.5,
+          "mean_effective_quality_with_fallback": 0.5
+        }
+      },
+      "p3_simulated_api_cost_savings": {
+        "vs_P0_pct": 100.0,
+        "vs_P1_pct": 0.0,
+        "vs_P2_pct": 0.0
+      }
+    },
+    {
+      "scenario": "A3_imperfect_noisy_oracles",
+      "true_hyp_id": "H_true",
+      "n_hypotheses": 6,
+      "n_probes": 11,
+      "policies": {
+        "P0": {
+          "n_seeds": 30,
+          "mean_api_cost_usd_simulated": 0.120733,
+          "median_api_cost_usd_simulated": 0.156,
+          "mean_compute_ms": 29941.83,
+          "mean_queries": 8.4,
+          "mean_wall_ms": 3.07,
+          "compile_rate": 0.5333,
+          "abstain_rate": 0.4667,
+          "correct_compile_rate": 0.5333,
+          "correct_abstain_rate": 0.0,
+          "silent_error_rate": 0.0,
+          "mean_compiled_quality_independent": 1.0,
+          "mean_effective_quality_with_fallback": 0.9533
+        },
+        "P1": {
+          "n_seeds": 30,
+          "mean_api_cost_usd_simulated": 0.058667,
+          "median_api_cost_usd_simulated": 0.004,
+          "mean_compute_ms": 14991.33,
+          "mean_queries": 7.6,
+          "mean_wall_ms": 2.504,
+          "compile_rate": 0.6333,
+          "abstain_rate": 0.3667,
+          "correct_compile_rate": 0.5667,
+          "correct_abstain_rate": 0.0,
+          "silent_error_rate": 0.0667,
+          "mean_compiled_quality_independent": 0.9474,
+          "mean_effective_quality_with_fallback": 0.93
+        },
+        "P2": {
+          "n_seeds": 30,
+          "mean_api_cost_usd_simulated": 0.111467,
+          "median_api_cost_usd_simulated": 0.1,
+          "mean_compute_ms": 27303.33,
+          "mean_queries": 7.07,
+          "mean_wall_ms": 2.222,
+          "compile_rate": 0.6667,
+          "abstain_rate": 0.3333,
+          "correct_compile_rate": 0.6333,
+          "correct_abstain_rate": 0.0,
+          "silent_error_rate": 0.0333,
+          "mean_compiled_quality_independent": 0.9875,
+          "mean_effective_quality_with_fallback": 0.9583
+        },
+        "P3": {
+          "n_seeds": 30,
+          "mean_api_cost_usd_simulated": 0.063933,
+          "median_api_cost_usd_simulated": 0.004,
+          "mean_compute_ms": 16300.0,
+          "mean_queries": 7.97,
+          "mean_wall_ms": 2.471,
+          "compile_rate": 0.6,
+          "abstain_rate": 0.4,
+          "correct_compile_rate": 0.5,
+          "correct_abstain_rate": 0.0,
+          "silent_error_rate": 0.1,
+          "mean_compiled_quality_independent": 0.9167,
+          "mean_effective_quality_with_fallback": 0.91
+        }
+      },
+      "p3_simulated_api_cost_savings": {
+        "vs_P0_pct": 47.05,
+        "vs_P1_pct": -8.98,
+        "vs_P2_pct": 42.64
+      }
+    },
+    {
+      "scenario": "A4_schema_shift_independent_eval",
+      "true_hyp_id": "H_true",
+      "n_hypotheses": 6,
+      "n_probes": 18,
+      "policies": {
+        "P0": {
+          "n_seeds": 30,
+          "mean_api_cost_usd_simulated": 0.131,
+          "median_api_cost_usd_simulated": 0.134,
+          "mean_compute_ms": 32425.33,
+          "mean_queries": 9.17,
+          "mean_wall_ms": 4.856,
+          "compile_rate": 0.7,
+          "abstain_rate": 0.3,
+          "correct_compile_rate": 0.7,
+          "correct_abstain_rate": 0.0,
+          "silent_error_rate": 0.0,
+          "mean_compiled_quality_independent": 1.0,
+          "mean_effective_quality_with_fallback": 0.97
+        },
+        "P1": {
+          "n_seeds": 30,
+          "mean_api_cost_usd_simulated": 0.003933,
+          "median_api_cost_usd_simulated": 0.004,
+          "mean_compute_ms": 1618.33,
+          "mean_queries": 8.97,
+          "mean_wall_ms": 4.113,
+          "compile_rate": 1.0,
+          "abstain_rate": 0.0,
+          "correct_compile_rate": 0.9333,
+          "correct_abstain_rate": 0.0,
+          "silent_error_rate": 0.0667,
+          "mean_compiled_quality_independent": 0.9667,
+          "mean_effective_quality_with_fallback": 0.9667
+        },
+        "P2": {
+          "n_seeds": 30,
+          "mean_api_cost_usd_simulated": 0.107067,
+          "median_api_cost_usd_simulated": 0.1,
+          "mean_compute_ms": 25781.67,
+          "mean_queries": 4.67,
+          "mean_wall_ms": 2.928,
+          "compile_rate": 1.0,
+          "abstain_rate": 0.0,
+          "correct_compile_rate": 1.0,
+          "correct_abstain_rate": 0.0,
+          "silent_error_rate": 0.0,
+          "mean_compiled_quality_independent": 1.0,
+          "mean_effective_quality_with_fallback": 1.0
+        },
+        "P3": {
+          "n_seeds": 30,
+          "mean_api_cost_usd_simulated": 0.002,
+          "median_api_cost_usd_simulated": 0.002,
+          "mean_compute_ms": 845.0,
+          "mean_queries": 8,
+          "mean_wall_ms": 5.037,
+          "compile_rate": 1.0,
+          "abstain_rate": 0.0,
+          "correct_compile_rate": 0.9,
+          "correct_abstain_rate": 0.0,
+          "silent_error_rate": 0.1,
+          "mean_compiled_quality_independent": 0.95,
+          "mean_effective_quality_with_fallback": 0.95
+        }
+      },
+      "p3_simulated_api_cost_savings": {
+        "vs_P0_pct": 98.47,
+        "vs_P1_pct": 49.15,
+        "vs_P2_pct": 98.13
+      }
+    },
+    {
+      "scenario": "A5_adverse_weak_cheap_tight_budget",
+      "true_hyp_id": "H_true",
+      "n_hypotheses": 6,
+      "n_probes": 8,
+      "policies": {
+        "P0": {
+          "n_seeds": 30,
+          "mean_api_cost_usd_simulated": 0.058,
+          "median_api_cost_usd_simulated": 0.058,
+          "mean_compute_ms": 15240.0,
+          "mean_queries": 7,
+          "mean_wall_ms": 1.817,
+          "compile_rate": 0.0,
+          "abstain_rate": 1.0,
+          "correct_compile_rate": 0.0,
+          "correct_abstain_rate": 0.0,
+          "silent_error_rate": 0.0,
+          "mean_compiled_quality_independent": null,
+          "mean_effective_quality_with_fallback": 0.9
+        },
+        "P1": {
+          "n_seeds": 30,
+          "mean_api_cost_usd_simulated": 0.058,
+          "median_api_cost_usd_simulated": 0.058,
+          "mean_compute_ms": 15240.0,
+          "mean_queries": 7,
+          "mean_wall_ms": 1.417,
+          "compile_rate": 0.0,
+          "abstain_rate": 1.0,
+          "correct_compile_rate": 0.0,
+          "correct_abstain_rate": 0.0,
+          "silent_error_rate": 0.0,
+          "mean_compiled_quality_independent": null,
+          "mean_effective_quality_with_fallback": 0.9
+        },
+        "P2": {
+          "n_seeds": 30,
+          "mean_api_cost_usd_simulated": 0.058,
+          "median_api_cost_usd_simulated": 0.058,
+          "mean_compute_ms": 15240.0,
+          "mean_queries": 7,
+          "mean_wall_ms": 1.39,
+          "compile_rate": 0.0,
+          "abstain_rate": 1.0,
+          "correct_compile_rate": 0.0,
+          "correct_abstain_rate": 0.0,
+          "silent_error_rate": 0.0,
+          "mean_compiled_quality_independent": null,
+          "mean_effective_quality_with_fallback": 0.9
+        },
+        "P3": {
+          "n_seeds": 30,
+          "mean_api_cost_usd_simulated": 0.056333,
+          "median_api_cost_usd_simulated": 0.058,
+          "mean_compute_ms": 14840.0,
+          "mean_queries": 6.97,
+          "mean_wall_ms": 1.726,
+          "compile_rate": 0.0333,
+          "abstain_rate": 0.9667,
+          "correct_compile_rate": 0.0,
+          "correct_abstain_rate": 0.0,
+          "silent_error_rate": 0.0333,
+          "mean_compiled_quality_independent": 0.5,
+          "mean_effective_quality_with_fallback": 0.8867
+        }
+      },
+      "p3_simulated_api_cost_savings": {
+        "vs_P0_pct": 2.87,
+        "vs_P1_pct": 2.87,
+        "vs_P2_pct": 2.87
+      }
+    },
+    {
+      "scenario": "B1_real_enterprise_search_dev_split",
+      "true_hyp_id": "H5_dynamic_active",
+      "n_hypotheses": 5,
+      "n_probes": 20,
+      "policies": {
+        "P0": {
+          "n_seeds": 30,
+          "mean_api_cost_usd_simulated": 0.1296,
+          "median_api_cost_usd_simulated": 0.135,
+          "mean_compute_ms": 32921.2,
+          "mean_queries": 11.9,
+          "mean_wall_ms": 6.587,
+          "compile_rate": 0.0,
+          "abstain_rate": 1.0,
+          "correct_compile_rate": 0.0,
+          "correct_abstain_rate": 0.0,
+          "silent_error_rate": 0.0,
+          "mean_compiled_quality_independent": null,
+          "mean_effective_quality_with_fallback": 0.9
+        },
+        "P1": {
+          "n_seeds": 30,
+          "mean_api_cost_usd_simulated": 0.008,
+          "median_api_cost_usd_simulated": 0.008,
+          "mean_compute_ms": 3472.0,
+          "mean_queries": 12,
+          "mean_wall_ms": 7.229,
+          "compile_rate": 0.0,
+          "abstain_rate": 1.0,
+          "correct_compile_rate": 0.0,
+          "correct_abstain_rate": 0.0,
+          "silent_error_rate": 0.0,
+          "mean_compiled_quality_independent": null,
+          "mean_effective_quality_with_fallback": 0.9
+        },
+        "P2": {
+          "n_seeds": 30,
+          "mean_api_cost_usd_simulated": 0.152133,
+          "median_api_cost_usd_simulated": 0.152,
+          "mean_compute_ms": 36978.07,
+          "mean_queries": 12,
+          "mean_wall_ms": 5.609,
+          "compile_rate": 0.0,
+          "abstain_rate": 1.0,
+          "correct_compile_rate": 0.0,
+          "correct_abstain_rate": 0.0,
+          "silent_error_rate": 0.0,
+          "mean_compiled_quality_independent": null,
+          "mean_effective_quality_with_fallback": 0.9
+        },
+        "P3": {
+          "n_seeds": 30,
+          "mean_api_cost_usd_simulated": 0.008,
+          "median_api_cost_usd_simulated": 0.008,
+          "mean_compute_ms": 3472.0,
+          "mean_queries": 12,
+          "mean_wall_ms": 5.0,
+          "compile_rate": 0.0,
+          "abstain_rate": 1.0,
+          "correct_compile_rate": 0.0,
+          "correct_abstain_rate": 0.0,
+          "silent_error_rate": 0.0,
+          "mean_compiled_quality_independent": null,
+          "mean_effective_quality_with_fallback": 0.9
+        }
+      },
+      "p3_simulated_api_cost_savings": {
+        "vs_P0_pct": 93.83,
+        "vs_P1_pct": 0.0,
+        "vs_P2_pct": 94.74
+      }
+    },
+    {
+      "scenario": "B2_real_enterprise_search_missing_true_h",
+      "true_hyp_id": null,
+      "n_hypotheses": 4,
+      "n_probes": 20,
+      "policies": {
+        "P0": {
+          "n_seeds": 30,
+          "mean_api_cost_usd_simulated": 0.066667,
+          "median_api_cost_usd_simulated": 0.056,
+          "mean_compute_ms": 16946.2,
+          "mean_queries": 6.13,
+          "mean_wall_ms": 3.134,
+          "compile_rate": 0.9333,
+          "abstain_rate": 0.0667,
+          "correct_compile_rate": 0.0,
+          "correct_abstain_rate": 0.0667,
+          "silent_error_rate": 0.9333,
+          "mean_compiled_quality_independent": 0.973,
+          "mean_effective_quality_with_fallback": 0.9682
+        },
+        "P1": {
+          "n_seeds": 30,
+          "mean_api_cost_usd_simulated": 0.0028,
+          "median_api_cost_usd_simulated": 0.002,
+          "mean_compute_ms": 1262.0,
+          "mean_queries": 9.4,
+          "mean_wall_ms": 4.006,
+          "compile_rate": 1.0,
+          "abstain_rate": 0.0,
+          "correct_compile_rate": 0.0,
+          "correct_abstain_rate": 0.0,
+          "silent_error_rate": 1.0,
+          "mean_compiled_quality_independent": 0.9531,
+          "mean_effective_quality_with_fallback": 0.9531
+        },
+        "P2": {
+          "n_seeds": 30,
+          "mean_api_cost_usd_simulated": 0.107067,
+          "median_api_cost_usd_simulated": 0.1,
+          "mean_compute_ms": 25792.4,
+          "mean_queries": 4.63,
+          "mean_wall_ms": 2.164,
+          "compile_rate": 1.0,
+          "abstain_rate": 0.0,
+          "correct_compile_rate": 0.0,
+          "correct_abstain_rate": 0.0,
+          "silent_error_rate": 1.0,
+          "mean_compiled_quality_independent": 1.0,
+          "mean_effective_quality_with_fallback": 1.0
+        },
+        "P3": {
+          "n_seeds": 30,
+          "mean_api_cost_usd_simulated": 0.002,
+          "median_api_cost_usd_simulated": 0.002,
+          "mean_compute_ms": 922.0,
+          "mean_queries": 9,
+          "mean_wall_ms": 3.376,
+          "compile_rate": 1.0,
+          "abstain_rate": 0.0,
+          "correct_compile_rate": 0.0,
+          "correct_abstain_rate": 0.0,
+          "silent_error_rate": 1.0,
+          "mean_compiled_quality_independent": 0.9531,
+          "mean_effective_quality_with_fallback": 0.9531
+        }
+      },
+      "p3_simulated_api_cost_savings": {
+        "vs_P0_pct": 97.0,
+        "vs_P1_pct": 28.57,
+        "vs_P2_pct": 98.13
+      }
+    },
+    {
+      "scenario": "C1_real_fuzzy_match_split",
+      "true_hyp_id": "F5_corp_norm_cutoff",
+      "n_hypotheses": 5,
+      "n_probes": 13,
+      "policies": {
+        "P0": {
+          "n_seeds": 30,
+          "mean_api_cost_usd_simulated": 0.014167,
+          "median_api_cost_usd_simulated": 0.016,
+          "mean_compute_ms": 3871.07,
+          "mean_queries": 3.57,
+          "mean_wall_ms": 1.236,
+          "compile_rate": 0.9333,
+          "abstain_rate": 0.0667,
+          "correct_compile_rate": 0.9333,
+          "correct_abstain_rate": 0.0,
+          "silent_error_rate": 0.0,
+          "mean_compiled_quality_independent": 0.6,
+          "mean_effective_quality_with_fallback": 0.62
+        },
+        "P1": {
+          "n_seeds": 30,
+          "mean_api_cost_usd_simulated": 0.0,
+          "median_api_cost_usd_simulated": 0.0,
+          "mean_compute_ms": 9.0,
+          "mean_queries": 3,
+          "mean_wall_ms": 1.07,
+          "compile_rate": 1.0,
+          "abstain_rate": 0.0,
+          "correct_compile_rate": 1.0,
+          "correct_abstain_rate": 0.0,
+          "silent_error_rate": 0.0,
+          "mean_compiled_quality_independent": 0.6,
+          "mean_effective_quality_with_fallback": 0.6
+        },
+        "P2": {
+          "n_seeds": 30,
+          "mean_api_cost_usd_simulated": 0.0,
+          "median_api_cost_usd_simulated": 0.0,
+          "mean_compute_ms": 9.0,
+          "mean_queries": 3,
+          "mean_wall_ms": 1.123,
+          "compile_rate": 1.0,
+          "abstain_rate": 0.0,
+          "correct_compile_rate": 1.0,
+          "correct_abstain_rate": 0.0,
+          "silent_error_rate": 0.0,
+          "mean_compiled_quality_independent": 0.6,
+          "mean_effective_quality_with_fallback": 0.6
+        },
+        "P3": {
+          "n_seeds": 30,
+          "mean_api_cost_usd_simulated": 0.0,
+          "median_api_cost_usd_simulated": 0.0,
+          "mean_compute_ms": 9.0,
+          "mean_queries": 3,
+          "mean_wall_ms": 1.225,
+          "compile_rate": 1.0,
+          "abstain_rate": 0.0,
+          "correct_compile_rate": 1.0,
+          "correct_abstain_rate": 0.0,
+          "silent_error_rate": 0.0,
+          "mean_compiled_quality_independent": 0.6,
+          "mean_effective_quality_with_fallback": 0.6
+        }
+      },
+      "p3_simulated_api_cost_savings": {
+        "vs_P0_pct": 100.0,
+        "vs_P1_pct": 0.0,
+        "vs_P2_pct": 0.0
+      }
+    },
+    {
+      "scenario": "C2_real_fuzzy_match_missing_true_h",
+      "true_hyp_id": null,
+      "n_hypotheses": 4,
+      "n_probes": 13,
+      "policies": {
+        "P0": {
+          "n_seeds": 30,
+          "mean_api_cost_usd_simulated": 0.006333,
+          "median_api_cost_usd_simulated": 0.002,
+          "mean_compute_ms": 1734.93,
+          "mean_queries": 1.53,
+          "mean_wall_ms": 0.501,
+          "compile_rate": 0.0,
+          "abstain_rate": 1.0,
+          "correct_compile_rate": 0.0,
+          "correct_abstain_rate": 1.0,
+          "silent_error_rate": 0.0,
+          "mean_compiled_quality_independent": null,
+          "mean_effective_quality_with_fallback": 0.9
+        },
+        "P1": {
+          "n_seeds": 30,
+          "mean_api_cost_usd_simulated": 0.0,
+          "median_api_cost_usd_simulated": 0.0,
+          "mean_compute_ms": 4.6,
+          "mean_queries": 1.53,
+          "mean_wall_ms": 0.57,
+          "compile_rate": 0.0,
+          "abstain_rate": 1.0,
+          "correct_compile_rate": 0.0,
+          "correct_abstain_rate": 1.0,
+          "silent_error_rate": 0.0,
+          "mean_compiled_quality_independent": null,
+          "mean_effective_quality_with_fallback": 0.9
+        },
+        "P2": {
+          "n_seeds": 30,
+          "mean_api_cost_usd_simulated": 0.0,
+          "median_api_cost_usd_simulated": 0.0,
+          "mean_compute_ms": 6.7,
+          "mean_queries": 2.23,
+          "mean_wall_ms": 0.714,
+          "compile_rate": 0.0,
+          "abstain_rate": 1.0,
+          "correct_compile_rate": 0.0,
+          "correct_abstain_rate": 1.0,
+          "silent_error_rate": 0.0,
+          "mean_compiled_quality_independent": null,
+          "mean_effective_quality_with_fallback": 0.9
+        },
+        "P3": {
+          "n_seeds": 30,
+          "mean_api_cost_usd_simulated": 0.0,
+          "median_api_cost_usd_simulated": 0.0,
+          "mean_compute_ms": 6.0,
+          "mean_queries": 2,
+          "mean_wall_ms": 0.713,
+          "compile_rate": 0.0,
+          "abstain_rate": 1.0,
+          "correct_compile_rate": 0.0,
+          "correct_abstain_rate": 1.0,
+          "silent_error_rate": 0.0,
+          "mean_compiled_quality_independent": null,
+          "mean_effective_quality_with_fallback": 0.9
+        }
+      },
+      "p3_simulated_api_cost_savings": {
+        "vs_P0_pct": 100.0,
+        "vs_P1_pct": 0.0,
+        "vs_P2_pct": 0.0
+      }
+    }
+  ],
+  "ablation": {
+    "null_hypothesis_ablation": {
+      "with_h_null_abstain_rate": 0.9,
+      "with_h_null_silent_error_rate": 0.1,
+      "without_h_null_abstain_rate": 0.0,
+      "without_h_null_silent_error_rate": 1.0
+    },
+    "noisy_oracle_ablation_20pct_noise": {
+      "bayesian_r080_recovery_rate": 0.8333,
+      "rigid_r100_recovery_rate": 0.4333
+    }
+  }
+}
