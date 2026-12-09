@@ -9,6 +9,7 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 ### Added
 
+- C4.01 (`src/manifest.rs`, `src/state.rs`, `docs/research/C4.01-manifest-and-persistence.md`): manifiesto común `skillc.manifest.json` (`SkillManifest`, `ManifestOrigin`, `ExecutorAdapterSpec`), `RuntimePolicy` + `IsolationCapability` (autoridad separada del manifiesto), `ContractBridge` (adaptador `SkillProgram` de C1 → `Executor` de C2), `SkillRequest`, `PlanBinding::verify_current`, `ExecutionMode`, `ExecutionStatus` y persistencia local versionada en `.skillc/` (`StateStore` v1, `StateLock` y escritura atómica; 7 pruebas nuevas, **100/100** en verde).
 - Esqueleto del proyecto Cargo (`skillc`, edición 2024).
 - Herramientas del proyecto: CI de GitHub Actions (fmt, clippy, tests en Linux y Windows, MSRV), Dependabot,
   `rust-toolchain.toml`, `.editorconfig`, `.gitattributes`, lints de clippy pedantic y licencia dual MIT/Apache-2.0.

@@ -94,7 +94,8 @@ Reorganizada el 2026-12-07 para empezar por trazas reales antes de seguir diseñ
 | **C3.01** | **Selección de tarea e implementación genérica en Rust** ([informe](docs/research/C3.01-task-and-reuse-engine.md)) | **Aprobado como prototipo (0 USD)**: `enterprise-information-search` seleccionada; corregidos en Rust 7 puntos antes de C3.02 (`insert_verified`, invalidación transitiva en DAG, reloj/TTL, `stale_risk` no anulado por `Enforced`, `NetworkReusePolicy`, validación estructural de `ContextPlan` y pruebas adversariales) |
 | **C3.02** | **Prerregistro experimental en `enterprise-information-search`** ([prerregistro](docs/research/C3.02-preregistration.md)) | **Aprobado conceptualmente (0 USD)**: GO condicionado para piloto de 0,10 USD |
 | **C3.04** | **Evaluación reservada (`holdout`) y cierre de C3** ([prerregistro](docs/research/C3.04-preregistration.md), [cierre](docs/research/C3.04-holdout-evaluation.md)) | **Aprobado y cerrado definitivamente (1,0449 USD de 1,20 USD; acumulado C3 = 2,0510 USD; reserva de 1,50 USD intacta)**: `X3_compiled` **8/15** (`F1=0,843`, −87,5 % tokens vs `standard_tfidf`, −49,2 % vs `structured_tfidf`) y `X4_compiled` **9/15** (`F1=0,796`) frente a `B2-plain` `4/15` y `B2-equal` `4/15`; vs `B1` ($n=6$ emparejadas): −98,2 % coste y −95,0 % tokens (`3/6` vs `2/6`); secuencia 40 req en Rust: validación funcional con payloads sintéticos (`0/20` falsos *hits*, abstención por cobertura Wilson ~83,9 % < 90 %). Ver nota de revisión §5 en informe |
-| **C4.00** | **Arquitectura de integración del runtime funcional** ([documento](docs/research/C4.00-runtime-integration-architecture.md)) | **Propuesta en revisión (0 USD, sin código nuevo)**: inventario completo de módulos/binarios; resolución de incompatibilidades (`program::Contract` vs `ExecutionContract`, persistencia `.skillc/`); manifiesto `skillc.manifest.json`; interfaz `UnitExecutorAdapter` (`X0`–`X5`); flujo completo; CLI `skillc` (`register`, `inspect`, `plan`, `execute`, `explain`, `stats`, `invalidate`); plan acotado C4.01–C4.06 y pruebas E2E C1/C2/C3 + portabilidad. Detenido antes de C4.01 |
+| **C4.00** | **Arquitectura de integración del runtime funcional** ([documento](docs/research/C4.00-runtime-integration-architecture.md)) | **Aprobado (2026-12-09, 0 USD)** con 7 correcciones arquitectónicas: manifiesto intermedio (`Manual` en C4 → generado en C5), `RuntimePolicy` separada del manifiesto, prevención vs. detección de efectos, persistencia atómica con bloqueo de escritor único, `PlanBinding`, `ExecutionStatus` explícitos y `ExecutionMode` (`Real`/`Simulated`/`Replayed`/`Unconfigured`). GO para C4.01 |
+| **C4.01** | **Manifiesto común, `RuntimePolicy`, puente C1 y persistencia `.skillc/`** ([informe](docs/research/C4.01-manifest-and-persistence.md)) | **Completado (2026-12-09, 0 USD)**: `src/manifest.rs` (`SkillManifest`, `RuntimePolicy`, `ContractBridge`, `SkillRequest`, `PlanBinding`), `src/state.rs` (`StateStore` v1, `StateLock`, escritura atómica) y `rev_deps_serde` en `ExactCacheStore`; `clippy` limpio y **100/100** tests en verde (7 nuevos). Detenido antes de C4.02 |
 
 **Hoja de ruta posterior a E1** (actualizada 2026-12-09 para priorizar integración y automatización hacia producto):
 
@@ -427,7 +428,9 @@ skillc/
 │   ├── dependabot.yml   # Actualizaciones semanales (cargo y actions)
 │   └── pull_request_template.md
 ├── src/
-│   ├── lib.rs     # Biblioteca `skillc`: `pub mod compiler; optimizer; program; registry; runtime; syntax; trace; value;`
+│   ├── lib.rs     # Biblioteca `skillc`: `pub mod compiler; manifest; optimizer; program; registry; reuse; runtime; state; syntax; trace; value;`
+│   ├── manifest.rs # Manifiesto ejecutable C4 (`SkillManifest`), `RuntimePolicy`, `ContractBridge` C1→C2, `SkillRequest` y `PlanBinding`
+│   ├── state.rs   # Persistencia local `.skillc/` (`StateStore` v1, `StateLock`, escritura atómica, `RegisteredSkill`, `ExecutionRecord`)
 │   ├── registry.rs # Capability Registry (C2.02.02): catálogo tipado de unidades, contratos y perfiles (Wilson)
 │   ├── registry/  # error, types (UnitId, ExecutorId, Effect, EffectEnforcement, ExecutorClass), profile (SampleEstimate, CostModel)
 │   ├── reuse.rs   # Context Compiler y Reuse Engine genéricos (C3.01.2): dependencias, contrato SHA-256, TOCTOU e índice inverso
@@ -1220,3 +1223,9 @@ Añade las entradas nuevas al final, con fecha (AAAA-MM-DD), qué se hizo y por 
     unificado `skillc` (`register`, `inspect`, `plan`, `execute`, `explain`, `stats`, `invalidate`), plan C4.01–C4.06 y
     criterios del MVP técnico con artefactos congelados C1/C2/C3 + habilidad nueva de portabilidad.
   - **Detenido a la espera de aprobación antes de implementar C4.01.**
+- **2026-12-09 — C4.01: `SkillManifest`, `RuntimePolicy`, `ContractBridge` y `StateStore` (0 USD)**
+  (`src/lib.rs`, `src/manifest.rs`, `src/state.rs`, `src/reuse/store.rs`, `docs/research/C4.01-manifest-and-persistence.md`).
+  - **C4.00 aprobado con 7 correcciones**; GO para C4.01 (`0 USD` API).
+  - **`src/manifest.rs`:** `SkillManifest` (`skillc-v1`, `ManifestOrigin::Manual`), verificación SHA-256 de `SKILL.md` y artefactos con rechazo de rutas absolutas/`..`, `RuntimePolicy` + `IsolationCapability` separando lo solicitado de lo concedido, `ContractBridge::skill_program_to_executor`, `SkillRequest`, `PlanBinding::verify_current`, `ExecutionMode` y `ExecutionStatus`.
+  - **`src/state.rs` y `src/reuse/store.rs`:** `StateStore` versionado (`STATE_SCHEMA_VERSION = 1`), `StateLock` (`create_new`), escritura atómica (`tmp` + `sync_all` + `rename`) y `rev_deps_serde` en `ExactCacheStore` para serialización JSON con `RevDepNode`.
+  - **Verificación:** `cargo fmt`, `cargo clippy --all-targets --locked -- -D warnings` (0 avisos) y **100/100 tests en verde** (7 tests nuevos de C4.01). Detenido antes de C4.02 para revisión.

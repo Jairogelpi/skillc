@@ -307,6 +307,7 @@ pub struct StoreMetrics {
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ExactCacheStore {
     entries: BTreeMap<String, CacheEntry>,
+    #[serde(with = "rev_deps_serde")]
     rev_deps: BTreeMap<RevDepNode, BTreeSet<String>>,
     /// Mapa de propagación aguas abajo (`upstream -> {downstreams}`) para invalidación transitiva.
     #[serde(default)]
@@ -315,6 +316,32 @@ pub struct ExactCacheStore {
     #[serde(default)]
     authorized_verifiers: BTreeSet<String>,
     metrics: StoreMetrics,
+}
+
+mod rev_deps_serde {
+    use super::{BTreeMap, BTreeSet, RevDepNode};
+    use serde::{Deserialize, Deserializer, Serialize, Serializer};
+
+    pub fn serialize<S>(
+        map: &BTreeMap<RevDepNode, BTreeSet<String>>,
+        serializer: S,
+    ) -> Result<S::Ok, S::Error>
+    where
+        S: Serializer,
+    {
+        let vec: Vec<(&RevDepNode, &BTreeSet<String>)> = map.iter().collect();
+        vec.serialize(serializer)
+    }
+
+    pub fn deserialize<'de, D>(
+        deserializer: D,
+    ) -> Result<BTreeMap<RevDepNode, BTreeSet<String>>, D::Error>
+    where
+        D: Deserializer<'de>,
+    {
+        let vec = Vec::<(RevDepNode, BTreeSet<String>)>::deserialize(deserializer)?;
+        Ok(vec.into_iter().collect())
+    }
 }
 
 impl ExactCacheStore {
