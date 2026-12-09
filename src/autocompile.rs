@@ -671,6 +671,12 @@ fn build_manifest_from_synthesis(
     let mut executors = Vec::new();
     let n_units = synth.units.len().max(1);
     let build_usd_share = synth.compilation_cost_usd / (n_units as f64);
+    let terminal_uid = synth
+        .units
+        .last()
+        .map(|u| UnitId::new(&u.id))
+        .transpose()
+        .map_err(|e| CompileError::InvalidSynthesis(e.to_string()))?;
 
     for (idx, u) in synth.units.iter().enumerate() {
         let uid = UnitId::new(&u.id).map_err(|e| CompileError::InvalidSynthesis(e.to_string()))?;
@@ -771,14 +777,15 @@ fn build_manifest_from_synthesis(
                 }),
             )
         } else if total > 0 && u_valid == total {
+            let absorbed = terminal_uid.clone().unwrap_or_else(|| uid.clone());
             (
-                ReliabilityEvidence::Deterministic {
-                    guaranteed_min: 1.0,
-                    justification: "pipeline end-to-end quality attributed to terminal unit to avoid union-bound double counting".to_string(),
+                ReliabilityEvidence::PipelineJoint {
+                    absorbed_by: absorbed.clone(),
+                    note: "pipeline end-to-end quality measured jointly at terminal unit (no standalone deterministic guarantee)".to_string(),
                 },
-                ReliabilityEvidence::Deterministic {
-                    guaranteed_min: 1.0,
-                    justification: "intermediate unit produced valid JSON on 100% of dev trials; pipeline coverage attributed to terminal unit".to_string(),
+                ReliabilityEvidence::PipelineJoint {
+                    absorbed_by: absorbed,
+                    note: "intermediate unit produced valid JSON on dev trials; end-to-end coverage measured at terminal unit".to_string(),
                 },
             )
         } else {
@@ -1429,10 +1436,10 @@ mod tests {
             .sum();
         assert!((build_sum - 0.02).abs() < 1e-9, "build_sum={build_sum}");
 
-        // 2. Unidad intermedia Deterministic(1.0); terminal Empirical(6/6)
+        // 2. Unidad intermedia PipelineJoint(absorbed_by = u_calc); terminal Empirical(6/6)
         assert!(matches!(
-            manifest.executors[0].executor.profile.quality,
-            ReliabilityEvidence::Deterministic { guaranteed_min, .. } if (guaranteed_min - 1.0).abs() < 1e-9
+            &manifest.executors[0].executor.profile.quality,
+            ReliabilityEvidence::PipelineJoint { absorbed_by, .. } if absorbed_by.as_str() == "u_calc"
         ));
         assert_eq!(
             manifest.executors[1].executor.profile.quality,

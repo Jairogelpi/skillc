@@ -127,6 +127,24 @@ impl CapabilityRegistry {
             }
             exec.profile
                 .validate(&format!("executor({})", exec.id.as_str()))?;
+            for (field, ev) in [
+                ("quality", &exec.profile.quality),
+                ("coverage", &exec.profile.coverage),
+            ] {
+                if let ReliabilityEvidence::PipelineJoint { absorbed_by, .. } = ev {
+                    if !self.units.contains_key(absorbed_by) {
+                        return Err(RegistryError::UnknownUnit(absorbed_by.clone()));
+                    }
+                    if absorbed_by == &exec.unit_id {
+                        return Err(RegistryError::InvalidValue {
+                            context: format!("executor({}).profile.{field}", exec.id.as_str()),
+                            reason:
+                                "PipelineJoint.absorbed_by no puede referenciar a la propia unidad"
+                                    .to_string(),
+                        });
+                    }
+                }
+            }
             if let Some(plan) = &exec.context_plan {
                 plan.validate(&format!("executor({}).context_plan", exec.id.as_str()))?;
             }

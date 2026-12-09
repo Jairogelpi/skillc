@@ -559,6 +559,7 @@ fn stale_risk_upper(stale: &ReliabilityEvidence, z: f64) -> f64 {
     match stale {
         ReliabilityEvidence::Deterministic { guaranteed_min, .. } => *guaranteed_min,
         ReliabilityEvidence::Empirical(est) => est.wilson_upper(z),
+        ReliabilityEvidence::PipelineJoint { .. } => 1.0,
     }
 }
 

@@ -146,6 +146,15 @@ pub enum ReliabilityEvidence {
     },
     /// Estimación empírica sobre una muestra finita (sujeta a cota conservadora de Wilson).
     Empirical(SampleEstimate),
+    /// Evidencia conjunta del pipeline: la fiabilidad de esta unidad intermedia no tiene
+    /// garantía determinista propia, sino que está absorbida en la medición empírica
+    /// end-to-end de la unidad terminal `absorbed_by` (evitando duplicar la cota de la unión).
+    PipelineJoint {
+        /// Unidad terminal del DAG cuya medición empírica absorbe esta unidad.
+        absorbed_by: UnitId,
+        /// Nota auditable que explica la medición conjunta end-to-end.
+        note: String,
+    },
 }
 
 impl ReliabilityEvidence {
@@ -175,15 +184,28 @@ impl ReliabilityEvidence {
                 Ok(())
             }
             Self::Empirical(est) => est.validate(context),
+            Self::PipelineJoint { note, .. } => {
+                if note.trim().is_empty() {
+                    return Err(RegistryError::InvalidValue {
+                        context: format!("{context}.note"),
+                        reason: "la evidencia conjunta de pipeline exige una nota no vacía"
+                            .to_string(),
+                    });
+                }
+                Ok(())
+            }
         }
     }
 
-    /// Cota conservadora inferior: exacta para garantías deterministas, Wilson para muestras empíricas.
+    /// Cota conservadora inferior: exacta para garantías deterministas, Wilson para muestras
+    /// empíricas y `1.0` marginal (error adicional `0.0`) para `PipelineJoint`, pues su error
+    /// end-to-end ya está contabilizado en `absorbed_by`.
     #[must_use]
     pub fn conservative_lower(&self, z: f64) -> f64 {
         match self {
             Self::Deterministic { guaranteed_min, .. } => *guaranteed_min,
             Self::Empirical(est) => est.wilson_lower(z),
+            Self::PipelineJoint { .. } => 1.0,
         }
     }
 

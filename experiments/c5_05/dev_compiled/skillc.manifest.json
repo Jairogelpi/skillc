@@ -1,0 +1,367 @@
+{
+  "manifest_version": "skillc-v1",
+  "skill_id": "enterprise-artifact-search-c505",
+  "origin": "compiled_from_skill_md",
+  "skill_md_sha256": "00e31df6ee3a502e9636cdbd3ce45350a8bb307c1840e7aa75823f6da4e0ef41",
+  "validity_domain": "enterprise-artifact-search-c505",
+  "units": [
+    {
+      "id": "u_prep",
+      "description": "Deterministic context preparation/filtering",
+      "depends_on": [],
+      "contract": {
+        "allowed_effects": [
+          "READ_TASK"
+        ],
+        "required_enforcement": "observed_only",
+        "min_quality": null,
+        "min_coverage": null
+      },
+      "info_completeness": "unknown",
+      "info_dependencies": []
+    },
+    {
+      "id": "u_extract",
+      "description": "Final extraction stage (X1 or X3)",
+      "depends_on": [
+        "u_prep"
+      ],
+      "contract": {
+        "allowed_effects": [
+          "READ_TASK",
+          "NETWORK"
+        ],
+        "required_enforcement": "observed_only",
+        "min_quality": null,
+        "min_coverage": null
+      },
+      "info_completeness": "unknown",
+      "info_dependencies": []
+    }
+  ],
+  "executors": [
+    {
+      "executor": {
+        "id": "x1_cand_a_prep",
+        "unit_id": "u_prep",
+        "class": "x1_code",
+        "description": "Candidate cand_a preprocessing stage",
+        "output_tags": [
+          "strat_cand_a"
+        ],
+        "required_upstream_tags": [],
+        "profile": {
+          "origin": "measured",
+          "provenance": "c5_05_dev_n9:claude-haiku-4-5-20251001",
+          "version": "v1",
+          "validity_domain": "enterprise-artifact-search-c505",
+          "quality": {
+            "kind": "pipeline_joint",
+            "absorbed_by": "u_extract",
+            "note": "end-to-end quality measured jointly at terminal unit u_extract (no standalone deterministic guarantee)"
+          },
+          "coverage": {
+            "kind": "pipeline_joint",
+            "absorbed_by": "u_extract",
+            "note": "intermediate unit JSON validity verified on dev; end-to-end coverage measured at u_extract"
+          },
+          "cost": {
+            "build_usd": 0.010188,
+            "exec_usd": 0.0,
+            "verify_usd": 0.0
+          },
+          "latency_p50_ms": 1,
+          "latency_p95_ms": 1,
+          "effects_potential": [
+            "READ_TASK"
+          ],
+          "effect_enforcement": "observed_only"
+        },
+        "context_plan": null
+      },
+      "adapter": {
+        "adapter": "subprocess",
+        "command": "python3",
+        "args": [
+          "artifacts/cand_a_passthrough.py"
+        ],
+        "requires_isolation": true
+      },
+      "artifacts": [
+        {
+          "path": "artifacts/cand_a_passthrough.py",
+          "sha256": "a988e0e12e922c304a1ea30a4c64e6aa893c3b5a241fe90c2ccb04283def68be"
+        }
+      ]
+    },
+    {
+      "executor": {
+        "id": "x1_cand_a_extract",
+        "unit_id": "u_extract",
+        "class": "x1_code",
+        "description": "Candidate cand_a pure deterministic solver",
+        "output_tags": [],
+        "required_upstream_tags": [
+          "strat_cand_a"
+        ],
+        "profile": {
+          "origin": "measured",
+          "provenance": "c5_05_dev_n9:claude-haiku-4-5-20251001",
+          "version": "v1",
+          "validity_domain": "enterprise-artifact-search-c505",
+          "quality": {
+            "kind": "empirical",
+            "successes": 2,
+            "trials": 9
+          },
+          "coverage": {
+            "kind": "empirical",
+            "successes": 9,
+            "trials": 9
+          },
+          "cost": {
+            "build_usd": 0.010188,
+            "exec_usd": 0.0,
+            "verify_usd": 0.0
+          },
+          "latency_p50_ms": 1332,
+          "latency_p95_ms": 1457,
+          "effects_potential": [
+            "READ_TASK"
+          ],
+          "effect_enforcement": "observed_only"
+        },
+        "context_plan": null
+      },
+      "adapter": {
+        "adapter": "subprocess",
+        "command": "python3",
+        "args": [
+          "artifacts/cand_a_x1.py"
+        ],
+        "requires_isolation": true
+      },
+      "artifacts": [
+        {
+          "path": "artifacts/cand_a_x1.py",
+          "sha256": "19a3eb7582ee3b3d9b12b79b3d281c440aa671a0e637a02e53112eebbd89efe4"
+        }
+      ]
+    },
+    {
+      "executor": {
+        "id": "x1_cand_b_prep",
+        "unit_id": "u_prep",
+        "class": "x1_code",
+        "description": "Candidate cand_b preprocessing stage",
+        "output_tags": [
+          "strat_cand_b"
+        ],
+        "required_upstream_tags": [],
+        "profile": {
+          "origin": "measured",
+          "provenance": "c5_05_dev_n9:claude-haiku-4-5-20251001",
+          "version": "v1",
+          "validity_domain": "enterprise-artifact-search-c505",
+          "quality": {
+            "kind": "pipeline_joint",
+            "absorbed_by": "u_extract",
+            "note": "end-to-end quality measured jointly at terminal unit u_extract (no standalone deterministic guarantee)"
+          },
+          "coverage": {
+            "kind": "pipeline_joint",
+            "absorbed_by": "u_extract",
+            "note": "intermediate unit JSON validity verified on dev; end-to-end coverage measured at u_extract"
+          },
+          "cost": {
+            "build_usd": 0.008344,
+            "exec_usd": 0.0,
+            "verify_usd": 0.0
+          },
+          "latency_p50_ms": 1110,
+          "latency_p95_ms": 1445,
+          "effects_potential": [
+            "READ_TASK"
+          ],
+          "effect_enforcement": "observed_only"
+        },
+        "context_plan": null
+      },
+      "adapter": {
+        "adapter": "subprocess",
+        "command": "python3",
+        "args": [
+          "artifacts/cand_b_prep.py"
+        ],
+        "requires_isolation": true
+      },
+      "artifacts": [
+        {
+          "path": "artifacts/cand_b_prep.py",
+          "sha256": "4f8088220fc399d93bbe9bf2d6d042f3985e6af298c920373ce4bc01736c155e"
+        }
+      ]
+    },
+    {
+      "executor": {
+        "id": "x3_cand_b_extract",
+        "unit_id": "u_extract",
+        "class": "x3_small_llm",
+        "description": "Candidate cand_b residual LLM extraction",
+        "output_tags": [],
+        "required_upstream_tags": [
+          "strat_cand_b"
+        ],
+        "profile": {
+          "origin": "measured",
+          "provenance": "c5_05_dev_n9:claude-haiku-4-5-20251001",
+          "version": "v1",
+          "validity_domain": "enterprise-artifact-search-c505",
+          "quality": {
+            "kind": "empirical",
+            "successes": 2,
+            "trials": 9
+          },
+          "coverage": {
+            "kind": "empirical",
+            "successes": 9,
+            "trials": 9
+          },
+          "cost": {
+            "build_usd": 0.008344,
+            "exec_usd": 0.000625,
+            "verify_usd": 0.0
+          },
+          "latency_p50_ms": 1161,
+          "latency_p95_ms": 1566,
+          "effects_potential": [
+            "READ_TASK",
+            "NETWORK"
+          ],
+          "effect_enforcement": "observed_only"
+        },
+        "context_plan": null
+      },
+      "adapter": {
+        "adapter": "llm",
+        "model_id": "claude-haiku-4-5-20251001",
+        "mode": "real",
+        "prompt_template": "You are a structured entity extractor for enterprise artifact search.\n\nGiven the compact_context (selected doc + supporting meetings/slack), extract:\n1. **author_employee_ids**: The document author (from \"author=\" field or explicit attribution).\n2. **key_reviewer_employee_ids**: Employees who gave substantive feedback/suggestions (from explicit \"reviewers\" fields, meeting transcript turns with concrete suggestions, or slack replies with feedback). DO NOT include all meeting participants; only those with evidence of feedback.\n\nRules:\n- Return only valid employee IDs (eid_...).\n- Remove duplicates; sort unique.\n- If no reviewers found, return empty list.\n- Prioritize explicit \"reviewers\" fields; fall back to transcript/slack evidence.\n\nOutput ONLY valid JSON:\n{\"answers\": [\"eid_...\", \"eid_...\", ...]}"
+      },
+      "artifacts": []
+    },
+    {
+      "executor": {
+        "id": "x1_cand_c_prep",
+        "unit_id": "u_prep",
+        "class": "x1_code",
+        "description": "Candidate cand_c preprocessing stage",
+        "output_tags": [
+          "strat_cand_c"
+        ],
+        "required_upstream_tags": [],
+        "profile": {
+          "origin": "measured",
+          "provenance": "c5_05_dev_n9:claude-haiku-4-5-20251001",
+          "version": "v1",
+          "validity_domain": "enterprise-artifact-search-c505",
+          "quality": {
+            "kind": "pipeline_joint",
+            "absorbed_by": "u_extract",
+            "note": "end-to-end quality measured jointly at terminal unit u_extract (no standalone deterministic guarantee)"
+          },
+          "coverage": {
+            "kind": "pipeline_joint",
+            "absorbed_by": "u_extract",
+            "note": "intermediate unit JSON validity verified on dev; end-to-end coverage measured at u_extract"
+          },
+          "cost": {
+            "build_usd": 0.012819,
+            "exec_usd": 0.0,
+            "verify_usd": 0.0
+          },
+          "latency_p50_ms": 1182,
+          "latency_p95_ms": 1606,
+          "effects_potential": [
+            "READ_TASK"
+          ],
+          "effect_enforcement": "observed_only"
+        },
+        "context_plan": null
+      },
+      "adapter": {
+        "adapter": "subprocess",
+        "command": "python3",
+        "args": [
+          "artifacts/cand_c_prep.py"
+        ],
+        "requires_isolation": true
+      },
+      "artifacts": [
+        {
+          "path": "artifacts/cand_c_prep.py",
+          "sha256": "7fee29f82b46506985f5d7aee23cfb5ce1f9a75cf5307ad719df8da168ef4cdb"
+        }
+      ]
+    },
+    {
+      "executor": {
+        "id": "x3_cand_c_extract",
+        "unit_id": "u_extract",
+        "class": "x3_small_llm",
+        "description": "Candidate cand_c residual LLM extraction",
+        "output_tags": [],
+        "required_upstream_tags": [
+          "strat_cand_c"
+        ],
+        "profile": {
+          "origin": "measured",
+          "provenance": "c5_05_dev_n9:claude-haiku-4-5-20251001",
+          "version": "v1",
+          "validity_domain": "enterprise-artifact-search-c505",
+          "quality": {
+            "kind": "empirical",
+            "successes": 2,
+            "trials": 9
+          },
+          "coverage": {
+            "kind": "empirical",
+            "successes": 9,
+            "trials": 9
+          },
+          "cost": {
+            "build_usd": 0.012819,
+            "exec_usd": 0.00042,
+            "verify_usd": 0.0
+          },
+          "latency_p50_ms": 1450,
+          "latency_p95_ms": 1690,
+          "effects_potential": [
+            "READ_TASK",
+            "NETWORK"
+          ],
+          "effect_enforcement": "observed_only"
+        },
+        "context_plan": null
+      },
+      "adapter": {
+        "adapter": "llm",
+        "model_id": "claude-haiku-4-5-20251001",
+        "mode": "real",
+        "prompt_template": "You are a structured entity extractor. Given compact artifact context (product name, task type, question, and parsed artifact headers + snippets), extract and return ONLY valid JSON:\n\n{\"answers\": [<sorted unique list of employee IDs (eid_...) or URLs (https://...)>]}\n\nRules:\n- For task_type=\"doc_reviewers\": extract author + key reviewers (explicit \"reviewers\" field, or meeting participants who gave substantive feedback in transcript).\n- For task_type=\"competitor_insights\": extract employee IDs of authors/contributors discussing competitor analysis.\n- For task_type=\"competitor_demo_urls\": extract https://... URLs from content.\n- Sort answers alphabetically.\n- Remove duplicates.\n- Return empty list if no valid matches found.\n- NEVER invent IDs or URLs; extract only from provided context."
+      },
+      "artifacts": []
+    }
+  ],
+  "cascades": [],
+  "reuse_specs": [],
+  "requested_verifiers": [
+    "json_valid"
+  ],
+  "default_constraints": {
+    "min_quality": 0.4,
+    "min_coverage": 0.65,
+    "max_latency_p95_ms": 20000,
+    "confidence_z": 1.96
+  }
+}
