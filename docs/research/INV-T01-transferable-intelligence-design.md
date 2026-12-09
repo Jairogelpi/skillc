@@ -117,3 +117,14 @@ Se registran por separado: **(a) coste de adquisición y extracción** (Teacher 
 | **Total máximo (2A + 2B)** | — | `~\$3,76` | **`\$4,50 USD`** | Tope absoluto con guardas pre-flight JSONL. |
 
 > **Recomendación:** autorizar inicialmente únicamente la **Puerta 2A (`\$0,65 USD`)** para comprobar la brecha real `Sonnet 4.6` vs `Haiku 4.5` sobre `financial-analysis-2`, `weighted-gdp-calculation-2` y `stock-data-visualization-2`. Si alguna tarea no presenta brecha suficiente, se sustituye antes de gastar la Puerta 2B.
+
+---
+
+## 7. Enmienda 1 (pre-Puerta 2A — 4 correcciones obligatorias aprobadas)
+
+Antes de ejecutar la Puerta 2A (`\$0,65 USD` máximo absoluto) se incorporan cuatro correcciones metodológicas vinculantes:
+
+1. **Paridad estricta del comparador de herramientas directas (`Brazo 4`):** en Puerta 2B, el `Brazo 4` podrá utilizar también **catálogos compactos y JSON Schema (estilo MCP)**, composición modular, verificaciones y recuperación ante fallos. No se le obliga a leer miles de tokens de código fuente ni se crea una ventaja artificial para `skillc`. La diferenciación de `skillc` deberá emerger de la combinación efectiva de capacidades, la verificación intermedia, la recuperación localizada y la reutilización.
+2. **Alcance interpretativo del piloto (`3` tareas):** `3` tareas sirven únicamente como **señal exploratoria de viabilidad** (criterio: Teacher `≥ 2/3` y ventaja neta `≥ +1` caso sobre Student), nunca como demostración estadística de una brecha general entre modelos.
+3. **Independencia experimental de instancias:** las instancias usadas en el piloto (`financial-analysis-2`, `weighted-gdp-calculation-2`, `stock-data-visualization-2`) **quedan excluidas** de la evaluación final reservada de Puerta 2B (que utilizará exclusivamente instancias distintas `3–6` / `3–5` + tarea compuesta).
+4. **Verificación de reutilizabilidad en la tarea compuesta:** antes de Puerta 2B se comprobará que las tres capacidades son realmente reutilizables (incluyendo correspondencia `CUSIP–ticker` y adaptación de fórmulas/visualizaciones) sin introducir manualmente toda la lógica de composición. Además, el presupuesto de Puerta 2B se **recalculará** tras observar los consumos reales de tokens en Puerta 2A.

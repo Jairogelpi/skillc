@@ -1,0 +1,191 @@
+{
+  "phase": "INV-T01-Gate-2A",
+  "max_budget_usd": 0.65,
+  "total_spent_usd": 0.514341,
+  "teacher_model": "claude-sonnet-4-6",
+  "student_model": "claude-haiku-4-5-20251001",
+  "summary": {
+    "teacher_passed": 0,
+    "student_passed": 0,
+    "net_advantage": 0,
+    "teacher_cost_usd": 0.379872,
+    "student_cost_usd": 0.134469,
+    "exploratory_signal_go": false
+  },
+  "trials": [
+    {
+      "model": "claude-haiku-4-5-20251001",
+      "task_id": "financial-analysis-2",
+      "passed": false,
+      "reward": 0,
+      "ctrf_summary": {
+        "tests": 2,
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1796843825.3865063,
+        "stop": 1796843825.4379134
+      },
+      "turns_used": 9,
+      "stop_reason": "budget_or_api_stop",
+      "error_note": "BLOCKED_TRIAL_PREFLIGHT: trial_spent=0.036726 + est=0.008723 > 0.045",
+      "tokens": {
+        "input_tokens": 13363,
+        "cache_creation": 6465,
+        "cache_read": 5616,
+        "output_tokens": 2944
+      },
+      "cost_usd": 0.036726,
+      "agent_latency_s": 74.48,
+      "verifier_tail": "T_FILE))\n        # Check that all questions are answered\n        assert \"q1_answer\" in answers\n        assert \"q2_answer\" in answers\n        assert \"q3_answer\" in answers\n        assert \"q4_answer\" in answers\n    \n        # Check answer 1 is within 0.1% of ground truth\n        assert abs(answers[\"q1_answer\"] / ground_truth[\"q1_answer\"] - 1) < 0.001\n    \n        # Check other answers match exactly\n>       assert answers[\"q2_answer\"] == ground_truth[\"q2_answer\"]\nE       assert 1014 == 896\n\n/tests/test_outputs.py:34: AssertionError\n==================================== PASSES ====================================\n=========================== short test summary info ============================\nPASSED ../tests/test_outputs.py::test_file_exists\nFAILED ../tests/test_outputs.py::test_answer_quality - assert 1014 == 896\n========================= 1 failed, 1 passed in 0.05s ==========================\n\ndebconf: delaying package configuration, since apt-utils is not installed\ndownloading uv 0.9.7 x86_64-unknown-linux-gnu\nDownloading pygments (1.2MiB)\nDownloading numpy (15.0MiB)\nDownloading pandas (11.8MiB)\n Downloading pygments\n Downloading numpy\n Downloading pandas\nInstalled 11 packages in 78ms"
+    },
+    {
+      "model": "claude-haiku-4-5-20251001",
+      "task_id": "weighted-gdp-calculation-2",
+      "passed": false,
+      "reward": 0,
+      "ctrf_summary": {
+        "tests": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1796843943.0709655,
+        "stop": 1796843943.0901084
+      },
+      "turns_used": 7,
+      "stop_reason": "budget_or_api_stop",
+      "error_note": "BLOCKED_TRIAL_PREFLIGHT: trial_spent=0.043282 + est=0.009846 > 0.045",
+      "tokens": {
+        "input_tokens": 4086,
+        "cache_creation": 11293,
+        "cache_read": 22300,
+        "output_tokens": 4570
+      },
+      "cost_usd": 0.043282,
+      "agent_latency_s": 47.55,
+      "verifier_tail": " directories currently installed.)\nPreparing to unpack .../curl_8.5.0-2ubuntu10.16_amd64.deb ...\nUnpacking curl (8.5.0-2ubuntu10.16) ...\nSetting up curl (8.5.0-2ubuntu10.16) ...\nProcessing triggers for man-db (2.12.0-4build2) ...\nno checksums to verify\ninstalling to /root/.local/bin\n  uv\n  uvx\neverything's installed!\n\nTo add $HOME/.local/bin to your PATH, either restart your shell or run:\n\n    source $HOME/.local/bin/env (sh, bash, zsh)\n    source $HOME/.local/bin/env.fish (fish)\nEvaluating Excel formulas with gnumeric...\nFormula evaluation complete.\n============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-8.4.1, pluggy-1.7.0 -- /root/.cache/uv/archive-v0/OV5oAZs4oZy_4oVcr0QXt/bin/python\ncachedir: .pytest_cache\nrootdir: /root\nplugins: json-ctrf-0.3.5\ncollecting ... collected 0 items\n\n============================ no tests ran in 0.02s =============================\n\ndebconf: delaying package configuration, since apt-utils is not installed\ndownloading uv 0.9.7 x86_64-unknown-linux-gnu\nDownloading pygments (1.2MiB)\n Downloading pygments\nInstalled 8 packages in 25ms\nERROR: file or directory not found: /tests/test_outputs.py"
+    },
+    {
+      "model": "claude-haiku-4-5-20251001",
+      "task_id": "stock-data-visualization-2",
+      "passed": false,
+      "reward": 0,
+      "ctrf_summary": {
+        "tests": 15,
+        "passed": 7,
+        "failed": 8,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "flaky": 0,
+        "suites": 1,
+        "start": 1796843995351,
+        "stop": 1796843998200,
+        "duration": 2849
+      },
+      "turns_used": 11,
+      "stop_reason": "budget_or_api_stop",
+      "error_note": "BLOCKED_TRIAL_PREFLIGHT: trial_spent=0.054461 + est=0.009092 > 0.045",
+      "tokens": {
+        "input_tokens": 23974,
+        "cache_creation": 5198,
+        "cache_read": 0,
+        "output_tokens": 4798
+      },
+      "cost_usd": 0.054461,
+      "agent_latency_s": 44.25,
+      "verifier_tail": "ut/data/stock-descriptions.json-stock-descriptions.json]\nPASSED ../tests/test_outputs.py::test_output_structure_and_files[/root/output/data/indiv-stock-indiv-stock/ directory]\nPASSED ../tests/test_outputs.py::test_data_integrity\nERROR ../tests/test_outputs.py::test_bubble_chart_rendering - Failed: index.h...\nERROR ../tests/test_outputs.py::test_data_table - Failed: index.html not foun...\nERROR ../tests/test_outputs.py::test_tooltips_non_etf_and_etf - Failed: index...\nERROR ../tests/test_outputs.py::test_interactive_linking - Failed: index.html...\nERROR ../tests/test_outputs.py::test_market_cap_formatting - Failed: index.ht...\nERROR ../tests/test_outputs.py::test_sector_clustering - Failed: index.html n...\nERROR ../tests/test_outputs.py::test_legend_completeness - Failed: index.html...\nFAILED ../tests/test_outputs.py::test_output_structure_and_files[/root/output/index.html-index.html]\n==================== 1 failed, 7 passed, 7 errors in 2.84s =====================\n\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv"
+    },
+    {
+      "model": "claude-sonnet-4-6",
+      "task_id": "financial-analysis-2",
+      "passed": false,
+      "reward": 0,
+      "ctrf_summary": {
+        "tests": 2,
+        "passed": 0,
+        "failed": 2,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1796844134.193754,
+        "stop": 1796844134.2459388
+      },
+      "turns_used": 12,
+      "stop_reason": "max_turns_reached",
+      "error_note": null,
+      "tokens": {
+        "input_tokens": 13,
+        "cache_creation": 6915,
+        "cache_read": 40207,
+        "output_tokens": 3137
+      },
+      "cost_usd": 0.085085,
+      "agent_latency_s": 105.67,
+      "verifier_tail": "ule 'posixpath' (frozen)>.isfile\nE        +      where <module 'posixpath' (frozen)> = os.path\n\n/tests/test_outputs.py:17: AssertionError\n_____________________________ test_answer_quality ______________________________\n\n    def test_answer_quality():\n        \"\"\"Test that the outputs are correct.\"\"\"\n        ground_truth = json.load(open(GROUND_TRUTH))\n>       answers = json.load(open(OUTPUT_FILE))\n                            ^^^^^^^^^^^^^^^^^\nE       FileNotFoundError: [Errno 2] No such file or directory: '/root/answers.json'\n\n/tests/test_outputs.py:23: FileNotFoundError\n=========================== short test summary info ============================\nFAILED ../tests/test_outputs.py::test_file_exists - AssertionError: assert False\nFAILED ../tests/test_outputs.py::test_answer_quality - FileNotFoundError: [Er...\n============================== 2 failed in 0.05s ===============================\n\ndebconf: delaying package configuration, since apt-utils is not installed\ndownloading uv 0.9.7 x86_64-unknown-linux-gnu\nDownloading pygments (1.2MiB)\nDownloading pandas (11.8MiB)\nDownloading numpy (15.0MiB)\n Downloading pygments\n Downloading numpy\n Downloading pandas\nInstalled 11 packages in 110ms"
+    },
+    {
+      "model": "claude-sonnet-4-6",
+      "task_id": "weighted-gdp-calculation-2",
+      "passed": false,
+      "reward": 0,
+      "ctrf_summary": {
+        "tests": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1796844286.8349652,
+        "stop": 1796844286.842495
+      },
+      "turns_used": 12,
+      "stop_reason": "budget_or_api_stop",
+      "error_note": "BLOCKED_TRIAL_PREFLIGHT: trial_spent=0.144860 + est=0.031577 > 0.175",
+      "tokens": {
+        "input_tokens": 13,
+        "cache_creation": 17694,
+        "cache_read": 72014,
+        "output_tokens": 3791
+      },
+      "cost_usd": 0.14486,
+      "agent_latency_s": 82.66,
+      "verifier_tail": " directories currently installed.)\nPreparing to unpack .../curl_8.5.0-2ubuntu10.16_amd64.deb ...\nUnpacking curl (8.5.0-2ubuntu10.16) ...\nSetting up curl (8.5.0-2ubuntu10.16) ...\nProcessing triggers for man-db (2.12.0-4build2) ...\nno checksums to verify\ninstalling to /root/.local/bin\n  uv\n  uvx\neverything's installed!\n\nTo add $HOME/.local/bin to your PATH, either restart your shell or run:\n\n    source $HOME/.local/bin/env (sh, bash, zsh)\n    source $HOME/.local/bin/env.fish (fish)\nEvaluating Excel formulas with gnumeric...\nFormula evaluation complete.\n============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-8.4.1, pluggy-1.7.0 -- /root/.cache/uv/archive-v0/ll1hud5yuUKQN2sE_pBX7/bin/python\ncachedir: .pytest_cache\nrootdir: /root\nplugins: json-ctrf-0.3.5\ncollecting ... collected 0 items\n\n============================ no tests ran in 0.01s =============================\n\ndebconf: delaying package configuration, since apt-utils is not installed\ndownloading uv 0.9.7 x86_64-unknown-linux-gnu\nDownloading pygments (1.2MiB)\n Downloading pygments\nInstalled 8 packages in 49ms\nERROR: file or directory not found: /tests/test_outputs.py"
+    },
+    {
+      "model": "claude-sonnet-4-6",
+      "task_id": "stock-data-visualization-2",
+      "passed": false,
+      "reward": 0,
+      "ctrf_summary": {
+        "tests": 15,
+        "passed": 14,
+        "failed": 1,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "flaky": 0,
+        "suites": 1,
+        "start": 1796844385467,
+        "stop": 1796844405083,
+        "duration": 19616
+      },
+      "turns_used": 11,
+      "stop_reason": "budget_or_api_stop",
+      "error_note": "BLOCKED_TRIAL_PREFLIGHT: trial_spent=0.149927 + est=0.029535 > 0.175",
+      "tokens": {
+        "input_tokens": 11,
+        "cache_creation": 10800,
+        "cache_read": 41545,
+        "output_tokens": 6462
+      },
+      "cost_usd": 0.149927,
+      "agent_latency_s": 90.01,
+      "verifier_tail": "nd_files[/root/output/js/visualization.js-custom visualization.js]\nPASSED ../tests/test_outputs.py::test_output_structure_and_files[/root/output/css/style.css-style.css]\nPASSED ../tests/test_outputs.py::test_output_structure_and_files[/root/output/data/stock-descriptions.json-stock-descriptions.json]\nPASSED ../tests/test_outputs.py::test_output_structure_and_files[/root/output/data/indiv-stock-indiv-stock/ directory]\nPASSED ../tests/test_outputs.py::test_bubble_chart_rendering\nPASSED ../tests/test_outputs.py::test_data_table\nPASSED ../tests/test_outputs.py::test_interactive_linking\nPASSED ../tests/test_outputs.py::test_market_cap_formatting\nPASSED ../tests/test_outputs.py::test_sector_clustering\nPASSED ../tests/test_outputs.py::test_legend_completeness\nPASSED ../tests/test_outputs.py::test_data_integrity\nFAILED ../tests/test_outputs.py::test_tooltips_non_etf_and_etf - AssertionErr...\n======================== 1 failed, 14 passed in 19.61s =========================\n\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv"
+    }
+  ]
+}
