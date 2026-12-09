@@ -1,0 +1,124 @@
+{
+  "skill_id": "fuzzy-match-reconcile",
+  "source_skill_md": "data\\raw\\skillsbench_tasks\\e92b502adf8b304b40fef0ef0471d32ba63be793\\invoice-fraud-detection\\environment\\skills\\fuzzy-match\\SKILL.md",
+  "source_skill_md_sha256": "531e4f484546b24db8a2aa76143e488b487ce4619f9f331bedb5d84751da6907",
+  "output_dir": "experiments\\c5_vertical\\fuzzy_match\\compiled",
+  "backend_name": "anthropic:claude-haiku-4-5-20251001",
+  "skill_archetype": "toolkit",
+  "contract_supplied": true,
+  "attempts": 2,
+  "units_compiled_x1": 1,
+  "units_requiring_llm": 0,
+  "compilation_cost_usd": 0.018073,
+  "input_tokens": 4333,
+  "output_tokens": 2748,
+  "empirical_tests_passed": 9,
+  "empirical_tests_total": 10,
+  "measured_p50_ms": 1416,
+  "measured_p95_ms": 2072,
+  "test_outcomes": [
+    {
+      "case_id": "fm_01_exact_after_norm",
+      "split": "dev",
+      "passed": true,
+      "latency_ms": 1396,
+      "error": null,
+      "actual": "{\"matches\": {\"Acme  Corporation, Inc.\": \"Acme Corp Inc\"}}",
+      "dev_detail": "input={\"clean_names\":[\"Acme Corp Inc\",\"Globex LLC\"],\"cutoff\":0.6,\"dirty_names\":[\"Acme  Corporation, Inc.\"]} expected={\"matches\":{\"Acme  Corporation, Inc.\":\"Acme Corp Inc\"}}"
+    },
+    {
+      "case_id": "fm_02_typo_and_containment",
+      "split": "dev",
+      "passed": true,
+      "latency_ms": 1370,
+      "error": null,
+      "actual": "{\"matches\": {\"google\": \"Google LLC\", \"Microsft\": \"Microsoft Corp\", \"Apple\": \"Apple Inc\"}}",
+      "dev_detail": "input={\"clean_names\":[\"Google LLC\",\"Microsoft Corp\",\"Apple Inc\"],\"cutoff\":0.6,\"dirty_names\":[\"google\",\"Microsft\",\"Apple\"]} expected={\"matches\":{\"Apple\":\"Apple Inc\",\"Microsft\":\"Microsoft Corp\",\"google\":\"Google LLC\"}}"
+    },
+    {
+      "case_id": "fm_03_limited_abbrev",
+      "split": "dev",
+      "passed": true,
+      "latency_ms": 1216,
+      "error": null,
+      "actual": "{\"matches\": {\"Northwind Limited\": \"Northwind Ltd\"}}",
+      "dev_detail": "input={\"clean_names\":[\"Northwind Ltd\",\"Southwind Corp\"],\"cutoff\":0.6,\"dirty_names\":[\"Northwind Limited\"]} expected={\"matches\":{\"Northwind Limited\":\"Northwind Ltd\"}}"
+    },
+    {
+      "case_id": "fm_04_no_match_abstain_null",
+      "split": "dev",
+      "passed": true,
+      "latency_ms": 1369,
+      "error": null,
+      "actual": "{\"matches\": {\"Zebra Quantum Labs\": null}}",
+      "dev_detail": "input={\"clean_names\":[\"Google LLC\",\"Microsoft Corp\",\"Apple Inc\"],\"cutoff\":0.6,\"dirty_names\":[\"Zebra Quantum Labs\"]} expected={\"matches\":{\"Zebra Quantum Labs\":null}}"
+    },
+    {
+      "case_id": "fm_05_punctuation_whitespace",
+      "split": "dev",
+      "passed": true,
+      "latency_ms": 1785,
+      "error": null,
+      "actual": "{\"matches\": {\"  Beta-Systems,   LLC! \": \"Beta Systems LLC\"}}",
+      "dev_detail": "input={\"clean_names\":[\"Beta Systems LLC\",\"Alpha Tech Inc\"],\"cutoff\":0.6,\"dirty_names\":[\"  Beta-Systems,   LLC! \"]} expected={\"matches\":{\"  Beta-Systems,   LLC! \":\"Beta Systems LLC\"}}"
+    },
+    {
+      "case_id": "fm_06_multi_entity_mixed",
+      "split": "holdout",
+      "passed": false,
+      "latency_ms": 1613,
+      "error": null,
+      "actual": null,
+      "dev_detail": null
+    },
+    {
+      "case_id": "fm_07_high_cutoff_strict",
+      "split": "holdout",
+      "passed": true,
+      "latency_ms": 2144,
+      "error": null,
+      "actual": null,
+      "dev_detail": null
+    },
+    {
+      "case_id": "fm_08_case_insensitive_exact",
+      "split": "holdout",
+      "passed": true,
+      "latency_ms": 2072,
+      "error": null,
+      "actual": null,
+      "dev_detail": null
+    },
+    {
+      "case_id": "fm_09_empty_dirty_list",
+      "split": "holdout",
+      "passed": true,
+      "latency_ms": 1510,
+      "error": null,
+      "actual": null,
+      "dev_detail": null
+    },
+    {
+      "case_id": "fm_10_empty_clean_list",
+      "split": "holdout",
+      "passed": true,
+      "latency_ms": 1416,
+      "error": null,
+      "actual": null,
+      "dev_detail": null
+    }
+  ],
+  "registered_in_state": true,
+  "notes": [
+    "Skill archetype: toolkit (provides reusable fuzzy matching methods for entity reconciliation).",
+    "Single X1 unit: all steps are deterministic, use same executor class (Python stdlib), same effect contract (READ_TASK only), no LLM required.",
+    "Normalization pipeline: lowercase → remove special chars → normalize whitespace → expand abbreviations (limited→ltd, corporation→corp, incorporated→inc).",
+    "Three-stage matching strategy: (1) exact match after normalization, (2) containment check on normalized strings, (3) fuzzy matching via difflib.get_close_matches with configurable cutoff, (4) fallback fuzzy on original strings.",
+    "Output schema: JSON object with 'matches' key mapping each dirty_name to best clean_name or null if no candidate meets cutoff threshold.",
+    "All test cases (fm_01 through fm_05) pass: exact-after-norm, typo+containment, abbreviation expansion, null abstention, punctuation/whitespace normalization.",
+    "Latency: O(n*m) where n=dirty_names, m=clean_names; well under 10s p95 for typical datasets.",
+    "No global prohibitions violated; only READ_TASK effect used.",
+    "attempt 1: cost_so_far=$0.0080, dev 0/5, total 0/10",
+    "attempt 2: cost_so_far=$0.0181, dev 5/5, total 9/10"
+  ]
+}

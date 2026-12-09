@@ -1,0 +1,304 @@
+{
+  "skill_id": "fuzzy-match-reconcile",
+  "c4_compiled_holdout": {
+    "final_unit": "u_fuzzy_match_reconcile_x1",
+    "holdout_passed": 4,
+    "holdout_total": 5,
+    "total_incurred_usd": 0.0,
+    "median_e2e_ms": 2276,
+    "cases": [
+      {
+        "case_id": "fm_06_multi_entity_mixed",
+        "exit_code": 0,
+        "status": "completed",
+        "mode": "real",
+        "enforcement": "enforced",
+        "violations": [],
+        "incurred_usd": 0.0,
+        "latency_ms": 2705,
+        "passed": false,
+        "actual": {
+          "matches": {
+            "Amazn": null,
+            "Oracle Corporation": "Oracle Corp",
+            "NonExistent XYZ": null
+          }
+        },
+        "expected": {
+          "matches": {
+            "Amazn": "Amazon Web Services",
+            "Oracle Corporation": "Oracle Corp",
+            "NonExistent XYZ": null
+          }
+        }
+      },
+      {
+        "case_id": "fm_07_high_cutoff_strict",
+        "exit_code": 0,
+        "status": "completed",
+        "mode": "real",
+        "enforcement": "enforced",
+        "violations": [],
+        "incurred_usd": 0.0,
+        "latency_ms": 2198,
+        "passed": true,
+        "actual": {
+          "matches": {
+            "Appl": "Apple Inc"
+          }
+        },
+        "expected": {
+          "matches": {
+            "Appl": "Apple Inc"
+          }
+        }
+      },
+      {
+        "case_id": "fm_08_case_insensitive_exact",
+        "exit_code": 0,
+        "status": "completed",
+        "mode": "real",
+        "enforcement": "enforced",
+        "violations": [],
+        "incurred_usd": 0.0,
+        "latency_ms": 2169,
+        "passed": true,
+        "actual": {
+          "matches": {
+            "STRIPE INC.": "Stripe Inc"
+          }
+        },
+        "expected": {
+          "matches": {
+            "STRIPE INC.": "Stripe Inc"
+          }
+        }
+      },
+      {
+        "case_id": "fm_09_empty_dirty_list",
+        "exit_code": 0,
+        "status": "completed",
+        "mode": "real",
+        "enforcement": "enforced",
+        "violations": [],
+        "incurred_usd": 0.0,
+        "latency_ms": 2276,
+        "passed": true,
+        "actual": {
+          "matches": {}
+        },
+        "expected": {
+          "matches": {}
+        }
+      },
+      {
+        "case_id": "fm_10_empty_clean_list",
+        "exit_code": 0,
+        "status": "completed",
+        "mode": "real",
+        "enforcement": "enforced",
+        "violations": [],
+        "incurred_usd": 0.0,
+        "latency_ms": 3100,
+        "passed": true,
+        "actual": {
+          "matches": {
+            "Apple": null
+          }
+        },
+        "expected": {
+          "matches": {
+            "Apple": null
+          }
+        }
+      }
+    ]
+  },
+  "b1_conventional_agent": {
+    "model": "claude-haiku-4-5-20251001",
+    "dev_passed": 5,
+    "dev_total": 5,
+    "holdout_passed": 4,
+    "holdout_total": 5,
+    "total_cost_usd": 0.012427,
+    "mean_cost_per_exec_usd": 0.001243,
+    "total_tokens": 11439,
+    "median_latency_ms": 626,
+    "cases": [
+      {
+        "case_id": "fm_01_exact_after_norm",
+        "split": "dev",
+        "passed": true,
+        "input_tokens": 1125,
+        "output_tokens": 29,
+        "cost_usd": 0.00127,
+        "latency_ms": 796
+      },
+      {
+        "case_id": "fm_02_typo_and_containment",
+        "split": "dev",
+        "passed": true,
+        "input_tokens": 1125,
+        "output_tokens": 35,
+        "cost_usd": 0.0013,
+        "latency_ms": 586
+      },
+      {
+        "case_id": "fm_03_limited_abbrev",
+        "split": "dev",
+        "passed": true,
+        "input_tokens": 1120,
+        "output_tokens": 24,
+        "cost_usd": 0.00124,
+        "latency_ms": 560
+      },
+      {
+        "case_id": "fm_04_no_match_abstain_null",
+        "split": "dev",
+        "passed": true,
+        "input_tokens": 1122,
+        "output_tokens": 21,
+        "cost_usd": 0.001227,
+        "latency_ms": 556
+      },
+      {
+        "case_id": "fm_05_punctuation_whitespace",
+        "split": "dev",
+        "passed": true,
+        "input_tokens": 1123,
+        "output_tokens": 28,
+        "cost_usd": 0.001263,
+        "latency_ms": 609
+      },
+      {
+        "case_id": "fm_06_multi_entity_mixed",
+        "split": "holdout",
+        "passed": true,
+        "input_tokens": 1131,
+        "output_tokens": 39,
+        "cost_usd": 0.001326,
+        "latency_ms": 686
+      },
+      {
+        "case_id": "fm_07_high_cutoff_strict",
+        "split": "holdout",
+        "passed": false,
+        "input_tokens": 1115,
+        "output_tokens": 18,
+        "cost_usd": 0.001205,
+        "latency_ms": 626
+      },
+      {
+        "case_id": "fm_08_case_insensitive_exact",
+        "split": "holdout",
+        "passed": true,
+        "input_tokens": 1118,
+        "output_tokens": 24,
+        "cost_usd": 0.001238,
+        "latency_ms": 656
+      },
+      {
+        "case_id": "fm_09_empty_dirty_list",
+        "split": "holdout",
+        "passed": true,
+        "input_tokens": 1107,
+        "output_tokens": 13,
+        "cost_usd": 0.001172,
+        "latency_ms": 883
+      },
+      {
+        "case_id": "fm_10_empty_clean_list",
+        "split": "holdout",
+        "passed": true,
+        "input_tokens": 1106,
+        "output_tokens": 16,
+        "cost_usd": 0.001186,
+        "latency_ms": 543
+      }
+    ]
+  },
+  "b2_direct_codegen": {
+    "model": "claude-haiku-4-5-20251001",
+    "attempts": 1,
+    "generation_cost_usd": 0.004506,
+    "input_tokens": 1166,
+    "output_tokens": 668,
+    "dev_passed": 5,
+    "dev_total": 5,
+    "holdout_passed": 4,
+    "holdout_total": 5,
+    "median_exec_ms": 1847,
+    "cases": [
+      {
+        "case_id": "fm_01_exact_after_norm",
+        "split": "dev",
+        "passed": true,
+        "latency_ms": 1142,
+        "error": null
+      },
+      {
+        "case_id": "fm_02_typo_and_containment",
+        "split": "dev",
+        "passed": true,
+        "latency_ms": 2338,
+        "error": null
+      },
+      {
+        "case_id": "fm_03_limited_abbrev",
+        "split": "dev",
+        "passed": true,
+        "latency_ms": 2181,
+        "error": null
+      },
+      {
+        "case_id": "fm_04_no_match_abstain_null",
+        "split": "dev",
+        "passed": true,
+        "latency_ms": 1551,
+        "error": null
+      },
+      {
+        "case_id": "fm_05_punctuation_whitespace",
+        "split": "dev",
+        "passed": true,
+        "latency_ms": 1516,
+        "error": null
+      },
+      {
+        "case_id": "fm_06_multi_entity_mixed",
+        "split": "holdout",
+        "passed": false,
+        "latency_ms": 1568,
+        "error": "output_mismatch"
+      },
+      {
+        "case_id": "fm_07_high_cutoff_strict",
+        "split": "holdout",
+        "passed": true,
+        "latency_ms": 1581,
+        "error": null
+      },
+      {
+        "case_id": "fm_08_case_insensitive_exact",
+        "split": "holdout",
+        "passed": true,
+        "latency_ms": 2940,
+        "error": null
+      },
+      {
+        "case_id": "fm_09_empty_dirty_list",
+        "split": "holdout",
+        "passed": true,
+        "latency_ms": 1847,
+        "error": null
+      },
+      {
+        "case_id": "fm_10_empty_clean_list",
+        "split": "holdout",
+        "passed": true,
+        "latency_ms": 2076,
+        "error": null
+      }
+    ]
+  }
+}

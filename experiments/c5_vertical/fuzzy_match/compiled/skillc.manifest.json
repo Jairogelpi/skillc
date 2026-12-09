@@ -1,0 +1,89 @@
+{
+  "manifest_version": "skillc-v1",
+  "skill_id": "fuzzy-match-reconcile",
+  "origin": "compiled_from_skill_md",
+  "skill_md_sha256": "531e4f484546b24db8a2aa76143e488b487ce4619f9f331bedb5d84751da6907",
+  "validity_domain": "fuzzy-match-reconcile",
+  "units": [
+    {
+      "id": "u_fuzzy_match_reconcile_x1",
+      "description": "Reconcile dirty entity names against clean reference directory using normalization, containment check, and fuzzy matching with configurable cutoff. Returns JSON mapping each dirty name to best matching clean name or null.",
+      "depends_on": [],
+      "contract": {
+        "allowed_effects": [
+          "READ_TASK"
+        ],
+        "required_enforcement": "observed_only",
+        "min_quality": null,
+        "min_coverage": null
+      },
+      "info_completeness": "unknown",
+      "info_dependencies": []
+    }
+  ],
+  "executors": [
+    {
+      "executor": {
+        "id": "x1_u_fuzzy_match_reconcile_x1",
+        "unit_id": "u_fuzzy_match_reconcile_x1",
+        "class": "x1_code",
+        "description": "Reconcile dirty entity names against clean reference directory using normalization, containment check, and fuzzy matching with configurable cutoff. Returns JSON mapping each dirty name to best matching clean name or null. (Execute)",
+        "output_tags": [],
+        "required_upstream_tags": [],
+        "profile": {
+          "origin": "measured",
+          "provenance": "autocompile:anthropic:claude-haiku-4-5-20251001",
+          "version": "v1",
+          "validity_domain": "fuzzy-match-reconcile",
+          "quality": {
+            "kind": "empirical",
+            "successes": 5,
+            "trials": 5
+          },
+          "coverage": {
+            "kind": "empirical",
+            "successes": 5,
+            "trials": 5
+          },
+          "cost": {
+            "build_usd": 0.018073,
+            "exec_usd": 0.0,
+            "verify_usd": 0.0
+          },
+          "latency_p50_ms": 1416,
+          "latency_p95_ms": 2072,
+          "effects_potential": [
+            "READ_TASK"
+          ],
+          "effect_enforcement": "observed_only"
+        },
+        "context_plan": null
+      },
+      "adapter": {
+        "adapter": "subprocess",
+        "command": "python3",
+        "args": [
+          "artifacts/u_fuzzy_match_reconcile_x1.py"
+        ],
+        "requires_isolation": false
+      },
+      "artifacts": [
+        {
+          "path": "artifacts/u_fuzzy_match_reconcile_x1.py",
+          "sha256": "eafc088383e4472d8576e1827d13b30e34f194536a42092be2af6974f3dc3dfc"
+        }
+      ]
+    }
+  ],
+  "cascades": [],
+  "reuse_specs": [],
+  "requested_verifiers": [
+    "json_valid"
+  ],
+  "default_constraints": {
+    "min_quality": 0.55,
+    "min_coverage": 0.55,
+    "max_latency_p95_ms": 10000,
+    "confidence_z": 1.96
+  }
+}

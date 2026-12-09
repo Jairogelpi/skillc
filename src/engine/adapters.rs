@@ -834,6 +834,72 @@ impl UnitExecutorAdapter for SubprocessAdapter {
     }
 }
 
+/// Runner Docker para subprocesos `X1`/`X2` (p. ej. c\u00f3digo generado por el compilador `SKILL.md`).
+///
+/// Ejecuta `docker run --rm -i --network none --read-only --memory 256m --cpus 1 -v <skill_dir>:/work:ro`
+/// dentro de la imagen indicada: sin red, sistema de ficheros ra\u00edz de solo lectura y directorio de la
+/// habilidad montado como solo lectura. El c\u00f3digo nunca toca el host fuera del contenedor.
+#[derive(Debug, Clone)]
+pub struct DockerSubprocessRunner {
+    /// Imagen Docker que contiene el int\u00e9rprete (p. ej. con `python3`).
+    pub image: String,
+}
+
+impl IsolatedSubprocessRunner for DockerSubprocessRunner {
+    fn run_isolated(
+        &self,
+        command: &str,
+        args: &[String],
+        stdin_bytes: &[u8],
+        input: &UnitExecutionInput<'_>,
+        timeout_ms: u64,
+    ) -> Result<UnitExecutionOutput, AdapterError> {
+        let abs = fs::canonicalize(input.skill_dir)
+            .map_err(|e| AdapterError::ExecutionFailed(format!("canonicalize skill_dir: {e}")))?;
+        let shown = abs.display().to_string();
+        let mount_src = shown.strip_prefix(r"\\?\").unwrap_or(&shown).to_string();
+        let mut cmd = Command::new("docker");
+        cmd.args([
+            "run",
+            "--rm",
+            "-i",
+            "--network",
+            "none",
+            "--read-only",
+            "--memory",
+            "256m",
+            "--cpus",
+            "1",
+            "-v",
+            &format!("{mount_src}:/work:ro"),
+            "-w",
+            "/work",
+            &self.image,
+            command,
+        ]);
+        cmd.args(args);
+        let mut out = run_child_with_timeout(
+            &mut cmd,
+            stdin_bytes,
+            timeout_ms,
+            &format!("docker_subprocess:{command}"),
+        )?;
+        out.effects_audit = Some(EffectsAuditSummary {
+            enforcement_level: EffectEnforcement::Enforced,
+            prevented: vec![
+                "container_network_none".to_string(),
+                "container_readonly_rootfs".to_string(),
+                "skill_dir_mounted_readonly".to_string(),
+            ],
+            observed: Vec::new(),
+            unchecked: Vec::new(),
+            violations: Vec::new(),
+        });
+        out.notes.push(format!("docker_image:{}", self.image));
+        Ok(out)
+    }
+}
+
 fn default_python_bin() -> &'static str {
     if cfg!(windows) { "python" } else { "python3" }
 }

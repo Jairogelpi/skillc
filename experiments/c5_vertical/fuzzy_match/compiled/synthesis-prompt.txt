@@ -1,0 +1,197 @@
+You are skillc's neuro-symbolic compiler backend.
+Compile the following SKILL.md into a minimal, verifiable hybrid execution plan.
+Goals:
+1. Classify the skill archetype (procedure, toolkit, guide, policy, hybrid).
+2. Decompose the task into operational units (EXECUTE, DECIDE, GENERATE). IMPORTANT: emit a
+SINGLE X1 unit whenever all steps are deterministic X1 code with the same effect contract
+(only split into multiple units when mixing different executor classes such as X1 + X3 LLM,
+or different effect/cache/ContextPlan boundaries).
+3. For every unit that can be implemented deterministically without an LLM, synthesize
+self-contained Python 3 standard-library code (X1) using SkillEngine's stdin/stdout JSON protocol:
+- Read JSON from stdin: `{"included_inputs": {...}, "included_upstream": {"<dep_id>": "<json_str>"}}`
+- Write a single valid JSON object to stdout.
+4. Only set `requires_llm: true` when a unit genuinely needs open semantic inference.
+5. Never invent permissions or violate global prohibitions in SKILL.md.
+6. Return ONLY a valid JSON matching SynthesisResponse (`backend_name`, `skill_archetype`, `units`, `notes`).
+
+Skill ID: fuzzy-match-reconcile
+Semantic summary:
+{
+  "total_sections": 11,
+  "operational_instructions": 5,
+  "example_blocks": 0,
+  "documentation_blocks": 6,
+  "global_constraints": 1,
+  "local_constraints": 0,
+  "control_flow_hints": 3,
+  "resources_found": 3,
+  "existing_sibling_resources": 0,
+  "ambiguities": 1,
+  "neural_resolution_required": true
+}
+
+Task contract (user-supplied, separate from SKILL.md):
+{
+  "skill_id": "fuzzy-match-reconcile",
+  "task_description": "Reconcile a list of dirty entity names against a clean reference directory using normalization, containment check, and fuzzy fallback with configurable cutoff (default 0.6). Return a JSON object mapping each dirty name to its best matching clean name or null if no candidate meets the cutoff.",
+  "input_schema": {
+    "clean_names": [
+      "Acme Corp Inc",
+      "Microsoft Corp",
+      "Apple Inc"
+    ],
+    "cutoff": 0.6,
+    "dirty_names": [
+      "Acme  Corporation, Inc.",
+      "Microsft",
+      "Unknown Co"
+    ]
+  },
+  "output_schema": {
+    "matches": {
+      "Acme  Corporation, Inc.": "Acme Corp Inc",
+      "Microsft": "Microsoft Corp",
+      "Unknown Co": null
+    }
+  },
+  "allowed_effects": [
+    "READ_TASK"
+  ],
+  "min_quality": 0.55,
+  "min_coverage": 0.55,
+  "max_latency_p95_ms": 10000
+}
+
+Original SKILL.md:
+```markdown
+---
+name: fuzzy-match
+description: A toolkit for fuzzy string matching and data reconciliation. Useful for matching entity names (companies, people) across different datasets where spelling variations, typos, or formatting differences exist.
+license: MIT
+---
+
+# Fuzzy Matching Guide
+
+## Overview
+
+This skill provides methods to compare strings and find the best matches using Levenshtein distance and other similarity metrics. It is essential when joining datasets on string keys that are not identical.
+
+## Quick Start
+
+```python
+from difflib import SequenceMatcher
+
+def similarity(a, b):
+    return SequenceMatcher(None, a, b).ratio()
+
+print(similarity("Apple Inc.", "Apple Incorporated"))
+# Output: 0.7...
+```
+
+## Python Libraries
+
+### difflib (Standard Library)
+
+The `difflib` module provides classes and functions for comparing sequences.
+
+#### Basic Similarity
+
+```python
+from difflib import SequenceMatcher
+
+def get_similarity(str1, str2):
+    """Returns a ratio between 0 and 1."""
+    return SequenceMatcher(None, str1, str2).ratio()
+
+# Example
+s1 = "Acme Corp"
+s2 = "Acme Corporation"
+print(f"Similarity: {get_similarity(s1, s2)}")
+```
+
+#### Finding Best Match in a List
+
+```python
+from difflib import get_close_matches
+
+word = "appel"
+possibilities = ["ape", "apple", "peach", "puppy"]
+matches = get_close_matches(word, possibilities, n=1, cutoff=0.6)
+print(matches)
+# Output: ['apple']
+```
+
+### rapidfuzz (Recommended for Performance)
+
+If `rapidfuzz` is available (pip install rapidfuzz), it is much faster and offers more metrics.
+
+```python
+from rapidfuzz import fuzz, process
+
+# Simple Ratio
+score = fuzz.ratio("this is a test", "this is a test!")
+print(score)
+
+# Partial Ratio (good for substrings)
+score = fuzz.partial_ratio("this is a test", "this is a test!")
+print(score)
+
+# Extraction
+choices = ["Atlanta Falcons", "New York Jets", "New York Giants", "Dallas Cowboys"]
+best_match = process.extractOne("new york jets", choices)
+print(best_match)
+# Output: ('New York Jets', 100.0, 1)
+```
+
+## Common Patterns
+
+### Normalization before Matching
+
+Always normalize strings before comparing to improve accuracy.
+
+```python
+import re
+
+def normalize(text):
+    # Convert to lowercase
+    text = text.lower()
+    # Remove special characters
+    text = re.sub(r'[^\w\s]', '', text)
+    # Normalize whitespace
+    text = " ".join(text.split())
+    # Common abbreviations
+    text = text.replace("limited", "ltd").replace("corporation", "corp")
+    return text
+
+s1 = "Acme  Corporation, Inc."
+s2 = "acme corp inc"
+print(normalize(s1) == normalize(s2))
+```
+
+### Entity Resolution
+
+When matching a list of dirty names to a clean database:
+
+```python
+clean_names = ["Google LLC", "Microsoft Corp", "Apple Inc"]
+dirty_names = ["google", "Microsft", "Apple"]
+
+results = {}
+for dirty in dirty_names:
+    # simple containment check first
+    match = None
+    for clean in clean_names:
+        if dirty.lower() in clean.lower():
+            match = clean
+            break
+
+    # fallback to fuzzy
+    if not match:
+        matches = get_close_matches(dirty, clean_names, n=1, cutoff=0.6)
+        if matches:
+            match = matches[0]
+
+    results[dirty] = match
+```
+
+```

@@ -1,9 +1,15 @@
 [
   {
     "id": "fm_01_exact_after_norm",
+    "split": "dev",
     "input_json": {
-      "dirty_names": ["Acme  Corporation, Inc."],
-      "clean_names": ["Acme Corp Inc", "Globex LLC"],
+      "dirty_names": [
+        "Acme  Corporation, Inc."
+      ],
+      "clean_names": [
+        "Acme Corp Inc",
+        "Globex LLC"
+      ],
       "cutoff": 0.6
     },
     "expected_json": {
@@ -14,9 +20,18 @@
   },
   {
     "id": "fm_02_typo_and_containment",
+    "split": "dev",
     "input_json": {
-      "dirty_names": ["google", "Microsft", "Apple"],
-      "clean_names": ["Google LLC", "Microsoft Corp", "Apple Inc"],
+      "dirty_names": [
+        "google",
+        "Microsft",
+        "Apple"
+      ],
+      "clean_names": [
+        "Google LLC",
+        "Microsoft Corp",
+        "Apple Inc"
+      ],
       "cutoff": 0.6
     },
     "expected_json": {
@@ -29,9 +44,15 @@
   },
   {
     "id": "fm_03_limited_abbrev",
+    "split": "dev",
     "input_json": {
-      "dirty_names": ["Northwind Limited"],
-      "clean_names": ["Northwind Ltd", "Southwind Corp"],
+      "dirty_names": [
+        "Northwind Limited"
+      ],
+      "clean_names": [
+        "Northwind Ltd",
+        "Southwind Corp"
+      ],
       "cutoff": 0.6
     },
     "expected_json": {
@@ -42,9 +63,16 @@
   },
   {
     "id": "fm_04_no_match_abstain_null",
+    "split": "dev",
     "input_json": {
-      "dirty_names": ["Zebra Quantum Labs"],
-      "clean_names": ["Google LLC", "Microsoft Corp", "Apple Inc"],
+      "dirty_names": [
+        "Zebra Quantum Labs"
+      ],
+      "clean_names": [
+        "Google LLC",
+        "Microsoft Corp",
+        "Apple Inc"
+      ],
       "cutoff": 0.6
     },
     "expected_json": {
@@ -55,9 +83,15 @@
   },
   {
     "id": "fm_05_punctuation_whitespace",
+    "split": "dev",
     "input_json": {
-      "dirty_names": ["  Beta-Systems,   LLC! "],
-      "clean_names": ["Beta Systems LLC", "Alpha Tech Inc"],
+      "dirty_names": [
+        "  Beta-Systems,   LLC! "
+      ],
+      "clean_names": [
+        "Beta Systems LLC",
+        "Alpha Tech Inc"
+      ],
       "cutoff": 0.6
     },
     "expected_json": {
@@ -68,9 +102,18 @@
   },
   {
     "id": "fm_06_multi_entity_mixed",
+    "split": "holdout",
     "input_json": {
-      "dirty_names": ["Amazn", "Oracle Corporation", "NonExistent XYZ"],
-      "clean_names": ["Amazon Web Services", "Oracle Corp", "IBM"],
+      "dirty_names": [
+        "Amazn",
+        "Oracle Corporation",
+        "NonExistent XYZ"
+      ],
+      "clean_names": [
+        "Amazon Web Services",
+        "Oracle Corp",
+        "IBM"
+      ],
       "cutoff": 0.6
     },
     "expected_json": {
@@ -83,9 +126,15 @@
   },
   {
     "id": "fm_07_high_cutoff_strict",
+    "split": "holdout",
     "input_json": {
-      "dirty_names": ["Appl"],
-      "clean_names": ["Apple Inc", "Applied Materials"],
+      "dirty_names": [
+        "Appl"
+      ],
+      "clean_names": [
+        "Apple Inc",
+        "Applied Materials"
+      ],
       "cutoff": 0.9
     },
     "expected_json": {
@@ -96,9 +145,15 @@
   },
   {
     "id": "fm_08_case_insensitive_exact",
+    "split": "holdout",
     "input_json": {
-      "dirty_names": ["STRIPE INC."],
-      "clean_names": ["Stripe Inc", "Square Inc"],
+      "dirty_names": [
+        "STRIPE INC."
+      ],
+      "clean_names": [
+        "Stripe Inc",
+        "Square Inc"
+      ],
       "cutoff": 0.6
     },
     "expected_json": {
@@ -109,9 +164,12 @@
   },
   {
     "id": "fm_09_empty_dirty_list",
+    "split": "holdout",
     "input_json": {
       "dirty_names": [],
-      "clean_names": ["Apple Inc"],
+      "clean_names": [
+        "Apple Inc"
+      ],
       "cutoff": 0.6
     },
     "expected_json": {
@@ -120,8 +178,11 @@
   },
   {
     "id": "fm_10_empty_clean_list",
+    "split": "holdout",
     "input_json": {
-      "dirty_names": ["Apple"],
+      "dirty_names": [
+        "Apple"
+      ],
       "clean_names": [],
       "cutoff": 0.6
     },

@@ -1,0 +1,416 @@
+{
+  "schema_version": "skillc-semantic-v1",
+  "analyzer_level": "level1_structural_and_level2_local",
+  "source": {
+    "path": "data\\raw\\skillsbench_tasks\\e92b502adf8b304b40fef0ef0471d32ba63be793\\invoice-fraud-detection\\environment\\skills\\fuzzy-match\\SKILL.md",
+    "skill_id": "fuzzy-match",
+    "sha256": "531e4f484546b24db8a2aa76143e488b487ce4619f9f331bedb5d84751da6907",
+    "title": "Fuzzy Matching Guide",
+    "frontmatter": {
+      "description": "A toolkit for fuzzy string matching and data reconciliation. Useful for matching entity names (companies, people) across different datasets where spelling variations, typos, or formatting differences exist.",
+      "license": "MIT",
+      "name": "fuzzy-match"
+    },
+    "declared_allowed_tools": [],
+    "sibling_files": []
+  },
+  "objectives": [
+    {
+      "id": "obj_0",
+      "text": "A toolkit for fuzzy string matching and data reconciliation. Useful for matching entity names (companies, people) across different datasets where spelling variations, typos, or formatting differences exist.",
+      "provenance": "explicit",
+      "span": {
+        "start_line": 1,
+        "end_line": 5,
+        "start_byte": 0,
+        "end_byte": 258,
+        "excerpt": "--- name: fuzzy-match description: A toolkit for fuzzy string matching and data reconciliation. Useful for matching entity names (companies, people) across different datasets wher…"
+      }
+    },
+    {
+      "id": "obj_1",
+      "text": "This skill provides methods to compare strings and find the best matches using Levenshtein distance and other similarity metrics. It is essential when joining datasets on string keys that are not identical.",
+      "provenance": "explicit",
+      "span": {
+        "start_line": 11,
+        "end_line": 11,
+        "start_byte": 297,
+        "end_byte": 504,
+        "excerpt": "This skill provides methods to compare strings and find the best matches using Levenshtein distance and other similarity metrics. It is essential when joining datasets on string k…"
+      }
+    }
+  ],
+  "instructions": [
+    {
+      "id": "inst_1",
+      "section_path": [
+        "Fuzzy Matching Guide",
+        "Overview"
+      ],
+      "order": 1,
+      "kind": "documentation",
+      "nature": "unknown",
+      "text": "This skill provides methods to compare strings and find the best matches using Levenshtein distance and other similarity metrics. It is essential when joining datasets on string keys that are not identical.",
+      "code_language": null,
+      "provenance": "explicit",
+      "span": {
+        "start_line": 11,
+        "end_line": 11,
+        "start_byte": 297,
+        "end_byte": 504,
+        "excerpt": "This skill provides methods to compare strings and find the best matches using Levenshtein distance and other similarity metrics. It is essential when joining datasets on string k…"
+      }
+    },
+    {
+      "id": "inst_2",
+      "section_path": [
+        "Fuzzy Matching Guide",
+        "Quick Start"
+      ],
+      "order": 2,
+      "kind": "operational",
+      "nature": "execute",
+      "text": "from difflib import SequenceMatcher\n\ndef similarity(a, b):\n    return SequenceMatcher(None, a, b).ratio()\n\nprint(similarity(\"Apple Inc.\", \"Apple Incorporated\"))\n# Output: 0.7...",
+      "code_language": "python",
+      "provenance": "explicit",
+      "span": {
+        "start_line": 15,
+        "end_line": 23,
+        "start_byte": 521,
+        "end_byte": 712,
+        "excerpt": "```python from difflib import SequenceMatcher def similarity(a, b): return SequenceMatcher(None, a, b).ratio() print(similarity(\"Apple Inc.\", \"Apple Incorporated\")) # Output: 0.7.…"
+      }
+    },
+    {
+      "id": "inst_3",
+      "section_path": [
+        "Fuzzy Matching Guide",
+        "Python Libraries",
+        "difflib (Standard Library)"
+      ],
+      "order": 3,
+      "kind": "documentation",
+      "nature": "unknown",
+      "text": "The `difflib` module provides classes and functions for comparing sequences.",
+      "code_language": null,
+      "provenance": "explicit",
+      "span": {
+        "start_line": 29,
+        "end_line": 29,
+        "start_byte": 767,
+        "end_byte": 844,
+        "excerpt": "The `difflib` module provides classes and functions for comparing sequences."
+      }
+    },
+    {
+      "id": "inst_4",
+      "section_path": [
+        "Fuzzy Matching Guide",
+        "Python Libraries",
+        "difflib (Standard Library)",
+        "Basic Similarity"
+      ],
+      "order": 4,
+      "kind": "documentation",
+      "nature": "execute",
+      "text": "from difflib import SequenceMatcher\n\ndef get_similarity(str1, str2):\n    \"\"\"Returns a ratio between 0 and 1.\"\"\"\n    return SequenceMatcher(None, str1, str2).ratio()\n\n# Example\ns1 = \"Acme Corp\"\ns2 = \"Acme Corporation\"\nprint(f\"Similarity: {get_similarity(s1, s2)}\")",
+      "code_language": "python",
+      "provenance": "explicit",
+      "span": {
+        "start_line": 33,
+        "end_line": 44,
+        "start_byte": 868,
+        "end_byte": 1145,
+        "excerpt": "```python from difflib import SequenceMatcher def get_similarity(str1, str2): \"\"\"Returns a ratio between 0 and 1.\"\"\" return SequenceMatcher(None, str1, str2).ratio() # Example s1 …"
+      }
+    },
+    {
+      "id": "inst_5",
+      "section_path": [
+        "Fuzzy Matching Guide",
+        "Python Libraries",
+        "difflib (Standard Library)",
+        "Finding Best Match in a List"
+      ],
+      "order": 5,
+      "kind": "documentation",
+      "nature": "execute",
+      "text": "from difflib import get_close_matches\n\nword = \"appel\"\npossibilities = [\"ape\", \"apple\", \"peach\", \"puppy\"]\nmatches = get_close_matches(word, possibilities, n=1, cutoff=0.6)\nprint(matches)\n# Output: ['apple']",
+      "code_language": "python",
+      "provenance": "explicit",
+      "span": {
+        "start_line": 48,
+        "end_line": 56,
+        "start_byte": 1182,
+        "end_byte": 1401,
+        "excerpt": "```python from difflib import get_close_matches word = \"appel\" possibilities = [\"ape\", \"apple\", \"peach\", \"puppy\"] matches = get_close_matches(word, possibilities, n=1, cutoff=0.6)…"
+      }
+    },
+    {
+      "id": "inst_6",
+      "section_path": [
+        "Fuzzy Matching Guide",
+        "Python Libraries",
+        "rapidfuzz (Recommended for Performance)"
+      ],
+      "order": 6,
+      "kind": "documentation",
+      "nature": "unknown",
+      "text": "If `rapidfuzz` is available (pip install rapidfuzz), it is much faster and offers more metrics.",
+      "code_language": null,
+      "provenance": "explicit",
+      "span": {
+        "start_line": 60,
+        "end_line": 60,
+        "start_byte": 1448,
+        "end_byte": 1544,
+        "excerpt": "If `rapidfuzz` is available (pip install rapidfuzz), it is much faster and offers more metrics."
+      }
+    },
+    {
+      "id": "inst_7",
+      "section_path": [
+        "Fuzzy Matching Guide",
+        "Python Libraries",
+        "rapidfuzz (Recommended for Performance)"
+      ],
+      "order": 7,
+      "kind": "documentation",
+      "nature": "execute",
+      "text": "from rapidfuzz import fuzz, process\n\n# Simple Ratio\nscore = fuzz.ratio(\"this is a test\", \"this is a test!\")\nprint(score)\n\n# Partial Ratio (good for substrings)\nscore = fuzz.partial_ratio(\"this is a test\", \"this is a test!\")\nprint(score)\n\n# Extraction\nchoices = [\"Atlanta Falcons\", \"New York Jets\", \"New York Giants\", \"Dallas Cowboys\"]\nbest_match = process.extractOne(\"new york jets\", choices)\nprint(best_match)\n# Output: ('New York Jets', 100.0, 1)",
+      "code_language": "python",
+      "provenance": "explicit",
+      "span": {
+        "start_line": 62,
+        "end_line": 78,
+        "start_byte": 1545,
+        "end_byte": 2007,
+        "excerpt": "```python from rapidfuzz import fuzz, process # Simple Ratio score = fuzz.ratio(\"this is a test\", \"this is a test!\") print(score) # Partial Ratio (good for substrings) score = fuz…"
+      }
+    },
+    {
+      "id": "inst_8",
+      "section_path": [
+        "Fuzzy Matching Guide",
+        "Common Patterns",
+        "Normalization before Matching"
+      ],
+      "order": 8,
+      "kind": "operational",
+      "nature": "execute",
+      "text": "Always normalize strings before comparing to improve accuracy.",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 84,
+        "end_line": 84,
+        "start_byte": 2064,
+        "end_byte": 2127,
+        "excerpt": "Always normalize strings before comparing to improve accuracy."
+      }
+    },
+    {
+      "id": "inst_9",
+      "section_path": [
+        "Fuzzy Matching Guide",
+        "Common Patterns",
+        "Normalization before Matching"
+      ],
+      "order": 9,
+      "kind": "operational",
+      "nature": "execute",
+      "text": "import re\n\ndef normalize(text):\n    # Convert to lowercase\n    text = text.lower()\n    # Remove special characters\n    text = re.sub(r'[^\\w\\s]', '', text)\n    # Normalize whitespace\n    text = \" \".join(text.split())\n    # Common abbreviations\n    text = text.replace(\"limited\", \"ltd\").replace(\"corporation\", \"corp\")\n    return text\n\ns1 = \"Acme  Corporation, Inc.\"\ns2 = \"acme corp inc\"\nprint(normalize(s1) == normalize(s2))",
+      "code_language": "python",
+      "provenance": "explicit",
+      "span": {
+        "start_line": 86,
+        "end_line": 103,
+        "start_byte": 2128,
+        "end_byte": 2564,
+        "excerpt": "```python import re def normalize(text): # Convert to lowercase text = text.lower() # Remove special characters text = re.sub(r'[^\\w\\s]', '', text) # Normalize whitespace text = \"…"
+      }
+    },
+    {
+      "id": "inst_10",
+      "section_path": [
+        "Fuzzy Matching Guide",
+        "Common Patterns",
+        "Entity Resolution"
+      ],
+      "order": 10,
+      "kind": "operational",
+      "nature": "decide",
+      "text": "When matching a list of dirty names to a clean database:",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 107,
+        "end_line": 107,
+        "start_byte": 2589,
+        "end_byte": 2646,
+        "excerpt": "When matching a list of dirty names to a clean database:"
+      }
+    },
+    {
+      "id": "inst_11",
+      "section_path": [
+        "Fuzzy Matching Guide",
+        "Common Patterns",
+        "Entity Resolution"
+      ],
+      "order": 11,
+      "kind": "operational",
+      "nature": "execute",
+      "text": "clean_names = [\"Google LLC\", \"Microsoft Corp\", \"Apple Inc\"]\ndirty_names = [\"google\", \"Microsft\", \"Apple\"]\n\nresults = {}\nfor dirty in dirty_names:\n    # simple containment check first\n    match = None\n    for clean in clean_names:\n        if dirty.lower() in clean.lower():\n            match = clean\n            break\n\n    # fallback to fuzzy\n    if not match:\n        matches = get_close_matches(dirty, clean_names, n=1, cutoff=0.6)\n        if matches:\n            match = matches[0]\n\n    results[dirty] = match",
+      "code_language": "python",
+      "provenance": "explicit",
+      "span": {
+        "start_line": 109,
+        "end_line": 129,
+        "start_byte": 2647,
+        "end_byte": 3172,
+        "excerpt": "```python clean_names = [\"Google LLC\", \"Microsoft Corp\", \"Apple Inc\"] dirty_names = [\"google\", \"Microsft\", \"Apple\"] results = {} for dirty in dirty_names: # simple containment che…"
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "id": "cons_1",
+      "kind": "mandatory",
+      "scope": "global",
+      "text": "Always normalize strings before comparing to improve accuracy.",
+      "affected_effects": [],
+      "provenance": "inferred",
+      "span": {
+        "start_line": 84,
+        "end_line": 84,
+        "start_byte": 2064,
+        "end_byte": 2127,
+        "excerpt": "Always normalize strings before comparing to improve accuracy."
+      }
+    }
+  ],
+  "control_flow": [
+    {
+      "id": "cf_1",
+      "kind": "conditional",
+      "condition_or_trigger": "This skill provides methods to compare strings and find the best matches using Levenshtein distance and other similarity metrics. It is essential when joining datasets on string k…",
+      "section_path": [
+        "Fuzzy Matching Guide",
+        "Overview"
+      ],
+      "provenance": "inferred",
+      "span": {
+        "start_line": 11,
+        "end_line": 11,
+        "start_byte": 297,
+        "end_byte": 504,
+        "excerpt": "This skill provides methods to compare strings and find the best matches using Levenshtein distance and other similarity metrics. It is essential when joining datasets on string k…"
+      }
+    },
+    {
+      "id": "cf_2",
+      "kind": "conditional",
+      "condition_or_trigger": "If `rapidfuzz` is available (pip install rapidfuzz), it is much faster and offers more metrics.",
+      "section_path": [
+        "Fuzzy Matching Guide",
+        "Python Libraries",
+        "rapidfuzz (Recommended for Performance)"
+      ],
+      "provenance": "inferred",
+      "span": {
+        "start_line": 60,
+        "end_line": 60,
+        "start_byte": 1448,
+        "end_byte": 1544,
+        "excerpt": "If `rapidfuzz` is available (pip install rapidfuzz), it is much faster and offers more metrics."
+      }
+    },
+    {
+      "id": "cf_3",
+      "kind": "conditional",
+      "condition_or_trigger": "When matching a list of dirty names to a clean database:",
+      "section_path": [
+        "Fuzzy Matching Guide",
+        "Common Patterns",
+        "Entity Resolution"
+      ],
+      "provenance": "inferred",
+      "span": {
+        "start_line": 107,
+        "end_line": 107,
+        "start_byte": 2589,
+        "end_byte": 2646,
+        "excerpt": "When matching a list of dirty names to a clean database:"
+      }
+    }
+  ],
+  "resources": [
+    {
+      "kind": "tool",
+      "target": "difflib",
+      "exists_in_skill_dir": false,
+      "provenance": "explicit",
+      "span": {
+        "start_line": 15,
+        "end_line": 23,
+        "start_byte": 521,
+        "end_byte": 712,
+        "excerpt": "```python from difflib import SequenceMatcher def similarity(a, b): return SequenceMatcher(None, a, b).ratio() print(similarity(\"Apple Inc.\", \"Apple Incorporated\")) # Output: 0.7.…"
+      }
+    },
+    {
+      "kind": "tool",
+      "target": "rapidfuzz",
+      "exists_in_skill_dir": false,
+      "provenance": "explicit",
+      "span": {
+        "start_line": 60,
+        "end_line": 60,
+        "start_byte": 1451,
+        "end_byte": 1462,
+        "excerpt": "`rapidfuzz`"
+      }
+    },
+    {
+      "kind": "tool",
+      "target": "re",
+      "exists_in_skill_dir": false,
+      "provenance": "explicit",
+      "span": {
+        "start_line": 86,
+        "end_line": 103,
+        "start_byte": 2128,
+        "end_byte": 2564,
+        "excerpt": "```python import re def normalize(text): # Convert to lowercase text = text.lower() # Remove special characters text = re.sub(r'[^\\w\\s]', '', text) # Normalize whitespace text = \"…"
+      }
+    }
+  ],
+  "ambiguities": [
+    {
+      "id": "amb_1",
+      "reason": "No se declara un esquema explícito de entrada/salida; estilo guía o toolkit",
+      "needs_neural_resolution": true,
+      "span": {
+        "start_line": 1,
+        "end_line": 3,
+        "start_byte": 0,
+        "end_byte": 120,
+        "excerpt": "--- name: fuzzy-match description: A toolkit for fuzzy string matching and data reconciliation. Useful for matching enti"
+      }
+    }
+  ],
+  "summary": {
+    "total_sections": 11,
+    "operational_instructions": 5,
+    "example_blocks": 0,
+    "documentation_blocks": 6,
+    "global_constraints": 1,
+    "local_constraints": 0,
+    "control_flow_hints": 3,
+    "resources_found": 3,
+    "existing_sibling_resources": 0,
+    "ambiguities": 1,
+    "neural_resolution_required": true
+  }
+}

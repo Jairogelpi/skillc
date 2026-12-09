@@ -46,9 +46,10 @@ use crate::state::{
 
 pub use adapters::{
     AdapterError, AgentX5Adapter, C1IsolatedRunner, DEFAULT_SUBPROCESS_TIMEOUT_MS,
-    DockerC1RuntimeRunner, IsolatedSubprocessRunner, LlmAdapter, LocalC1ProgramRunner,
-    MaterializedContext, SkillProgramAdapter, SubprocessAdapter, UnitExecutionInput,
-    UnitExecutionOutput, UnitExecutorAdapter, materialized_context_sha256, strict_replay_key,
+    DockerC1RuntimeRunner, DockerSubprocessRunner, IsolatedSubprocessRunner, LlmAdapter,
+    LocalC1ProgramRunner, MaterializedContext, SkillProgramAdapter, SubprocessAdapter,
+    UnitExecutionInput, UnitExecutionOutput, UnitExecutorAdapter, materialized_context_sha256,
+    strict_replay_key,
 };
 
 static RUN_ID_SEQ: AtomicU64 = AtomicU64::new(1);

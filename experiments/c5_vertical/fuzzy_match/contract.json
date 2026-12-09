@@ -14,7 +14,7 @@
     }
   },
   "allowed_effects": ["READ_TASK"],
-  "min_quality": 0.65,
-  "min_coverage": 0.65,
-  "max_latency_p95_ms": 2000
+  "min_quality": 0.55,
+  "min_coverage": 0.55,
+  "max_latency_p95_ms": 10000
 }

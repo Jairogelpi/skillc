@@ -99,8 +99,15 @@ const fn default_max_p95() -> Option<u64> {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct CompileTestCase {
     pub id: String,
+    /// `dev` (puede devolverse al backend como retroalimentación) o `holdout` (solo medición).
+    #[serde(default = "default_split_dev")]
+    pub split: String,
     pub input_json: Value,
     pub expected_json: Value,
+}
+
+fn default_split_dev() -> String {
+    "dev".to_string()
 }
 
 /// Petición estructurada entregada a cualquier [`CompilationBackend`].
@@ -112,6 +119,9 @@ pub struct SynthesisRequest {
     pub task_contract: Option<TaskContract>,
     /// Prompt genérico de compilación neuro-simbólica listo para cualquier LLM.
     pub prompt: String,
+    /// Número de intento (1 = síntesis inicial; >1 = reparación con retroalimentación `dev`).
+    #[serde(default)]
+    pub attempt: u32,
 }
 
 /// Unidad propuesta por el backend de síntesis.
@@ -159,9 +169,14 @@ pub struct SynthesisResponse {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct TestCaseOutcome {
     pub case_id: String,
+    pub split: String,
     pub passed: bool,
     pub latency_ms: u64,
     pub error: Option<String>,
+    /// Salida real observada (solo conservada en casos `dev`).
+    pub actual: Option<String>,
+    /// Entrada y salida esperada (solo conservadas en casos `dev`, para la retroalimentación).
+    pub dev_detail: Option<String>,
 }
 
 /// Informe completo emitido en `compiled/compilation-report.json`.
@@ -174,6 +189,7 @@ pub struct CompilationReport {
     pub backend_name: String,
     pub skill_archetype: String,
     pub contract_supplied: bool,
+    pub attempts: u32,
     pub units_compiled_x1: usize,
     pub units_requiring_llm: usize,
     pub compilation_cost_usd: f64,
@@ -303,6 +319,12 @@ pub struct CompileOptions {
     pub state_dir: Option<PathBuf>,
     pub allow_host_eval: bool,
     pub python_cmd: String,
+    /// Imagen Docker para evaluar el código generado sin red ni escritura (`--network none`, `:ro`).
+    pub docker_image: Option<String>,
+    /// Máximo de intentos de síntesis/reparación (≥ 1).
+    pub max_attempts: u32,
+    /// Presupuesto máximo de API acumulado antes de abortar nuevos intentos.
+    pub max_cost_usd: f64,
 }
 
 /// Construye el prompt genérico independiente del dominio para cualquier backend LLM.
@@ -325,7 +347,10 @@ pub fn build_generic_synthesis_prompt(
          Compile the following SKILL.md into a minimal, verifiable hybrid execution plan.\n\
          Goals:\n\
          1. Classify the skill archetype (procedure, toolkit, guide, policy, hybrid).\n\
-         2. Decompose the task into ordered operational units (EXECUTE, DECIDE, GENERATE).\n\
+         2. Decompose the task into operational units (EXECUTE, DECIDE, GENERATE). IMPORTANT: emit a\n\
+            SINGLE X1 unit whenever all steps are deterministic X1 code with the same effect contract\n\
+            (only split into multiple units when mixing different executor classes such as X1 + X3 LLM,\n\
+            or different effect/cache/ContextPlan boundaries).\n\
          3. For every unit that can be implemented deterministically without an LLM, synthesize\n\
             self-contained Python 3 standard-library code (X1) using SkillEngine's stdin/stdout JSON protocol:\n\
             - Read JSON from stdin: `{{\"included_inputs\": {{...}}, \"included_upstream\": {{\"<dep_id>\": \"<json_str>\"}}}}`\n\
@@ -391,58 +416,120 @@ pub fn compile_skill(
     fs::write(opts.output_dir.join("synthesis-prompt.txt"), &prompt)
         .map_err(|e| CompileError::Io(e.to_string()))?;
 
-    let synth = backend.synthesize(&SynthesisRequest {
-        skill_id: skill_id.clone(),
-        skill_md_content,
-        semantic_model: semantic,
-        task_contract: opts.contract.clone(),
-        prompt,
-    })?;
+    // Bucle acotado de síntesis + verificación + reparación (presupuesto y nº de intentos limitados).
+    // Los casos `holdout` se miden pero NUNCA se devuelven al backend como retroalimentación.
+    let max_attempts = opts.max_attempts.max(1);
+    let mut feedback = String::new();
+    let mut total_cost = 0.0_f64;
+    let mut total_in = 0_u64;
+    let mut total_out = 0_u64;
+    let mut attempts = 0_u32;
+    let mut attempt_notes: Vec<String> = Vec::new();
+    let (mut synth, script_paths, test_outcomes, p50_ms, p95_ms) = loop {
+        attempts += 1;
+        let full_prompt = if feedback.is_empty() {
+            prompt.clone()
+        } else {
+            format!(
+                "{prompt}\n\nREPAIR FEEDBACK (attempt {attempts}; fix ONLY these failing DEV cases, keep everything else generic and domain-agnostic):\n{feedback}"
+            )
+        };
+        let synth = backend.synthesize(&SynthesisRequest {
+            skill_id: skill_id.clone(),
+            skill_md_content: skill_md_content.clone(),
+            semantic_model: semantic.clone(),
+            task_contract: opts.contract.clone(),
+            prompt: full_prompt,
+            attempt: attempts,
+        })?;
+        total_cost += synth.compilation_cost_usd;
+        total_in += synth.input_tokens;
+        total_out += synth.output_tokens;
 
-    if synth.units.is_empty() {
-        return Err(CompileError::InvalidSynthesis(
-            "el backend devolvió 0 unidades operativas".to_string(),
-        ));
-    }
-
-    // Escribir scripts Python X1 generados con validación de nombres y SHA-256 reales
-    let mut script_paths: BTreeMap<String, (String, String)> = BTreeMap::new();
-    for u in &synth.units {
-        validate_safe_unit_id(&u.id)?;
-        if let Some(code) = &u.python_code {
-            let rel = format!("artifacts/{}.py", u.id);
-            let full = opts.output_dir.join(&rel);
-            fs::write(&full, code).map_err(|e| CompileError::Io(e.to_string()))?;
-            let digest = sha256::hex(code.as_bytes());
-            script_paths.insert(u.id.clone(), (rel, digest));
-        } else if !u.requires_llm {
-            return Err(CompileError::InvalidSynthesis(format!(
-                "la unidad '{}' no declara `python_code` ni `requires_llm: true`",
-                u.id
-            )));
+        if synth.units.is_empty() {
+            return Err(CompileError::InvalidSynthesis(
+                "el backend devolvió 0 unidades operativas".to_string(),
+            ));
         }
-    }
 
-    // Validación y perfilado empírico real sobre casos de prueba independientes (si aplica)
-    let all_x1 = synth
-        .units
-        .iter()
-        .all(|u| !u.requires_llm && u.python_code.is_some());
-    let (test_outcomes, p50_ms, p95_ms) =
-        if opts.allow_host_eval && !opts.test_cases.is_empty() && all_x1 {
+        // Escribir scripts Python X1 generados con validación de nombres y SHA-256 reales
+        let mut script_paths: BTreeMap<String, (String, String)> = BTreeMap::new();
+        for u in &synth.units {
+            validate_safe_unit_id(&u.id)?;
+            if let Some(code) = &u.python_code {
+                let rel = format!("artifacts/{}.py", u.id);
+                let full = opts.output_dir.join(&rel);
+                fs::write(&full, code).map_err(|e| CompileError::Io(e.to_string()))?;
+                let digest = sha256::hex(code.as_bytes());
+                script_paths.insert(u.id.clone(), (rel, digest));
+            } else if !u.requires_llm {
+                return Err(CompileError::InvalidSynthesis(format!(
+                    "la unidad '{}' no declara `python_code` ni `requires_llm: true`",
+                    u.id
+                )));
+            }
+        }
+
+        // Validación y perfilado empírico real (aislado en Docker si `docker_image`; host solo con `allow_host_eval`)
+        let all_x1 = synth
+            .units
+            .iter()
+            .all(|u| !u.requires_llm && u.python_code.is_some());
+        let can_eval = (opts.allow_host_eval || opts.docker_image.is_some())
+            && !opts.test_cases.is_empty()
+            && all_x1;
+        let (outcomes, p50, p95) = if can_eval {
             run_empirical_tests(
                 &opts.output_dir,
                 &synth.units,
                 &script_paths,
                 &opts.test_cases,
                 &opts.python_cmd,
+                opts.docker_image.as_deref(),
             )
         } else {
             (Vec::new(), 50, 150)
         };
 
+        let dev_failed: Vec<&TestCaseOutcome> = outcomes
+            .iter()
+            .filter(|o| o.split == "dev" && !o.passed)
+            .collect();
+        let dev_passed = outcomes
+            .iter()
+            .filter(|o| o.split == "dev" && o.passed)
+            .count();
+        let dev_total = outcomes.iter().filter(|o| o.split == "dev").count();
+        attempt_notes.push(format!(
+            "attempt {attempts}: cost_so_far=${total_cost:.4}, dev {dev_passed}/{dev_total}, total {}/{}",
+            outcomes.iter().filter(|o| o.passed).count(),
+            outcomes.len()
+        ));
+        let budget_exhausted = total_cost >= opts.max_cost_usd;
+        if dev_failed.is_empty() || attempts >= max_attempts || budget_exhausted || !can_eval {
+            break (synth, script_paths, outcomes, p50, p95);
+        }
+        feedback = build_dev_feedback(&dev_failed);
+    };
+    synth.compilation_cost_usd = total_cost;
+    synth.input_tokens = total_in;
+    synth.output_tokens = total_out;
+    synth.notes.extend(attempt_notes);
+
+    let dev_passed = test_outcomes
+        .iter()
+        .filter(|o| o.split == "dev" && o.passed)
+        .count() as u64;
+    let dev_total = test_outcomes.iter().filter(|o| o.split == "dev").count() as u64;
     let passed = test_outcomes.iter().filter(|o| o.passed).count() as u64;
     let total = test_outcomes.len() as u64;
+
+    // El perfil del manifiesto usa exclusivamente los ensayos `dev` (nunca `holdout`)
+    // y reparte la latencia medida del pipeline entre las unidades para que la suma
+    // del DAG coincida con la latencia real observada.
+    let n_units = (synth.units.len().max(1)) as u64;
+    let unit_p50 = (p50_ms / n_units).max(1);
+    let unit_p95 = p95_ms.div_ceil(n_units).max(unit_p50);
 
     let manifest = build_manifest_from_synthesis(
         &skill_id,
@@ -451,10 +538,10 @@ pub fn compile_skill(
         &script_paths,
         opts.contract.as_ref(),
         &opts.python_cmd,
-        passed,
-        total,
-        p50_ms,
-        p95_ms,
+        dev_passed,
+        dev_total,
+        unit_p50,
+        unit_p95,
     )?;
 
     let manifest_json = serde_json::to_string_pretty(&manifest)
@@ -489,6 +576,7 @@ pub fn compile_skill(
         backend_name: synth.backend_name,
         skill_archetype: synth.skill_archetype,
         contract_supplied: opts.contract.is_some(),
+        attempts,
         units_compiled_x1,
         units_requiring_llm,
         compilation_cost_usd: synth.compilation_cost_usd,
@@ -512,6 +600,22 @@ pub fn compile_skill(
     .map_err(|e| CompileError::Io(e.to_string()))?;
 
     Ok(report)
+}
+
+fn build_dev_feedback(failed: &[&TestCaseOutcome]) -> String {
+    use std::fmt::Write as _;
+    let mut out = String::new();
+    for o in failed {
+        let _ = write!(
+            out,
+            "- case `{}`: FAILED\n  detail: {}\n  actual stdout: {}\n  error: {}\n",
+            o.case_id,
+            o.dev_detail.clone().unwrap_or_default(),
+            o.actual.clone().unwrap_or_else(|| "<none>".to_string()),
+            o.error.clone().unwrap_or_else(|| "<none>".to_string())
+        );
+    }
+    out
 }
 
 fn build_json_verifiers() -> RuntimeVerifierRegistry {
@@ -693,6 +797,7 @@ fn run_empirical_tests(
     script_paths: &BTreeMap<String, (String, String)>,
     cases: &[CompileTestCase],
     python_cmd: &str,
+    docker_image: Option<&str>,
 ) -> (Vec<TestCaseOutcome>, u64, u64) {
     let mut outcomes = Vec::with_capacity(cases.len());
     let mut latencies = Vec::with_capacity(cases.len());
@@ -716,7 +821,7 @@ fn run_empirical_tests(
                 "omitted_keys": [],
             });
             let stdin_bytes = serde_json::to_vec(&ctx).unwrap_or_default();
-            match run_python_unit(out_dir, python_cmd, rel, &stdin_bytes) {
+            match run_python_unit(out_dir, python_cmd, rel, &stdin_bytes, docker_image) {
                 Ok(stdout) => {
                     upstream.insert(u.id.clone(), stdout.clone());
                     last_output = Some(stdout);
@@ -732,6 +837,7 @@ fn run_empirical_tests(
         let latency_ms = t0.elapsed().as_millis().max(1) as u64;
         latencies.push(latency_ms);
 
+        let last_output_for_report = last_output.clone();
         let passed = if case_err.is_some() {
             false
         } else if let Some(raw) = last_output {
@@ -746,11 +852,23 @@ fn run_empirical_tests(
             false
         };
 
+        let is_dev = case.split == "dev";
+        let actual = if is_dev { last_output_for_report } else { None };
         outcomes.push(TestCaseOutcome {
             case_id: case.id.clone(),
+            split: case.split.clone(),
             passed,
             latency_ms,
             error: case_err,
+            actual,
+            dev_detail: if is_dev {
+                Some(format!(
+                    "input={} expected={}",
+                    case.input_json, case.expected_json
+                ))
+            } else {
+                None
+            },
         });
     }
 
@@ -760,36 +878,118 @@ fn run_empirical_tests(
     (outcomes, p50, p95)
 }
 
+#[allow(clippy::too_many_lines)]
 fn run_python_unit(
     out_dir: &Path,
     python_cmd: &str,
     rel_script: &str,
     stdin_bytes: &[u8],
+    docker_image: Option<&str>,
 ) -> Result<String, String> {
-    let mut child = Command::new(python_cmd)
-        .arg(rel_script)
-        .current_dir(out_dir)
+    use std::io::Read;
+    use std::sync::atomic::{AtomicU64, Ordering};
+    use std::time::Duration;
+
+    static SEQ: AtomicU64 = AtomicU64::new(1);
+    let mut container_name: Option<String> = None;
+    let mut cmd = if let Some(image) = docker_image {
+        let abs = fs::canonicalize(out_dir).map_err(|e| format!("canonicalize: {e}"))?;
+        let mount_src = abs.display().to_string();
+        let mount_src = mount_src
+            .strip_prefix(r"\\?\")
+            .unwrap_or(&mount_src)
+            .to_string();
+        let name = format!(
+            "skillc-eval-{}-{}",
+            std::process::id(),
+            SEQ.fetch_add(1, Ordering::Relaxed)
+        );
+        let mut c = Command::new("docker");
+        c.args([
+            "run",
+            "--rm",
+            "-i",
+            "--name",
+            &name,
+            "--network",
+            "none",
+            "--read-only",
+            "--memory",
+            "256m",
+            "--cpus",
+            "1",
+            "-v",
+            &format!("{mount_src}:/work:ro"),
+            "-w",
+            "/work",
+            image,
+            python_cmd,
+            rel_script,
+        ]);
+        container_name = Some(name);
+        c
+    } else {
+        let mut c = Command::new(python_cmd);
+        c.arg(rel_script).current_dir(out_dir);
+        c
+    };
+    let mut child = cmd
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .spawn()
         .map_err(|e| format!("no se pudo ejecutar {python_cmd} {rel_script}: {e}"))?;
     if let Some(mut stdin) = child.stdin.take() {
-        stdin
-            .write_all(stdin_bytes)
-            .map_err(|e| format!("error escribiendo stdin: {e}"))?;
+        let data = stdin_bytes.to_vec();
+        std::thread::spawn(move || {
+            let _ = stdin.write_all(&data);
+        });
     }
-    let out = child
-        .wait_with_output()
-        .map_err(|e| format!("error esperando {rel_script}: {e}"))?;
-    if !out.status.success() {
+    let mut stdout_pipe = child.stdout.take();
+    let mut stderr_pipe = child.stderr.take();
+    let out_h = std::thread::spawn(move || {
+        let mut b = Vec::new();
+        if let Some(p) = stdout_pipe.as_mut() {
+            let _ = p.read_to_end(&mut b);
+        }
+        b
+    });
+    let err_h = std::thread::spawn(move || {
+        let mut b = Vec::new();
+        if let Some(p) = stderr_pipe.as_mut() {
+            let _ = p.read_to_end(&mut b);
+        }
+        b
+    });
+
+    let deadline = Instant::now() + Duration::from_secs(60);
+    let status = loop {
+        match child.try_wait() {
+            Ok(Some(st)) => break st,
+            Ok(None) => {
+                if Instant::now() >= deadline {
+                    let _ = child.kill();
+                    let _ = child.wait();
+                    if let Some(name) = &container_name {
+                        let _ = Command::new("docker").args(["rm", "-f", name]).output();
+                    }
+                    return Err(format!("{rel_script}: timeout (60 s)"));
+                }
+                std::thread::sleep(Duration::from_millis(10));
+            }
+            Err(e) => return Err(format!("error esperando {rel_script}: {e}")),
+        }
+    };
+    let stdout_bytes = out_h.join().unwrap_or_default();
+    let stderr_bytes = err_h.join().unwrap_or_default();
+    if !status.success() {
         return Err(format!(
             "{rel_script} falló ({:?}): {}",
-            out.status.code(),
-            String::from_utf8_lossy(&out.stderr).trim()
+            status.code(),
+            String::from_utf8_lossy(&stderr_bytes).trim()
         ));
     }
-    Ok(String::from_utf8_lossy(&out.stdout).trim().to_string())
+    Ok(String::from_utf8_lossy(&stdout_bytes).trim().to_string())
 }
 
 fn percentile(sorted: &[u64], pct: usize) -> u64 {
@@ -854,6 +1054,7 @@ mod tests {
         let cases: Vec<CompileTestCase> = (1..=10)
             .map(|i| CompileTestCase {
                 id: format!("t{i}"),
+                split: "dev".to_string(),
                 input_json: serde_json::json!({"x": i}),
                 expected_json: serde_json::json!({"result": i * 2}),
             })
@@ -877,6 +1078,9 @@ mod tests {
             state_dir: Some(state_dir.clone()),
             allow_host_eval: true,
             python_cmd: py.to_string(),
+            docker_image: None,
+            max_attempts: 1,
+            max_cost_usd: 1.0,
         };
 
         let report = compile_skill(&opts, &StubBackend).expect("compile_skill");
