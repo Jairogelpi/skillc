@@ -249,6 +249,68 @@ impl DockerC1RuntimeRunner {
     }
 }
 
+impl DockerC1RuntimeRunner {
+    fn verify_bundle_binding(
+        &self,
+        input: &UnitExecutionInput<'_>,
+    ) -> Result<Option<String>, AdapterError> {
+        let bundle_prog_path = self.artifact_dir.join("program.json");
+        let bundle_prog_bytes = fs::read(&bundle_prog_path).map_err(|e| {
+            AdapterError::ExecutionFailed(format!(
+                "no se pudo leer program.json del paquete C1 ({}): {e}",
+                bundle_prog_path.display()
+            ))
+        })?;
+        let bundle_prog_sha = sha256::hex(&bundle_prog_bytes);
+        let registered_prog_sha = input
+            .manifest_executor
+            .artifacts
+            .iter()
+            .find(|a| {
+                if let ExecutorAdapterSpec::SkillProgramX1 { program_path, .. } =
+                    &input.manifest_executor.adapter
+                {
+                    a.path.replace('\\', "/").trim_start_matches("./")
+                        == program_path.replace('\\', "/").trim_start_matches("./")
+                } else {
+                    false
+                }
+            })
+            .map(|a| a.sha256.as_str());
+        if let Some(expected_prog_sha) = registered_prog_sha {
+            if bundle_prog_sha != expected_prog_sha {
+                return Err(AdapterError::IntegrityFailed(
+                    ManifestError::IntegrityMismatch {
+                        path: bundle_prog_path.display().to_string(),
+                        expected: expected_prog_sha.to_string(),
+                        actual: bundle_prog_sha,
+                    },
+                ));
+            }
+        }
+
+        let effective_manifest_sha = self.expect_manifest_sha256.clone().or_else(|| {
+            if let ExecutorAdapterSpec::SkillProgramX1 {
+                expect_manifest_sha256,
+                ..
+            } = &input.manifest_executor.adapter
+            {
+                expect_manifest_sha256.clone()
+            } else {
+                None
+            }
+        });
+        let bundle_manifest_path = self.artifact_dir.join("manifest.json");
+        if bundle_manifest_path.exists() && effective_manifest_sha.is_none() {
+            return Err(AdapterError::PolicyDenied(
+                "el paquete C1 contiene manifest.json pero no se suministró expect_manifest_sha256"
+                    .to_string(),
+            ));
+        }
+        Ok(effective_manifest_sha)
+    }
+}
+
 impl C1IsolatedRunner for DockerC1RuntimeRunner {
     fn supports_container_isolation(&self) -> bool {
         true
@@ -272,6 +334,9 @@ impl C1IsolatedRunner for DockerC1RuntimeRunner {
             )));
         }
 
+        // C4.06 §3.1: vincular criptográficamente el paquete C1 ejecutado con el programa registrado
+        let effective_manifest_sha = self.verify_bundle_binding(input)?;
+
         let run_tmp = std::env::temp_dir().join(format!(
             "skillc_c1_run_{}_{}",
             std::process::id(),
@@ -292,7 +357,9 @@ impl C1IsolatedRunner for DockerC1RuntimeRunner {
             None
         };
 
-        let cli_args = self.build_cli_args(&out_dir, req_file.as_deref(), input);
+        let mut effective_runner = self.clone();
+        effective_runner.expect_manifest_sha256 = effective_manifest_sha;
+        let cli_args = effective_runner.build_cli_args(&out_dir, req_file.as_deref(), input);
         let start = Instant::now();
         let mut cmd = Command::new(&self.skillc_run_bin);
         cmd.args(&cli_args);
@@ -556,12 +623,16 @@ impl UnitExecutorAdapter for SkillProgramAdapter {
     }
 
     fn execute(&self, input: &UnitExecutionInput<'_>) -> Result<UnitExecutionOutput, AdapterError> {
-        let ExecutorAdapterSpec::SkillProgramX1 { program_path } = &input.manifest_executor.adapter
+        let ExecutorAdapterSpec::SkillProgramX1 {
+            program_path,
+            expect_manifest_sha256,
+        } = &input.manifest_executor.adapter
         else {
             return Err(AdapterError::Unavailable(
                 "especificación no corresponde a SkillProgramX1".to_string(),
             ));
         };
+        let _ = expect_manifest_sha256;
 
         let Some(runner) = &self.runner else {
             return Err(AdapterError::Unavailable(
@@ -882,26 +953,34 @@ fn wait_with_deadline(
     }
 }
 
+/// Calcula la huella SHA-256 canónica de un [`MaterializedContext`] efectivo (C4.06 §3.5).
+#[must_use]
+pub fn materialized_context_sha256(context: &MaterializedContext) -> String {
+    let bytes = serde_json::to_vec(context).unwrap_or_default();
+    sha256::hex(&bytes)
+}
+
 /// Calcula la clave estricta SHA-256 para vincular una respuesta reproducida (`Replayed`) a
-/// unidad, ejecutor, versión, entrada semántica, `ContextPlan` y ámbito de permisos (C4.04 §6).
+/// unidad, ejecutor, versión, entrada semántica, **contexto materializado efectivo** (plan,
+/// entradas proyectadas, estado externo y salidas aguas arriba) y ámbito de permisos (C4.06 §3.5).
 #[must_use]
 pub fn strict_replay_key(
     unit_id: &UnitId,
     executor_id: &ExecutorId,
     executor_version: &str,
     semantic_request_sha256: &str,
-    context_plan_id: Option<&str>,
+    context_sha256: &str,
     principal_scope: &BTreeMap<String, String>,
 ) -> String {
     let scope_bytes = serde_json::to_vec(principal_scope).unwrap_or_default();
     let scope_sha = sha256::hex(&scope_bytes);
     let raw = format!(
-        "replay-v2|{}|{}|{}|{}|{}|{}",
+        "replay-v3|{}|{}|{}|{}|{}|{}",
         unit_id.as_str(),
         executor_id.as_str(),
         executor_version,
         semantic_request_sha256,
-        context_plan_id.unwrap_or("none"),
+        context_sha256,
         scope_sha
     );
     sha256::hex(raw.as_bytes())
@@ -940,7 +1019,8 @@ impl LlmAdapter {
     }
 
     /// Registra una respuesta grabada vinculada estrictamente a unidad, ejecutor, versión,
-    /// huella semántica de entrada, `ContextPlan` y ámbito de permisos (C4.04 §6).
+    /// huella semántica de entrada, **contexto materializado efectivo** (`context_sha256`) y ámbito
+    /// de permisos (C4.06 §3.5).
     #[allow(clippy::too_many_arguments)]
     pub fn register_replay_strict(
         &mut self,
@@ -948,7 +1028,7 @@ impl LlmAdapter {
         executor_id: &ExecutorId,
         executor_version: &str,
         semantic_request_sha256: &str,
-        context_plan_id: Option<&str>,
+        context_sha256: &str,
         principal_scope: &BTreeMap<String, String>,
         payload: impl Into<String>,
         historical_tokens: u64,
@@ -959,7 +1039,7 @@ impl LlmAdapter {
             executor_id,
             executor_version,
             semantic_request_sha256,
-            context_plan_id,
+            context_sha256,
             principal_scope,
         );
         self.strict_replays.insert(
@@ -1009,17 +1089,17 @@ impl LlmAdapter {
         &self,
         unit_id: &UnitId,
         semantic_key: &str,
+        context_sha256: &str,
         request_id: &str,
         mex: &ManifestExecutor,
         policy: &RuntimePolicy,
     ) -> Option<&(String, u64, f64)> {
-        let ctx_id = mex.executor.context_plan.as_ref().map(|p| p.id.as_str());
         let skey = strict_replay_key(
             unit_id,
             &mex.executor.id,
             &mex.executor.profile.version,
             semantic_key,
-            ctx_id,
+            context_sha256,
             &policy.principal_scope,
         );
         if let Some(hit) = self.strict_replays.get(&skey) {
@@ -1060,9 +1140,13 @@ impl UnitExecutorAdapter for LlmAdapter {
         };
         match mode {
             ExecutionMode::Unconfigured | ExecutionMode::Real => false,
-            ExecutionMode::Replayed => self
-                .lookup_replay(unit_id, semantic_key, request_id, mex, policy)
-                .is_some(),
+            ExecutionMode::Replayed => {
+                !self.strict_replays.is_empty()
+                    || (self.allow_legacy_fallback
+                        && self
+                            .lookup_replay(unit_id, semantic_key, "", request_id, mex, policy)
+                            .is_some())
+            }
             ExecutionMode::Simulated => self.simulated_responses.contains_key(unit_id.as_str()),
         }
     }
@@ -1082,15 +1166,17 @@ impl UnitExecutorAdapter for LlmAdapter {
                 "adaptador LLM real '{model_id}' no configurado en entorno sin API (0 USD)"
             ))),
             ExecutionMode::Replayed => {
+                let ctx_sha = materialized_context_sha256(&input.context);
                 let Some((payload, hist_tokens, hist_cost)) = self.lookup_replay(
                     &input.unit.id,
                     input.semantic_request_sha256,
+                    &ctx_sha,
                     &input.request.request_id,
                     input.manifest_executor,
                     input.policy,
                 ) else {
                     return Err(AdapterError::Unavailable(format!(
-                        "sin respuesta grabada estrictamente vinculada para '{}' / '{}'",
+                        "sin respuesta grabada estrictamente vinculada al contexto ({ctx_sha}) para '{}' / '{}'",
                         input.unit.id, input.manifest_executor.executor.id
                     )));
                 };

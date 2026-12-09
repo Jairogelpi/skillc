@@ -938,6 +938,7 @@ print(json.dumps({"ok": True, "label": label, "rules_ver": ctx["included_externa
                 },
                 adapter: ExecutorAdapterSpec::SkillProgramX1 {
                     program_path: "c1_program.json".to_string(),
+                    expect_manifest_sha256: None,
                 },
                 artifacts: vec![
                     ArtifactRef {
@@ -1268,6 +1269,7 @@ fn docker_c1_runtime_runner_uses_real_skillc_run_cli_interface() {
         },
         adapter: ExecutorAdapterSpec::SkillProgramX1 {
             program_path: "program.json".to_string(),
+            expect_manifest_sha256: None,
         },
         artifacts: Vec::new(),
     };
@@ -1427,22 +1429,50 @@ fn subprocess_timeout_handles_large_stdout_and_ignored_stdin_without_deadlock() 
 }
 
 #[test]
-fn strict_replay_rejects_mismatched_scope_and_accepts_exact_binding() {
+fn strict_replay_rejects_mismatched_scope_and_context_and_accepts_exact_binding() {
     let mut llm = LlmAdapter::new();
     let scope_a = BTreeMap::from([("tenant".to_string(), "A".to_string())]);
     let scope_b = BTreeMap::from([("tenant".to_string(), "B".to_string())]);
+    let ctx_1 = MaterializedContext {
+        plan_id: Some("plan_v1".to_string()),
+        included_inputs: serde_json::json!({"q": "x"}),
+        included_external_state: BTreeMap::from([("kb:rules".to_string(), "r1".to_string())]),
+        included_upstream: BTreeMap::new(),
+        omitted_keys: Vec::new(),
+    };
+    let ctx_2 = MaterializedContext {
+        included_external_state: BTreeMap::from([("kb:rules".to_string(), "r2".to_string())]),
+        ..ctx_1.clone()
+    };
+    let ctx_1_sha = crate::engine::materialized_context_sha256(&ctx_1);
+    let ctx_2_sha = crate::engine::materialized_context_sha256(&ctx_2);
+    assert_ne!(ctx_1_sha, ctx_2_sha);
+
     llm.register_replay_strict(
         &uid("u1"),
         &eid("x3"),
         "v1",
         "sem_hash_1",
-        None,
+        &ctx_1_sha,
         &scope_a,
         r#"{"ok":true}"#,
         100,
         0.004,
     );
 
+    let unit = ExecutionUnit {
+        id: uid("u1"),
+        description: "u1".to_string(),
+        depends_on: Vec::new(),
+        contract: ExecutionContract {
+            allowed_effects: BTreeSet::from([Effect::ReadTask]),
+            required_enforcement: EffectEnforcement::ObservedOnly,
+            min_quality: None,
+            min_coverage: None,
+        },
+        info_completeness: DependencyCompleteness::Unknown,
+        info_dependencies: Vec::new(),
+    };
     let mex = ManifestExecutor {
         executor: Executor {
             id: eid("x3"),
@@ -1460,7 +1490,6 @@ fn strict_replay_rejects_mismatched_scope_and_accepts_exact_binding() {
         },
         artifacts: Vec::new(),
     };
-
     let policy_a = RuntimePolicy {
         principal_scope: scope_a,
         ..policy_local(false, BTreeSet::from([Effect::ReadTask]))
@@ -1469,10 +1498,148 @@ fn strict_replay_rejects_mismatched_scope_and_accepts_exact_binding() {
         principal_scope: scope_b,
         ..policy_local(false, BTreeSet::from([Effect::ReadTask]))
     };
+    let req = SkillRequest {
+        request_id: "r1".to_string(),
+        input_json: serde_json::json!({}),
+        files: BTreeMap::new(),
+        principal_scope: BTreeMap::new(),
+        raw_text: None,
+    };
 
-    assert!(llm.is_available(&uid("u1"), "sem_hash_1", "r1", &mex, &policy_a));
-    assert!(!llm.is_available(&uid("u1"), "sem_hash_1", "r1", &mex, &policy_b));
-    assert!(!llm.is_available(&uid("u1"), "sem_hash_OTHER", "r1", &mex, &policy_a));
+    // Contexto 1 + scope A -> OK
+    let ok_in = UnitExecutionInput {
+        skill_dir: Path::new("."),
+        unit: &unit,
+        manifest_executor: &mex,
+        request: &req,
+        semantic_request_sha256: "sem_hash_1",
+        context: ctx_1.clone(),
+        policy: &policy_a,
+    };
+    assert!(llm.execute(&ok_in).is_ok());
+
+    // Mismo plan_id pero distinto contexto materializado -> rechazado (Unavailable)
+    let bad_ctx_in = UnitExecutionInput {
+        context: ctx_2,
+        ..ok_in
+    };
+    assert!(matches!(
+        llm.execute(&bad_ctx_in),
+        Err(AdapterError::Unavailable(_))
+    ));
+
+    // Distinto principal_scope -> rechazado (Unavailable)
+    let bad_scope_in = UnitExecutionInput {
+        context: ctx_1,
+        policy: &policy_b,
+        ..bad_ctx_in
+    };
+    assert!(matches!(
+        llm.execute(&bad_scope_in),
+        Err(AdapterError::Unavailable(_))
+    ));
+}
+
+#[test]
+fn invalidate_cache_blocks_under_active_execution_lock_and_recursive_audit_catches_subdir_write() {
+    let skill_dir = temp_dir("c406_audit_skill");
+    let state_dir = temp_dir("c406_audit_state");
+    let skill_md = b"# Subdir Write Audit\n";
+    let script = "import os\nos.makedirs('nested', exist_ok=True)\nopen('nested/leaked.txt', 'w').write('x')\nprint('{\"ok\":true}')\n";
+    fs::write(skill_dir.join("leak.py"), script).expect("write leak.py");
+
+    let manifest = SkillManifest {
+        manifest_version: MANIFEST_VERSION.to_string(),
+        skill_id: "leak-skill".to_string(),
+        origin: ManifestOrigin::Manual,
+        skill_md_sha256: sha256::hex(skill_md),
+        validity_domain: "c4-domain".to_string(),
+        units: vec![ExecutionUnit {
+            id: uid("u1"),
+            description: "solo lectura".to_string(),
+            depends_on: Vec::new(),
+            contract: ExecutionContract {
+                allowed_effects: BTreeSet::from([Effect::ReadTask]),
+                required_enforcement: EffectEnforcement::ObservedOnly,
+                min_quality: None,
+                min_coverage: None,
+            },
+            info_completeness: DependencyCompleteness::Unknown,
+            info_dependencies: Vec::new(),
+        }],
+        executors: vec![ManifestExecutor {
+            executor: Executor {
+                id: eid("x1_leak"),
+                unit_id: uid("u1"),
+                class: ExecutorClass::X1Code,
+                description: "escribe en subdirectorio sin permiso".to_string(),
+                output_tags: BTreeSet::new(),
+                required_upstream_tags: BTreeSet::new(),
+                profile: profile_measured(BTreeSet::from([Effect::ReadTask]), 99, 100, 0.0),
+                context_plan: None,
+            },
+            adapter: ExecutorAdapterSpec::Subprocess {
+                command: "python3".to_string(),
+                args: vec!["leak.py".to_string()],
+                requires_isolation: false,
+            },
+            artifacts: vec![ArtifactRef {
+                path: "leak.py".to_string(),
+                sha256: sha256::hex(script.as_bytes()),
+            }],
+        }],
+        cascades: Vec::new(),
+        reuse_specs: Vec::new(),
+        requested_verifiers: vec!["json_ok".to_string()],
+        default_constraints: default_constraints(),
+    };
+    write_skill(&skill_dir, &manifest, skill_md);
+
+    let store = StateStore::new(&state_dir);
+    let engine = SkillEngine::new(store.clone(), verifiers_ok());
+    engine.register_skill(&skill_dir).expect("register");
+
+    // 1. Mientras existe un bloqueo de ejecución activo, invalidate_cache debe rechazarse (Locked)
+    let active_lock = store
+        .acquire_execution_lock("leak-skill")
+        .expect("acquire exec lock");
+    let inv_err = engine
+        .invalidate_cache(
+            Some("leak-skill"),
+            &crate::reuse::ChangeEvent::SourceStructureChanged {
+                source: "kb".to_string(),
+            },
+        )
+        .expect_err("no debe invalidar concurrentemente durante ejecución activa");
+    assert!(matches!(
+        inv_err,
+        crate::engine::EngineError::State(crate::state::StateError::Locked(_))
+    ));
+    drop(active_lock);
+
+    // 2. La auditoría recursiva detecta nested/leaked.txt y promueve estado a EffectsViolation
+    let policy = policy_local(true, BTreeSet::from([Effect::ReadTask]));
+    let req = SkillRequest {
+        request_id: "r-leak".to_string(),
+        input_json: serde_json::json!({}),
+        files: BTreeMap::new(),
+        principal_scope: BTreeMap::new(),
+        raw_text: None,
+    };
+    let res1 = engine
+        .execute("leak-skill", &req, &policy, 10, &BTreeMap::new(), 500, None)
+        .expect("exec 1");
+    assert_eq!(res1.status, ExecutionStatus::EffectsViolation);
+    assert_ne!(res1.record.effects_audit.violations.len(), 0);
+
+    // 3. Dos ejecuciones en el mismo segundo producen run_id distintos
+    let res2 = engine
+        .execute("leak-skill", &req, &policy, 10, &BTreeMap::new(), 500, None)
+        .expect("exec 2");
+    assert_ne!(res1.record.run_id, res2.record.run_id);
+
+    let _ = fs::remove_dir_all(&skill_dir);
+    let _ = fs::remove_dir_all(&state_dir);
 }
 
 fn build_c1_live_manifest(skill_md: &[u8], prog_bytes: &[u8]) -> SkillManifest {
@@ -1530,6 +1697,7 @@ fn build_c1_live_manifest(skill_md: &[u8], prog_bytes: &[u8]) -> SkillManifest {
             },
             adapter: ExecutorAdapterSpec::SkillProgramX1 {
                 program_path: "program.json".to_string(),
+                expect_manifest_sha256: None,
             },
             artifacts: vec![ArtifactRef {
                 path: "program.json".to_string(),

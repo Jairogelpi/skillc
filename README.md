@@ -3,79 +3,108 @@
 [![CI](https://github.com/Jairogelpi/skillc/actions/workflows/ci.yml/badge.svg)](https://github.com/Jairogelpi/skillc/actions/workflows/ci.yml)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#licencia)
 
-**Compilador y optimizador universal de habilidades para agentes de IA.** Busca automáticamente la estrategia de ejecución de menor coste que preserve las capacidades, la calidad y los efectos de la habilidad ([visión](docs/research/C2.00-vision-capability-map.md)).
+**`skillc` es un compilador universal de archivos `SKILL.md` que transforma instrucciones en lenguaje natural en programas híbridos, verificables y progresivamente optimizados, minimizando la dependencia de los modelos de lenguaje sin sacrificar capacidades.**
 
-> Proyecto de investigación en una fase temprana. La API y las representaciones internas cambiarán.
+> Estado actual: **MVP técnico del runtime unificado (C4 cerrado)**. El backend de ejecución, optimización económica (`X0–X5`), compilación de contexto y reutilización verificada está operativo y validado ([C4.06](docs/research/C4.06-mvp-validation.md)). La compilación automática directamente desde `SKILL.md` arbitrarios corresponde a la fase **C5**. No es un sistema listo para producción.
 
-## El problema
-
-Hoy, un agente recibe una habilidad (`SKILL.md`) y un LLM la interpreta paso a paso en **cada** ejecución,
-incluso los pasos que son puramente deterministas: consultar una API o hacer una resta.
-
-`skillc` observa trazas de ejecución reales, analiza las dependencias entre operaciones, separa las
-**deterministas** de las **neuronales** y compila la habilidad a un programa en el que solo los pasos
-que lo necesitan de verdad invocan a un LLM.
+## Arquitectura y visión
 
 ```text
-SKILL.md  ──►  Traza  ──►  skillc  ──►  IR  ──►  Runtime
-(intención)   (evidencia)  (compilador)  (operaciones, dependencias,   (ejecución
-                                          restricciones y efectos)      optimizada)
+SKILL.md (+ trazas opcionales)
+  ──► [C5: Frontend de compilación automática — pendiente]
+  ──► skillc.manifest.json (formato intermedio ejecutable)
+  ──► [C4: SkillEngine — MVP operativo]
+        ├─ Program IR (C1)         · ejecución determinista aislada (Docker / skillc-run)
+        ├─ Capability Registry &   · selección óptima X0–X5 bajo restricciones de
+        │  Strategy Optimizer (C2)   calidad (Wilson), cobertura, latencia, efectos y volumen
+        ├─ Context Compiler &      · proyección de contexto y caché exacta SHA-256
+        │  Reuse Engine (C3)         con invalidación selectiva por dependencias
+        └─ Verification Engine     · verificación contractual, auditoría recursiva de efectos
+                                     y contabilidad de costes/latencias
 ```
 
-**Pregunta de investigación:** ¿cómo identificar y realizar estas transformaciones automáticamente,
-sin que un programador diseñe a mano cada habilidad?
+## Instalación
 
-## Hoja de ruta (fase E1)
-
-Las decisiones de diseño se basan en **trazas de agentes reales**: la muestra pública de
-[SkillsBench](https://arxiv.org/abs/2602.12670) y ejecuciones propias instrumentadas.
-
-| Fase | Objetivo | Estado |
-| :--- | :--- | :--- |
-| E1.01 | Entorno Rust y repositorio | ✅ |
-| E1.02 | Modelo preliminar de trazas | ✅ parcial (congelado) |
-| E1.03 | Adquisición de trazas reales | 🚧 [E1.03.01](docs/research/E1.03.01-adquisicion-de-trazas.md), [E1.03.02](docs/research/E1.03.02-ampliacion-y-codex.md) |
-| E1.04 | Análisis empírico de trazas reales | 🚧 [E1.04.01](docs/research/E1.04.01-instruction-influence.md) (piloto) |
-| E1.05 | Normalización de formatos | ⏳ |
-| E1.06 | Inferencia de dependencias | ⏳ |
-| E1.07 | Detección de operaciones compilables | ⏳ |
-| E1.08 | Síntesis de programas reutilizables | ⏳ |
-| E1.09 | Ejecución sobre entradas nuevas | ⏳ |
-| E1.10 | Benchmark experimental | ⏳ |
-
-## Datos
-
-Los datos en bruto no se versionan. Para reproducir la muestra:
-
-```sh
-python -m venv .venv
-.venv/Scripts/python -m pip install -r scripts/requirements.txt   # en Linux/macOS: .venv/bin/python
-.venv/Scripts/python scripts/fetch_skillsbench_sample.py --sample v2      # v1: 90 trials, v2: 150
-.venv/Scripts/python scripts/characterize_skillsbench_sample.py --sample v2
-```
-
-Los manifiestos de `data/manifests/` fijan la revisión del dataset y el SHA-256 de cada fichero.
-
-## Uso
-
-Requisitos: Rust estable ≥ 1.85 (instalable con [rustup](https://rustup.rs)).
+Requisitos: Rust estable ≥ 1.85 ([rustup](https://rustup.rs)), Python 3.10+ (para ejecutores de ejemplo en Python) y Docker opcionalmente (para aislamiento real `ContainerIsolated` con `skillc-run`).
 
 ```sh
 git clone https://github.com/Jairogelpi/skillc.git
 cd skillc
-cargo run
+cargo build --release --locked
 ```
+
+El binario principal queda en `target/release/skillc` (`target\release\skillc.exe` en Windows). También se conservan los binarios auxiliares de fases anteriores: `skillc-compile`, `skillc-run` y `skillc-optimize`.
+
+## Primeros comandos (MVP)
+
+Ejemplo completo con la habilidad multi-unidad `examples/skills/c4-integrated-demo` (combina `X1` Program IR + `X2` modelo local + `ContextPlan` + `X0` caché persistente):
+
+```sh
+# 1. Registrar la habilidad (verifica SHA-256 de SKILL.md y de todos los artefactos)
+./target/release/skillc register examples/skills/c4-integrated-demo --state .skillc
+
+# 2. Inspeccionar habilidades registradas
+./target/release/skillc inspect --state .skillc
+./target/release/skillc inspect c4-integrated-demo --state .skillc
+
+# 3. Planificar estrategia óptima y guardar el plan vinculado (PlanBinding)
+./target/release/skillc plan c4-integrated-demo --allow-host --out-plan plan.json --state .skillc
+
+# 4. Ejecutar (primera ejecución: miss en X0; segunda ejecución: hit persistente en X0)
+./target/release/skillc execute c4-integrated-demo --allow-host --state .skillc
+./target/release/skillc execute c4-integrated-demo --allow-host --state .skillc
+
+# 5. Consultar explicación de una ejecución y estadísticas acumuladas
+./target/release/skillc explain <run_id> --state .skillc
+./target/release/skillc stats --skill c4-integrated-demo --state .skillc
+
+# 6. Invalidar selectivamente una dependencia externa relevante (sin perder entradas ortogonales)
+./target/release/skillc invalidate --skill c4-integrated-demo --source kb --key rules --state .skillc
+```
+
+> **Nota sobre `--allow-host`:** Por defecto `skillc` rechaza ejecutar subprocesos sin aislamiento de contenedor (`DetectionOnly`). Pasar `--allow-host` autoriza explícitamente la ejecución local en el anfitrión para pruebas y desarrollo, registrando en la auditoría de efectos que la red y los procesos del host no han sido aislados. Para aislamiento real en contenedor con paquetes C1 congelados, suministra `--policy <policy.json>`, `--c1-run-bin`, `--c1-artifact` y `--expect-manifest <sha256>`.
+
+## Códigos de salida de la CLI
+
+| Código | Estado | Significado |
+| :---: | :--- | :--- |
+| `0` | `Completed` / OK | Comando o ejecución completados dentro del contrato |
+| `1` | Error CLI / E/S | Argumentos inválidos, error de lectura/escritura o integridad en registro |
+| `2` | `Rejected` | Rechazo por `RuntimePolicy`, manifiesto, plan obsoleto o permiso insuficiente |
+| `3` | `Abstained` | Ninguna estrategia admisible cumple las restricciones o ejecutores disponibles |
+| `4` | `ExecutorFailed` | Fallo de ejecución en un adaptador |
+| `5` | `VerificationFailed` | La salida no superó el verificador contractual autorizado |
+| `6` | `EffectsViolation` | Auditoría de efectos detectó escrituras o borrados no autorizados |
+| `7` | `Timeout` | Tiempo máximo excedido en un ejecutor |
+
+## Limitaciones explícitas del MVP (C4)
+
+- **Manifiestos manuales en C4:** Actualmente `skillc.manifest.json` se declara manualmente como formato intermedio. La compilación automática directamente desde `SKILL.md` (análisis semántico, descomposición `EXECUTE`/`DECIDE`/`GENERATE`, síntesis de ejecutores y generación del manifiesto) es el objetivo de **C5**.
+- **Sin backend LLM de pago conectado en C4:** Los adaptadores `X3`/`X4`/`X5` operan en modo `unconfigured` o reproducción estrictamente vinculada (evitando consumo de API no autorizado).
+- **Aislamiento local:** Los subprocesos locales con `--allow-host` operan en modo `DetectionOnly` (auditoría recursiva de `skill_dir` tras la ejecución, sin contención de red ni de procesos descendientes fuera de Docker).
+- **Concurrencia local:** El bloqueo `.lock` en `.skillc/` es cooperativo a nivel de máquina local y no sustituye un gestor distribuido de transacciones.
+- **No apto para producción:** MVP técnico de investigación e integración.
+
+## Hoja de ruta
+
+| Fase | Objetivo | Estado |
+| :--- | :--- | :--- |
+| C1 | Compilación determinista a Program IR y ejecución aislada en Docker | ✅ Cerrado |
+| C2 | Capability Registry y Strategy Optimizer (`X0–X5`) con cotas conservadoras | ✅ Cerrado ([C2.02.06](docs/research/C2.02.06-holdout-evaluation.md)) |
+| C3 | Context Compiler y Reuse Engine con invalidación selectiva | ✅ Cerrado ([C3.04](docs/research/C3.04-holdout-evaluation.md)) |
+| C4 | Runtime unificado (`SkillEngine`), persistencia y CLI (`skillc`) | ✅ Cerrado ([C4.06](docs/research/C4.06-mvp-validation.md)) |
+| C5 | Compilador automático de `SKILL.md` (C5.01–C5.08: análisis semántico, descomposición, dependencias, ejecutores, perfilado y manifiesto automático) | ⏳ Siguiente |
+| C6–C8 | Optimización continua, integración universal con agentes y validación externa | ⏳ Pendiente |
 
 ## Desarrollo
 
 ```sh
-cargo fmt --all            # formato
-cargo clippy --all-targets # lints (en CI con -D warnings)
-cargo test                 # pruebas
+cargo fmt --all --check
+cargo clippy --all-targets --locked -- -D warnings
+cargo test --locked
 ```
 
-Consulta [CONTRIBUTING.md](CONTRIBUTING.md) para las convenciones de commits y el flujo de trabajo,
-y [CHANGELOG.md](CHANGELOG.md) para el historial de cambios.
+Consulta [CONTRIBUTING.md](CONTRIBUTING.md) para las convenciones de commits y [CHANGELOG.md](CHANGELOG.md) para el historial detallado.
 
 ## Licencia
 

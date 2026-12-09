@@ -56,6 +56,9 @@ pub enum ExecutorAdapterSpec {
     SkillProgramX1 {
         /// Ruta relativa al JSON de `SkillProgram` (debe figurar en `artifacts` con SHA-256).
         program_path: String,
+        /// SHA-256 esperado del `manifest.json` del paquete congelado C1 (opcional; C4.06).
+        #[serde(default)]
+        expect_manifest_sha256: Option<String>,
     },
     /// Subproceso determinista local (`X1`) o modelo/reglas locales (`X2`).
     Subprocess {
@@ -524,7 +527,7 @@ fn verify_executor_artifacts(
     }
 
     match &mex.adapter {
-        ExecutorAdapterSpec::SkillProgramX1 { program_path } => {
+        ExecutorAdapterSpec::SkillProgramX1 { program_path, .. } => {
             let norm = normalize_rel_key(program_path);
             if !verified_paths.contains(&norm) {
                 return Err(ManifestError::UnverifiedAdapterArtifact {

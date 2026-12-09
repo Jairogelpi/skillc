@@ -23,7 +23,9 @@ use crate::engine::{
     AgentX5Adapter, DockerC1RuntimeRunner, LlmAdapter, LocalC1ProgramRunner, PlannedExecution,
     SkillEngine, SkillProgramAdapter, SubprocessAdapter, UnitExecutorAdapter,
 };
-use crate::manifest::{IsolationCapability, PlanBinding, RuntimePolicy, SkillRequest};
+use crate::manifest::{
+    ExecutionStatus, IsolationCapability, PlanBinding, RuntimePolicy, SkillRequest,
+};
 use crate::registry::{Effect, UnitId};
 use crate::reuse::{ChangeEvent, RuntimeVerifierRegistry};
 use crate::state::StateStore;
@@ -40,26 +42,88 @@ Uso:
   skillc stats [--skill <skill_id>] [--state <dir>]
   skillc invalidate [--skill <skill_id>] (--source <src> [--key <k>] | --unit <unit_id>) [--state <dir>]";
 
-/// Ejecuta la CLI con los argumentos recibidos (sin incluir `argv[0]`) y devuelve el texto de salida.
+/// Salida de la CLI con código de salida semántico (C4.06 §3.4).
+///
+/// Códigos de salida:
+/// - `0`: `Completed` o comando de gestión exitoso
+/// - `1`: error de CLI / argumentos / E/S
+/// - `2`: `Rejected` (plan obsoleto, integridad o política)
+/// - `3`: `Abstained` (sin estrategia admisible o adaptador no disponible)
+/// - `4`: `ExecutorFailed`
+/// - `5`: `VerificationFailed`
+/// - `6`: `EffectsViolation`
+/// - `7`: `Timeout`
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct CliOutput {
+    /// Salida JSON o texto de ayuda para stdout.
+    pub stdout: String,
+    /// Código de salida semántico del proceso.
+    pub exit_code: u8,
+}
+
+/// Mapea un [`ExecutionStatus`] a su código de salida semántico de la CLI (C4.06 §3.4).
+#[must_use]
+pub const fn status_exit_code(status: ExecutionStatus) -> u8 {
+    match status {
+        ExecutionStatus::Completed => 0,
+        ExecutionStatus::Rejected => 2,
+        ExecutionStatus::Abstained => 3,
+        ExecutionStatus::ExecutorFailed => 4,
+        ExecutionStatus::VerificationFailed => 5,
+        ExecutionStatus::EffectsViolation => 6,
+        ExecutionStatus::Timeout => 7,
+    }
+}
+
+/// Ejecuta la CLI y devuelve [`CliOutput`] con stdout y código de salida semántico.
+///
+/// # Errors
+/// Devuelve un mensaje legible si faltan argumentos o falla una operación de E/S/registro.
+pub fn run_cli_with_exit(args: &[String]) -> Result<CliOutput, String> {
+    let Some(cmd) = args.first().map(String::as_str) else {
+        return Ok(CliOutput {
+            stdout: USAGE.to_string(),
+            exit_code: 0,
+        });
+    };
+    let rest = &args[1..];
+    match cmd {
+        "-h" | "--help" | "help" => Ok(CliOutput {
+            stdout: USAGE.to_string(),
+            exit_code: 0,
+        }),
+        "register" => Ok(CliOutput {
+            stdout: cmd_register(rest)?,
+            exit_code: 0,
+        }),
+        "inspect" => Ok(CliOutput {
+            stdout: cmd_inspect(rest)?,
+            exit_code: 0,
+        }),
+        "plan" => cmd_plan(rest),
+        "execute" => cmd_execute(rest),
+        "explain" => Ok(CliOutput {
+            stdout: cmd_explain(rest)?,
+            exit_code: 0,
+        }),
+        "stats" => Ok(CliOutput {
+            stdout: cmd_stats(rest)?,
+            exit_code: 0,
+        }),
+        "invalidate" => Ok(CliOutput {
+            stdout: cmd_invalidate(rest)?,
+            exit_code: 0,
+        }),
+        other => Err(format!("subcomando desconocido: '{other}'\n\n{USAGE}")),
+    }
+}
+
+/// Ejecuta la CLI devolviendo solo stdout (compatibilidad con pruebas).
 ///
 /// # Errors
 /// Devuelve un mensaje legible si faltan argumentos o falla alguna operación del motor.
 pub fn run_cli(args: &[String]) -> Result<String, String> {
-    let Some(cmd) = args.first().map(String::as_str) else {
-        return Ok(USAGE.to_string());
-    };
-    let rest = &args[1..];
-    match cmd {
-        "-h" | "--help" | "help" => Ok(USAGE.to_string()),
-        "register" => cmd_register(rest),
-        "inspect" => cmd_inspect(rest),
-        "plan" => cmd_plan(rest),
-        "execute" => cmd_execute(rest),
-        "explain" => cmd_explain(rest),
-        "stats" => cmd_stats(rest),
-        "invalidate" => cmd_invalidate(rest),
-        other => Err(format!("subcomando desconocido: '{other}'\n\n{USAGE}")),
-    }
+    run_cli_with_exit(args).map(|o| o.stdout)
 }
 
 fn default_verifiers() -> RuntimeVerifierRegistry {
@@ -107,13 +171,14 @@ fn build_engine(
     allow_host: bool,
     c1_run_bin: Option<PathBuf>,
     c1_artifact: Option<PathBuf>,
+    expect_manifest_sha256: Option<String>,
 ) -> SkillEngine {
     let c1_adapter = match (c1_run_bin, c1_artifact) {
         (Some(bin), Some(art)) => {
             SkillProgramAdapter::with_runner(Box::new(DockerC1RuntimeRunner {
                 skillc_run_bin: bin,
                 artifact_dir: art,
-                expect_manifest_sha256: None,
+                expect_manifest_sha256,
                 timeout_secs: 120,
             }))
         }
@@ -211,7 +276,7 @@ fn cmd_register(args: &[String]) -> Result<String, String> {
     let dir = first_positional(args)
         .ok_or_else(|| "uso: skillc register <skill_dir> [--state <dir>]".to_string())?;
     let state_dir = state_dir_from(args)?;
-    let engine = build_engine(&state_dir, false, None, None);
+    let engine = build_engine(&state_dir, false, None, None, None);
     let reg = engine
         .register_skill(Path::new(dir))
         .map_err(|e| format!("error al registrar '{dir}': {e}"))?;
@@ -280,7 +345,7 @@ fn cmd_inspect(args: &[String]) -> Result<String, String> {
     .map_err(|e| e.to_string())
 }
 
-fn cmd_plan(args: &[String]) -> Result<String, String> {
+fn cmd_plan(args: &[String]) -> Result<CliOutput, String> {
     let skill_id = first_positional(args)
         .ok_or_else(|| "uso: skillc plan <skill_id> [opciones]".to_string())?;
     let state_dir = state_dir_from(args)?;
@@ -293,10 +358,28 @@ fn cmd_plan(args: &[String]) -> Result<String, String> {
     let policy = load_policy(args, allow_host)?;
     let ext = load_ext_state(args)?;
 
-    let engine = build_engine(&state_dir, allow_host, None, None);
-    let planned = engine
-        .plan(skill_id, &request, &policy, horizon, &ext)
-        .map_err(|e| e.to_string())?;
+    let c1_bin = parse_flag_value(args, "--c1-run-bin")?.map(PathBuf::from);
+    let c1_art = parse_flag_value(args, "--c1-artifact")?.map(PathBuf::from);
+    let expect_manifest = parse_flag_value(args, "--expect-manifest")?;
+    let engine = build_engine(&state_dir, allow_host, c1_bin, c1_art, expect_manifest);
+    let planned = match engine.plan(skill_id, &request, &policy, horizon, &ext) {
+        Ok(p) => p,
+        Err(
+            e @ (crate::engine::EngineError::PolicyBlocked(_)
+            | crate::engine::EngineError::Manifest(_)),
+        ) => {
+            let stdout = serde_json::to_string_pretty(&json!({
+                "decision": "rejected",
+                "error": e.to_string(),
+            }))
+            .map_err(|err| err.to_string())?;
+            return Ok(CliOutput {
+                stdout,
+                exit_code: status_exit_code(ExecutionStatus::Rejected),
+            });
+        }
+        Err(e) => return Err(e.to_string()),
+    };
 
     match planned {
         PlannedExecution::Selected {
@@ -306,22 +389,32 @@ fn cmd_plan(args: &[String]) -> Result<String, String> {
                 let bytes = serde_json::to_vec_pretty(&binding).map_err(|e| e.to_string())?;
                 fs::write(&out_path, bytes).map_err(|e| format!("{out_path}: {e}"))?;
             }
-            serde_json::to_string_pretty(&json!({
+            let stdout = serde_json::to_string_pretty(&json!({
                 "decision": "selected",
                 "binding": binding,
                 "outcome": outcome,
             }))
-            .map_err(|e| e.to_string())
+            .map_err(|e| e.to_string())?;
+            Ok(CliOutput {
+                stdout,
+                exit_code: 0,
+            })
         }
-        PlannedExecution::Abstained { outcome } => serde_json::to_string_pretty(&json!({
-            "decision": "abstained",
-            "outcome": outcome,
-        }))
-        .map_err(|e| e.to_string()),
+        PlannedExecution::Abstained { outcome } => {
+            let stdout = serde_json::to_string_pretty(&json!({
+                "decision": "abstained",
+                "outcome": outcome,
+            }))
+            .map_err(|e| e.to_string())?;
+            Ok(CliOutput {
+                stdout,
+                exit_code: status_exit_code(ExecutionStatus::Abstained),
+            })
+        }
     }
 }
 
-fn cmd_execute(args: &[String]) -> Result<String, String> {
+fn cmd_execute(args: &[String]) -> Result<CliOutput, String> {
     let skill_id = first_positional(args)
         .ok_or_else(|| "uso: skillc execute <skill_id> [opciones]".to_string())?;
     let state_dir = state_dir_from(args)?;
@@ -342,8 +435,9 @@ fn cmd_execute(args: &[String]) -> Result<String, String> {
     };
     let c1_bin = parse_flag_value(args, "--c1-run-bin")?.map(PathBuf::from);
     let c1_art = parse_flag_value(args, "--c1-artifact")?.map(PathBuf::from);
+    let expect_manifest = parse_flag_value(args, "--expect-manifest")?;
 
-    let engine = build_engine(&state_dir, allow_host, c1_bin, c1_art);
+    let engine = build_engine(&state_dir, allow_host, c1_bin, c1_art, expect_manifest);
     let res = engine
         .execute(
             skill_id,
@@ -372,7 +466,7 @@ fn cmd_execute(args: &[String]) -> Result<String, String> {
         })
         .collect();
 
-    serde_json::to_string_pretty(&json!({
+    let stdout = serde_json::to_string_pretty(&json!({
         "run_id": res.record.run_id,
         "status": res.status,
         "execution_mode": res.execution_mode,
@@ -382,7 +476,11 @@ fn cmd_execute(args: &[String]) -> Result<String, String> {
         "effects_audit": res.record.effects_audit,
         "explanation": res.record.explanation,
     }))
-    .map_err(|e| e.to_string())
+    .map_err(|e| e.to_string())?;
+    Ok(CliOutput {
+        stdout,
+        exit_code: status_exit_code(res.status),
+    })
 }
 
 fn cmd_explain(args: &[String]) -> Result<String, String> {
@@ -473,7 +571,7 @@ fn cmd_invalidate(args: &[String]) -> Result<String, String> {
         );
     };
 
-    let engine = build_engine(&state_dir, false, None, None);
+    let engine = build_engine(&state_dir, false, None, None, None);
     let invalidated = engine
         .invalidate_cache(skill_id.as_deref(), &event)
         .map_err(|e| e.to_string())?;

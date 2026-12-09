@@ -16,6 +16,7 @@ mod tests;
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::Path;
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::{Instant, SystemTime, UNIX_EPOCH};
 
 use serde_json::Value;
@@ -47,8 +48,16 @@ pub use adapters::{
     AdapterError, AgentX5Adapter, C1IsolatedRunner, DEFAULT_SUBPROCESS_TIMEOUT_MS,
     DockerC1RuntimeRunner, IsolatedSubprocessRunner, LlmAdapter, LocalC1ProgramRunner,
     MaterializedContext, SkillProgramAdapter, SubprocessAdapter, UnitExecutionInput,
-    UnitExecutionOutput, UnitExecutorAdapter, strict_replay_key,
+    UnitExecutionOutput, UnitExecutorAdapter, materialized_context_sha256, strict_replay_key,
 };
+
+static RUN_ID_SEQ: AtomicU64 = AtomicU64::new(1);
+
+fn unique_run_id(skill_id: &str, now_epoch_secs: u64) -> String {
+    let ts = now_epoch_secs_fallback(now_epoch_secs);
+    let seq = RUN_ID_SEQ.fetch_add(1, Ordering::Relaxed);
+    format!("run-{skill_id}-{ts}-{}-{seq}", std::process::id())
+}
 
 /// Proveedor de observaciones del estado externo para comprobación TOCTOU real (C4.03 P1).
 ///
@@ -243,13 +252,35 @@ impl SkillEngine {
 
     /// Aplica un evento de invalidación selectiva sobre la caché exacta de `skill_id` (o todas si `None`).
     ///
+    /// C4.06 §3.3: adquiere el mismo bloqueo de ejecución (`acquire_execution_lock`) que `execute()`
+    /// para impedir que una ejecución concurrente restaure entradas recién invalidadas.
+    ///
     /// # Errors
-    /// Devuelve [`EngineError::State`] si falla el bloqueo o la escritura atómica.
+    /// Devuelve [`EngineError::State`] si una ejecución está activa (`Locked`) o falla el disco.
     pub fn invalidate_cache(
         &self,
         skill_id: Option<&str>,
         event: &ChangeEvent,
     ) -> Result<usize, EngineError> {
+        let _locks = if let Some(id) = skill_id {
+            vec![
+                self.state_store
+                    .acquire_execution_lock(id)
+                    .map_err(EngineError::State)?,
+            ]
+        } else {
+            let state = self.state_store.load().map_err(EngineError::State)?;
+            let mut locks = Vec::new();
+            for id in state.skills.keys() {
+                locks.push(
+                    self.state_store
+                        .acquire_execution_lock(id)
+                        .map_err(EngineError::State)?,
+                );
+            }
+            locks
+        };
+
         self.state_store
             .update(|st| {
                 let mut total = 0usize;
@@ -419,11 +450,7 @@ impl SkillEngine {
         let execution_mode = dominant_mode(&topo_run.outputs, &topo_run.attempts);
 
         let record = ExecutionRecord {
-            run_id: format!(
-                "run-{}-{}",
-                skill_id,
-                now_epoch_secs_fallback(now_epoch_secs)
-            ),
+            run_id: unique_run_id(skill_id, now_epoch_secs),
             skill_id: skill_id.to_string(),
             status: topo_run.status,
             execution_mode,
@@ -744,7 +771,20 @@ impl SkillEngine {
             }
         }
         let after_snap = snapshot_directory(&registered.source_dir);
-        let effects_audit = build_effects_audit(policy, &before_snap, &after_snap, &outputs);
+        let effects_audit = build_effects_audit(
+            policy,
+            &registered.manifest,
+            &before_snap,
+            &after_snap,
+            &outputs,
+        );
+        if !effects_audit.violations.is_empty() && final_status == ExecutionStatus::Completed {
+            final_status = ExecutionStatus::EffectsViolation;
+            notes.push(format!(
+                "auditoría de efectos detectó infracciones: {:?}",
+                effects_audit.violations
+            ));
+        }
         Ok(TopologicalRun {
             status: final_status,
             outputs,
@@ -1570,21 +1610,34 @@ fn uses_cache_only_directly(
 
 fn snapshot_directory(dir: &Path) -> Snapshot {
     let mut snap = Snapshot::new();
-    if let Ok(entries) = fs::read_dir(dir) {
+    snapshot_directory_recursive(dir, dir, &mut snap);
+    snap
+}
+
+fn snapshot_directory_recursive(root: &Path, current: &Path, snap: &mut Snapshot) {
+    if let Ok(entries) = fs::read_dir(current) {
         for entry in entries.flatten() {
             let path = entry.path();
-            if path.is_file() {
-                if let (Some(name), Ok(bytes)) = (entry.file_name().to_str(), fs::read(&path)) {
-                    snap.insert(name.to_string(), sha256::hex(&bytes));
+            if path.is_dir() {
+                if let Some(name) = entry.file_name().to_str() {
+                    if name == ".git" || name == "__pycache__" || name == ".skillc" {
+                        continue;
+                    }
+                }
+                snapshot_directory_recursive(root, &path, snap);
+            } else if path.is_file() {
+                if let (Ok(rel), Ok(bytes)) = (path.strip_prefix(root), fs::read(&path)) {
+                    let key = rel.to_string_lossy().replace('\\', "/");
+                    snap.insert(key, sha256::hex(&bytes));
                 }
             }
         }
     }
-    snap
 }
 
 fn build_effects_audit(
     policy: &RuntimePolicy,
+    manifest: &SkillManifest,
     before: &Snapshot,
     after: &Snapshot,
     outputs: &BTreeMap<UnitId, UnitExecutionOutput>,
@@ -1593,6 +1646,8 @@ fn build_effects_audit(
     let mut observed = Vec::new();
     let mut unchecked = Vec::new();
     let mut violations = Vec::new();
+    let mut all_units_enforced =
+        !outputs.is_empty() && policy.isolation >= IsolationCapability::ContainerIsolated;
 
     for (uid, out) in outputs {
         if let Some(sub) = &out.effects_audit {
@@ -1600,6 +1655,11 @@ fn build_effects_audit(
             observed.extend(sub.observed.iter().map(|o| format!("{uid}:{o}")));
             unchecked.extend(sub.unchecked.iter().cloned());
             violations.extend(sub.violations.iter().cloned());
+            if sub.enforcement_level < EffectEnforcement::Enforced {
+                all_units_enforced = false;
+            }
+        } else if !out.cache_hit {
+            all_units_enforced = false;
         }
     }
 
@@ -1616,16 +1676,30 @@ fn build_effects_audit(
         }
     }
     observed.push(format!(
-        "skill_dir_snapshot:changed={changed:?},deleted={deleted:?}"
+        "skill_dir_recursive_snapshot:changed={changed:?},deleted={deleted:?}"
     ));
 
-    let enforcement_level =
-        if policy.isolation >= IsolationCapability::ContainerIsolated && !prevented.is_empty() {
-            EffectEnforcement::Enforced
-        } else {
-            unchecked.push("host_network_and_process_isolation_not_prevented".to_string());
-            EffectEnforcement::ObservedOnly
-        };
+    let any_write_allowed = manifest.units.iter().any(|u| {
+        u.contract.allowed_effects.iter().any(|e| {
+            matches!(
+                e,
+                Effect::WriteOutput | Effect::ModifyInput | Effect::ModifyAux
+            )
+        })
+    });
+    if !any_write_allowed && (!changed.is_empty() || !deleted.is_empty()) {
+        violations.push(format!(
+            "mutaciones no autorizadas en skill_dir: changed={changed:?}, deleted={deleted:?}"
+        ));
+    }
+
+    // C4.06 §3.2: cumplimiento global conservador (nivel más débil de las unidades ejecutadas)
+    let enforcement_level = if all_units_enforced && !prevented.is_empty() {
+        EffectEnforcement::Enforced
+    } else {
+        unchecked.push("host_network_and_process_isolation_not_prevented".to_string());
+        EffectEnforcement::ObservedOnly
+    };
 
     EffectsAuditSummary {
         enforcement_level,
@@ -1756,11 +1830,7 @@ fn build_non_exec_record(
         external_state_sha256: String::new(),
     });
     ExecutionRecord {
-        run_id: format!(
-            "run-{}-{}",
-            registered.manifest.skill_id,
-            now_epoch_secs_fallback(0)
-        ),
+        run_id: unique_run_id(&registered.manifest.skill_id, 0),
         skill_id: registered.manifest.skill_id.clone(),
         status,
         execution_mode: ExecutionMode::Unconfigured,
