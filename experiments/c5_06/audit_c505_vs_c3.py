@@ -63,13 +63,39 @@ def evidence_recall(text: str, expected: list[str]) -> tuple[int, int, float]:
     return found, len(expected), round(found / len(expected), 4)
 
 
-def run_prep_script_local(script_path: Path, stdin_obj: dict) -> str:
-    """Ejecuta el preprocesador ya generado de C5.05 solo para auditar su salida (0 modificaciones)."""
+DOCKER_IMAGE = "ghcr.io/astral-sh/uv:python3.13-bookworm-slim"
+
+
+def run_prep_script_docker(work_dir: Path, rel_script: str, stdin_obj: dict, extra_rw_dir: Path | None = None) -> str:
+    """Ejecuta el preprocesador generado de C5.05 bajo aislamiento Docker (--network none --read-only, sin API key)."""
+    cmd = [
+        "docker",
+        "run",
+        "--rm",
+        "-i",
+        "--network",
+        "none",
+        "--read-only",
+        "--memory",
+        "256m",
+        "--cpus",
+        "1",
+        "-v",
+        f"{str(work_dir.resolve())}:/work:ro",
+        "-w",
+        "/work",
+    ]
+    if extra_rw_dir is not None:
+        cmd.extend(["-v", f"{str(extra_rw_dir.resolve())}:/cache:rw"])
+    cmd.extend([DOCKER_IMAGE, "python3", rel_script])
+    import os
+    clean_env = {k: v for k, v in os.environ.items() if "ANTHROPIC" not in k.upper()}
     proc = subprocess.run(
-        [sys.executable, str(script_path)],
+        cmd,
         input=json.dumps(stdin_obj, ensure_ascii=False).encode("utf-8"),
         capture_output=True,
-        timeout=15,
+        env=clean_env,
+        timeout=30,
     )
     if proc.returncode != 0:
         return f"__ERROR__: {proc.stderr.decode('utf-8', 'replace').strip()[:200]}"
@@ -118,27 +144,37 @@ def main() -> None:
         str_f, str_n, str_rec = evidence_recall(c["struct_ctx"], exp)
         cmp_f, cmp_n, cmp_rec = evidence_recall(c["compiled_ctx"], exp)
 
-        # Ejecutar preprocesadores generados en C5.05 (SIN modificarlos) para medir pérdida exacta
-        cand_b_out = run_prep_script_local(
-            C505_COMPILED / "artifacts/cand_b_prep.py",
+        # Ejecutar preprocesadores generados en C5.05 bajo aislamiento Docker (SIN modificarlos)
+        tmp_cache = Path.cwd() / "tmp_audit_cache"
+        tmp_cache.mkdir(parents=True, exist_ok=True)
+        cand_b_out = run_prep_script_docker(
+            C505_COMPILED,
+            "artifacts/cand_b_prep.py",
             {"included_inputs": inp, "included_upstream": {}},
         )
-        cand_c_out = run_prep_script_local(
-            C505_COMPILED / "artifacts/cand_c_prep.py",
+        cand_c_out = run_prep_script_docker(
+            C505_COMPILED,
+            "artifacts/cand_c_prep.py",
             {"included_inputs": inp, "included_upstream": {}},
         )
-        b2_out = run_prep_script_local(
-            C505_B2 / "b2_solver.py",
-            {"phase": "prepare", "input": inp, "cache_dir": str(Path.cwd() / "tmp_audit_cache")},
+        b2_out = run_prep_script_docker(
+            C505_B2,
+            "b2_solver.py",
+            {"phase": "prepare", "input": inp, "cache_dir": "/cache"},
+            extra_rw_dir=tmp_cache,
         )
 
         cb_f, cb_n, cb_rec = evidence_recall(cand_b_out, exp)
         cc_f, cc_n, cc_rec = evidence_recall(cand_c_out, exp)
         b2_f, b2_n, b2_rec = evidence_recall(b2_out, exp)
 
-        # Verificar dónde aparece el nombre comercial vs alias en std_ctx y en DATA/{product}.json
-        prod_file = DATA_DIR / f"{c['product']}.json"
+        # Verificar ruta real DATA/products/<Product>.json + DATA/metadata/employee.json
+        prod_file = DATA_DIR / "products" / f"{c['product']}.json"
+        emp_file = DATA_DIR / "metadata" / "employee.json"
         prod_raw = prod_file.read_text(encoding="utf-8") if prod_file.exists() else ""
+        emp_raw = emp_file.read_text(encoding="utf-8") if emp_file.exists() else ""
+        full_prod_f, full_prod_n, full_prod_rec = evidence_recall(prod_raw, exp)
+        full_plus_emp_f, full_plus_emp_n, full_plus_emp_rec = evidence_recall(prod_raw + "\n" + emp_raw, exp)
         alias_std = check_alias_in_text(c["product"], c["evidence_note"], c["std_ctx"])
         alias_prod = check_alias_in_text(c["product"], c["evidence_note"], prod_raw)
 
@@ -165,6 +201,8 @@ def main() -> None:
                     "b2_out": len(b2_out),
                 },
                 "expected_recall_in_context": {
+                    "full_product_json": {"found": full_prod_f, "total": full_prod_n, "recall": full_prod_rec},
+                    "full_product_plus_employee_json": {"found": full_plus_emp_f, "total": full_plus_emp_n, "recall": full_plus_emp_rec},
                     "std_ctx": {"found": std_f, "total": std_n, "recall": std_rec},
                     "struct_ctx": {"found": str_f, "total": str_n, "recall": str_rec},
                     "compiled_ctx_c3": {"found": cmp_f, "total": cmp_n, "recall": cmp_rec},
@@ -189,7 +227,7 @@ def main() -> None:
     # Agregados SOLO sobre consultas con respuesta NO vacía (n=7)
     non_empty = [x for x in audit_cases if not x["is_empty_expected"]]
     agg = {}
-    for stage in ["std_ctx", "struct_ctx", "compiled_ctx_c3", "cand_b_prep_c505", "cand_c_prep_c505", "b2_prepare_c505"]:
+    for stage in ["full_product_json", "full_product_plus_employee_json", "std_ctx", "struct_ctx", "compiled_ctx_c3", "cand_b_prep_c505", "cand_c_prep_c505", "b2_prepare_c505"]:
         f_sum = sum(x["expected_recall_in_context"][stage]["found"] for x in non_empty)
         t_sum = sum(x["expected_recall_in_context"][stage]["total"] for x in non_empty)
         mean_rec = sum(x["expected_recall_in_context"][stage]["recall"] for x in non_empty) / len(non_empty)

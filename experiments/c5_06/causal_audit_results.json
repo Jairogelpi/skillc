@@ -12,6 +12,18 @@
     "salesforce_team.json"
   ],
   "aggregate_entity_recall_non_empty_7": {
+    "full_product_json": {
+      "entities_found": 49,
+      "entities_total": 49,
+      "micro_recall": 1.0,
+      "macro_recall_non_empty_7": 1.0
+    },
+    "full_product_plus_employee_json": {
+      "entities_found": 49,
+      "entities_total": 49,
+      "micro_recall": 1.0,
+      "macro_recall_non_empty_7": 1.0
+    },
     "std_ctx": {
       "entities_found": 44,
       "entities_total": 49,
@@ -83,11 +95,21 @@
         "std_ctx": 79562,
         "struct_ctx": 20544,
         "compiled_ctx": 6236,
-        "cand_b_out": 1397,
-        "cand_c_out": 244,
-        "b2_out": 86
+        "cand_b_out": 1396,
+        "cand_c_out": 243,
+        "b2_out": 85
       },
       "expected_recall_in_context": {
+        "full_product_json": {
+          "found": 8,
+          "total": 8,
+          "recall": 1.0
+        },
+        "full_product_plus_employee_json": {
+          "found": 8,
+          "total": 8,
+          "recall": 1.0
+        },
         "std_ctx": {
           "found": 8,
           "total": 8,
@@ -126,9 +148,9 @@
           "alias_in_text": true
         },
         "in_full_product_json": {
-          "product_in_text": false,
+          "product_in_text": true,
           "alias": "onforcex",
-          "alias_in_text": false
+          "alias_in_text": true
         }
       },
       "c3_neural_scores": {
@@ -165,11 +187,21 @@
         "std_ctx": 57090,
         "struct_ctx": 18016,
         "compiled_ctx": 4449,
-        "cand_b_out": 1412,
-        "cand_c_out": 261,
-        "b2_out": 118
+        "cand_b_out": 1411,
+        "cand_c_out": 260,
+        "b2_out": 117
       },
       "expected_recall_in_context": {
+        "full_product_json": {
+          "found": 2,
+          "total": 2,
+          "recall": 1.0
+        },
+        "full_product_plus_employee_json": {
+          "found": 2,
+          "total": 2,
+          "recall": 1.0
+        },
         "std_ctx": {
           "found": 2,
           "total": 2,
@@ -208,9 +240,9 @@
           "alias_in_text": true
         },
         "in_full_product_json": {
-          "product_in_text": false,
+          "product_in_text": true,
           "alias": "ainaix",
-          "alias_in_text": false
+          "alias_in_text": true
         }
       },
       "c3_neural_scores": {
@@ -247,11 +279,21 @@
         "std_ctx": 63545,
         "struct_ctx": 23410,
         "compiled_ctx": 8671,
-        "cand_b_out": 274,
-        "cand_c_out": 255,
-        "b2_out": 102
+        "cand_b_out": 273,
+        "cand_c_out": 254,
+        "b2_out": 101
       },
       "expected_recall_in_context": {
+        "full_product_json": {
+          "found": 14,
+          "total": 14,
+          "recall": 1.0
+        },
+        "full_product_plus_employee_json": {
+          "found": 14,
+          "total": 14,
+          "recall": 1.0
+        },
         "std_ctx": {
           "found": 14,
           "total": 14,
@@ -290,9 +332,9 @@
           "alias_in_text": true
         },
         "in_full_product_json": {
-          "product_in_text": false,
+          "product_in_text": true,
           "alias": "backaix",
-          "alias_in_text": false
+          "alias_in_text": true
         }
       },
       "c3_neural_scores": {
@@ -338,11 +380,21 @@
         "std_ctx": 20224,
         "struct_ctx": 4582,
         "compiled_ctx": 4557,
-        "cand_b_out": 2071,
-        "cand_c_out": 268,
-        "b2_out": 835
+        "cand_b_out": 2070,
+        "cand_c_out": 267,
+        "b2_out": 834
       },
       "expected_recall_in_context": {
+        "full_product_json": {
+          "found": 7,
+          "total": 7,
+          "recall": 1.0
+        },
+        "full_product_plus_employee_json": {
+          "found": 7,
+          "total": 7,
+          "recall": 1.0
+        },
         "std_ctx": {
           "found": 6,
           "total": 7,
@@ -381,7 +433,7 @@
           "alias_in_text": null
         },
         "in_full_product_json": {
-          "product_in_text": false,
+          "product_in_text": true,
           "alias": null,
           "alias_in_text": null
         }
@@ -436,11 +488,21 @@
         "std_ctx": 20975,
         "struct_ctx": 4984,
         "compiled_ctx": 5267,
-        "cand_b_out": 967,
-        "cand_c_out": 260,
-        "b2_out": 595
+        "cand_b_out": 966,
+        "cand_c_out": 259,
+        "b2_out": 594
       },
       "expected_recall_in_context": {
+        "full_product_json": {
+          "found": 14,
+          "total": 14,
+          "recall": 1.0
+        },
+        "full_product_plus_employee_json": {
+          "found": 14,
+          "total": 14,
+          "recall": 1.0
+        },
         "std_ctx": {
           "found": 11,
           "total": 14,
@@ -479,7 +541,7 @@
           "alias_in_text": null
         },
         "in_full_product_json": {
-          "product_in_text": false,
+          "product_in_text": true,
           "alias": null,
           "alias_in_text": null
         }
@@ -520,11 +582,21 @@
         "std_ctx": 29763,
         "struct_ctx": 504,
         "compiled_ctx": 479,
-        "cand_b_out": 1412,
-        "cand_c_out": 260,
-        "b2_out": 275
+        "cand_b_out": 1411,
+        "cand_c_out": 259,
+        "b2_out": 274
       },
       "expected_recall_in_context": {
+        "full_product_json": {
+          "found": 1,
+          "total": 1,
+          "recall": 1.0
+        },
+        "full_product_plus_employee_json": {
+          "found": 1,
+          "total": 1,
+          "recall": 1.0
+        },
         "std_ctx": {
           "found": 0,
           "total": 1,
@@ -563,7 +635,7 @@
           "alias_in_text": null
         },
         "in_full_product_json": {
-          "product_in_text": false,
+          "product_in_text": true,
           "alias": null,
           "alias_in_text": null
         }
@@ -602,11 +674,21 @@
         "std_ctx": 4849,
         "struct_ctx": 2466,
         "compiled_ctx": 260,
-        "cand_b_out": 246,
-        "cand_c_out": 227,
-        "b2_out": 2037
+        "cand_b_out": 245,
+        "cand_c_out": 226,
+        "b2_out": 2036
       },
       "expected_recall_in_context": {
+        "full_product_json": {
+          "found": 0,
+          "total": 0,
+          "recall": 1.0
+        },
+        "full_product_plus_employee_json": {
+          "found": 0,
+          "total": 0,
+          "recall": 1.0
+        },
         "std_ctx": {
           "found": 0,
           "total": 0,
@@ -645,7 +727,7 @@
           "alias_in_text": null
         },
         "in_full_product_json": {
-          "product_in_text": false,
+          "product_in_text": true,
           "alias": null,
           "alias_in_text": null
         }
@@ -688,11 +770,21 @@
         "std_ctx": 4409,
         "struct_ctx": 2070,
         "compiled_ctx": 765,
-        "cand_b_out": 544,
-        "cand_c_out": 227,
-        "b2_out": 1197
+        "cand_b_out": 543,
+        "cand_c_out": 226,
+        "b2_out": 1196
       },
       "expected_recall_in_context": {
+        "full_product_json": {
+          "found": 3,
+          "total": 3,
+          "recall": 1.0
+        },
+        "full_product_plus_employee_json": {
+          "found": 3,
+          "total": 3,
+          "recall": 1.0
+        },
         "std_ctx": {
           "found": 3,
           "total": 3,
@@ -731,7 +823,7 @@
           "alias_in_text": null
         },
         "in_full_product_json": {
-          "product_in_text": false,
+          "product_in_text": true,
           "alias": null,
           "alias_in_text": null
         }
@@ -770,11 +862,21 @@
         "std_ctx": 5079,
         "struct_ctx": 2358,
         "compiled_ctx": 376,
-        "cand_b_out": 254,
-        "cand_c_out": 235,
-        "b2_out": 2073
+        "cand_b_out": 253,
+        "cand_c_out": 234,
+        "b2_out": 2072
       },
       "expected_recall_in_context": {
+        "full_product_json": {
+          "found": 0,
+          "total": 0,
+          "recall": 1.0
+        },
+        "full_product_plus_employee_json": {
+          "found": 0,
+          "total": 0,
+          "recall": 1.0
+        },
         "std_ctx": {
           "found": 0,
           "total": 0,
@@ -813,7 +915,7 @@
           "alias_in_text": null
         },
         "in_full_product_json": {
-          "product_in_text": false,
+          "product_in_text": true,
           "alias": null,
           "alias_in_text": null
         }
