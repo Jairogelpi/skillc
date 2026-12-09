@@ -41,8 +41,17 @@ def call_anthropic(api_key: str, model: str, prompt: str) -> dict:
         method="POST",
     )
     t0 = time.perf_counter()
-    with urllib.request.urlopen(req, timeout=120) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
+    last_err: Exception | None = None
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=120) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            break
+        except Exception as exc:
+            last_err = exc
+            if attempt == 2:
+                raise
+            time.sleep(2.0 * (attempt + 1))
     elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 1)
     usage = data.get("usage", {})
     in_tok = int(usage.get("input_tokens", 0))

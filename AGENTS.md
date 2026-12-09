@@ -93,7 +93,7 @@ Reorganizada el 2026-12-07 para empezar por trazas reales antes de seguir diseñ
 | **C3.00** | **Arquitectura de Context Compiler y Reuse Engine** ([documento](docs/research/C3.00-context-reuse-architecture.md)) | **Aprobado con 6 correcciones (2026-12-09, 0 USD)**: completitud explícita de dependencias, búsquedas negativas/conjuntos, protección TOCTOU, calidad condicionada a *hits*/*misses*, redundancia estructural vs. empírica y dependencia temporal de $h$ |
 | **C3.01** | **Selección de tarea e implementación genérica en Rust** ([informe](docs/research/C3.01-task-and-reuse-engine.md)) | **Aprobado como prototipo (0 USD)**: `enterprise-information-search` seleccionada; corregidos en Rust 7 puntos antes de C3.02 (`insert_verified`, invalidación transitiva en DAG, reloj/TTL, `stale_risk` no anulado por `Enforced`, `NetworkReusePolicy`, validación estructural de `ContextPlan` y pruebas adversariales) |
 | **C3.02** | **Prerregistro experimental en `enterprise-information-search`** ([prerregistro](docs/research/C3.02-preregistration.md)) | **Aprobado conceptualmente (0 USD)**: GO condicionado para piloto de 0,10 USD |
-| **C3.03** | **Piloto y perfilado completo en `dev`** ([piloto](docs/research/C3.03-pilot-results.md), [resultados .03](docs/research/C3.03-dev-profiling-results.md)) | **Completado en `dev` (1,0061 USD de 1,40 USD; detenido antes de C3.04)**: `RuntimeVerifierRegistry` (93/93 tests); 15 consultas variadas en `dev` (`B2-plain` 4/15, `B2-equal` 2/15, `X3_std` 6/15, `X3_struct` 5/15, `X3_compiled` **8/15** F1=0,820 −86,2 % tokens, `X4_compiled` **9/15** F1=0,833); `skillc-optimize` cambia entre `Abstain`, `single:x3_haiku_compiled`, `cached:x0_haiku_cmp` y `cached:x0_sonnet_cmp`. `holdout` intacto; 1,20 USD reservados para C3.04 |
+| **C3.04** | **Evaluación reservada (`holdout`) y cierre de C3** ([prerregistro](docs/research/C3.04-preregistration.md), [cierre](docs/research/C3.04-holdout-evaluation.md)) | **Cerrado definitivamente (1,0449 USD de 1,20 USD; acumulado C3 = 2,0510 USD; reserva de 1,50 USD intacta)**: `X3_compiled` **8/15** (`F1=0,843`, −87,5 % tokens vs `standard_tfidf`, −49,2 % vs `structured_tfidf`) y `X4_compiled` **9/15** (`F1=0,796`) frente a `B2-plain` `4/15` y `B2-equal` `4/15`; vs `B1` ($n=6$ emparejadas): −98,2 % coste y −95,0 % tokens (`3/6` vs `2/6`); secuencia 40 req en Rust: `0/20` falsos *hits*, `0` fugas, `100 %` retención ortogonal y `ABSTAIN` conservador. Detenido antes de **C4** |
 
 **Hoja de ruta posterior a E1** (actualizada 2026-12-09 para priorizar integración y automatización hacia producto):
 
@@ -1197,3 +1197,14 @@ Añade las entradas nuevas al final, con fecha (AAAA-MM-DD), qué se hizo y por 
   - **`skillc-optimize` con perfiles reales:** `Abstain` sin C3 (`qmin=0,20`), `single:x3_haiku_compiled` sin caché (`$1,77`),
     `cached:x0_haiku_cmp` con $h=70/100$ (`$0,88`, −50,2 %), `cached:x0_sonnet_cmp` con $Q_{\min}=0,35$ (`$3,99`), desactivación
     de `X0` con $h=5/100$ y `Abstain` con $Q_{\min}=0,85$. **Detenido antes de C3.04 (`holdout`).**
+- **2026-12-09 — C3.04: evaluación reservada (`holdout`) y cierre definitivo de C3 (1,0449 USD de 1,20 USD; reserva de 1,50 USD intacta)**
+  (`docs/research/C3.04-preregistration.md`, `docs/research/C3.04-holdout-evaluation.md`, `experiments/c3/{run_optimizer_matrix_v2.py,build_holdout_benchmark.py,eval_holdout.py,run_b1_holdout.py}`, `examples/c3_reuse_sequence.rs`).
+  - **Enmienda y matriz v2 pre-holdout (`daeb311`):** reducción justificada a 15 consultas reservadas (3 oficiales + 12 nuevas),
+    percentiles reales p50/p95, cobertura empírica, compatibilidad de `plan_structured_tfidf` y separación estricta entre
+    perfiles medidos y simulaciones.
+  - **Resultados `holdout` ($n=15$):** `B2-plain` 4/15 (`0,647` F1), `B2-equal` 4/15 (`0,447` F1), `X3_std` 5/15 (130 528 tok),
+    `X3_struct` 6/15 (32 036 tok), `X3_compiled` **8/15** (`0,843` F1, 16 265 tok, **−87,5 %**), `X4_compiled` **9/15** (`0,796` F1).
+    En $n=6$ emparejadas vs `B1` (`2/6`, `$0,5848`, `159 154` tok): `X3_compiled` logra `3/6` por `$0,0103` (**−98,2 %** coste).
+  - **Secuencia real de 40 peticiones (`ExactCacheStore` + `StrategyOptimizer`):** 20 `valid_hits`, **0/20 falsos *hits***,
+    20 `necessary_misses`, **0 `unnecessary_misses`**, **0 fugas de permisos** y `ABSTAIN` conservador por Wilson de `stale_risk`.
+  - **C3 cerrado definitivamente.** Siguiente etapa prioritaria: **C4** (integración en runtime funcional).

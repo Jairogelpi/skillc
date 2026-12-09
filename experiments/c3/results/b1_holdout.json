@@ -1,0 +1,172 @@
+{
+  "model": "claude-sonnet-5-5",
+  "n": 6,
+  "exact_matches": 2,
+  "avg_f1": 0.5702,
+  "total_input_tokens": 159154,
+  "total_cost_usd": 0.584787,
+  "avg_latency_ms": 18603.2,
+  "runs": [
+    {
+      "query_id": "holdout_sb_q1",
+      "source": "skillsbench_official",
+      "product": "CoachForce",
+      "turns": 6,
+      "input_tokens": 29869,
+      "output_tokens": 1342,
+      "cost_usd": 0.109737,
+      "latency_ms": 17817.2,
+      "pred": [],
+      "gold": [
+        "eid_2d72674d",
+        "eid_4f30e22e",
+        "eid_50da4819",
+        "eid_59bbe6f6",
+        "eid_85a4de81",
+        "eid_890654c4",
+        "eid_8df92d08",
+        "eid_965867b8",
+        "eid_99835861",
+        "eid_ee9ca887",
+        "eid_f98d7490"
+      ],
+      "exact_match": false,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "query_id": "holdout_sb_q2",
+      "source": "skillsbench_official",
+      "product": "PersonalizeForce",
+      "turns": 5,
+      "input_tokens": 30026,
+      "output_tokens": 1455,
+      "cost_usd": 0.111903,
+      "latency_ms": 14220.8,
+      "pred": [
+        "eid_5318af37",
+        "eid_a253c65a",
+        "eid_fce6544f",
+        "eid_d2f0f99a",
+        "eid_c9c3d8d5"
+      ],
+      "gold": [
+        "eid_5318af37",
+        "eid_a253c65a",
+        "eid_c9c3d8d5",
+        "eid_d2f0f99a",
+        "eid_fce6544f"
+      ],
+      "exact_match": true,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "query_id": "holdout_sb_q3",
+      "source": "skillsbench_official",
+      "product": "PersonalizeForce",
+      "turns": 3,
+      "input_tokens": 7066,
+      "output_tokens": 653,
+      "cost_usd": 0.030993,
+      "latency_ms": 19438.6,
+      "pred": [
+        "{'competitor': 'PersonaAI', 'url': 'https://personaai.com/demo', 'shared_by': 'eid_5318af37', 'channel': 'planning-PersonalizeForce'}",
+        "{'competitor': 'SmartSuggest', 'url': 'https://smartsuggest.com/demo', 'shared_by': 'eid_1a7d9807', 'channel': 'develop-juliamartinez-PersonalizeForce'}",
+        "{'competitor': 'TailorAI', 'url': 'https://tailorai.com/demo', 'shared_by': 'eid_a253c65a', 'channel': 'develop-juliamartinez-PersonalizeForce'}"
+      ],
+      "gold": [
+        "https://personaai.com/demo",
+        "https://smartsuggest.com/demo",
+        "https://tailorai.com/demo"
+      ],
+      "exact_match": false,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "query_id": "holdout_n01",
+      "source": "c3_extended",
+      "product": "CollaborationForce",
+      "turns": 4,
+      "input_tokens": 27391,
+      "output_tokens": 847,
+      "cost_usd": 0.094878,
+      "latency_ms": 16976.2,
+      "pred": [
+        "eid_bd4d2940",
+        "eid_539907c1",
+        "eid_abff6bea",
+        "eid_6d14c4ec",
+        "eid_439a052b"
+      ],
+      "gold": [
+        "eid_439a052b",
+        "eid_539907c1",
+        "eid_6d14c4ec",
+        "eid_abff6bea",
+        "eid_bd4d2940",
+        "eid_d0b6cb92",
+        "eid_fa16fefb"
+      ],
+      "exact_match": false,
+      "precision": 1.0,
+      "recall": 0.714,
+      "f1": 0.833
+    },
+    {
+      "query_id": "holdout_n05",
+      "source": "c3_extended",
+      "product": "AnomalyForce",
+      "turns": 6,
+      "input_tokens": 37899,
+      "output_tokens": 1468,
+      "cost_usd": 0.135717,
+      "latency_ms": 25359.1,
+      "pred": [
+        "eid_4fc423da",
+        "eid_272ed674",
+        "eid_16935c12",
+        "eid_3f3ea10f",
+        "eid_3516c527"
+      ],
+      "gold": [
+        "eid_13df35ed",
+        "eid_16935c12",
+        "eid_272ed674",
+        "eid_294dc39d",
+        "eid_3516c527",
+        "eid_3f3ea10f",
+        "eid_4fc423da",
+        "eid_53a6add1",
+        "eid_63ea0ec4",
+        "eid_839e5084",
+        "eid_a8040636",
+        "eid_b3fcc490"
+      ],
+      "exact_match": false,
+      "precision": 1.0,
+      "recall": 0.417,
+      "f1": 0.588
+    },
+    {
+      "query_id": "holdout_n09",
+      "source": "c3_extended",
+      "product": "LeadForce",
+      "turns": 6,
+      "input_tokens": 26903,
+      "output_tokens": 1390,
+      "cost_usd": 0.101559,
+      "latency_ms": 17807.3,
+      "pred": [],
+      "gold": [],
+      "exact_match": true,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  ]
+}

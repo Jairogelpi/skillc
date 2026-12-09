@@ -202,6 +202,12 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
   - `RuntimeVerifierRegistry` en `src/reuse/store.rs` (verificadores autorizados por runtime, 93/93 tests);
   - `experiments/c3/{build_dev_benchmark.py,profile_dev.py,run_b2_dev.py,regen_b2_equal.py,run_optimizer_matrix.py}`;
   - resultados completos en `docs/research/C3.03-dev-profiling-results.md` (`holdout` intacto para C3.04).
+- C3.04, evaluación reservada (`holdout`) y cierre definitivo de C3 (1,0449 USD de 1,20 USD):
+  - enmienda pre-holdout `docs/research/C3.04-preregistration.md`, matriz corregida `run_optimizer_matrix_v2.py`
+    y partición reservada congelada (`build_holdout_benchmark.py`: 3 oficiales + 12 nuevas);
+  - evaluación única (`eval_holdout.py`, `run_b1_holdout.py`) y secuencia real de 40 peticiones en Rust
+    (`examples/c3_reuse_sequence.rs`: 0/20 falsos *hits*, 0 fugas, 100 % retención ortogonal);
+  - informe de cierre con veredicto por hipótesis `C3-H1`–`C3-H5` en `docs/research/C3.04-holdout-evaluation.md`.
 
 ### Changed
 
