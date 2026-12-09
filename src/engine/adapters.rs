@@ -31,7 +31,7 @@ use crate::manifest::{
     RuntimePolicy, SkillRequest, verify_artifact_before_use,
 };
 use crate::program::SkillProgram;
-use crate::registry::{EffectEnforcement, ExecutionUnit, ExecutorId, UnitId};
+use crate::registry::{Effect, EffectEnforcement, ExecutionUnit, ExecutorId, UnitId};
 use crate::runtime::{RunRecord, Status as C1Status};
 use crate::state::EffectsAuditSummary;
 
@@ -1052,13 +1052,100 @@ pub fn strict_replay_key(
     sha256::hex(raw.as_bytes())
 }
 
+/// Interfaz inyectable para ejecutar inferencia neuronal real (`X3`/`X4`) en `LlmAdapter`.
+pub trait LiveLlmRunner: Send + Sync {
+    /// Invoca el modelo sobre el contexto materializado y devuelve payload, tokens y coste real.
+    ///
+    /// # Errors
+    /// Devuelve [`AdapterError`] si falla la invocación o la respuesta no es válida.
+    fn run_llm(
+        &self,
+        model_id: &str,
+        prompt_template: Option<&str>,
+        input: &UnitExecutionInput<'_>,
+    ) -> Result<UnitExecutionOutput, AdapterError>;
+}
+
+/// Ejecutor LLM real mediante comando externo (`stdin` JSON → `stdout` JSON),
+/// independiente del proveedor.
+#[derive(Debug, Clone)]
+pub struct ExternalCommandLlmRunner {
+    pub command: String,
+    pub args: Vec<String>,
+    pub timeout_ms: u64,
+}
+
+impl LiveLlmRunner for ExternalCommandLlmRunner {
+    fn run_llm(
+        &self,
+        model_id: &str,
+        prompt_template: Option<&str>,
+        input: &UnitExecutionInput<'_>,
+    ) -> Result<UnitExecutionOutput, AdapterError> {
+        let req_json = serde_json::json!({
+            "model_id": model_id,
+            "unit_id": input.unit.id.as_str(),
+            "prompt_template": prompt_template,
+            "context": input.context,
+        });
+        let stdin_bytes = serde_json::to_vec(&req_json)
+            .map_err(|e| AdapterError::ExecutionFailed(format!("serializar petición LLM: {e}")))?;
+        let mut cmd = Command::new(&self.command);
+        cmd.args(&self.args);
+        let raw_out = run_child_with_timeout(
+            &mut cmd,
+            &stdin_bytes,
+            self.timeout_ms.max(1_000),
+            &format!("live_llm:{model_id}"),
+        )?;
+        let parsed: Value = serde_json::from_str(&raw_out.payload).map_err(|e| {
+            AdapterError::ExecutionFailed(format!("respuesta JSON inválida de live_llm: {e}"))
+        })?;
+        let payload = parsed
+            .get("payload")
+            .and_then(|v| {
+                v.as_str()
+                    .map(String::from)
+                    .or_else(|| serde_json::to_string(v).ok())
+            })
+            .ok_or_else(|| {
+                AdapterError::ExecutionFailed("falta campo 'payload' en respuesta live_llm".into())
+            })?;
+        let in_tok = parsed
+            .get("input_tokens")
+            .and_then(Value::as_u64)
+            .unwrap_or(0);
+        let out_tok = parsed
+            .get("output_tokens")
+            .and_then(Value::as_u64)
+            .unwrap_or(0);
+        let cost_usd = parsed
+            .get("cost_usd")
+            .and_then(Value::as_f64)
+            .unwrap_or(0.0);
+
+        Ok(UnitExecutionOutput {
+            payload,
+            mode: ExecutionMode::Real,
+            tokens_used: in_tok.saturating_add(out_tok),
+            historical_replayed_tokens: 0,
+            cost_usd,
+            historical_replayed_usd: 0.0,
+            latency_ms: raw_out.latency_ms,
+            cache_hit: false,
+            effects_audit: None,
+            notes: vec![format!("live_llm:{model_id}:in={in_tok}:out={out_tok}")],
+        })
+    }
+}
+
 /// Adaptador neuronal (`X3SmallLlm` / `X4LargeLlm`) que distingue explícitamente `Real`,
 /// `Replayed`, `Simulated` y `Unconfigured` (C4.04 §6–7).
 ///
 /// En modo `Replayed`, el coste incurrido ahora es `0.0 USD` (y los tokens incurridos `0`); los
 /// tokens y costes históricos de la grabación se registran por separado en
 /// `historical_replayed_tokens` y `historical_replayed_usd`.
-#[derive(Debug, Default)]
+#[derive(Default)]
 pub struct LlmAdapter {
     /// Respuestas grabadas vinculadas estrictamente mediante [`strict_replay_key`].
     strict_replays: BTreeMap<String, (String, u64, f64)>,
@@ -1068,6 +1155,20 @@ pub struct LlmAdapter {
     allow_legacy_fallback: bool,
     /// Respuestas sintéticas para modo `Simulated`: `"{unit_id}"` → `payload`.
     simulated_responses: BTreeMap<String, String>,
+    /// Runner neuronal real opcional para `ExecutionMode::Real` (requiere `Effect::Network` en política).
+    live_runner: Option<Box<dyn LiveLlmRunner>>,
+}
+
+impl std::fmt::Debug for LlmAdapter {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("LlmAdapter")
+            .field("strict_replays", &self.strict_replays.len())
+            .field("legacy_replays", &self.legacy_replays.len())
+            .field("allow_legacy_fallback", &self.allow_legacy_fallback)
+            .field("simulated_responses", &self.simulated_responses.len())
+            .field("live_runner_configured", &self.live_runner.is_some())
+            .finish()
+    }
 }
 
 impl LlmAdapter {
@@ -1081,6 +1182,13 @@ impl LlmAdapter {
     #[must_use]
     pub const fn with_legacy_fallback(mut self, allow: bool) -> Self {
         self.allow_legacy_fallback = allow;
+        self
+    }
+
+    /// Conecta un ejecutor neuronal real para `ExecutionMode::Real` (opt-in).
+    #[must_use]
+    pub fn with_live_runner(mut self, runner: Box<dyn LiveLlmRunner>) -> Self {
+        self.live_runner = Some(runner);
         self
     }
 
@@ -1205,7 +1313,10 @@ impl UnitExecutorAdapter for LlmAdapter {
             return false;
         };
         match mode {
-            ExecutionMode::Unconfigured | ExecutionMode::Real => false,
+            ExecutionMode::Unconfigured => false,
+            ExecutionMode::Real => {
+                self.live_runner.is_some() && policy.granted_effects.contains(&Effect::Network)
+            }
             ExecutionMode::Replayed => {
                 !self.strict_replays.is_empty()
                     || (self.allow_legacy_fallback
@@ -1218,7 +1329,12 @@ impl UnitExecutorAdapter for LlmAdapter {
     }
 
     fn execute(&self, input: &UnitExecutionInput<'_>) -> Result<UnitExecutionOutput, AdapterError> {
-        let ExecutorAdapterSpec::Llm { model_id, mode } = &input.manifest_executor.adapter else {
+        let ExecutorAdapterSpec::Llm {
+            model_id,
+            mode,
+            prompt_template,
+        } = &input.manifest_executor.adapter
+        else {
             return Err(AdapterError::Unavailable(
                 "especificación no corresponde a Llm".to_string(),
             ));
@@ -1228,9 +1344,19 @@ impl UnitExecutorAdapter for LlmAdapter {
             ExecutionMode::Unconfigured => Err(AdapterError::Unavailable(format!(
                 "adaptador LLM '{model_id}' en modo Unconfigured"
             ))),
-            ExecutionMode::Real => Err(AdapterError::Unavailable(format!(
-                "adaptador LLM real '{model_id}' no configurado en entorno sin API (0 USD)"
-            ))),
+            ExecutionMode::Real => {
+                if !input.policy.granted_effects.contains(&Effect::Network) {
+                    return Err(AdapterError::PolicyDenied(format!(
+                        "adaptador LLM real '{model_id}' requiere permiso Effect::Network"
+                    )));
+                }
+                let Some(runner) = &self.live_runner else {
+                    return Err(AdapterError::Unavailable(format!(
+                        "adaptador LLM real '{model_id}' sin LiveLlmRunner configurado"
+                    )));
+                };
+                runner.run_llm(model_id, prompt_template.as_deref(), input)
+            }
             ExecutionMode::Replayed => {
                 let ctx_sha = materialized_context_sha256(&input.context);
                 let Some((payload, hist_tokens, hist_cost)) = self.lookup_replay(

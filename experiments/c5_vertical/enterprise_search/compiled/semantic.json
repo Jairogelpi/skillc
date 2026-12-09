@@ -1,0 +1,2846 @@
+{
+  "schema_version": "skillc-semantic-v1",
+  "analyzer_level": "level1_structural_and_level2_local",
+  "source": {
+    "path": "data\\raw\\skillsbench_tasks\\e92b502adf8b304b40fef0ef0471d32ba63be793\\enterprise-information-search\\environment\\skills\\enterprise-artifact-search\\SKILL.md",
+    "skill_id": "enterprise-artifact-search",
+    "sha256": "00e31df6ee3a502e9636cdbd3ce45350a8bb307c1840e7aa75823f6da4e0ef41",
+    "title": "Enterprise Artifact Search Skill (Robust)",
+    "frontmatter": {
+      "description": "Multi-hop evidence search + structured extraction over enterprise artifact datasets (docs/chats/meetings/PRs/URLs). Strong disambiguation to prevent cross-product leakage; returns JSON-ready entities plus evidence pointers.",
+      "name": "enterprise-artifact-search"
+    },
+    "declared_allowed_tools": [],
+    "sibling_files": []
+  },
+  "objectives": [
+    {
+      "id": "obj_0",
+      "text": "Multi-hop evidence search + structured extraction over enterprise artifact datasets (docs/chats/meetings/PRs/URLs). Strong disambiguation to prevent cross-product leakage; returns JSON-ready entities plus evidence pointers.",
+      "provenance": "explicit",
+      "span": {
+        "start_line": 1,
+        "end_line": 4,
+        "start_byte": 0,
+        "end_byte": 277,
+        "excerpt": "--- name: enterprise-artifact-search description: Multi-hop evidence search + structured extraction over enterprise artifact datasets (docs/chats/meetings/PRs/URLs). Strong disamb…"
+      }
+    },
+    {
+      "id": "obj_1",
+      "text": "This skill delegates multi-hop artifact retrieval + structured entity extraction to a lightweight subagent, keeping the main agent’s context lean.",
+      "provenance": "explicit",
+      "span": {
+        "start_line": 8,
+        "end_line": 8,
+        "start_byte": 324,
+        "end_byte": 477,
+        "excerpt": "This skill delegates **multi-hop artifact retrieval + structured entity extraction** to a lightweight subagent, keeping the main agent’s context lean."
+      }
+    },
+    {
+      "id": "obj_2",
+      "text": "It is designed for datasets where a workspace contains many interlinked artifacts (documents, chat logs, meeting transcripts, PRs, URLs) plus reference metadata (employee/customer directories).",
+      "provenance": "explicit",
+      "span": {
+        "start_line": 10,
+        "end_line": 10,
+        "start_byte": 478,
+        "end_byte": 672,
+        "excerpt": "It is designed for datasets where a workspace contains many interlinked artifacts (documents, chat logs, meeting transcripts, PRs, URLs) plus reference metadata (employee/customer…"
+      }
+    }
+  ],
+  "instructions": [
+    {
+      "id": "inst_1",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)"
+      ],
+      "order": 1,
+      "kind": "documentation",
+      "nature": "unknown",
+      "text": "This skill delegates multi-hop artifact retrieval + structured entity extraction to a lightweight subagent, keeping the main agent’s context lean.",
+      "code_language": null,
+      "provenance": "explicit",
+      "span": {
+        "start_line": 8,
+        "end_line": 8,
+        "start_byte": 324,
+        "end_byte": 477,
+        "excerpt": "This skill delegates **multi-hop artifact retrieval + structured entity extraction** to a lightweight subagent, keeping the main agent’s context lean."
+      }
+    },
+    {
+      "id": "inst_2",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)"
+      ],
+      "order": 2,
+      "kind": "documentation",
+      "nature": "unknown",
+      "text": "It is designed for datasets where a workspace contains many interlinked artifacts (documents, chat logs, meeting transcripts, PRs, URLs) plus reference metadata (employee/customer directories).",
+      "code_language": null,
+      "provenance": "explicit",
+      "span": {
+        "start_line": 10,
+        "end_line": 10,
+        "start_byte": 478,
+        "end_byte": 672,
+        "excerpt": "It is designed for datasets where a workspace contains many interlinked artifacts (documents, chat logs, meeting transcripts, PRs, URLs) plus reference metadata (employee/customer…"
+      }
+    },
+    {
+      "id": "inst_3",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)"
+      ],
+      "order": 3,
+      "kind": "documentation",
+      "nature": "unknown",
+      "text": "This version adds two critical upgrades:",
+      "code_language": null,
+      "provenance": "explicit",
+      "span": {
+        "start_line": 12,
+        "end_line": 12,
+        "start_byte": 673,
+        "end_byte": 714,
+        "excerpt": "This version adds two critical upgrades:"
+      }
+    },
+    {
+      "id": "inst_4",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)"
+      ],
+      "order": 4,
+      "kind": "operational",
+      "nature": "decide",
+      "text": "Product grounding & anti-distractor filtering (prevents mixing CoFoAIX/other products when asked about CoachForce).",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 13,
+        "end_line": 13,
+        "start_byte": 714,
+        "end_byte": 837,
+        "excerpt": "1) **Product grounding & anti-distractor filtering** (prevents mixing CoFoAIX/other products when asked about CoachForce)."
+      }
+    },
+    {
+      "id": "inst_5",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)"
+      ],
+      "order": 5,
+      "kind": "operational",
+      "nature": "execute",
+      "text": "Key reviewer extraction rules (prevents “meeting participants == reviewers” mistake; prefers explicit reviewers, then evidence-based contributors).",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 14,
+        "end_line": 15,
+        "start_byte": 837,
+        "end_byte": 997,
+        "excerpt": "2) **Key reviewer extraction rules** (prevents “meeting participants == reviewers” mistake; prefers explicit reviewers, then evidence-based contributors)."
+      }
+    },
+    {
+      "id": "inst_6",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "When to Invoke This Skill"
+      ],
+      "order": 6,
+      "kind": "documentation",
+      "nature": "unknown",
+      "text": "Invoke when ANY of the following is true:",
+      "code_language": null,
+      "provenance": "explicit",
+      "span": {
+        "start_line": 20,
+        "end_line": 20,
+        "start_byte": 1032,
+        "end_byte": 1074,
+        "excerpt": "Invoke when ANY of the following is true:"
+      }
+    },
+    {
+      "id": "inst_7",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "When to Invoke This Skill"
+      ],
+      "order": 7,
+      "kind": "documentation",
+      "nature": "unknown",
+      "text": "The question requires multi-hop evidence gathering (artifact → references → other artifacts).",
+      "code_language": null,
+      "provenance": "explicit",
+      "span": {
+        "start_line": 22,
+        "end_line": 22,
+        "start_byte": 1075,
+        "end_byte": 1180,
+        "excerpt": "1. The question requires **multi-hop** evidence gathering (artifact → references → other artifacts)."
+      }
+    },
+    {
+      "id": "inst_8",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "When to Invoke This Skill"
+      ],
+      "order": 8,
+      "kind": "documentation",
+      "nature": "unknown",
+      "text": "The answer must be retrieved from artifacts (IDs/names/dates/roles), not inferred.",
+      "code_language": null,
+      "provenance": "explicit",
+      "span": {
+        "start_line": 23,
+        "end_line": 23,
+        "start_byte": 1180,
+        "end_byte": 1270,
+        "excerpt": "2. The answer must be **retrieved** from artifacts (IDs/names/dates/roles), not inferred."
+      }
+    },
+    {
+      "id": "inst_9",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "When to Invoke This Skill"
+      ],
+      "order": 9,
+      "kind": "documentation",
+      "nature": "unknown",
+      "text": "Evidence is scattered across multiple artifact types (docs + slack + meetings + PRs + URLs).",
+      "code_language": null,
+      "provenance": "explicit",
+      "span": {
+        "start_line": 24,
+        "end_line": 24,
+        "start_byte": 1270,
+        "end_byte": 1366,
+        "excerpt": "3. Evidence is scattered across multiple artifact types (docs + slack + meetings + PRs + URLs)."
+      }
+    },
+    {
+      "id": "inst_10",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "When to Invoke This Skill"
+      ],
+      "order": 10,
+      "kind": "documentation",
+      "nature": "unknown",
+      "text": "You need precise pointers (doc_id/message_id/meeting_id/pr_id) to justify outputs.",
+      "code_language": null,
+      "provenance": "explicit",
+      "span": {
+        "start_line": 25,
+        "end_line": 25,
+        "start_byte": 1366,
+        "end_byte": 1456,
+        "excerpt": "4. You need **precise pointers** (doc_id/message_id/meeting_id/pr_id) to justify outputs."
+      }
+    },
+    {
+      "id": "inst_11",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "When to Invoke This Skill"
+      ],
+      "order": 11,
+      "kind": "documentation",
+      "nature": "unknown",
+      "text": "You must keep context lean and avoid loading large files into context.",
+      "code_language": null,
+      "provenance": "explicit",
+      "span": {
+        "start_line": 26,
+        "end_line": 27,
+        "start_byte": 1456,
+        "end_byte": 1531,
+        "excerpt": "5. You must keep context lean and avoid loading large files into context."
+      }
+    },
+    {
+      "id": "inst_12",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Why Use This Skill?"
+      ],
+      "order": 12,
+      "kind": "documentation",
+      "nature": "unknown",
+      "text": "Without this skill: you manually grep many files, risk missing cross-links, and often accept the first “looks right” report (common failure: wrong product).",
+      "code_language": null,
+      "provenance": "explicit",
+      "span": {
+        "start_line": 32,
+        "end_line": 32,
+        "start_byte": 1560,
+        "end_byte": 1725,
+        "excerpt": "**Without this skill:** you manually grep many files, risk missing cross-links, and often accept the first “looks right” report (common failure: wrong product)."
+      }
+    },
+    {
+      "id": "inst_13",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Why Use This Skill?"
+      ],
+      "order": 13,
+      "kind": "documentation",
+      "nature": "unknown",
+      "text": "With this skill: a subagent:",
+      "code_language": null,
+      "provenance": "explicit",
+      "span": {
+        "start_line": 34,
+        "end_line": 34,
+        "start_byte": 1726,
+        "end_byte": 1759,
+        "excerpt": "**With this skill:** a subagent:"
+      }
+    },
+    {
+      "id": "inst_14",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Why Use This Skill?"
+      ],
+      "order": 14,
+      "kind": "documentation",
+      "nature": "unknown",
+      "text": "locates candidate artifacts fast",
+      "code_language": null,
+      "provenance": "explicit",
+      "span": {
+        "start_line": 35,
+        "end_line": 35,
+        "start_byte": 1759,
+        "end_byte": 1794,
+        "excerpt": "- locates candidate artifacts fast"
+      }
+    },
+    {
+      "id": "inst_15",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Why Use This Skill?"
+      ],
+      "order": 15,
+      "kind": "documentation",
+      "nature": "unknown",
+      "text": "follows references across channels/meetings/docs/PRs",
+      "code_language": null,
+      "provenance": "explicit",
+      "span": {
+        "start_line": 36,
+        "end_line": 36,
+        "start_byte": 1794,
+        "end_byte": 1849,
+        "excerpt": "- follows references across channels/meetings/docs/PRs"
+      }
+    },
+    {
+      "id": "inst_16",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Why Use This Skill?"
+      ],
+      "order": 16,
+      "kind": "operational",
+      "nature": "execute",
+      "text": "extracts structured entities (employee IDs, doc IDs)",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 37,
+        "end_line": 37,
+        "start_byte": 1849,
+        "end_byte": 1904,
+        "excerpt": "- extracts structured entities (employee IDs, doc IDs)"
+      }
+    },
+    {
+      "id": "inst_17",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Why Use This Skill?"
+      ],
+      "order": 17,
+      "kind": "documentation",
+      "nature": "unknown",
+      "text": "verifies product scope to reject distractors",
+      "code_language": null,
+      "provenance": "explicit",
+      "span": {
+        "start_line": 38,
+        "end_line": 38,
+        "start_byte": 1904,
+        "end_byte": 1955,
+        "excerpt": "- **verifies product scope** to reject distractors"
+      }
+    },
+    {
+      "id": "inst_18",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Why Use This Skill?"
+      ],
+      "order": 18,
+      "kind": "operational",
+      "nature": "execute",
+      "text": "returns a compact evidence map with artifact pointers",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 39,
+        "end_line": 40,
+        "start_byte": 1955,
+        "end_byte": 2012,
+        "excerpt": "- returns a compact evidence map with artifact pointers"
+      }
+    },
+    {
+      "id": "inst_19",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Why Use This Skill?"
+      ],
+      "order": 19,
+      "kind": "documentation",
+      "nature": "unknown",
+      "text": "Typical context savings: 70–95%.",
+      "code_language": null,
+      "provenance": "explicit",
+      "span": {
+        "start_line": 41,
+        "end_line": 41,
+        "start_byte": 2012,
+        "end_byte": 2051,
+        "excerpt": "Typical context savings: **70–95%**."
+      }
+    },
+    {
+      "id": "inst_20",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Invocation"
+      ],
+      "order": 20,
+      "kind": "documentation",
+      "nature": "unknown",
+      "text": "Use this format:",
+      "code_language": null,
+      "provenance": "explicit",
+      "span": {
+        "start_line": 47,
+        "end_line": 47,
+        "start_byte": 2072,
+        "end_byte": 2089,
+        "excerpt": "Use this format:"
+      }
+    },
+    {
+      "id": "inst_21",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Invocation"
+      ],
+      "order": 21,
+      "kind": "documentation",
+      "nature": "execute",
+      "text": "Task(subagent_type=\"enterprise-artifact-search\", prompt=\"\"\"\nDataset root: /root/DATA\nQuestion: <paste the question verbatim>\n\nOutput requirements:\n- Return JSON-ready extracted entities (employee IDs, doc IDs, etc.).\n- Provide evidence pointers: artifact_id(s) + short supporting snippets.\n\nConstraints:\n- Avoid oracle/label fields (ground_truth, gold answers).\n- Prefer primary artifacts (docs/chat/meetings/PRs/URLs) over metadata-only shortcuts.\n- MUST enforce product grounding: only accept artifacts proven to be about the target product.\n\"\"\")",
+      "code_language": "python",
+      "provenance": "explicit",
+      "span": {
+        "start_line": 49,
+        "end_line": 63,
+        "start_byte": 2090,
+        "end_byte": 2652,
+        "excerpt": "```python Task(subagent_type=\"enterprise-artifact-search\", prompt=\"\"\" Dataset root: /root/DATA Question: <paste the question verbatim> Output requirements: - Return JSON-ready ext…"
+      }
+    },
+    {
+      "id": "inst_22",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 0 — Parse intent + target product"
+      ],
+      "order": 22,
+      "kind": "operational",
+      "nature": "unknown",
+      "text": "target product name (e.g., “CoachForce”)",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 71,
+        "end_line": 71,
+        "start_byte": 2750,
+        "end_byte": 2797,
+        "excerpt": "- target product name (e.g., “CoachForce”)"
+      }
+    },
+    {
+      "id": "inst_23",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 0 — Parse intent + target product"
+      ],
+      "order": 23,
+      "kind": "operational",
+      "nature": "unknown",
+      "text": "entity types needed (e.g., author employee IDs, key reviewer employee IDs)",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 72,
+        "end_line": 72,
+        "start_byte": 2799,
+        "end_byte": 2876,
+        "excerpt": "- entity types needed (e.g., author employee IDs, key reviewer employee IDs)"
+      }
+    },
+    {
+      "id": "inst_24",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 0 — Parse intent + target product"
+      ],
+      "order": 24,
+      "kind": "operational",
+      "nature": "generate",
+      "text": "artifact types likely relevant (“Market Research Report”, docs, review threads)",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 73,
+        "end_line": 74,
+        "start_byte": 2878,
+        "end_byte": 2965,
+        "excerpt": "- artifact types likely relevant (“Market Research Report”, docs, review threads)"
+      }
+    },
+    {
+      "id": "inst_25",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 0 — Parse intent + target product"
+      ],
+      "order": 25,
+      "kind": "operational",
+      "nature": "execute",
+      "text": "Extract:",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 70,
+        "end_line": 74,
+        "start_byte": 2737,
+        "end_byte": 2965,
+        "excerpt": "- Extract: - target product name (e.g., “CoachForce”) - entity types needed (e.g., author employee IDs, key reviewer employee IDs) - artifact types likely relevant (“Market Resear…"
+      }
+    },
+    {
+      "id": "inst_26",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 0 — Parse intent + target product"
+      ],
+      "order": 26,
+      "kind": "operational",
+      "nature": "unknown",
+      "text": "If product name is missing in question, infer cautiously from nearby context ONLY if explicitly supported by artifacts; otherwise mark AMBIGUOUS.",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 75,
+        "end_line": 75,
+        "start_byte": 2965,
+        "end_byte": 3111,
+        "excerpt": "If product name is missing in question, infer cautiously from nearby context ONLY if explicitly supported by artifacts; otherwise mark AMBIGUOUS."
+      }
+    },
+    {
+      "id": "inst_27",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 1 — Build candidate set (wide recall, then filter)"
+      ],
+      "order": 27,
+      "kind": "operational",
+      "nature": "unknown",
+      "text": "Search in this order:",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 80,
+        "end_line": 80,
+        "start_byte": 3179,
+        "end_byte": 3201,
+        "excerpt": "Search in this order:"
+      }
+    },
+    {
+      "id": "inst_28",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 1 — Build candidate set (wide recall, then filter)"
+      ],
+      "order": 28,
+      "kind": "operational",
+      "nature": "unknown",
+      "text": "Product artifact file(s): `/root/DATA/products/<Product>.json` if exists.",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 81,
+        "end_line": 81,
+        "start_byte": 3201,
+        "end_byte": 3278,
+        "excerpt": "1) Product artifact file(s): `/root/DATA/products/<Product>.json` if exists."
+      }
+    },
+    {
+      "id": "inst_29",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 1 — Build candidate set (wide recall, then filter)"
+      ],
+      "order": 29,
+      "kind": "operational",
+      "nature": "unknown",
+      "text": "Global sweep (if needed): other product files and docs that mention the product name.",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 82,
+        "end_line": 82,
+        "start_byte": 3278,
+        "end_byte": 3367,
+        "excerpt": "2) Global sweep (if needed): other product files and docs that mention the product name."
+      }
+    },
+    {
+      "id": "inst_30",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 1 — Build candidate set (wide recall, then filter)"
+      ],
+      "order": 30,
+      "kind": "operational",
+      "nature": "unknown",
+      "text": "Within found channels/meetings: follow doc links (e.g., `/archives/docs/<doc_id>`), referenced meeting chats, PR mentions.",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 83,
+        "end_line": 84,
+        "start_byte": 3367,
+        "end_byte": 3494,
+        "excerpt": "3) Within found channels/meetings: follow doc links (e.g., `/archives/docs/<doc_id>`), referenced meeting chats, PR mentions."
+      }
+    },
+    {
+      "id": "inst_31",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 1 — Build candidate set (wide recall, then filter)"
+      ],
+      "order": 31,
+      "kind": "operational",
+      "nature": "decide",
+      "text": "Collect all candidates matching:",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 85,
+        "end_line": 85,
+        "start_byte": 3494,
+        "end_byte": 3527,
+        "excerpt": "Collect all candidates matching:"
+      }
+    },
+    {
+      "id": "inst_32",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 1 — Build candidate set (wide recall, then filter)"
+      ],
+      "order": 32,
+      "kind": "operational",
+      "nature": "generate",
+      "text": "type/document_type/title contains “Market Research Report” (case-insensitive)",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 86,
+        "end_line": 86,
+        "start_byte": 3527,
+        "end_byte": 3611,
+        "excerpt": "- type/document_type/title contains “Market Research Report” (case-insensitive)"
+      }
+    },
+    {
+      "id": "inst_33",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 1 — Build candidate set (wide recall, then filter)"
+      ],
+      "order": 33,
+      "kind": "operational",
+      "nature": "generate",
+      "text": "OR doc links/slack text contains “Market Research Report”",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 87,
+        "end_line": 87,
+        "start_byte": 3611,
+        "end_byte": 3675,
+        "excerpt": "- OR doc links/slack text contains “Market Research Report”"
+      }
+    },
+    {
+      "id": "inst_34",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 1 — Build candidate set (wide recall, then filter)"
+      ],
+      "order": 34,
+      "kind": "operational",
+      "nature": "generate",
+      "text": "OR meeting transcripts tagged document_type “Market Research Report”",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 88,
+        "end_line": 89,
+        "start_byte": 3675,
+        "end_byte": 3751,
+        "excerpt": "- OR meeting transcripts tagged document_type “Market Research Report”"
+      }
+    },
+    {
+      "id": "inst_35",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 2 — HARD Product Grounding (Anti-distractor gate)"
+      ],
+      "order": 35,
+      "kind": "operational",
+      "nature": "decide",
+      "text": "A candidate report is VALID only if it passes at least 2 independent grounding signals:",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 93,
+        "end_line": 93,
+        "start_byte": 3817,
+        "end_byte": 3913,
+        "excerpt": "A candidate report is **VALID** only if it passes **at least 2 independent grounding signals**:"
+      }
+    },
+    {
+      "id": "inst_36",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 2 — HARD Product Grounding (Anti-distractor gate)"
+      ],
+      "order": 36,
+      "kind": "operational",
+      "nature": "decide",
+      "text": "Grounding signals (choose any 2+): A) Located under the correct product artifact container (e.g., inside `products/CoachForce.json` and associated with that product’s planning channels/meetings). B) Document content/title explicitly mentions the target product name (“CoachForce”) or a canonical alias list you derive from artifacts. C) Shared in a channel whose name is clearly for the target product (e.g., `planning-CoachForce`, `#coachforce-*`) OR a product-specific meeting series (e.g., `CoachForce_planning_*`). D) The document id/link path contains a product-specific identifier consistent with the target product (not another product). E) A meeting transcript discussing the report includes the target product context in the meeting title/series/channel reference.",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 95,
+        "end_line": 100,
+        "start_byte": 3914,
+        "end_byte": 4700,
+        "excerpt": "**Grounding signals (choose any 2+):** A) Located under the correct product artifact container (e.g., inside `products/CoachForce.json` *and* associated with that product’s planni…"
+      }
+    },
+    {
+      "id": "inst_37",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 2 — HARD Product Grounding (Anti-distractor gate)"
+      ],
+      "order": 37,
+      "kind": "operational",
+      "nature": "unknown",
+      "text": "Reject rule (very important):",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 102,
+        "end_line": 102,
+        "start_byte": 4701,
+        "end_byte": 4735,
+        "excerpt": "**Reject rule (very important):**"
+      }
+    },
+    {
+      "id": "inst_38",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 2 — HARD Product Grounding (Anti-distractor gate)"
+      ],
+      "order": 38,
+      "kind": "operational",
+      "nature": "decide",
+      "text": "If the report content repeatedly names a different product (e.g., “CoFoAIX”) and lacks CoachForce grounding → mark as DISTRACTOR and discard, even if it is found in the same file or near similar wording.",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 103,
+        "end_line": 104,
+        "start_byte": 4735,
+        "end_byte": 4948,
+        "excerpt": "- If the report content repeatedly names a different product (e.g., “CoFoAIX”) and lacks CoachForce grounding → mark as DISTRACTOR and discard, even if it is found in the same fil…"
+      }
+    },
+    {
+      "id": "inst_39",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 2 — HARD Product Grounding (Anti-distractor gate)"
+      ],
+      "order": 39,
+      "kind": "operational",
+      "nature": "unknown",
+      "text": "Why: Benchmarks intentionally insert same doc type across products; “first hit wins” is a common failure.",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 105,
+        "end_line": 105,
+        "start_byte": 4948,
+        "end_byte": 5062,
+        "excerpt": "**Why:** Benchmarks intentionally insert same doc type across products; “first hit wins” is a common failure."
+      }
+    },
+    {
+      "id": "inst_40",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 3 — Select the correct report version"
+      ],
+      "order": 40,
+      "kind": "operational",
+      "nature": "decide",
+      "text": "If multiple VALID reports exist, choose the “final/latest” by this precedence:",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 110,
+        "end_line": 110,
+        "start_byte": 5117,
+        "end_byte": 5200,
+        "excerpt": "If multiple VALID reports exist, choose the “final/latest” by this precedence:"
+      }
+    },
+    {
+      "id": "inst_41",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 3 — Select the correct report version"
+      ],
+      "order": 41,
+      "kind": "operational",
+      "nature": "unknown",
+      "text": "Explicit “latest” marker (id/title/link contains `latest`, or most recent date field)",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 112,
+        "end_line": 112,
+        "start_byte": 5201,
+        "end_byte": 5294,
+        "excerpt": "1) Explicit “latest” marker (id/title/link contains `latest`, or most recent date field)"
+      }
+    },
+    {
+      "id": "inst_42",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 3 — Select the correct report version"
+      ],
+      "order": 42,
+      "kind": "operational",
+      "nature": "unknown",
+      "text": "Explicit “final” marker",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 113,
+        "end_line": 113,
+        "start_byte": 5294,
+        "end_byte": 5325,
+        "excerpt": "2) Explicit “final” marker"
+      }
+    },
+    {
+      "id": "inst_43",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 3 — Select the correct report version"
+      ],
+      "order": 43,
+      "kind": "operational",
+      "nature": "unknown",
+      "text": "Otherwise, pick the most recent by `date` field",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 114,
+        "end_line": 114,
+        "start_byte": 5325,
+        "end_byte": 5376,
+        "excerpt": "3) Otherwise, pick the most recent by `date` field"
+      }
+    },
+    {
+      "id": "inst_44",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 3 — Select the correct report version"
+      ],
+      "order": 44,
+      "kind": "operational",
+      "nature": "decide",
+      "text": "If dates missing, choose the one most frequently referenced in follow-up discussions (slack replies/meeting chats)",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 115,
+        "end_line": 116,
+        "start_byte": 5376,
+        "end_byte": 5495,
+        "excerpt": "4) If dates missing, choose the one most frequently referenced in follow-up discussions (slack replies/meeting chats)"
+      }
+    },
+    {
+      "id": "inst_45",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 3 — Select the correct report version"
+      ],
+      "order": 45,
+      "kind": "operational",
+      "nature": "decide",
+      "text": "Keep the selected report’s doc_id and link as the anchor.",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 117,
+        "end_line": 117,
+        "start_byte": 5495,
+        "end_byte": 5555,
+        "excerpt": "Keep the selected report’s doc_id and link as the anchor."
+      }
+    },
+    {
+      "id": "inst_46",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 4 — Extract author(s)"
+      ],
+      "order": 46,
+      "kind": "operational",
+      "nature": "execute",
+      "text": "Extract authors in this priority order:",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 122,
+        "end_line": 122,
+        "start_byte": 5594,
+        "end_byte": 5634,
+        "excerpt": "Extract authors in this priority order:"
+      }
+    },
+    {
+      "id": "inst_47",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 4 — Extract author(s)"
+      ],
+      "order": 47,
+      "kind": "operational",
+      "nature": "unknown",
+      "text": "Document fields: `author`, `authors`, `created_by`, `owner`",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 123,
+        "end_line": 123,
+        "start_byte": 5634,
+        "end_byte": 5697,
+        "excerpt": "1) Document fields: `author`, `authors`, `created_by`, `owner`"
+      }
+    },
+    {
+      "id": "inst_48",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 4 — Extract author(s)"
+      ],
+      "order": 48,
+      "kind": "operational",
+      "nature": "generate",
+      "text": "PR fields if the report is introduced via PR: `author`, `created_by`",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 124,
+        "end_line": 124,
+        "start_byte": 5697,
+        "end_byte": 5769,
+        "excerpt": "2) PR fields if the report is introduced via PR: `author`, `created_by`"
+      }
+    },
+    {
+      "id": "inst_49",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 4 — Extract author(s)"
+      ],
+      "order": 49,
+      "kind": "operational",
+      "nature": "generate",
+      "text": "Slack: the user who posted “Here is the report…” message (only if it clearly links to the report doc_id and is product-grounded)",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 125,
+        "end_line": 126,
+        "start_byte": 5769,
+        "end_byte": 5908,
+        "excerpt": "3) Slack: the user who posted “Here is the report…” message (only if it clearly links to the report doc_id and is product-grounded)"
+      }
+    },
+    {
+      "id": "inst_50",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 4 — Extract author(s)"
+      ],
+      "order": 50,
+      "kind": "operational",
+      "nature": "execute",
+      "text": "Normalize into employee IDs:",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 127,
+        "end_line": 127,
+        "start_byte": 5908,
+        "end_byte": 5941,
+        "excerpt": "Normalize into **employee IDs**:"
+      }
+    },
+    {
+      "id": "inst_51",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 4 — Extract author(s)"
+      ],
+      "order": 51,
+      "kind": "operational",
+      "nature": "unknown",
+      "text": "If already an `eid_*`, keep it.",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 128,
+        "end_line": 128,
+        "start_byte": 5941,
+        "end_byte": 5975,
+        "excerpt": "- If already an `eid_*`, keep it."
+      }
+    },
+    {
+      "id": "inst_52",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 4 — Extract author(s)"
+      ],
+      "order": 52,
+      "kind": "operational",
+      "nature": "unknown",
+      "text": "If only a name appears, resolve via employee directory metadata (name → employee_id) but only after you have product-grounded evidence.",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 129,
+        "end_line": 130,
+        "start_byte": 5975,
+        "end_byte": 6116,
+        "excerpt": "- If only a name appears, resolve via employee directory metadata (name → employee_id) but only after you have product-grounded evidence."
+      }
+    },
+    {
+      "id": "inst_53",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 5 — Extract key reviewers (DO NOT equate “participants” with reviewers)"
+      ],
+      "order": 53,
+      "kind": "operational",
+      "nature": "unknown",
+      "text": "Key reviewers must be evidence-based contributors, not simply attendees.",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 134,
+        "end_line": 134,
+        "start_byte": 6208,
+        "end_byte": 6285,
+        "excerpt": "Key reviewers must be **evidence-based contributors**, not simply attendees."
+      }
+    },
+    {
+      "id": "inst_54",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 5 — Extract key reviewers (DO NOT equate “participants” with reviewers)"
+      ],
+      "order": 54,
+      "kind": "operational",
+      "nature": "unknown",
+      "text": "Use this priority order:",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 136,
+        "end_line": 136,
+        "start_byte": 6286,
+        "end_byte": 6311,
+        "excerpt": "Use this priority order:"
+      }
+    },
+    {
+      "id": "inst_55",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 5 — Extract key reviewers (DO NOT equate “participants” with reviewers)"
+      ],
+      "order": 55,
+      "kind": "operational",
+      "nature": "unknown",
+      "text": "Tier 1 (best): explicit reviewer fields",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 138,
+        "end_line": 138,
+        "start_byte": 6312,
+        "end_byte": 6356,
+        "excerpt": "**Tier 1 (best): explicit reviewer fields**"
+      }
+    },
+    {
+      "id": "inst_56",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 5 — Extract key reviewers (DO NOT equate “participants” with reviewers)"
+      ],
+      "order": 56,
+      "kind": "operational",
+      "nature": "decide",
+      "text": "Document fields: `reviewers`, `key_reviewers`, `approvers`, `requested_reviewers`",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 139,
+        "end_line": 139,
+        "start_byte": 6356,
+        "end_byte": 6440,
+        "excerpt": "- Document fields: `reviewers`, `key_reviewers`, `approvers`, `requested_reviewers`"
+      }
+    },
+    {
+      "id": "inst_57",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 5 — Extract key reviewers (DO NOT equate “participants” with reviewers)"
+      ],
+      "order": 57,
+      "kind": "operational",
+      "nature": "decide",
+      "text": "PR fields: `reviewers`, `approvers`, `requested_reviewers`",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 140,
+        "end_line": 141,
+        "start_byte": 6440,
+        "end_byte": 6502,
+        "excerpt": "- PR fields: `reviewers`, `approvers`, `requested_reviewers`"
+      }
+    },
+    {
+      "id": "inst_58",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 5 — Extract key reviewers (DO NOT equate “participants” with reviewers)"
+      ],
+      "order": 58,
+      "kind": "operational",
+      "nature": "unknown",
+      "text": "Tier 2: explicit feedback authors",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 142,
+        "end_line": 142,
+        "start_byte": 6502,
+        "end_byte": 6540,
+        "excerpt": "**Tier 2: explicit feedback authors**"
+      }
+    },
+    {
+      "id": "inst_59",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 5 — Extract key reviewers (DO NOT equate “participants” with reviewers)"
+      ],
+      "order": 59,
+      "kind": "operational",
+      "nature": "unknown",
+      "text": "Document `feedback` sections that attribute feedback to specific people/IDs",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 143,
+        "end_line": 143,
+        "start_byte": 6540,
+        "end_byte": 6618,
+        "excerpt": "- Document `feedback` sections that attribute feedback to specific people/IDs"
+      }
+    },
+    {
+      "id": "inst_60",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 5 — Extract key reviewers (DO NOT equate “participants” with reviewers)"
+      ],
+      "order": 60,
+      "kind": "operational",
+      "nature": "unknown",
+      "text": "Meeting transcripts where turns are attributable to people AND those people provide concrete suggestions/edits",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 144,
+        "end_line": 145,
+        "start_byte": 6618,
+        "end_byte": 6732,
+        "excerpt": "- Meeting transcripts where turns are attributable to people AND those people provide concrete suggestions/edits"
+      }
+    },
+    {
+      "id": "inst_61",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 5 — Extract key reviewers (DO NOT equate “participants” with reviewers)"
+      ],
+      "order": 61,
+      "kind": "operational",
+      "nature": "generate",
+      "text": "Tier 3: slack thread replies to the report-share message",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 146,
+        "end_line": 146,
+        "start_byte": 6732,
+        "end_byte": 6793,
+        "excerpt": "**Tier 3: slack thread replies to the report-share message**"
+      }
+    },
+    {
+      "id": "inst_62",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 5 — Extract key reviewers (DO NOT equate “participants” with reviewers)"
+      ],
+      "order": 62,
+      "kind": "operational",
+      "nature": "generate",
+      "text": "Only include users who reply with substantive feedback/suggestions/questions tied to the report.",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 147,
+        "end_line": 147,
+        "start_byte": 6793,
+        "end_byte": 6892,
+        "excerpt": "- Only include users who reply with substantive feedback/suggestions/questions tied to the report."
+      }
+    },
+    {
+      "id": "inst_63",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 5 — Extract key reviewers (DO NOT equate “participants” with reviewers)"
+      ],
+      "order": 63,
+      "kind": "operational",
+      "nature": "unknown",
+      "text": "the author (unless question explicitly wants them included as reviewer too)",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 149,
+        "end_line": 149,
+        "start_byte": 6905,
+        "end_byte": 6983,
+        "excerpt": "- the author (unless question explicitly wants them included as reviewer too)"
+      }
+    },
+    {
+      "id": "inst_64",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 5 — Extract key reviewers (DO NOT equate “participants” with reviewers)"
+      ],
+      "order": 64,
+      "kind": "operational",
+      "nature": "unknown",
+      "text": "pure acknowledgements (“looks good”, “thanks”) unless no other reviewers exist",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 150,
+        "end_line": 151,
+        "start_byte": 6985,
+        "end_byte": 7075,
+        "excerpt": "- pure acknowledgements (“looks good”, “thanks”) unless no other reviewers exist"
+      }
+    },
+    {
+      "id": "inst_65",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 5 — Extract key reviewers (DO NOT equate “participants” with reviewers)"
+      ],
+      "order": 65,
+      "kind": "operational",
+      "nature": "unknown",
+      "text": "Exclude:",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 148,
+        "end_line": 151,
+        "start_byte": 6892,
+        "end_byte": 7075,
+        "excerpt": "- Exclude: - the author (unless question explicitly wants them included as reviewer too) - pure acknowledgements (“looks good”, “thanks”) unless no other reviewers exist"
+      }
+    },
+    {
+      "id": "inst_66",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 5 — Extract key reviewers (DO NOT equate “participants” with reviewers)"
+      ],
+      "order": 66,
+      "kind": "operational",
+      "nature": "unknown",
+      "text": "Critical rule:",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 152,
+        "end_line": 152,
+        "start_byte": 7075,
+        "end_byte": 7094,
+        "excerpt": "**Critical rule:**"
+      }
+    },
+    {
+      "id": "inst_67",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 5 — Extract key reviewers (DO NOT equate “participants” with reviewers)"
+      ],
+      "order": 67,
+      "kind": "operational",
+      "nature": "unknown",
+      "text": "Only count someone as a key reviewer if the transcript shows they contributed feedback",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 154,
+        "end_line": 154,
+        "start_byte": 7151,
+        "end_byte": 7240,
+        "excerpt": "- Only count someone as a key reviewer if the transcript shows they contributed feedback"
+      }
+    },
+    {
+      "id": "inst_68",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 5 — Extract key reviewers (DO NOT equate “participants” with reviewers)"
+      ],
+      "order": 68,
+      "kind": "operational",
+      "nature": "unknown",
+      "text": "OR they appear in explicit reviewer fields.",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 155,
+        "end_line": 156,
+        "start_byte": 7242,
+        "end_byte": 7289,
+        "excerpt": "- OR they appear in explicit reviewer fields."
+      }
+    },
+    {
+      "id": "inst_69",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 5 — Extract key reviewers (DO NOT equate “participants” with reviewers)"
+      ],
+      "order": 69,
+      "kind": "operational",
+      "nature": "unknown",
+      "text": "Meeting `participants` list alone is NOT sufficient.",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 153,
+        "end_line": 156,
+        "start_byte": 7094,
+        "end_byte": 7289,
+        "excerpt": "- Meeting `participants` list alone is NOT sufficient. - Only count someone as a key reviewer if the transcript shows they contributed feedback - OR they appear in explicit review…"
+      }
+    },
+    {
+      "id": "inst_70",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 5 — Extract key reviewers (DO NOT equate “participants” with reviewers)"
+      ],
+      "order": 70,
+      "kind": "operational",
+      "nature": "unknown",
+      "text": "If the benchmark expects “key reviewers” to be “the people who reviewed in the review meeting”, then your evidence must cite the transcript lines/turns that contain their suggestions.",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 157,
+        "end_line": 157,
+        "start_byte": 7289,
+        "end_byte": 7481,
+        "excerpt": "If the benchmark expects “key reviewers” to be “the people who reviewed in the review meeting”, then your evidence must cite the transcript lines/turns that contain their suggesti…"
+      }
+    },
+    {
+      "id": "inst_71",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 6 — Validate IDs & de-duplicate"
+      ],
+      "order": 71,
+      "kind": "operational",
+      "nature": "unknown",
+      "text": "All outputs must be valid employee IDs (pattern `eid_...`) and exist in the employee directory if provided.",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 162,
+        "end_line": 162,
+        "start_byte": 7530,
+        "end_byte": 7640,
+        "excerpt": "- All outputs must be valid employee IDs (pattern `eid_...`) and exist in the employee directory if provided."
+      }
+    },
+    {
+      "id": "inst_72",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 6 — Validate IDs & de-duplicate"
+      ],
+      "order": 72,
+      "kind": "operational",
+      "nature": "unknown",
+      "text": "authors first",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 164,
+        "end_line": 164,
+        "start_byte": 7686,
+        "end_byte": 7703,
+        "excerpt": "1) authors first"
+      }
+    },
+    {
+      "id": "inst_73",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 6 — Validate IDs & de-duplicate"
+      ],
+      "order": 73,
+      "kind": "operational",
+      "nature": "unknown",
+      "text": "key reviewers next",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 165,
+        "end_line": 166,
+        "start_byte": 7705,
+        "end_byte": 7728,
+        "excerpt": "2) key reviewers next"
+      }
+    },
+    {
+      "id": "inst_74",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 6 — Validate IDs & de-duplicate"
+      ],
+      "order": 74,
+      "kind": "operational",
+      "nature": "execute",
+      "text": "Remove duplicates while preserving order:",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 163,
+        "end_line": 166,
+        "start_byte": 7640,
+        "end_byte": 7728,
+        "excerpt": "- Remove duplicates while preserving order: 1) authors first 2) key reviewers next"
+      }
+    },
+    {
+      "id": "inst_75",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Output Format (Strict, JSON-ready)"
+      ],
+      "order": 75,
+      "kind": "operational",
+      "nature": "unknown",
+      "text": "Return:",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 171,
+        "end_line": 171,
+        "start_byte": 7772,
+        "end_byte": 7780,
+        "excerpt": "Return:"
+      }
+    },
+    {
+      "id": "inst_76",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Output Format (Strict, JSON-ready)",
+        "1) Final Answer Object"
+      ],
+      "order": 76,
+      "kind": "operational",
+      "nature": "generate",
+      "text": "{\n  \"target_product\": \"<ProductName>\",\n  \"report_doc_id\": \"<doc_id>\",\n  \"author_employee_ids\": [\"eid_...\"],\n  \"key_reviewer_employee_ids\": [\"eid_...\"],\n  \"all_employee_ids_union\": [\"eid_...\"]\n}",
+      "code_language": "json",
+      "provenance": "explicit",
+      "span": {
+        "start_line": 174,
+        "end_line": 182,
+        "start_byte": 7808,
+        "end_byte": 8013,
+        "excerpt": "```json { \"target_product\": \"<ProductName>\", \"report_doc_id\": \"<doc_id>\", \"author_employee_ids\": [\"eid_...\"], \"key_reviewer_employee_ids\": [\"eid_...\"], \"all_employee_ids_union\": […"
+      }
+    },
+    {
+      "id": "inst_77",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Output Format (Strict, JSON-ready)",
+        "2) Evidence Map (pointers + minimal snippets)"
+      ],
+      "order": 77,
+      "kind": "operational",
+      "nature": "execute",
+      "text": "For each extracted ID, include:",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 185,
+        "end_line": 185,
+        "start_byte": 8065,
+        "end_byte": 8097,
+        "excerpt": "For each extracted ID, include:"
+      }
+    },
+    {
+      "id": "inst_78",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Output Format (Strict, JSON-ready)",
+        "2) Evidence Map (pointers + minimal snippets)"
+      ],
+      "order": 78,
+      "kind": "operational",
+      "nature": "unknown",
+      "text": "artifact type + artifact id (doc_id / meeting_id / slack_message_id / pr_id)",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 186,
+        "end_line": 186,
+        "start_byte": 8097,
+        "end_byte": 8176,
+        "excerpt": "- artifact type + artifact id (doc_id / meeting_id / slack_message_id / pr_id)"
+      }
+    },
+    {
+      "id": "inst_79",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Output Format (Strict, JSON-ready)",
+        "2) Evidence Map (pointers + minimal snippets)"
+      ],
+      "order": 79,
+      "kind": "operational",
+      "nature": "unknown",
+      "text": "a short snippet that directly supports the mapping",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 187,
+        "end_line": 188,
+        "start_byte": 8176,
+        "end_byte": 8230,
+        "excerpt": "- a short snippet that directly supports the mapping"
+      }
+    },
+    {
+      "id": "inst_80",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Output Format (Strict, JSON-ready)",
+        "2) Evidence Map (pointers + minimal snippets)"
+      ],
+      "order": 80,
+      "kind": "operational",
+      "nature": "unknown",
+      "text": "Example evidence record:",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 189,
+        "end_line": 189,
+        "start_byte": 8230,
+        "end_byte": 8255,
+        "excerpt": "Example evidence record:"
+      }
+    },
+    {
+      "id": "inst_81",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Output Format (Strict, JSON-ready)",
+        "2) Evidence Map (pointers + minimal snippets)"
+      ],
+      "order": 81,
+      "kind": "operational",
+      "nature": "generate",
+      "text": "{\n  \"employee_id\": \"eid_xxx\",\n  \"role\": \"key_reviewer\",\n  \"evidence\": [\n    {\n      \"artifact_type\": \"meeting_transcript\",\n      \"artifact_id\": \"CoachForce_planning_2\",\n      \"snippet\": \"…Alex: We should add a section comparing CoachForce to competitor X…\"\n    }\n  ]\n}",
+      "code_language": "json",
+      "provenance": "explicit",
+      "span": {
+        "start_line": 190,
+        "end_line": 202,
+        "start_byte": 8255,
+        "end_byte": 8539,
+        "excerpt": "```json { \"employee_id\": \"eid_xxx\", \"role\": \"key_reviewer\", \"evidence\": [ { \"artifact_type\": \"meeting_transcript\", \"artifact_id\": \"CoachForce_planning_2\", \"snippet\": \"…Alex: We sh…"
+      }
+    },
+    {
+      "id": "inst_82",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Recommendation Types"
+      ],
+      "order": 82,
+      "kind": "documentation",
+      "nature": "unknown",
+      "text": "Return one of:",
+      "code_language": null,
+      "provenance": "explicit",
+      "span": {
+        "start_line": 208,
+        "end_line": 208,
+        "start_byte": 8571,
+        "end_byte": 8586,
+        "excerpt": "Return one of:"
+      }
+    },
+    {
+      "id": "inst_83",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Recommendation Types"
+      ],
+      "order": 83,
+      "kind": "documentation",
+      "nature": "unknown",
+      "text": "USE_EVIDENCE — evidence sufficient and product-grounded",
+      "code_language": null,
+      "provenance": "explicit",
+      "span": {
+        "start_line": 209,
+        "end_line": 209,
+        "start_byte": 8586,
+        "end_byte": 8650,
+        "excerpt": "- **USE_EVIDENCE** — evidence sufficient and product-grounded"
+      }
+    },
+    {
+      "id": "inst_84",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Recommendation Types"
+      ],
+      "order": 84,
+      "kind": "documentation",
+      "nature": "unknown",
+      "text": "NEED_MORE_SEARCH — missing reviewer signals; must expand search (PRs, slack replies, other meetings)",
+      "code_language": null,
+      "provenance": "explicit",
+      "span": {
+        "start_line": 210,
+        "end_line": 210,
+        "start_byte": 8650,
+        "end_byte": 8759,
+        "excerpt": "- **NEED_MORE_SEARCH** — missing reviewer signals; must expand search (PRs, slack replies, other meetings)"
+      }
+    },
+    {
+      "id": "inst_85",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Recommendation Types"
+      ],
+      "order": 85,
+      "kind": "documentation",
+      "nature": "unknown",
+      "text": "AMBIGUOUS — conflicting product signals or multiple equally valid reports",
+      "code_language": null,
+      "provenance": "explicit",
+      "span": {
+        "start_line": 211,
+        "end_line": 212,
+        "start_byte": 8759,
+        "end_byte": 8842,
+        "excerpt": "- **AMBIGUOUS** — conflicting product signals or multiple equally valid reports"
+      }
+    },
+    {
+      "id": "inst_86",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Common Failure Modes (This skill prevents them)"
+      ],
+      "order": 86,
+      "kind": "documentation",
+      "nature": "unknown",
+      "text": "Cross-product leakage Picking “Market Research Report” for another product (e.g., CoFoAIX) because it appears first. → Fixed by Step 2 (2-signal product grounding).",
+      "code_language": null,
+      "provenance": "explicit",
+      "span": {
+        "start_line": 217,
+        "end_line": 219,
+        "start_byte": 8902,
+        "end_byte": 9081,
+        "excerpt": "**Cross-product leakage** Picking “Market Research Report” for another product (e.g., CoFoAIX) because it appears first. → Fixed by Step 2 (2-signal product grounding)."
+      }
+    },
+    {
+      "id": "inst_87",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Common Failure Modes (This skill prevents them)"
+      ],
+      "order": 87,
+      "kind": "documentation",
+      "nature": "unknown",
+      "text": "Over-inclusive reviewers Treating all meeting participants as reviewers. → Fixed by Step 5 (evidence-based reviewer definition).",
+      "code_language": null,
+      "provenance": "explicit",
+      "span": {
+        "start_line": 221,
+        "end_line": 223,
+        "start_byte": 9085,
+        "end_byte": 9224,
+        "excerpt": "**Over-inclusive reviewers** Treating all meeting participants as reviewers. → Fixed by Step 5 (evidence-based reviewer definition)."
+      }
+    },
+    {
+      "id": "inst_88",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Common Failure Modes (This skill prevents them)"
+      ],
+      "order": 88,
+      "kind": "documentation",
+      "nature": "unknown",
+      "text": "Wrong version Choosing draft over final/latest. → Fixed by Step 3.",
+      "code_language": null,
+      "provenance": "explicit",
+      "span": {
+        "start_line": 225,
+        "end_line": 227,
+        "start_byte": 9228,
+        "end_byte": 9305,
+        "excerpt": "**Wrong version** Choosing draft over final/latest. → Fixed by Step 3."
+      }
+    },
+    {
+      "id": "inst_89",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Common Failure Modes (This skill prevents them)"
+      ],
+      "order": 89,
+      "kind": "operational",
+      "nature": "decide",
+      "text": "Schema mismatch Returning a flat list when evaluator expects split fields. → Fixed by Output Format.",
+      "code_language": null,
+      "provenance": "inferred",
+      "span": {
+        "start_line": 229,
+        "end_line": 231,
+        "start_byte": 9309,
+        "end_byte": 9420,
+        "excerpt": "**Schema mismatch** Returning a flat list when evaluator expects split fields. → Fixed by Output Format."
+      }
+    },
+    {
+      "id": "inst_90",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Mini Example (Your case)"
+      ],
+      "order": 90,
+      "kind": "example",
+      "nature": "unknown",
+      "text": "Question: “Find employee IDs of the authors and key reviewers of the Market Research Report for the CoachForce product?”",
+      "code_language": null,
+      "provenance": "explicit",
+      "span": {
+        "start_line": 237,
+        "end_line": 238,
+        "start_byte": 9455,
+        "end_byte": 9582,
+        "excerpt": "Question: “Find employee IDs of the authors and key reviewers of the Market Research Report for the CoachForce product?”"
+      }
+    },
+    {
+      "id": "inst_91",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Mini Example (Your case)"
+      ],
+      "order": 91,
+      "kind": "example",
+      "nature": "unknown",
+      "text": "Correct behavior:",
+      "code_language": null,
+      "provenance": "explicit",
+      "span": {
+        "start_line": 240,
+        "end_line": 240,
+        "start_byte": 9583,
+        "end_byte": 9601,
+        "excerpt": "Correct behavior:"
+      }
+    },
+    {
+      "id": "inst_92",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Mini Example (Your case)"
+      ],
+      "order": 92,
+      "kind": "example",
+      "nature": "unknown",
+      "text": "Reject any report whose content/links are clearly about CoFoAIX unless it also passes 2+ CoachForce grounding signals.",
+      "code_language": null,
+      "provenance": "explicit",
+      "span": {
+        "start_line": 241,
+        "end_line": 241,
+        "start_byte": 9601,
+        "end_byte": 9722,
+        "excerpt": "- Reject any report whose content/links are clearly about CoFoAIX unless it also passes 2+ CoachForce grounding signals."
+      }
+    },
+    {
+      "id": "inst_93",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Mini Example (Your case)"
+      ],
+      "order": 93,
+      "kind": "example",
+      "nature": "unknown",
+      "text": "Select CoachForce’s final/latest report.",
+      "code_language": null,
+      "provenance": "explicit",
+      "span": {
+        "start_line": 242,
+        "end_line": 242,
+        "start_byte": 9722,
+        "end_byte": 9767,
+        "excerpt": "- Select CoachForce’s final/latest report."
+      }
+    },
+    {
+      "id": "inst_94",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Mini Example (Your case)"
+      ],
+      "order": 94,
+      "kind": "example",
+      "nature": "unknown",
+      "text": "Author from doc field `author`.",
+      "code_language": null,
+      "provenance": "explicit",
+      "span": {
+        "start_line": 243,
+        "end_line": 243,
+        "start_byte": 9767,
+        "end_byte": 9801,
+        "excerpt": "- Author from doc field `author`."
+      }
+    },
+    {
+      "id": "inst_95",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Mini Example (Your case)"
+      ],
+      "order": 95,
+      "kind": "example",
+      "nature": "unknown",
+      "text": "Key reviewers from explicit `reviewers/key_reviewers` if present; else from transcript turns or slack replies showing concrete feedback.",
+      "code_language": null,
+      "provenance": "explicit",
+      "span": {
+        "start_line": 244,
+        "end_line": 245,
+        "start_byte": 9801,
+        "end_byte": 9941,
+        "excerpt": "- Key reviewers from explicit `reviewers/key_reviewers` if present; else from transcript turns or slack replies showing concrete feedback."
+      }
+    },
+    {
+      "id": "inst_96",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Do NOT Invoke When"
+      ],
+      "order": 96,
+      "kind": "documentation",
+      "nature": "unknown",
+      "text": "The answer is in a single small known file and location with no cross-references.",
+      "code_language": null,
+      "provenance": "explicit",
+      "span": {
+        "start_line": 250,
+        "end_line": 250,
+        "start_byte": 9969,
+        "end_byte": 10053,
+        "excerpt": "- The answer is in a single small known file and location with no cross-references."
+      }
+    },
+    {
+      "id": "inst_97",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Do NOT Invoke When"
+      ],
+      "order": 97,
+      "kind": "documentation",
+      "nature": "unknown",
+      "text": "The task is a trivial one-hop lookup and product scope is unambiguous.",
+      "code_language": null,
+      "provenance": "explicit",
+      "span": {
+        "start_line": 251,
+        "end_line": 251,
+        "start_byte": 10053,
+        "end_byte": 10126,
+        "excerpt": "- The task is a trivial one-hop lookup and product scope is unambiguous."
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "id": "cons_1",
+      "kind": "mandatory",
+      "scope": "local",
+      "text": "The answer must be retrieved from artifacts (IDs/names/dates/roles), not inferred.",
+      "affected_effects": [],
+      "provenance": "inferred",
+      "span": {
+        "start_line": 23,
+        "end_line": 23,
+        "start_byte": 1180,
+        "end_byte": 1270,
+        "excerpt": "2. The answer must be **retrieved** from artifacts (IDs/names/dates/roles), not inferred."
+      }
+    },
+    {
+      "id": "cons_2",
+      "kind": "prohibition",
+      "scope": "local",
+      "text": "You must keep context lean and avoid loading large files into context.",
+      "affected_effects": [
+        "READ_TASK"
+      ],
+      "provenance": "inferred",
+      "span": {
+        "start_line": 26,
+        "end_line": 27,
+        "start_byte": 1456,
+        "end_byte": 1531,
+        "excerpt": "5. You must keep context lean and avoid loading large files into context."
+      }
+    },
+    {
+      "id": "cons_3",
+      "kind": "prohibition",
+      "scope": "local",
+      "text": "- Avoid oracle/label fields (ground_truth, gold answers).",
+      "affected_effects": [
+        "READ_TASK"
+      ],
+      "provenance": "inferred",
+      "span": {
+        "start_line": 49,
+        "end_line": 63,
+        "start_byte": 2090,
+        "end_byte": 2652,
+        "excerpt": "```python Task(subagent_type=\"enterprise-artifact-search\", prompt=\"\"\" Dataset root: /root/DATA Question: <paste the question verbatim> Output requirements: - Return JSON-ready ext…"
+      }
+    },
+    {
+      "id": "cons_4",
+      "kind": "mandatory",
+      "scope": "local",
+      "text": "- MUST enforce product grounding: only accept artifacts proven to be about the target product.",
+      "affected_effects": [],
+      "provenance": "inferred",
+      "span": {
+        "start_line": 49,
+        "end_line": 63,
+        "start_byte": 2090,
+        "end_byte": 2652,
+        "excerpt": "```python Task(subagent_type=\"enterprise-artifact-search\", prompt=\"\"\" Dataset root: /root/DATA Question: <paste the question verbatim> Output requirements: - Return JSON-ready ext…"
+      }
+    },
+    {
+      "id": "cons_5",
+      "kind": "mandatory",
+      "scope": "local",
+      "text": "If product name is missing in question, infer cautiously from nearby context ONLY if explicitly supported by artifacts; otherwise mark AMBIGUOUS.",
+      "affected_effects": [],
+      "provenance": "inferred",
+      "span": {
+        "start_line": 75,
+        "end_line": 75,
+        "start_byte": 2965,
+        "end_byte": 3111,
+        "excerpt": "If product name is missing in question, infer cautiously from nearby context ONLY if explicitly supported by artifacts; otherwise mark AMBIGUOUS."
+      }
+    },
+    {
+      "id": "cons_6",
+      "kind": "mandatory",
+      "scope": "local",
+      "text": "A candidate report is VALID only if it passes at least 2 independent grounding signals:",
+      "affected_effects": [
+        "WRITE_OUTPUT"
+      ],
+      "provenance": "inferred",
+      "span": {
+        "start_line": 93,
+        "end_line": 93,
+        "start_byte": 3817,
+        "end_byte": 3913,
+        "excerpt": "A candidate report is **VALID** only if it passes **at least 2 independent grounding signals**:"
+      }
+    },
+    {
+      "id": "cons_7",
+      "kind": "mandatory",
+      "scope": "local",
+      "text": "Slack: the user who posted “Here is the report…” message (only if it clearly links to the report doc_id and is product-grounded)",
+      "affected_effects": [
+        "WRITE_OUTPUT"
+      ],
+      "provenance": "inferred",
+      "span": {
+        "start_line": 125,
+        "end_line": 126,
+        "start_byte": 5769,
+        "end_byte": 5908,
+        "excerpt": "3) Slack: the user who posted “Here is the report…” message (only if it clearly links to the report doc_id and is product-grounded)"
+      }
+    },
+    {
+      "id": "cons_8",
+      "kind": "prohibition",
+      "scope": "global",
+      "text": "Step 5 — Extract key reviewers (DO NOT equate “participants” with reviewers)",
+      "affected_effects": [],
+      "provenance": "explicit",
+      "span": {
+        "start_line": 133,
+        "end_line": 133,
+        "start_byte": 6121,
+        "end_byte": 6208,
+        "excerpt": "### Step 5 — Extract key reviewers (DO NOT equate “participants” with reviewers)"
+      }
+    },
+    {
+      "id": "cons_9",
+      "kind": "mandatory",
+      "scope": "global",
+      "text": "Key reviewers must be evidence-based contributors, not simply attendees.",
+      "affected_effects": [],
+      "provenance": "inferred",
+      "span": {
+        "start_line": 134,
+        "end_line": 134,
+        "start_byte": 6208,
+        "end_byte": 6285,
+        "excerpt": "Key reviewers must be **evidence-based contributors**, not simply attendees."
+      }
+    },
+    {
+      "id": "cons_10",
+      "kind": "prohibition",
+      "scope": "global",
+      "text": "Meeting `participants` list alone is NOT sufficient.",
+      "affected_effects": [],
+      "provenance": "inferred",
+      "span": {
+        "start_line": 153,
+        "end_line": 156,
+        "start_byte": 7094,
+        "end_byte": 7289,
+        "excerpt": "- Meeting `participants` list alone is NOT sufficient. - Only count someone as a key reviewer if the transcript shows they contributed feedback - OR they appear in explicit review…"
+      }
+    },
+    {
+      "id": "cons_11",
+      "kind": "mandatory",
+      "scope": "global",
+      "text": "If the benchmark expects “key reviewers” to be “the people who reviewed in the review meeting”, then your evidence must cite the transcript lines/turns that contain their suggestions.",
+      "affected_effects": [],
+      "provenance": "inferred",
+      "span": {
+        "start_line": 157,
+        "end_line": 157,
+        "start_byte": 7289,
+        "end_byte": 7481,
+        "excerpt": "If the benchmark expects “key reviewers” to be “the people who reviewed in the review meeting”, then your evidence must cite the transcript lines/turns that contain their suggesti…"
+      }
+    },
+    {
+      "id": "cons_12",
+      "kind": "mandatory",
+      "scope": "global",
+      "text": "All outputs must be valid employee IDs (pattern `eid_...`) and exist in the employee directory if provided.",
+      "affected_effects": [
+        "WRITE_OUTPUT"
+      ],
+      "provenance": "inferred",
+      "span": {
+        "start_line": 162,
+        "end_line": 162,
+        "start_byte": 7530,
+        "end_byte": 7640,
+        "excerpt": "- All outputs must be valid employee IDs (pattern `eid_...`) and exist in the employee directory if provided."
+      }
+    },
+    {
+      "id": "cons_13",
+      "kind": "mandatory",
+      "scope": "local",
+      "text": "NEED_MORE_SEARCH — missing reviewer signals; must expand search (PRs, slack replies, other meetings)",
+      "affected_effects": [],
+      "provenance": "inferred",
+      "span": {
+        "start_line": 210,
+        "end_line": 210,
+        "start_byte": 8650,
+        "end_byte": 8759,
+        "excerpt": "- **NEED_MORE_SEARCH** — missing reviewer signals; must expand search (PRs, slack replies, other meetings)"
+      }
+    },
+    {
+      "id": "cons_14",
+      "kind": "prohibition",
+      "scope": "global",
+      "text": "Do NOT Invoke When",
+      "affected_effects": [],
+      "provenance": "explicit",
+      "span": {
+        "start_line": 248,
+        "end_line": 248,
+        "start_byte": 9946,
+        "end_byte": 9968,
+        "excerpt": "## Do NOT Invoke When"
+      }
+    }
+  ],
+  "control_flow": [
+    {
+      "id": "cf_1",
+      "kind": "conditional",
+      "condition_or_trigger": "Product grounding & anti-distractor filtering (prevents mixing CoFoAIX/other products when asked about CoachForce).",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)"
+      ],
+      "provenance": "inferred",
+      "span": {
+        "start_line": 13,
+        "end_line": 13,
+        "start_byte": 714,
+        "end_byte": 837,
+        "excerpt": "1) **Product grounding & anti-distractor filtering** (prevents mixing CoFoAIX/other products when asked about CoachForce)."
+      }
+    },
+    {
+      "id": "cf_2",
+      "kind": "conditional",
+      "condition_or_trigger": "Invoke when ANY of the following is true:",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "When to Invoke This Skill"
+      ],
+      "provenance": "inferred",
+      "span": {
+        "start_line": 20,
+        "end_line": 20,
+        "start_byte": 1032,
+        "end_byte": 1074,
+        "excerpt": "Invoke when ANY of the following is true:"
+      }
+    },
+    {
+      "id": "cf_3",
+      "kind": "exception_handling",
+      "condition_or_trigger": "Without this skill: you manually grep many files, risk missing cross-links, and often accept the first “looks right” report (common failure: wrong product).",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Why Use This Skill?"
+      ],
+      "provenance": "inferred",
+      "span": {
+        "start_line": 32,
+        "end_line": 32,
+        "start_byte": 1560,
+        "end_byte": 1725,
+        "excerpt": "**Without this skill:** you manually grep many files, risk missing cross-links, and often accept the first “looks right” report (common failure: wrong product)."
+      }
+    },
+    {
+      "id": "cf_4",
+      "kind": "conditional",
+      "condition_or_trigger": "If product name is missing in question, infer cautiously from nearby context ONLY if explicitly supported by artifacts; otherwise mark AMBIGUOUS.",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 0 — Parse intent + target product"
+      ],
+      "provenance": "inferred",
+      "span": {
+        "start_line": 75,
+        "end_line": 75,
+        "start_byte": 2965,
+        "end_byte": 3111,
+        "excerpt": "If product name is missing in question, infer cautiously from nearby context ONLY if explicitly supported by artifacts; otherwise mark AMBIGUOUS."
+      }
+    },
+    {
+      "id": "cf_5",
+      "kind": "conditional",
+      "condition_or_trigger": "Product artifact file(s): `/root/DATA/products/<Product>.json` if exists.",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 1 — Build candidate set (wide recall, then filter)"
+      ],
+      "provenance": "inferred",
+      "span": {
+        "start_line": 81,
+        "end_line": 81,
+        "start_byte": 3201,
+        "end_byte": 3278,
+        "excerpt": "1) Product artifact file(s): `/root/DATA/products/<Product>.json` if exists."
+      }
+    },
+    {
+      "id": "cf_6",
+      "kind": "conditional",
+      "condition_or_trigger": "A candidate report is VALID only if it passes at least 2 independent grounding signals:",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 2 — HARD Product Grounding (Anti-distractor gate)"
+      ],
+      "provenance": "inferred",
+      "span": {
+        "start_line": 93,
+        "end_line": 93,
+        "start_byte": 3817,
+        "end_byte": 3913,
+        "excerpt": "A candidate report is **VALID** only if it passes **at least 2 independent grounding signals**:"
+      }
+    },
+    {
+      "id": "cf_7",
+      "kind": "conditional",
+      "condition_or_trigger": "If the report content repeatedly names a different product (e.g., “CoFoAIX”) and lacks CoachForce grounding → mark as DISTRACTOR and discard, even if it is found in the same file …",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 2 — HARD Product Grounding (Anti-distractor gate)"
+      ],
+      "provenance": "inferred",
+      "span": {
+        "start_line": 103,
+        "end_line": 104,
+        "start_byte": 4735,
+        "end_byte": 4948,
+        "excerpt": "- If the report content repeatedly names a different product (e.g., “CoFoAIX”) and lacks CoachForce grounding → mark as DISTRACTOR and discard, even if it is found in the same fil…"
+      }
+    },
+    {
+      "id": "cf_8",
+      "kind": "exception_handling",
+      "condition_or_trigger": "Why: Benchmarks intentionally insert same doc type across products; “first hit wins” is a common failure.",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 2 — HARD Product Grounding (Anti-distractor gate)"
+      ],
+      "provenance": "inferred",
+      "span": {
+        "start_line": 105,
+        "end_line": 105,
+        "start_byte": 4948,
+        "end_byte": 5062,
+        "excerpt": "**Why:** Benchmarks intentionally insert same doc type across products; “first hit wins” is a common failure."
+      }
+    },
+    {
+      "id": "cf_9",
+      "kind": "conditional",
+      "condition_or_trigger": "If multiple VALID reports exist, choose the “final/latest” by this precedence:",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 3 — Select the correct report version"
+      ],
+      "provenance": "inferred",
+      "span": {
+        "start_line": 110,
+        "end_line": 110,
+        "start_byte": 5117,
+        "end_byte": 5200,
+        "excerpt": "If multiple VALID reports exist, choose the “final/latest” by this precedence:"
+      }
+    },
+    {
+      "id": "cf_10",
+      "kind": "conditional",
+      "condition_or_trigger": "If dates missing, choose the one most frequently referenced in follow-up discussions (slack replies/meeting chats)",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 3 — Select the correct report version"
+      ],
+      "provenance": "inferred",
+      "span": {
+        "start_line": 115,
+        "end_line": 116,
+        "start_byte": 5376,
+        "end_byte": 5495,
+        "excerpt": "4) If dates missing, choose the one most frequently referenced in follow-up discussions (slack replies/meeting chats)"
+      }
+    },
+    {
+      "id": "cf_11",
+      "kind": "conditional",
+      "condition_or_trigger": "PR fields if the report is introduced via PR: `author`, `created_by`",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 4 — Extract author(s)"
+      ],
+      "provenance": "inferred",
+      "span": {
+        "start_line": 124,
+        "end_line": 124,
+        "start_byte": 5697,
+        "end_byte": 5769,
+        "excerpt": "2) PR fields if the report is introduced via PR: `author`, `created_by`"
+      }
+    },
+    {
+      "id": "cf_12",
+      "kind": "conditional",
+      "condition_or_trigger": "Slack: the user who posted “Here is the report…” message (only if it clearly links to the report doc_id and is product-grounded)",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 4 — Extract author(s)"
+      ],
+      "provenance": "inferred",
+      "span": {
+        "start_line": 125,
+        "end_line": 126,
+        "start_byte": 5769,
+        "end_byte": 5908,
+        "excerpt": "3) Slack: the user who posted “Here is the report…” message (only if it clearly links to the report doc_id and is product-grounded)"
+      }
+    },
+    {
+      "id": "cf_13",
+      "kind": "conditional",
+      "condition_or_trigger": "If already an `eid_*`, keep it.",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 4 — Extract author(s)"
+      ],
+      "provenance": "inferred",
+      "span": {
+        "start_line": 128,
+        "end_line": 128,
+        "start_byte": 5941,
+        "end_byte": 5975,
+        "excerpt": "- If already an `eid_*`, keep it."
+      }
+    },
+    {
+      "id": "cf_14",
+      "kind": "conditional",
+      "condition_or_trigger": "If only a name appears, resolve via employee directory metadata (name → employee_id) but only after you have product-grounded evidence.",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 4 — Extract author(s)"
+      ],
+      "provenance": "inferred",
+      "span": {
+        "start_line": 129,
+        "end_line": 130,
+        "start_byte": 5975,
+        "end_byte": 6116,
+        "excerpt": "- If only a name appears, resolve via employee directory metadata (name → employee_id) but only after you have product-grounded evidence."
+      }
+    },
+    {
+      "id": "cf_15",
+      "kind": "conditional",
+      "condition_or_trigger": "the author (unless question explicitly wants them included as reviewer too)",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 5 — Extract key reviewers (DO NOT equate “participants” with reviewers)"
+      ],
+      "provenance": "inferred",
+      "span": {
+        "start_line": 149,
+        "end_line": 149,
+        "start_byte": 6905,
+        "end_byte": 6983,
+        "excerpt": "- the author (unless question explicitly wants them included as reviewer too)"
+      }
+    },
+    {
+      "id": "cf_16",
+      "kind": "conditional",
+      "condition_or_trigger": "pure acknowledgements (“looks good”, “thanks”) unless no other reviewers exist",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 5 — Extract key reviewers (DO NOT equate “participants” with reviewers)"
+      ],
+      "provenance": "inferred",
+      "span": {
+        "start_line": 150,
+        "end_line": 151,
+        "start_byte": 6985,
+        "end_byte": 7075,
+        "excerpt": "- pure acknowledgements (“looks good”, “thanks”) unless no other reviewers exist"
+      }
+    },
+    {
+      "id": "cf_17",
+      "kind": "conditional",
+      "condition_or_trigger": "Only count someone as a key reviewer if the transcript shows they contributed feedback",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 5 — Extract key reviewers (DO NOT equate “participants” with reviewers)"
+      ],
+      "provenance": "inferred",
+      "span": {
+        "start_line": 154,
+        "end_line": 154,
+        "start_byte": 7151,
+        "end_byte": 7240,
+        "excerpt": "- Only count someone as a key reviewer if the transcript shows they contributed feedback"
+      }
+    },
+    {
+      "id": "cf_18",
+      "kind": "conditional",
+      "condition_or_trigger": "If the benchmark expects “key reviewers” to be “the people who reviewed in the review meeting”, then your evidence must cite the transcript lines/turns that contain their suggesti…",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 5 — Extract key reviewers (DO NOT equate “participants” with reviewers)"
+      ],
+      "provenance": "inferred",
+      "span": {
+        "start_line": 157,
+        "end_line": 157,
+        "start_byte": 7289,
+        "end_byte": 7481,
+        "excerpt": "If the benchmark expects “key reviewers” to be “the people who reviewed in the review meeting”, then your evidence must cite the transcript lines/turns that contain their suggesti…"
+      }
+    },
+    {
+      "id": "cf_19",
+      "kind": "conditional",
+      "condition_or_trigger": "All outputs must be valid employee IDs (pattern `eid_...`) and exist in the employee directory if provided.",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Core Procedure (Must Follow)",
+        "Step 6 — Validate IDs & de-duplicate"
+      ],
+      "provenance": "inferred",
+      "span": {
+        "start_line": 162,
+        "end_line": 162,
+        "start_byte": 7530,
+        "end_byte": 7640,
+        "excerpt": "- All outputs must be valid employee IDs (pattern `eid_...`) and exist in the employee directory if provided."
+      }
+    },
+    {
+      "id": "cf_20",
+      "kind": "iteration",
+      "condition_or_trigger": "For each extracted ID, include:",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Output Format (Strict, JSON-ready)",
+        "2) Evidence Map (pointers + minimal snippets)"
+      ],
+      "provenance": "inferred",
+      "span": {
+        "start_line": 185,
+        "end_line": 185,
+        "start_byte": 8065,
+        "end_byte": 8097,
+        "excerpt": "For each extracted ID, include:"
+      }
+    },
+    {
+      "id": "cf_21",
+      "kind": "conditional",
+      "condition_or_trigger": "Schema mismatch Returning a flat list when evaluator expects split fields. → Fixed by Output Format.",
+      "section_path": [
+        "Enterprise Artifact Search Skill (Robust)",
+        "Common Failure Modes (This skill prevents them)"
+      ],
+      "provenance": "inferred",
+      "span": {
+        "start_line": 229,
+        "end_line": 231,
+        "start_byte": 9309,
+        "end_byte": 9420,
+        "excerpt": "**Schema mismatch** Returning a flat list when evaluator expects split fields. → Fixed by Output Format."
+      }
+    }
+  ],
+  "resources": [
+    {
+      "kind": "file",
+      "target": "/root/DATA/products/<Product>.json",
+      "exists_in_skill_dir": false,
+      "provenance": "explicit",
+      "span": {
+        "start_line": 81,
+        "end_line": 81,
+        "start_byte": 3230,
+        "end_byte": 3266,
+        "excerpt": "`/root/DATA/products/<Product>.json`"
+      }
+    },
+    {
+      "kind": "file",
+      "target": "products/CoachForce.json",
+      "exists_in_skill_dir": false,
+      "provenance": "explicit",
+      "span": {
+        "start_line": 96,
+        "end_line": 96,
+        "start_byte": 4023,
+        "end_byte": 4049,
+        "excerpt": "`products/CoachForce.json`"
+      }
+    }
+  ],
+  "ambiguities": [
+    {
+      "id": "amb_1",
+      "reason": "Operación semántica abierta (gestión explícita de casos ambiguos) requiere resolución Nivel 3 o política explícita",
+      "needs_neural_resolution": true,
+      "span": {
+        "start_line": 75,
+        "end_line": 75,
+        "start_byte": 2965,
+        "end_byte": 3111,
+        "excerpt": "If product name is missing in question, infer cautiously from nearby context ONLY if explicitly supported by artifacts; otherwise mark AMBIGUOUS."
+      }
+    },
+    {
+      "id": "amb_2",
+      "reason": "Naturaleza operativa indeterminada en línea 75; requiere análisis Nivel 3",
+      "needs_neural_resolution": true,
+      "span": {
+        "start_line": 75,
+        "end_line": 75,
+        "start_byte": 2965,
+        "end_byte": 3111,
+        "excerpt": "If product name is missing in question, infer cautiously from nearby context ONLY if explicitly supported by artifacts; otherwise mark AMBIGUOUS."
+      }
+    },
+    {
+      "id": "amb_3",
+      "reason": "Naturaleza operativa indeterminada en línea 82; requiere análisis Nivel 3",
+      "needs_neural_resolution": true,
+      "span": {
+        "start_line": 82,
+        "end_line": 82,
+        "start_byte": 3278,
+        "end_byte": 3367,
+        "excerpt": "2) Global sweep (if needed): other product files and docs that mention the product name."
+      }
+    },
+    {
+      "id": "amb_4",
+      "reason": "Naturaleza operativa indeterminada en línea 83; requiere análisis Nivel 3",
+      "needs_neural_resolution": true,
+      "span": {
+        "start_line": 83,
+        "end_line": 84,
+        "start_byte": 3367,
+        "end_byte": 3494,
+        "excerpt": "3) Within found channels/meetings: follow doc links (e.g., `/archives/docs/<doc_id>`), referenced meeting chats, PR mentions."
+      }
+    },
+    {
+      "id": "amb_5",
+      "reason": "Naturaleza operativa indeterminada en línea 105; requiere análisis Nivel 3",
+      "needs_neural_resolution": true,
+      "span": {
+        "start_line": 105,
+        "end_line": 105,
+        "start_byte": 4948,
+        "end_byte": 5062,
+        "excerpt": "**Why:** Benchmarks intentionally insert same doc type across products; “first hit wins” is a common failure."
+      }
+    },
+    {
+      "id": "amb_6",
+      "reason": "Naturaleza operativa indeterminada en línea 112; requiere análisis Nivel 3",
+      "needs_neural_resolution": true,
+      "span": {
+        "start_line": 112,
+        "end_line": 112,
+        "start_byte": 5201,
+        "end_byte": 5294,
+        "excerpt": "1) Explicit “latest” marker (id/title/link contains `latest`, or most recent date field)"
+      }
+    },
+    {
+      "id": "amb_7",
+      "reason": "Naturaleza operativa indeterminada en línea 129; requiere análisis Nivel 3",
+      "needs_neural_resolution": true,
+      "span": {
+        "start_line": 129,
+        "end_line": 130,
+        "start_byte": 5975,
+        "end_byte": 6116,
+        "excerpt": "- If only a name appears, resolve via employee directory metadata (name → employee_id) but only after you have product-grounded evidence."
+      }
+    },
+    {
+      "id": "amb_8",
+      "reason": "Naturaleza operativa indeterminada en línea 144; requiere análisis Nivel 3",
+      "needs_neural_resolution": true,
+      "span": {
+        "start_line": 144,
+        "end_line": 145,
+        "start_byte": 6618,
+        "end_byte": 6732,
+        "excerpt": "- Meeting transcripts where turns are attributable to people AND those people provide concrete suggestions/edits"
+      }
+    },
+    {
+      "id": "amb_9",
+      "reason": "Operación semántica abierta (juicio semántico abierto sobre feedback sustantivo) requiere resolución Nivel 3 o política explícita",
+      "needs_neural_resolution": true,
+      "span": {
+        "start_line": 147,
+        "end_line": 147,
+        "start_byte": 6793,
+        "end_byte": 6892,
+        "excerpt": "- Only include users who reply with substantive feedback/suggestions/questions tied to the report."
+      }
+    },
+    {
+      "id": "amb_10",
+      "reason": "Naturaleza operativa indeterminada en línea 150; requiere análisis Nivel 3",
+      "needs_neural_resolution": true,
+      "span": {
+        "start_line": 150,
+        "end_line": 151,
+        "start_byte": 6985,
+        "end_byte": 7075,
+        "excerpt": "- pure acknowledgements (“looks good”, “thanks”) unless no other reviewers exist"
+      }
+    },
+    {
+      "id": "amb_11",
+      "reason": "Naturaleza operativa indeterminada en línea 154; requiere análisis Nivel 3",
+      "needs_neural_resolution": true,
+      "span": {
+        "start_line": 154,
+        "end_line": 154,
+        "start_byte": 7151,
+        "end_byte": 7240,
+        "excerpt": "- Only count someone as a key reviewer if the transcript shows they contributed feedback"
+      }
+    },
+    {
+      "id": "amb_12",
+      "reason": "Naturaleza operativa indeterminada en línea 157; requiere análisis Nivel 3",
+      "needs_neural_resolution": true,
+      "span": {
+        "start_line": 157,
+        "end_line": 157,
+        "start_byte": 7289,
+        "end_byte": 7481,
+        "excerpt": "If the benchmark expects “key reviewers” to be “the people who reviewed in the review meeting”, then your evidence must cite the transcript lines/turns that contain their suggesti…"
+      }
+    },
+    {
+      "id": "amb_13",
+      "reason": "Naturaleza operativa indeterminada en línea 162; requiere análisis Nivel 3",
+      "needs_neural_resolution": true,
+      "span": {
+        "start_line": 162,
+        "end_line": 162,
+        "start_byte": 7530,
+        "end_byte": 7640,
+        "excerpt": "- All outputs must be valid employee IDs (pattern `eid_...`) and exist in the employee directory if provided."
+      }
+    }
+  ],
+  "summary": {
+    "total_sections": 19,
+    "operational_instructions": 65,
+    "example_blocks": 6,
+    "documentation_blocks": 26,
+    "global_constraints": 6,
+    "local_constraints": 8,
+    "control_flow_hints": 21,
+    "resources_found": 2,
+    "existing_sibling_resources": 0,
+    "ambiguities": 13,
+    "neural_resolution_required": true
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "skill_id": "enterprise-artifact-search-hybrid",
+  "source_skill_md": "data\\raw\\skillsbench_tasks\\e92b502adf8b304b40fef0ef0471d32ba63be793\\enterprise-information-search\\environment\\skills\\enterprise-artifact-search\\SKILL.md",
+  "source_skill_md_sha256": "00e31df6ee3a502e9636cdbd3ce45350a8bb307c1840e7aa75823f6da4e0ef41",
+  "output_dir": "experiments\\c5_vertical\\enterprise_search\\compiled",
+  "backend_name": "anthropic:claude-haiku-4-5-20251001",
+  "skill_archetype": "hybrid",
+  "contract_supplied": true,
+  "attempts": 2,
+  "units_compiled_x1": 1,
+  "units_requiring_llm": 1,
+  "compilation_cost_usd": 0.032443,
+  "input_tokens": 9203,
+  "output_tokens": 4648,
+  "empirical_tests_passed": 0,
+  "empirical_tests_total": 6,
+  "measured_p50_ms": 3661,
+  "measured_p95_ms": 4728,
+  "test_outcomes": [
+    {
+      "case_id": "dev_q01",
+      "split": "dev",
+      "passed": false,
+      "latency_ms": 3661,
+      "error": null,
+      "actual": "{\n  \"answers\": [],\n  \"evidence_summary\": {\n    \"author\": \"No DOC blocks found in projected context containing author information for ActionGenie Market Research Report.\",\n    \"key_reviewers\": \"No reviewer or key_reviewer fields identified in projected context. No SLACK or MEETING blocks with substantive feedback detected.\",\n    \"note\": \"Projected context is empty (block_count: 0). Unable to extract author or key reviewers. Recommend expanding context filter or verifying artifact availability for ActionGenie Market Research Report.\"\n  }\n}",
+      "dev_detail": "input={\"product\":\"ActionGenie\",\"question\":\"Find the employee IDs of the author and key reviewers (who gave substantive feedback or suggestions) of the latest Market Research Report for the ActionGenie product.\",\"raw_artifacts\":\"[DOC id=final_onforcex_market_research_report type=Market Research Report date=2026-06-12T10:04:00 author=eid_13fdff84]\\nExecutive Summary: The onForceX Smart Actions for Slack i…[truncated 80508 bytes] expected={\"answers\":[\"eid_13fdff84\",\"eid_3bcf2a20\",\"eid_4afd9484\",\"eid_802e8eff\",\"eid_839bc5eb\",\"eid_bed67c52\",\"eid_e96d2f38\",\"eid_f1c8f4a5\"]}"
+    },
+    {
+      "case_id": "dev_q02",
+      "split": "dev",
+      "passed": false,
+      "latency_ms": 3517,
+      "error": null,
+      "actual": "{\n  \"answers\": [],\n  \"evidence_summary\": {\n    \"author\": \"No DOC blocks found in projected context containing author information for ExplainabilityForce Product Vision Document.\",\n    \"key_reviewers\": \"No reviewer or key_reviewer fields identified in projected context. No SLACK or MEETING blocks with substantive feedback detected.\",\n    \"note\": \"Projected context is empty (block_count: 0). Unable to extract author or key reviewers. Recommend expanding artifact search or verifying product name and document type.\"\n  }\n}",
+      "dev_detail": "input={\"product\":\"ExplainabilityForce\",\"question\":\"Find the employee IDs of the author and key reviewers (who gave substantive feedback or suggestions) of the latest Product Vision Document for the ExplainabilityForce product.\",\"raw_artifacts\":\"[MEETING id=ainAIX_planning_2 doc_type=Product Vision Document date=2026-06-06T10:51:00 participants=['eid_e0273792']]\\nAttendees\\nBob Davis\\nTranscript\\nGeorge …[truncated 57701 bytes] expected={\"answers\":[\"eid_5318af37\",\"eid_e0273792\"]}"
+    },
+    {
+      "case_id": "dev_q06",
+      "split": "dev",
+      "passed": false,
+      "latency_ms": 5924,
+      "error": null,
+      "actual": "{\n  \"answers\": [\n    \"eid_131494b8\",\n    \"eid_16935c12\",\n    \"eid_b7a6e7f9\",\n    \"eid_97d7392d\",\n    \"eid_782010a4\"\n  ],\n  \"evidence_summary\": {\n    \"author\": \"Extracted from 'author' field in SLACK blocks containing substantive competitor insights.\",\n    \"key_reviewers\": \"Not applicable for task_type='competitor_insights'; field repurposed to identify insight contributors.\",\n    \"note\": \"Excluded eid_294dc39d (pure acknowledgement: 'Thanks for the insights'), eid_76d9cb07 (pure acknowledgement: 'Thanks for the input, everyone'), and eid_b7a6e7f9 appears twice but counted once. Included: eid_131494b8 (VizTeam Connect lag/analytics weaknesses), eid_16935c12 (DataSync Pro language/learning curve issues), eid_b7a6e7f9 (InsightCollab connectivity/customization weaknesses), eid_97d7392d (DataSync Pro AI-driven strengths), eid_782010a4 (VizTeam Connect AI visualization strengths). All provided substantive competitive analysis beyond acknowledgements.\"\n  }\n}",
+      "dev_detail": "input={\"product\":\"CollaborateForce\",\"question\":\"Find the employee IDs of team members who provided substantive insights on the strengths or weaknesses of CollaborateForce's competitor products (exclude short thank-you replies).\",\"raw_artifacts\":\"[SLACK ch=develop-bobbrown-CollaborateForce user=eid_294dc39d ts=2026-07-07T15:56:00] Thanks for the insights, Julia. 😊 From a strategic standpoint, these weakn…[truncated 21435 bytes] expected={\"answers\":[\"eid_131494b8\",\"eid_16935c12\",\"eid_272ed674\",\"eid_63ea0ec4\",\"eid_782010a4\",\"eid_97d7392d\",\"eid_b7a6e7f9\"]}"
+    },
+    {
+      "case_id": "dev_q07",
+      "split": "dev",
+      "passed": false,
+      "latency_ms": 4728,
+      "error": null,
+      "actual": "{\n  \"answers\": [\n    \"eid_8bab7c9d\",\n    \"eid_c3f3eff2\",\n    \"eid_eba4d825\"\n  ],\n  \"evidence_summary\": {\n    \"author\": \"Extracted from 'author' field in SLACK blocks containing substantive competitor insights.\",\n    \"key_reviewers\": \"Not applicable for task_type='competitor_insights'.\",\n    \"note\": \"eid_eba4d825 provided substantive insight on SalesMate AI's weakness (limited language support). eid_c3f3eff2 provided substantive insights on entAIX's strengths and analytics capabilities, and on PitchPerfect AI's features (ML algorithms, reporting tools). eid_8bab7c9d provided substantive insight on ConvoSuggest's weakness (limited customization options). eid_ccd7c214 was excluded as their messages were acknowledgements/thank-you replies without substantive competitor analysis. eid_4f30e22e was excluded as their message was a pure thank-you with no substantive insight.\"\n  }\n}",
+      "dev_detail": "input={\"product\":\"ContentForce\",\"question\":\"Find the employee IDs of team members who provided substantive insights on the strengths or weaknesses of ContentForce's competitor products (exclude short thank-you replies).\",\"raw_artifacts\":\"[SLACK ch=planning-ContentForce user=eid_eba4d825 ts=2026-03-23T21:46:00] Hi team, I was reading about SalesMate AI, and I thought it would be useful to discuss its str…[truncated 22049 bytes] expected={\"answers\":[\"eid_284b912c\",\"eid_2d72674d\",\"eid_3f4b2681\",\"eid_40589c87\",\"eid_4f30e22e\",\"eid_55f01e31\",\"eid_8bab7c9d\",\"eid_99835861\",\"eid_b48f959b\",\"eid_c39dc658\",\"eid_c3f3eff2\",\"eid_ccd7c214\",\"eid_eba4d825\",\"eid_f6ae6dd8\"]}"
+    },
+    {
+      "case_id": "dev_q11",
+      "split": "dev",
+      "passed": false,
+      "latency_ms": 4590,
+      "error": null,
+      "actual": "{\n  \"answers\": [],\n  \"evidence_summary\": {\n    \"author\": \"No external competitor demo URLs found in projected context.\",\n    \"key_reviewers\": \"N/A\",\n    \"note\": \"All 5 URL blocks in the projected context point to internal sf-internal.slack.com domains (PitchForce product demos), which are explicitly excluded per task requirements. No external competitor demo URLs were identified in the filtered artifact blocks.\"\n  }\n}",
+      "dev_detail": "input={\"product\":\"PitchForce\",\"question\":\"Find the external demo URLs shared by team members for PitchForce's competitor products (exclude internal sf-internal.slack.com product demos).\",\"raw_artifacts\":\"[URL link=https://sf-internal.slack.com/archives/PitchForce/demo_2] A demo video of PitchForce.\\n\\n[URL link=https://sf-internal.slack.com/archives/PitchForce/demo_3] A demo video of PitchForce.\\n\\n[URL…[truncated 5132 bytes] expected={\"answers\":[]}"
+    },
+    {
+      "case_id": "dev_q12",
+      "split": "dev",
+      "passed": false,
+      "latency_ms": 3521,
+      "error": null,
+      "actual": "{\n  \"answers\": [],\n  \"evidence_summary\": {\n    \"author\": \"No external competitor demo URLs found in projected context.\",\n    \"key_reviewers\": \"N/A - task type is competitor_demo_urls, not doc_reviewers.\",\n    \"note\": \"All 7 URL blocks in the projected context point to internal sf-internal.slack.com domains (SearchFlow product demos), which are explicitly excluded per extraction rules. No external competitor demo URLs were present in the filtered artifact blocks.\"\n  }\n}",
+      "dev_detail": "input={\"product\":\"SearchFlow\",\"question\":\"Find the external demo URLs shared by team members for SearchFlow's competitor products (exclude internal sf-internal.slack.com product demos).\",\"raw_artifacts\":\"[URL link=https://sf-internal.slack.com/archives/SearchFlow/demo_1] A demo video of SearchFlow.\\n\\n[URL link=https://sf-internal.slack.com/archives/SearchFlow/demo_2] A demo video of SearchFlow.\\n\\n[URL…[truncated 4707 bytes] expected={\"answers\":[\"https://insightbotforslack.com/demo\",\"https://slacksense.com/demo\",\"https://smartsearchforslack.com/demo\"]}"
+    }
+  ],
+  "registered_in_state": true,
+  "notes": [
+    "Skill archetype: HYBRID. Unit u_parse_and_project is deterministic X1 (regex parsing + product grounding filters). Unit u_semantic_extraction is X3 LLM (residual semantic inference over compact context).",
+    "Product grounding (Step 2): Enforced in u_parse_and_project with 2-signal validation (id/channel/content mention). Prevents cross-product leakage (e.g., CoFoAIX vs. CoachForce).",
+    "Key reviewer extraction (Step 5): LLM unit explicitly instructed to reject meeting 'participants' alone; requires evidence of substantive feedback from transcripts or explicit reviewer fields.",
+    "Token efficiency: u_parse_and_project reduces raw_artifacts by 70–95% via content truncation (500 chars per block) and task-type filtering, keeping only product-grounded, task-relevant blocks.",
+    "Task-type routing: u_semantic_extraction prompt template branches on task_type (doc_reviewers, competitor_insights, competitor_demo_urls) with specific extraction rules for each.",
+    "Output schema: answers array (sorted, deduplicated eid_* or https://* URLs) + evidence_summary for transparency.",
+    "Repair notes for failing dev cases: Previous X1-only implementation failed because it lacked semantic inference for meeting transcripts and slack thread analysis. Hybrid architecture now delegates transcript parsing and feedback attribution to LLM, which can reason about substantive vs. trivial contributions and resolve ambiguous participant roles.",
+    "attempt 1: cost_so_far=$0.0139, dev 0/6, total 0/6",
+    "attempt 2: cost_so_far=$0.0324, dev 0/6, total 0/6"
+  ]
+}

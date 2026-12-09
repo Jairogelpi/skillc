@@ -143,6 +143,9 @@ pub struct SynthesizedUnit {
     /// Sugerencia de modelo si `requires_llm == true`.
     #[serde(default)]
     pub llm_model_hint: Option<String>,
+    /// Plantilla de prompt para inferencia residual `X3`/`X4` si `requires_llm == true`.
+    #[serde(default)]
+    pub llm_prompt_template: Option<String>,
     /// Evidencia textual o justificación procedente de `SKILL.md`.
     #[serde(default)]
     pub source_evidence: String,
@@ -321,6 +324,8 @@ pub struct CompileOptions {
     pub python_cmd: String,
     /// Imagen Docker para evaluar el código generado sin red ni escritura (`--network none`, `:ro`).
     pub docker_image: Option<String>,
+    /// Comando ejecutor LLM real para unidades híbridas `X3`/`X4` (opcional).
+    pub llm_exec_cmd: Option<String>,
     /// Máximo de intentos de síntesis/reparación (≥ 1).
     pub max_attempts: u32,
     /// Presupuesto máximo de API acumulado antes de abortar nuevos intentos.
@@ -355,7 +360,10 @@ pub fn build_generic_synthesis_prompt(
             self-contained Python 3 standard-library code (X1) using SkillEngine's stdin/stdout JSON protocol:\n\
             - Read JSON from stdin: `{{\"included_inputs\": {{...}}, \"included_upstream\": {{\"<dep_id>\": \"<json_str>\"}}}}`\n\
             - Write a single valid JSON object to stdout.\n\
-         4. Only set `requires_llm: true` when a unit genuinely needs open semantic inference.\n\
+         4. Only set `requires_llm: true` when a unit genuinely needs open semantic inference; when\n\
+            `requires_llm: true`, provide `llm_prompt_template` with concise instructions for the LLM\n\
+            that will receive the compact JSON output of upstream X1 units, and set `allowed_effects`\n\
+            to `[\"READ_TASK\", \"NETWORK\"]`.\n\
          5. Never invent permissions or violate global prohibitions in SKILL.md.\n\
          6. Return ONLY a valid JSON matching SynthesisResponse (`backend_name`, `skill_archetype`, `units`, `notes`).\n\n\
          Skill ID: {skill_id}\n\
@@ -470,14 +478,11 @@ pub fn compile_skill(
             }
         }
 
-        // Validación y perfilado empírico real (aislado en Docker si `docker_image`; host solo con `allow_host_eval`)
-        let all_x1 = synth
-            .units
-            .iter()
-            .all(|u| !u.requires_llm && u.python_code.is_some());
-        let can_eval = (opts.allow_host_eval || opts.docker_image.is_some())
-            && !opts.test_cases.is_empty()
-            && all_x1;
+        // Validación y perfilado empírico real (X1 en Docker/host; X3 mediante `llm_exec_cmd` si aplica)
+        let has_llm = synth.units.iter().any(|u| u.requires_llm);
+        let can_run_x1 = opts.allow_host_eval || opts.docker_image.is_some();
+        let can_eval =
+            can_run_x1 && (!has_llm || opts.llm_exec_cmd.is_some()) && !opts.test_cases.is_empty();
         let (outcomes, p50, p95) = if can_eval {
             run_empirical_tests(
                 &opts.output_dir,
@@ -486,6 +491,7 @@ pub fn compile_skill(
                 &opts.test_cases,
                 &opts.python_cmd,
                 opts.docker_image.as_deref(),
+                opts.llm_exec_cmd.as_deref(),
             )
         } else {
             (Vec::new(), 50, 150)
@@ -666,11 +672,14 @@ fn build_manifest_from_synthesis(
             .collect::<Result<_, _>>()
             .map_err(|e| CompileError::InvalidSynthesis(e.to_string()))?;
 
-        let allowed_effects = if u.allowed_effects.is_empty() {
+        let mut allowed_effects = if u.allowed_effects.is_empty() {
             vec![Effect::ReadTask]
         } else {
             u.allowed_effects.clone()
         };
+        if u.requires_llm && !allowed_effects.contains(&Effect::Network) {
+            allowed_effects.push(Effect::Network);
+        }
 
         units.push(ExecutionUnit {
             id: uid.clone(),
@@ -695,8 +704,9 @@ fn build_manifest_from_synthesis(
                     model_id: u
                         .llm_model_hint
                         .clone()
-                        .unwrap_or_else(|| "haiku-4.5".to_string()),
-                    mode: ExecutionMode::Unconfigured,
+                        .unwrap_or_else(|| "claude-haiku-4-5-20251001".to_string()),
+                    mode: ExecutionMode::Real,
+                    prompt_template: u.llm_prompt_template.clone(),
                 },
                 Vec::new(),
                 0.002,
@@ -722,7 +732,7 @@ fn build_manifest_from_synthesis(
             )
         };
 
-        let profile_origin = if total > 0 && !u.requires_llm {
+        let profile_origin = if total > 0 {
             ProfileOrigin::Measured
         } else {
             ProfileOrigin::Synthetic
@@ -742,12 +752,12 @@ fn build_manifest_from_synthesis(
                     version: "v1".to_string(),
                     validity_domain: skill_id.to_string(),
                     quality: ReliabilityEvidence::Empirical(SampleEstimate {
-                        successes: if u.requires_llm { 0 } else { passed },
-                        trials: if u.requires_llm { 0 } else { total },
+                        successes: passed,
+                        trials: total,
                     }),
                     coverage: ReliabilityEvidence::Empirical(SampleEstimate {
-                        successes: if u.requires_llm { 0 } else { total },
-                        trials: if u.requires_llm { 0 } else { total },
+                        successes: total,
+                        trials: total,
                     }),
                     cost: CostModel {
                         build_usd: synth.compilation_cost_usd,
@@ -791,6 +801,7 @@ fn build_manifest_from_synthesis(
     })
 }
 
+#[allow(clippy::too_many_lines)]
 fn run_empirical_tests(
     out_dir: &Path,
     units: &[SynthesizedUnit],
@@ -798,6 +809,7 @@ fn run_empirical_tests(
     cases: &[CompileTestCase],
     python_cmd: &str,
     docker_image: Option<&str>,
+    llm_exec_cmd: Option<&str>,
 ) -> (Vec<TestCaseOutcome>, u64, u64) {
     let mut outcomes = Vec::with_capacity(cases.len());
     let mut latencies = Vec::with_capacity(cases.len());
@@ -809,10 +821,6 @@ fn run_empirical_tests(
         let mut case_err: Option<String> = None;
 
         for u in units {
-            let Some((rel, _)) = script_paths.get(&u.id) else {
-                case_err = Some(format!("falta script para '{}'", u.id));
-                break;
-            };
             let ctx = serde_json::json!({
                 "plan_id": null,
                 "included_inputs": case.input_json,
@@ -820,8 +828,27 @@ fn run_empirical_tests(
                 "included_upstream": upstream,
                 "omitted_keys": [],
             });
-            let stdin_bytes = serde_json::to_vec(&ctx).unwrap_or_default();
-            match run_python_unit(out_dir, python_cmd, rel, &stdin_bytes, docker_image) {
+            let unit_res = if u.requires_llm {
+                if let Some(cmd_str) = llm_exec_cmd {
+                    run_llm_eval_unit(
+                        cmd_str,
+                        u.llm_model_hint
+                            .as_deref()
+                            .unwrap_or("claude-haiku-4-5-20251001"),
+                        &u.id,
+                        u.llm_prompt_template.as_deref(),
+                        &ctx,
+                    )
+                } else {
+                    Err(format!("falta --llm-exec-cmd para unidad LLM '{}'", u.id))
+                }
+            } else if let Some((rel, _)) = script_paths.get(&u.id) {
+                let stdin_bytes = serde_json::to_vec(&ctx).unwrap_or_default();
+                run_python_unit(out_dir, python_cmd, rel, &stdin_bytes, docker_image)
+            } else {
+                Err(format!("falta script para '{}'", u.id))
+            };
+            match unit_res {
                 Ok(stdout) => {
                     upstream.insert(u.id.clone(), stdout.clone());
                     last_output = Some(stdout);
@@ -862,10 +889,17 @@ fn run_empirical_tests(
             error: case_err,
             actual,
             dev_detail: if is_dev {
-                Some(format!(
-                    "input={} expected={}",
-                    case.input_json, case.expected_json
-                ))
+                let inp_s = case.input_json.to_string();
+                let inp_short: String = if inp_s.chars().count() > 400 {
+                    format!(
+                        "{}…[truncated {} bytes]",
+                        inp_s.chars().take(400).collect::<String>(),
+                        inp_s.len()
+                    )
+                } else {
+                    inp_s
+                };
+                Some(format!("input={inp_short} expected={}", case.expected_json))
             } else {
                 None
             },
@@ -876,6 +910,57 @@ fn run_empirical_tests(
     let p50 = percentile(&latencies, 50);
     let p95 = percentile(&latencies, 95);
     (outcomes, p50, p95)
+}
+
+fn run_llm_eval_unit(
+    cmd_str: &str,
+    model_id: &str,
+    unit_id: &str,
+    prompt_template: Option<&str>,
+    ctx: &Value,
+) -> Result<String, String> {
+    let mut parts = cmd_str.split_whitespace();
+    let cmd = parts
+        .next()
+        .ok_or_else(|| "llm_exec_cmd vacío".to_string())?;
+    let args: Vec<&str> = parts.collect();
+    let req_bytes = serde_json::to_vec(&serde_json::json!({
+        "model_id": model_id,
+        "unit_id": unit_id,
+        "prompt_template": prompt_template,
+        "context": ctx,
+    }))
+    .map_err(|e| e.to_string())?;
+    let mut child = Command::new(cmd)
+        .args(&args)
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .map_err(|e| format!("no se pudo lanzar '{cmd}': {e}"))?;
+    if let Some(mut stdin) = child.stdin.take() {
+        let _ = stdin.write_all(&req_bytes);
+    }
+    let out = child
+        .wait_with_output()
+        .map_err(|e| format!("error esperando '{cmd}': {e}"))?;
+    if !out.status.success() {
+        return Err(format!(
+            "llm_exec falló ({:?}): {}",
+            out.status.code(),
+            String::from_utf8_lossy(&out.stderr).trim()
+        ));
+    }
+    let parsed: Value = serde_json::from_slice(&out.stdout)
+        .map_err(|e| format!("JSON inválido de llm_exec: {e}"))?;
+    parsed
+        .get("payload")
+        .and_then(|v| {
+            v.as_str()
+                .map(String::from)
+                .or_else(|| serde_json::to_string(v).ok())
+        })
+        .ok_or_else(|| "falta 'payload' en respuesta de llm_exec".to_string())
 }
 
 #[allow(clippy::too_many_lines)]
@@ -1027,6 +1112,7 @@ mod tests {
                     ),
                     requires_llm: false,
                     llm_model_hint: None,
+                    llm_prompt_template: None,
                     source_evidence: "L1: multiply x by 2".to_string(),
                 }],
                 compilation_cost_usd: 0.01,
@@ -1079,6 +1165,7 @@ mod tests {
             allow_host_eval: true,
             python_cmd: py.to_string(),
             docker_image: None,
+            llm_exec_cmd: None,
             max_attempts: 1,
             max_cost_usd: 1.0,
         };

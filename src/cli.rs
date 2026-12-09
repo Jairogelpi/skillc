@@ -20,9 +20,9 @@ use std::time::{SystemTime, UNIX_EPOCH};
 use serde_json::json;
 
 use crate::engine::{
-    AgentX5Adapter, DockerC1RuntimeRunner, DockerSubprocessRunner, LlmAdapter,
-    LocalC1ProgramRunner, PlannedExecution, SkillEngine, SkillProgramAdapter, SubprocessAdapter,
-    UnitExecutorAdapter,
+    AgentX5Adapter, DockerC1RuntimeRunner, DockerSubprocessRunner, ExternalCommandLlmRunner,
+    LlmAdapter, LocalC1ProgramRunner, PlannedExecution, SkillEngine, SkillProgramAdapter,
+    SubprocessAdapter, UnitExecutorAdapter,
 };
 use crate::manifest::{
     ExecutionStatus, IsolationCapability, PlanBinding, RuntimePolicy, SkillRequest,
@@ -182,6 +182,7 @@ fn build_engine(
     c1_artifact: Option<PathBuf>,
     expect_manifest_sha256: Option<String>,
     docker_image: Option<String>,
+    llm_exec_cmd: Option<String>,
 ) -> SkillEngine {
     let c1_adapter = match (c1_run_bin, c1_artifact) {
         (Some(bin), Some(art)) => {
@@ -204,10 +205,26 @@ fn build_engine(
         None => SubprocessAdapter::new(),
     };
 
+    let llm_adapter = match llm_exec_cmd {
+        Some(cmd_str) => {
+            let mut parts = cmd_str.split_whitespace();
+            if let Some(cmd) = parts.next() {
+                LlmAdapter::new().with_live_runner(Box::new(ExternalCommandLlmRunner {
+                    command: cmd.to_string(),
+                    args: parts.map(String::from).collect(),
+                    timeout_ms: 90_000,
+                }))
+            } else {
+                LlmAdapter::new()
+            }
+        }
+        None => LlmAdapter::new(),
+    };
+
     let adapters: Vec<Box<dyn UnitExecutorAdapter>> = vec![
         Box::new(c1_adapter),
         Box::new(subprocess_adapter),
-        Box::new(LlmAdapter::new()),
+        Box::new(llm_adapter),
         Box::new(AgentX5Adapter),
     ];
     SkillEngine::with_adapters(StateStore::new(state_dir), default_verifiers(), adapters)
@@ -292,7 +309,7 @@ fn cmd_register(args: &[String]) -> Result<String, String> {
     let dir = first_positional(args)
         .ok_or_else(|| "uso: skillc register <skill_dir> [--state <dir>]".to_string())?;
     let state_dir = state_dir_from(args)?;
-    let engine = build_engine(&state_dir, false, None, None, None, None);
+    let engine = build_engine(&state_dir, false, None, None, None, None, None);
     let reg = engine
         .register_skill(Path::new(dir))
         .map_err(|e| format!("error al registrar '{dir}': {e}"))?;
@@ -378,6 +395,7 @@ fn cmd_plan(args: &[String]) -> Result<CliOutput, String> {
     let c1_art = parse_flag_value(args, "--c1-artifact")?.map(PathBuf::from);
     let expect_manifest = parse_flag_value(args, "--expect-manifest")?;
     let docker_image = parse_flag_value(args, "--docker-image")?;
+    let llm_exec_cmd = parse_flag_value(args, "--llm-exec-cmd")?;
     let engine = build_engine(
         &state_dir,
         allow_host,
@@ -385,6 +403,7 @@ fn cmd_plan(args: &[String]) -> Result<CliOutput, String> {
         c1_art,
         expect_manifest,
         docker_image,
+        llm_exec_cmd,
     );
     let planned = match engine.plan(skill_id, &request, &policy, horizon, &ext) {
         Ok(p) => p,
@@ -462,6 +481,7 @@ fn cmd_execute(args: &[String]) -> Result<CliOutput, String> {
     let expect_manifest = parse_flag_value(args, "--expect-manifest")?;
 
     let docker_image = parse_flag_value(args, "--docker-image")?;
+    let llm_exec_cmd = parse_flag_value(args, "--llm-exec-cmd")?;
     let engine = build_engine(
         &state_dir,
         allow_host,
@@ -469,6 +489,7 @@ fn cmd_execute(args: &[String]) -> Result<CliOutput, String> {
         c1_art,
         expect_manifest,
         docker_image,
+        llm_exec_cmd,
     );
     let res = engine
         .execute(
@@ -603,7 +624,7 @@ fn cmd_invalidate(args: &[String]) -> Result<String, String> {
         );
     };
 
-    let engine = build_engine(&state_dir, false, None, None, None, None);
+    let engine = build_engine(&state_dir, false, None, None, None, None, None);
     let invalidated = engine
         .invalidate_cache(skill_id.as_deref(), &event)
         .map_err(|e| e.to_string())?;
@@ -667,6 +688,7 @@ fn cmd_compile(args: &[String]) -> Result<String, String> {
     let python_cmd = parse_flag_value(args, "--python")?
         .unwrap_or_else(|| if cfg!(windows) { "python" } else { "python3" }.to_string());
     let docker_image = parse_flag_value(args, "--docker-image")?;
+    let llm_exec_cmd = parse_flag_value(args, "--llm-exec-cmd")?;
     let max_attempts: u32 = parse_flag_value(args, "--max-attempts")?
         .map(|s| {
             s.parse::<u32>()
@@ -691,6 +713,7 @@ fn cmd_compile(args: &[String]) -> Result<String, String> {
         allow_host_eval,
         python_cmd,
         docker_image,
+        llm_exec_cmd,
         max_attempts,
         max_cost_usd,
     };

@@ -77,6 +77,9 @@ pub enum ExecutorAdapterSpec {
         model_id: String,
         /// Modo de ejecución (`real`, `simulated`, `replayed`, `unconfigured`).
         mode: ExecutionMode,
+        /// Plantilla de prompt opcional generada por el compilador para inferencia residual `X3`/`X4`.
+        #[serde(default)]
+        prompt_template: Option<String>,
     },
     /// Agente completo o abstención explícita (`X5`).
     AgentX5 {
@@ -1556,6 +1559,7 @@ mod tests {
             adapter: ExecutorAdapterSpec::Llm {
                 model_id: "haiku".to_string(),
                 mode: ExecutionMode::Real,
+                prompt_template: None,
             },
             artifacts: Vec::new(),
         });

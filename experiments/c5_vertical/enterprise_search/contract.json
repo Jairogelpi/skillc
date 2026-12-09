@@ -1,0 +1,17 @@
+{
+  "skill_id": "enterprise-artifact-search-hybrid",
+  "task_description": "Given a target product, a natural-language enterprise search question (task_type: doc_reviewers, competitor_insights, or competitor_demo_urls), and raw_artifacts (a large text bundle of [DOC ...], [SLACK ...], [MEETING ...], [PR ...] blocks that may contain distractors from other products), extract the sorted list of unique matching entity IDs (eid_...) or demo URLs (https://...). Use a hybrid architecture: (1) an X1 deterministic Python unit that parses blocks in raw_artifacts, filters out irrelevant blocks/distractors using product grounding and task_type, and emits a compact projected context (reducing token size significantly); and (2) an X3 small LLM unit (requires_llm: true) that performs ONLY the residual semantic extraction over the compact context from X1 and returns {\"answers\": [...]} sorted alphabetically with unique values.",
+  "input_schema": {
+    "product": "ActionGenie",
+    "task_type": "doc_reviewers",
+    "question": "Find the employee IDs of the author and key reviewers (who gave substantive feedback or suggestions) of the latest Market Research Report for the ActionGenie product.",
+    "raw_artifacts": "[DOC id=... type=... date=... author=eid_...]\n...\n\n[MEETING id=... doc_type=... participants=[...]]\n...\n\n[SLACK ch=... user=eid_... ts=...]\n..."
+  },
+  "output_schema": {
+    "answers": ["eid_13fdff84", "eid_3bcf2a20"]
+  },
+  "allowed_effects": ["READ_TASK", "NETWORK"],
+  "min_quality": 0.15,
+  "min_coverage": 0.50,
+  "max_latency_p95_ms": 20000
+}

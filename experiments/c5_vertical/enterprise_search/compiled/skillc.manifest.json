@@ -1,0 +1,153 @@
+{
+  "manifest_version": "skillc-v1",
+  "skill_id": "enterprise-artifact-search-hybrid",
+  "origin": "compiled_from_skill_md",
+  "skill_md_sha256": "00e31df6ee3a502e9636cdbd3ce45350a8bb307c1840e7aa75823f6da4e0ef41",
+  "validity_domain": "enterprise-artifact-search-hybrid",
+  "units": [
+    {
+      "id": "u_parse_and_project",
+      "description": "Parse raw_artifacts (DOC/MEETING/SLACK/URL blocks), apply product grounding filters, extract candidate blocks matching task_type, and emit compact projected_context with normalized fields (id, type, date, author, participants, content_snippet, urls). Reduces token size by 70-95% while preserving extraction signals.",
+      "depends_on": [],
+      "contract": {
+        "allowed_effects": [
+          "READ_TASK"
+        ],
+        "required_enforcement": "observed_only",
+        "min_quality": null,
+        "min_coverage": null
+      },
+      "info_completeness": "unknown",
+      "info_dependencies": []
+    },
+    {
+      "id": "u_semantic_extraction",
+      "description": "Receive compact projected_context from u_parse_and_project. Use LLM to perform residual semantic extraction: identify author(s) and key reviewers (evidence-based contributors, not just participants) from meeting transcripts, slack threads, and doc fields. Return sorted, deduplicated employee IDs (eid_*) or URLs matching task_type.",
+      "depends_on": [
+        "u_parse_and_project"
+      ],
+      "contract": {
+        "allowed_effects": [
+          "READ_TASK",
+          "NETWORK"
+        ],
+        "required_enforcement": "observed_only",
+        "min_quality": null,
+        "min_coverage": null
+      },
+      "info_completeness": "unknown",
+      "info_dependencies": []
+    }
+  ],
+  "executors": [
+    {
+      "executor": {
+        "id": "x1_u_parse_and_project",
+        "unit_id": "u_parse_and_project",
+        "class": "x1_code",
+        "description": "Parse raw_artifacts (DOC/MEETING/SLACK/URL blocks), apply product grounding filters, extract candidate blocks matching task_type, and emit compact projected_context with normalized fields (id, type, date, author, participants, content_snippet, urls). Reduces token size by 70-95% while preserving extraction signals. (Execute)",
+        "output_tags": [],
+        "required_upstream_tags": [],
+        "profile": {
+          "origin": "measured",
+          "provenance": "autocompile:anthropic:claude-haiku-4-5-20251001",
+          "version": "v1",
+          "validity_domain": "enterprise-artifact-search-hybrid",
+          "quality": {
+            "kind": "empirical",
+            "successes": 0,
+            "trials": 6
+          },
+          "coverage": {
+            "kind": "empirical",
+            "successes": 6,
+            "trials": 6
+          },
+          "cost": {
+            "build_usd": 0.032443,
+            "exec_usd": 0.0,
+            "verify_usd": 0.0
+          },
+          "latency_p50_ms": 1830,
+          "latency_p95_ms": 2364,
+          "effects_potential": [
+            "READ_TASK"
+          ],
+          "effect_enforcement": "observed_only"
+        },
+        "context_plan": null
+      },
+      "adapter": {
+        "adapter": "subprocess",
+        "command": "python3",
+        "args": [
+          "artifacts/u_parse_and_project.py"
+        ],
+        "requires_isolation": false
+      },
+      "artifacts": [
+        {
+          "path": "artifacts/u_parse_and_project.py",
+          "sha256": "adc2a01bd9ebea40de77b3f74db91a0b17b9924ecb326c0dda55f0c96046dbaf"
+        }
+      ]
+    },
+    {
+      "executor": {
+        "id": "x3_u_semantic_extraction",
+        "unit_id": "u_semantic_extraction",
+        "class": "x3_small_llm",
+        "description": "Receive compact projected_context from u_parse_and_project. Use LLM to perform residual semantic extraction: identify author(s) and key reviewers (evidence-based contributors, not just participants) from meeting transcripts, slack threads, and doc fields. Return sorted, deduplicated employee IDs (eid_*) or URLs matching task_type. (Generate)",
+        "output_tags": [],
+        "required_upstream_tags": [],
+        "profile": {
+          "origin": "measured",
+          "provenance": "autocompile:anthropic:claude-haiku-4-5-20251001",
+          "version": "v1",
+          "validity_domain": "enterprise-artifact-search-hybrid",
+          "quality": {
+            "kind": "empirical",
+            "successes": 0,
+            "trials": 6
+          },
+          "coverage": {
+            "kind": "empirical",
+            "successes": 6,
+            "trials": 6
+          },
+          "cost": {
+            "build_usd": 0.032443,
+            "exec_usd": 0.002,
+            "verify_usd": 0.0
+          },
+          "latency_p50_ms": 1830,
+          "latency_p95_ms": 2364,
+          "effects_potential": [
+            "READ_TASK",
+            "NETWORK"
+          ],
+          "effect_enforcement": "observed_only"
+        },
+        "context_plan": null
+      },
+      "adapter": {
+        "adapter": "llm",
+        "model_id": "claude-haiku-4-5-20251001",
+        "mode": "real",
+        "prompt_template": "You are an enterprise artifact analyzer. Given a compact projected_context (array of filtered artifact blocks), extract answers matching the task_type.\n\nTask type: {task_type}\nProduct: {product}\nQuestion: {question}\n\nProjected context (pre-filtered, product-grounded):\n{projected_context_json}\n\nExtraction rules:\n\n1. **For task_type='doc_reviewers'**: Extract author employee IDs and key_reviewer employee IDs from the latest/final report.\n   - Author: from 'author' field in DOC blocks, or 'user' in SLACK blocks that clearly share the report.\n   - Key reviewers: from explicit 'reviewers'/'key_reviewers' fields, OR from meeting transcripts where participants provide substantive feedback/suggestions (not just attendance), OR from SLACK thread replies with concrete feedback (exclude pure acknowledgements).\n   - DO NOT treat meeting 'participants' list alone as reviewers; require evidence of contribution.\n\n2. **For task_type='competitor_insights'**: Extract employee IDs (eid_*) of team members who provided substantive insights on competitor strengths/weaknesses.\n   - Source: SLACK and MEETING blocks mentioning competitors.\n   - Include 'user' or participant IDs who authored/spoke substantive feedback.\n   - Exclude short thank-you replies or pure acknowledgements.\n\n3. **For task_type='competitor_demo_urls'**: Extract external demo URLs (https://...) for competitor products.\n   - Source: URL blocks with 'link' field.\n   - Exclude internal URLs (sf-internal.slack.com, internal domains).\n   - Return only external competitor demo URLs.\n\nOutput format (strict JSON):\n{{\n  \"answers\": [<sorted, unique list of eid_* or https://* URLs>],\n  \"evidence_summary\": {{\n    \"author\": \"<brief note on author extraction>\",\n    \"key_reviewers\": \"<brief note on reviewer extraction>\",\n    \"note\": \"<any ambiguities or confidence notes>\"\n  }}\n}}\n\nReturn ONLY valid JSON. Sort answers alphabetically. Remove duplicates."
+      },
+      "artifacts": []
+    }
+  ],
+  "cascades": [],
+  "reuse_specs": [],
+  "requested_verifiers": [
+    "json_valid"
+  ],
+  "default_constraints": {
+    "min_quality": 0.15,
+    "min_coverage": 0.5,
+    "max_latency_p95_ms": 20000,
+    "confidence_z": 1.96
+  }
+}

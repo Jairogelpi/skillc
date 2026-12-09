@@ -381,6 +381,7 @@ fn build_avail_manifest(skill_md: &[u8]) -> SkillManifest {
                 adapter: ExecutorAdapterSpec::Llm {
                     model_id: "unconfigured".to_string(),
                     mode: ExecutionMode::Unconfigured,
+                    prompt_template: None,
                 },
                 artifacts: Vec::new(),
             },
@@ -403,6 +404,7 @@ fn build_avail_manifest(skill_md: &[u8]) -> SkillManifest {
                 adapter: ExecutorAdapterSpec::Llm {
                     model_id: "recorded-x4".to_string(),
                     mode: ExecutionMode::Replayed,
+                    prompt_template: None,
                 },
                 artifacts: Vec::new(),
             },
@@ -523,6 +525,7 @@ fn engine_rejects_stale_plan_when_input_file_changes_and_abstains_when_no_execut
             adapter: ExecutorAdapterSpec::Llm {
                 model_id: "haiku".to_string(),
                 mode: ExecutionMode::Replayed,
+                prompt_template: None,
             },
             artifacts: Vec::new(),
         }],
@@ -585,6 +588,7 @@ fn engine_rejects_stale_plan_when_input_file_changes_and_abstains_when_no_execut
     let _ = fs::remove_dir_all(&state_dir);
 }
 
+#[allow(clippy::too_many_lines)]
 fn build_cascade_manifest(skill_md: &[u8], primary_mutating: bool) -> SkillManifest {
     let mut p_effects = BTreeSet::from([Effect::ReadTask, Effect::Network]);
     if primary_mutating {
@@ -624,6 +628,7 @@ fn build_cascade_manifest(skill_md: &[u8], primary_mutating: bool) -> SkillManif
                 adapter: ExecutorAdapterSpec::Llm {
                     model_id: "fast-rec".to_string(),
                     mode: ExecutionMode::Replayed,
+                    prompt_template: None,
                 },
                 artifacts: Vec::new(),
             },
@@ -646,6 +651,7 @@ fn build_cascade_manifest(skill_md: &[u8], primary_mutating: bool) -> SkillManif
                 adapter: ExecutorAdapterSpec::Llm {
                     model_id: "strong-rec".to_string(),
                     mode: ExecutionMode::Replayed,
+                    prompt_template: None,
                 },
                 artifacts: Vec::new(),
             },
@@ -1166,6 +1172,7 @@ fn build_sim_cache_manifest(skill_md: &[u8]) -> SkillManifest {
             adapter: ExecutorAdapterSpec::Llm {
                 model_id: "stub".to_string(),
                 mode: ExecutionMode::Simulated,
+                prompt_template: None,
             },
             artifacts: Vec::new(),
         }],
@@ -1429,6 +1436,7 @@ fn subprocess_timeout_handles_large_stdout_and_ignored_stdin_without_deadlock() 
 }
 
 #[test]
+#[allow(clippy::too_many_lines)]
 fn strict_replay_rejects_mismatched_scope_and_context_and_accepts_exact_binding() {
     let mut llm = LlmAdapter::new();
     let scope_a = BTreeMap::from([("tenant".to_string(), "A".to_string())]);
@@ -1487,6 +1495,7 @@ fn strict_replay_rejects_mismatched_scope_and_context_and_accepts_exact_binding(
         adapter: ExecutorAdapterSpec::Llm {
             model_id: "haiku".to_string(),
             mode: ExecutionMode::Replayed,
+            prompt_template: None,
         },
         artifacts: Vec::new(),
     };

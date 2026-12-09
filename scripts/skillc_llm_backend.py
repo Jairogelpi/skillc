@@ -42,8 +42,8 @@ def main() -> None:
         '{"backend_name": "anthropic:' + MODEL + '", '
         '"skill_archetype": "guide|procedure|toolkit|policy|hybrid", '
         '"units": [{"id": "u_...", "description": "...", "nature": "execute|decide|generate", '
-        '"depends_on": [], "allowed_effects": ["READ_TASK"], "python_code": "...", '
-        '"requires_llm": false, "llm_model_hint": null, "source_evidence": "..."}], '
+        '"depends_on": [], "allowed_effects": ["READ_TASK"], "python_code": "... or null if requires_llm=true", '
+        '"requires_llm": false, "llm_model_hint": null, "llm_prompt_template": "... or null", "source_evidence": "..."}], '
         '"notes": ["..."]}'
     )
 
