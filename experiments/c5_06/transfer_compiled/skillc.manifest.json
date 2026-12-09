@@ -1,0 +1,265 @@
+{
+  "manifest_version": "skillc-v1",
+  "skill_id": "enterprise-artifact-search-transfer",
+  "origin": "compiled_from_skill_md",
+  "skill_md_sha256": "00e31df6ee3a502e9636cdbd3ce45350a8bb307c1840e7aa75823f6da4e0ef41",
+  "validity_domain": "enterprise-artifact-search-transfer",
+  "units": [
+    {
+      "id": "u_prep",
+      "description": "Deterministic context preparation/entity resolution",
+      "depends_on": [],
+      "contract": {
+        "allowed_effects": [
+          "READ_TASK"
+        ],
+        "required_enforcement": "observed_only",
+        "min_quality": null,
+        "min_coverage": null
+      },
+      "info_completeness": "unknown",
+      "info_dependencies": []
+    },
+    {
+      "id": "u_extract",
+      "description": "Final extraction (X1 pure or X3 residual)",
+      "depends_on": [
+        "u_prep"
+      ],
+      "contract": {
+        "allowed_effects": [
+          "READ_TASK",
+          "NETWORK"
+        ],
+        "required_enforcement": "observed_only",
+        "min_quality": null,
+        "min_coverage": null
+      },
+      "info_completeness": "unknown",
+      "info_dependencies": []
+    }
+  ],
+  "executors": [
+    {
+      "executor": {
+        "id": "x1_pure_prep",
+        "unit_id": "u_prep",
+        "class": "x1_code",
+        "description": "Passthrough for pure X1 candidate",
+        "output_tags": [
+          "strat_x1"
+        ],
+        "required_upstream_tags": [],
+        "profile": {
+          "origin": "measured",
+          "provenance": "c5_06_02_transfer_n2:claude-haiku-4-5-20251001",
+          "version": "v1",
+          "validity_domain": "enterprise-artifact-search-transfer",
+          "quality": {
+            "kind": "pipeline_joint",
+            "absorbed_by": "u_extract",
+            "note": "joint quality at u_extract"
+          },
+          "coverage": {
+            "kind": "pipeline_joint",
+            "absorbed_by": "u_extract",
+            "note": "joint coverage at u_extract"
+          },
+          "cost": {
+            "build_usd": 0.029338,
+            "exec_usd": 0.0,
+            "verify_usd": 0.0
+          },
+          "latency_p50_ms": 1,
+          "latency_p95_ms": 1,
+          "effects_potential": [
+            "READ_TASK"
+          ],
+          "effect_enforcement": "observed_only"
+        },
+        "context_plan": null
+      },
+      "adapter": {
+        "adapter": "subprocess",
+        "command": "python3",
+        "args": [
+          "artifacts/x1_passthrough.py"
+        ],
+        "requires_isolation": true
+      },
+      "artifacts": [
+        {
+          "path": "artifacts/x1_passthrough.py",
+          "sha256": "a988e0e12e922c304a1ea30a4c64e6aa893c3b5a241fe90c2ccb04283def68be"
+        }
+      ]
+    },
+    {
+      "executor": {
+        "id": "x1_pure_extract",
+        "unit_id": "u_extract",
+        "class": "x1_code",
+        "description": "Pure X1 deterministic candidate",
+        "output_tags": [],
+        "required_upstream_tags": [
+          "strat_x1"
+        ],
+        "profile": {
+          "origin": "measured",
+          "provenance": "c5_06_02_transfer_n2:claude-haiku-4-5-20251001",
+          "version": "v1",
+          "validity_domain": "enterprise-artifact-search-transfer",
+          "quality": {
+            "kind": "empirical",
+            "successes": 1,
+            "trials": 2
+          },
+          "coverage": {
+            "kind": "empirical",
+            "successes": 2,
+            "trials": 2
+          },
+          "cost": {
+            "build_usd": 0.029338,
+            "exec_usd": 0.0,
+            "verify_usd": 0.0
+          },
+          "latency_p50_ms": 966,
+          "latency_p95_ms": 971,
+          "effects_potential": [
+            "READ_TASK"
+          ],
+          "effect_enforcement": "observed_only"
+        },
+        "context_plan": null
+      },
+      "adapter": {
+        "adapter": "subprocess",
+        "command": "python3",
+        "args": [
+          "artifacts/skillc_b_x1.py"
+        ],
+        "requires_isolation": true
+      },
+      "artifacts": [
+        {
+          "path": "artifacts/skillc_b_x1.py",
+          "sha256": "97c3e852a5e6ec9c57a7aa13d83d8987d75cf7ea635f294697f4108f9013455e"
+        }
+      ]
+    },
+    {
+      "executor": {
+        "id": "x1_hybrid_prep",
+        "unit_id": "u_prep",
+        "class": "x1_code",
+        "description": "Hybrid X1 preprocessing & entity resolution",
+        "output_tags": [
+          "strat_hybrid"
+        ],
+        "required_upstream_tags": [],
+        "profile": {
+          "origin": "measured",
+          "provenance": "c5_06_02_transfer_n2:claude-haiku-4-5-20251001",
+          "version": "v1",
+          "validity_domain": "enterprise-artifact-search-transfer",
+          "quality": {
+            "kind": "pipeline_joint",
+            "absorbed_by": "u_extract",
+            "note": "joint quality at u_extract"
+          },
+          "coverage": {
+            "kind": "pipeline_joint",
+            "absorbed_by": "u_extract",
+            "note": "joint coverage at u_extract"
+          },
+          "cost": {
+            "build_usd": 0.029798,
+            "exec_usd": 0.0,
+            "verify_usd": 0.0
+          },
+          "latency_p50_ms": 926,
+          "latency_p95_ms": 960,
+          "effects_potential": [
+            "READ_TASK"
+          ],
+          "effect_enforcement": "observed_only"
+        },
+        "context_plan": null
+      },
+      "adapter": {
+        "adapter": "subprocess",
+        "command": "python3",
+        "args": [
+          "artifacts/skillc_b_hybrid_prep.py"
+        ],
+        "requires_isolation": true
+      },
+      "artifacts": [
+        {
+          "path": "artifacts/skillc_b_hybrid_prep.py",
+          "sha256": "871aea67b37744796023f899dc468b8186074635a08512e365e0ac798c0d4795"
+        }
+      ]
+    },
+    {
+      "executor": {
+        "id": "x3_hybrid_extract",
+        "unit_id": "u_extract",
+        "class": "x3_small_llm",
+        "description": "Hybrid X3 residual semantic extraction",
+        "output_tags": [],
+        "required_upstream_tags": [
+          "strat_hybrid"
+        ],
+        "profile": {
+          "origin": "measured",
+          "provenance": "c5_06_02_transfer_n2:claude-haiku-4-5-20251001",
+          "version": "v1",
+          "validity_domain": "enterprise-artifact-search-transfer",
+          "quality": {
+            "kind": "empirical",
+            "successes": 0,
+            "trials": 2
+          },
+          "coverage": {
+            "kind": "empirical",
+            "successes": 2,
+            "trials": 2
+          },
+          "cost": {
+            "build_usd": 0.029798,
+            "exec_usd": 0.000559,
+            "verify_usd": 0.0
+          },
+          "latency_p50_ms": 994,
+          "latency_p95_ms": 999,
+          "effects_potential": [
+            "READ_TASK",
+            "NETWORK"
+          ],
+          "effect_enforcement": "observed_only"
+        },
+        "context_plan": null
+      },
+      "adapter": {
+        "adapter": "llm",
+        "model_id": "claude-haiku-4-5-20251001",
+        "mode": "real",
+        "prompt_template": "You are a compact LLM reviewer extractor. Read the upstream JSON containing:\n- target_product, report_doc_id, author_employee_ids, key_reviewer_employee_ids, all_employee_ids_union\n- evidence pointers (doc metadata, meeting transcripts, slack snippets)\n\nYour task: validate and refine the employee ID list. Return ONLY strict raw JSON:\n{\"answers\": [\"eid_...\", ...]}\n\nRules:\n1. Include author (first position if present).\n2. Include only key_reviewer_employee_ids that show substantive feedback (not meeting attendees alone).\n3. Sort unique, no duplicates.\n4. No markdown, no extra text, no explanation.\n5. If no reviewers found, return author only.\n\nExample output:\n{\"answers\": [\"eid_5318af37\", \"eid_e0273792\"]}"
+      },
+      "artifacts": []
+    }
+  ],
+  "cascades": [],
+  "reuse_specs": [],
+  "requested_verifiers": [
+    "json_valid"
+  ],
+  "default_constraints": {
+    "min_quality": 0.4,
+    "min_coverage": 0.65,
+    "max_latency_p95_ms": 20000,
+    "confidence_z": 1.96
+  }
+}
