@@ -93,7 +93,8 @@ Reorganizada el 2026-12-07 para empezar por trazas reales antes de seguir diseñ
 | **C3.00** | **Arquitectura de Context Compiler y Reuse Engine** ([documento](docs/research/C3.00-context-reuse-architecture.md)) | **Aprobado con 6 correcciones (2026-12-09, 0 USD)**: completitud explícita de dependencias, búsquedas negativas/conjuntos, protección TOCTOU, calidad condicionada a *hits*/*misses*, redundancia estructural vs. empírica y dependencia temporal de $h$ |
 | **C3.01** | **Selección de tarea e implementación genérica en Rust** ([informe](docs/research/C3.01-task-and-reuse-engine.md)) | **Aprobado como prototipo (0 USD)**: `enterprise-information-search` seleccionada; corregidos en Rust 7 puntos antes de C3.02 (`insert_verified`, invalidación transitiva en DAG, reloj/TTL, `stale_risk` no anulado por `Enforced`, `NetworkReusePolicy`, validación estructural de `ContextPlan` y pruebas adversariales) |
 | **C3.02** | **Prerregistro experimental en `enterprise-information-search`** ([prerregistro](docs/research/C3.02-preregistration.md)) | **Aprobado conceptualmente (0 USD)**: GO condicionado para piloto de 0,10 USD |
-| **C3.04** | **Evaluación reservada (`holdout`) y cierre de C3** ([prerregistro](docs/research/C3.04-preregistration.md), [cierre](docs/research/C3.04-holdout-evaluation.md)) | **Cerrado definitivamente (1,0449 USD de 1,20 USD; acumulado C3 = 2,0510 USD; reserva de 1,50 USD intacta)**: `X3_compiled` **8/15** (`F1=0,843`, −87,5 % tokens vs `standard_tfidf`, −49,2 % vs `structured_tfidf`) y `X4_compiled` **9/15** (`F1=0,796`) frente a `B2-plain` `4/15` y `B2-equal` `4/15`; vs `B1` ($n=6$ emparejadas): −98,2 % coste y −95,0 % tokens (`3/6` vs `2/6`); secuencia 40 req en Rust: `0/20` falsos *hits*, `0` fugas, `100 %` retención ortogonal y `ABSTAIN` conservador. Detenido antes de **C4** |
+| **C3.04** | **Evaluación reservada (`holdout`) y cierre de C3** ([prerregistro](docs/research/C3.04-preregistration.md), [cierre](docs/research/C3.04-holdout-evaluation.md)) | **Aprobado y cerrado definitivamente (1,0449 USD de 1,20 USD; acumulado C3 = 2,0510 USD; reserva de 1,50 USD intacta)**: `X3_compiled` **8/15** (`F1=0,843`, −87,5 % tokens vs `standard_tfidf`, −49,2 % vs `structured_tfidf`) y `X4_compiled` **9/15** (`F1=0,796`) frente a `B2-plain` `4/15` y `B2-equal` `4/15`; vs `B1` ($n=6$ emparejadas): −98,2 % coste y −95,0 % tokens (`3/6` vs `2/6`); secuencia 40 req en Rust: validación funcional con payloads sintéticos (`0/20` falsos *hits*, abstención por cobertura Wilson ~83,9 % < 90 %). Ver nota de revisión §5 en informe |
+| **C4.00** | **Arquitectura de integración del runtime funcional** ([documento](docs/research/C4.00-runtime-integration-architecture.md)) | **Propuesta en revisión (0 USD, sin código nuevo)**: inventario completo de módulos/binarios; resolución de incompatibilidades (`program::Contract` vs `ExecutionContract`, persistencia `.skillc/`); manifiesto `skillc.manifest.json`; interfaz `UnitExecutorAdapter` (`X0`–`X5`); flujo completo; CLI `skillc` (`register`, `inspect`, `plan`, `execute`, `explain`, `stats`, `invalidate`); plan acotado C4.01–C4.06 y pruebas E2E C1/C2/C3 + portabilidad. Detenido antes de C4.01 |
 
 **Hoja de ruta posterior a E1** (actualizada 2026-12-09 para priorizar integración y automatización hacia producto):
 
@@ -101,8 +102,8 @@ Reorganizada el 2026-12-07 para empezar por trazas reales antes de seguir diseñ
 | :--- | :--- | :--- |
 | C1 | Compilación determinista | Viabilidad demostrada; diferenciación débil. Cerrado |
 | C2 | Optimización neurosimbólica | Selección y composición de ejecutores. Cerrado |
-| C3 | Contexto y reutilización | Terminar Context Compiler y Reuse Engine |
-| C4 | Integración en runtime funcional | Integrar los componentes existentes extremo a extremo |
+| C3 | Contexto y reutilización | Terminar Context Compiler y Reuse Engine. **Cerrado** |
+| C4 | Integración en runtime funcional | **En curso (C4.00)**: integrar C1, C2 y C3 en una única CLI ejecutable |
 | C5 | Descubrimiento automático | Identificar unidades, dependencias y contratos automáticamente |
 | C6 | Optimización continua | Aprendizaje, deriva y desoptimización automática |
 | C7 | Integración con agentes reales | Uso transparente junto a agentes habituales |
@@ -1208,3 +1209,14 @@ Añade las entradas nuevas al final, con fecha (AAAA-MM-DD), qué se hizo y por 
   - **Secuencia real de 40 peticiones (`ExactCacheStore` + `StrategyOptimizer`):** 20 `valid_hits`, **0/20 falsos *hits***,
     20 `necessary_misses`, **0 `unnecessary_misses`**, **0 fugas de permisos** y `ABSTAIN` conservador por Wilson de `stale_risk`.
   - **C3 cerrado definitivamente.** Siguiente etapa prioritaria: **C4** (integración en runtime funcional).
+- **2026-12-09 — Aprobación de C3 (nota de revisión) y arquitectura C4.00 (0 USD)**
+  (`docs/research/C3.04-holdout-evaluation.md`, `docs/research/C4.00-runtime-integration-architecture.md`).
+  - **C3 aprobado y cerrado definitivamente:** añadida §5 (nota de revisión) en `C3.04-holdout-evaluation.md` aclarando
+    que `c3_reuse_sequence.rs` usa payloads sintéticos, que la abstención se debió a la cobertura mínima local del 90 %
+    (Wilson 20/20 ≈ 83,9 % < 90 %) y que `B2-equal` sin LLM no demuestra superioridad frente a un híbrido equivalente.
+  - **C4.00 redactado (0 USD, sin código nuevo):** inventario real de los 9 módulos y 4 binarios existentes; resolución
+    de incompatibilidades entre `program::Contract` y `registry::ExecutionContract` mediante adaptador; diseño de
+    `skillc.manifest.json`, `UnitExecutorAdapter` (`X0`–`X5`), flujo de ejecución/verificación/persistencia, CLI
+    unificado `skillc` (`register`, `inspect`, `plan`, `execute`, `explain`, `stats`, `invalidate`), plan C4.01–C4.06 y
+    criterios del MVP técnico con artefactos congelados C1/C2/C3 + habilidad nueva de portabilidad.
+  - **Detenido a la espera de aprobación antes de implementar C4.01.**

@@ -207,7 +207,14 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
     y partición reservada congelada (`build_holdout_benchmark.py`: 3 oficiales + 12 nuevas);
   - evaluación única (`eval_holdout.py`, `run_b1_holdout.py`) y secuencia real de 40 peticiones en Rust
     (`examples/c3_reuse_sequence.rs`: 0/20 falsos *hits*, 0 fugas, 100 % retención ortogonal);
-  - informe de cierre con veredicto por hipótesis `C3-H1`–`C3-H5` en `docs/research/C3.04-holdout-evaluation.md`.
+  - informe de cierre con veredicto por hipótesis `C3-H1`–`C3-H5` y nota de revisión §5 en
+    `docs/research/C3.04-holdout-evaluation.md`.
+- C4.00, documento de arquitectura de integración del primer runtime funcional de `skillc`
+  (`docs/research/C4.00-runtime-integration-architecture.md`, 0 USD, sin código nuevo):
+  - inventario completo de módulos/binarios existentes e incompatibilidades a resolver;
+  - diseño de manifiesto `skillc.manifest.json`, adaptador unificado `UnitExecutorAdapter` (`X0`–`X5`),
+    persistencia atómica `.skillc/`, CLI unificado (`register`, `inspect`, `plan`, `execute`, `explain`, `stats`,
+    `invalidate`) y plan acotado C4.01–C4.06.
 
 ### Changed
 
