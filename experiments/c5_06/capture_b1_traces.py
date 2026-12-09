@@ -30,6 +30,7 @@ DATA_DIR = (
 SKILL_MD_PATH = DATA_DIR.parent / "skills/enterprise-artifact-search/SKILL.md"
 DEV_DS_PATH = ROOT / "experiments/c3/results/dev_dataset.json"
 DEV_REFS_PATH = ROOT / "experiments/c3/evaluation/dev_references.json"
+SPLIT_PATH = ROOT / "experiments/c3/evaluation/split.json"
 LEDGER_PATH = EXP_DIR / "b1_traces_ledger.jsonl"
 OUT_TRACES_PATH = EXP_DIR / "b1_dev_traces.json"
 
@@ -248,8 +249,8 @@ def call_anthropic_tools_preflight(
         return obj, rec
 
 
-def exec_tool(name: str, args: dict, emp_db: dict) -> tuple[str, list[str]]:
-    """Ejecuta herramienta autorizada sobre DATA/products y DATA/metadata/employee.json."""
+def exec_tool(name: str, args: dict, emp_db: dict, allowed_products: set[str] | None = None) -> tuple[str, list[str]]:
+    """Ejecuta herramienta autorizada sobre DATA/products (con allowlist dev) y DATA/metadata/employee.json."""
     observed: list[str] = []
     if name == "lookup_employees":
         observed.append("DATA/metadata/employee.json")
@@ -264,6 +265,8 @@ def exec_tool(name: str, args: dict, emp_db: dict) -> tuple[str, list[str]]:
         return json.dumps(matches, ensure_ascii=False), observed
 
     prod = str(args.get("product", "")).replace(".json", "").strip()
+    if allowed_products is not None and prod not in allowed_products:
+        return f"Access denied: product '{prod}' is outside the authorized dev allowlist.", observed
     pfile = DATA_DIR / "products" / f"{prod}.json"
     if not pfile.exists():
         return f"Product file not found: products/{prod}.json", observed
@@ -394,21 +397,35 @@ def exec_tool(name: str, args: dict, emp_db: dict) -> tuple[str, list[str]]:
     return f"Unknown tool: {name}", observed
 
 
-def parse_final_answers(text: str) -> list[str]:
+def parse_final_answers(text: str) -> tuple[list[str], bool]:
+    """Devuelve (answers, strict_json_valid) separando JSON estricto del fallback regex."""
+    s = text.strip()
+    if s.startswith("```"):
+        lines = s.splitlines()
+        if lines and lines[0].startswith("```"):
+            lines = lines[1:]
+        if lines and lines[-1].strip() == "```":
+            lines = lines[:-1]
+        s = "\n".join(lines).strip()
+    try:
+        obj = json.loads(s)
+        if isinstance(obj, dict) and isinstance(obj.get("answers"), list):
+            return sorted({str(x).strip() for x in obj["answers"] if str(x).strip()}), True
+    except json.JSONDecodeError:
+        pass
     m = re.search(r"\{[^{}]*\"answers\"\s*:\s*\[.*?\]\s*\}", text, flags=re.DOTALL)
     if m:
         try:
             obj = json.loads(m.group(0))
             if isinstance(obj.get("answers"), list):
-                return sorted({str(x).strip() for x in obj["answers"] if str(x).strip()})
+                return sorted({str(x).strip() for x in obj["answers"] if str(x).strip()}), False
         except json.JSONDecodeError:
             pass
-    # Fallback: extraer eid_... o https://... si no devolvió JSON limpio
     eids = re.findall(r"eid_[a-f0-9]+", text)
     if eids:
-        return sorted(set(eids))
+        return sorted(set(eids)), False
     urls = re.findall(r"https?://[^\s\"'<>\]\)]+", text)
-    return sorted(set(u.rstrip(".,;:") for u in urls))
+    return sorted(set(u.rstrip(".,;:") for u in urls)), False
 
 
 def compute_metrics(pred: list[str], expected: list[str]) -> dict:
@@ -430,9 +447,8 @@ def compute_metrics(pred: list[str], expected: list[str]) -> dict:
 
 
 def main() -> None:
-    if LEDGER_PATH.exists():
-        LEDGER_PATH.unlink()
-
+    # Conservar siempre el ledger acumulado (nunca borrar contabilidad previa)
+    allowed_dev_products = set(json.loads(SPLIT_PATH.read_text(encoding="utf-8"))["dev_products"])
     skill_md = SKILL_MD_PATH.read_text(encoding="utf-8")
     emp_db = json.loads((DATA_DIR / "metadata/employee.json").read_text(encoding="utf-8"))
     ds_by_id = {c["query_id"]: c for c in json.loads(DEV_DS_PATH.read_text(encoding="utf-8"))["cases"]}
@@ -492,7 +508,7 @@ def main() -> None:
                 for tu in tool_uses:
                     t_name = tu["name"]
                     t_in = tu.get("input", {})
-                    t_out, obs = exec_tool(t_name, t_in, emp_db)
+                    t_out, obs = exec_tool(t_name, t_in, emp_db, allowed_products=allowed_dev_products)
                     observed_resources.update(obs)
                     tool_records.append(
                         {
@@ -500,6 +516,7 @@ def main() -> None:
                             "input": t_in,
                             "output_chars": len(t_out),
                             "output_preview": t_out[:400],
+                            "full_output": t_out,
                             "observed_resources": obs,
                         }
                     )
@@ -528,8 +545,9 @@ def main() -> None:
                 final_text = turn_text
                 break
 
-        pred = parse_final_answers(final_text)
+        pred, strict_json = parse_final_answers(final_text)
         verif = compute_metrics(pred, expected)
+        verif["strict_json_valid"] = strict_json
         q_cost = round(sum(t["cost_usd"] for t in turns_log), 6)
         q_lat = round(sum(t["latency_ms"] for t in turns_log), 1)
         print(
