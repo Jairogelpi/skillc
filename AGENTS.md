@@ -92,7 +92,8 @@ Reorganizada el 2026-12-07 para empezar por trazas reales antes de seguir diseñ
 | **C2.02** | **Capability Registry y Strategy Optimizer genérico** ([prerregistro](docs/research/C2.02-preregistration.md), [validación](docs/research/C2.02-optimizer-validation.md), [resultados .05](docs/research/C2.02.05-profiling-results.md), [holdout .06](docs/research/C2.02.06-holdout-evaluation.md)) | **Aprobado y cerrado definitivamente (2026-12-09)**: viabilidad algorítmica demostrada dentro del modelo evaluado; validación empírica inicial favorable (sin afirmar calibración estadística universal); utilidad frente a B1 demostrada en coste recurrente de API (−100 %) y parcial en latencia E2E (−35,4 % por `pypdf`, oportunidad `pdftotext` registrada sin ejecutar); diferenciación frente a B2 parcial (adaptación a restricciones/volumen/red/abstención); rentabilidad económica total pendiente. Gasto total C2.02: **0,8991 USD** (reserva de 1,50 USD intacta). `organize-messy-files` congelada |
 | **C3.00** | **Arquitectura de Context Compiler y Reuse Engine** ([documento](docs/research/C3.00-context-reuse-architecture.md)) | **Aprobado con 6 correcciones (2026-12-09, 0 USD)**: completitud explícita de dependencias, búsquedas negativas/conjuntos, protección TOCTOU, calidad condicionada a *hits*/*misses*, redundancia estructural vs. empírica y dependencia temporal de $h$ |
 | **C3.01** | **Selección de tarea e implementación genérica en Rust** ([informe](docs/research/C3.01-task-and-reuse-engine.md)) | **Aprobado como prototipo (0 USD)**: `enterprise-information-search` seleccionada; corregidos en Rust 7 puntos antes de C3.02 (`insert_verified`, invalidación transitiva en DAG, reloj/TTL, `stale_risk` no anulado por `Enforced`, `NetworkReusePolicy`, validación estructural de `ContextPlan` y pruebas adversariales) |
-| **C3.02** | **Prerregistro experimental en `enterprise-information-search`** ([prerregistro](docs/research/C3.02-preregistration.md)) | **Pendiente de aprobación (0 USD)**: inspección del corpus (30 productos, 25,18 MB, nombres en clave internos); banco ampliado `dev`/`holdout` (15/15 productos) separando consultas independientes de secuencias con mutaciones; `B2-equal` y presupuesto estimado (**1,64 USD** / tope **2,90 USD**). Detenido antes de consumir API |
+| **C3.02** | **Prerregistro experimental en `enterprise-information-search`** ([prerregistro](docs/research/C3.02-preregistration.md)) | **Aprobado conceptualmente (0 USD)**: GO condicionado para piloto de 0,10 USD |
+| **C3.03** | **Piloto en `dev` y perfilado** ([piloto](docs/research/C3.03-pilot-results.md)) | **Piloto completado (0,0445 USD de 0,10 USD)**: `ContractVerificationReceipt` añadido (93/93 tests); `split.json` 15/15 congelado; `compiled_ctx` vs `standard_tfidf` logra **−90,4 % tokens** (`38 655 → 3 700`), **−88,5 % coste**, **−41,7 % latencia** y **3/3** frente a **0/3**. Detenido a la espera de autorización para el perfilado completo en `dev` (tope revisado 2,50 USD) |
 
 **Hoja de ruta posterior a E1** (actualizada 2026-12-09 para priorizar integración y automatización hacia producto):
 
@@ -1174,3 +1175,15 @@ Añade las entradas nuevas al final, con fecha (AAAA-MM-DD), qué se hizo y por 
     (`B1`, `B2-plain`, `B2-equal`, ablaciones) y estimación presupuestaria (**1,64 USD** est. / **2,90 USD** tope).
   - **Hoja de ruta reordenada (C3→C8):** priorizar integración en runtime funcional (C4) y descubrimiento automático
     de unidades/dependencias/contratos (C5) tras cerrar C3. **Detenido antes de consumir API.**
+- **2026-12-09 — Piloto C3.03 en `dev` y `ContractVerificationReceipt` (0,0445 USD de 0,10 USD)**
+  (`src/reuse/store.rs`, `experiments/c3/{prepare_pilot.py,run_pilot.py}`, `experiments/c3/evaluation/{split.json,dev_pilot_references.json}`,
+  `docs/research/C3.03-pilot-results.md`).
+  - **C3.02 aprobado conceptualmente** con piloto inicial ≤ 0,10 USD.
+  - **`ContractVerificationReceipt`:** sustituye al booleano abierto en `ExactCacheStore::insert_verified`, exigiendo
+    testigo criptográfico emitido por un verificador real sobre el `payload` (**93/93 tests en verde**).
+  - **Piloto real (`claude-haiku-4-5-20251001`, 3 consultas de `dev`):** `compiled_ctx` frente a `standard_tfidf`
+    reduce tokens de entrada un **90,4 %** (`38 655 → 3 700`), coste un **88,5 %** (`$0,03996 → $0,00458`), latencia
+    media un **41,7 %** (`1 641,6 ms → 956,7 ms`) y mejora la exactitud de **0/3** (`standard_tfidf` falló por
+    distractores léxicos) a **3/3** (`F1 = 1,000`). Gasto real: **0,044545 USD**.
+  - **Estimación revisada restante (C3.03–C3.04):** **1,35 USD** est. / **2,50 USD** tope (`holdout` intacto).
+    **Detenido a la espera de autorización.**

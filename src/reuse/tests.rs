@@ -17,7 +17,8 @@ use super::contract::{
     canonical_validity_key,
 };
 use super::store::{
-    ChangeEvent, ExactCacheStore, InsertRejection, LookupResult, MissReason, VerifiedInsertRequest,
+    ChangeEvent, ContractVerificationReceipt, ExactCacheStore, InsertRejection, LookupResult,
+    MissReason, VerifiedInsertRequest,
 };
 use super::types::{
     ContextClass, ContextPlan, DependencyCompleteness, DependencyEvidence, DependencyKind,
@@ -221,13 +222,21 @@ fn insert_verified_rejects_empty_snapshot_unverified_result_and_wrong_permission
         ]),
     };
 
-    // 1. Resultado no verificado -> rechazado
+    let receipt = ContractVerificationReceipt::verify_with("test_verifier", "p", |_| Ok(()))
+        .expect("receipt");
+
+    // 1. Testigo emitido para otro payload ("other") -> rechazado (UnverifiedResult)
     let err1 = store.insert_verified(VerifiedInsertRequest {
         unit: &unit,
         contract: &contract,
         key_input: &key_input,
         authorized_permissions: &auth_perms,
-        verified_by_contract: false,
+        verification_receipt: ContractVerificationReceipt::verify_with(
+            "test_verifier",
+            "other",
+            |_| Ok(()),
+        )
+        .expect("other"),
         payload: "p".to_string(),
         snapshot: full_snap.clone(),
         created_at_epoch_secs: 100,
@@ -241,7 +250,7 @@ fn insert_verified_rejects_empty_snapshot_unverified_result_and_wrong_permission
         contract: &contract,
         key_input: &key_input,
         authorized_permissions: &auth_perms,
-        verified_by_contract: true,
+        verification_receipt: receipt.clone(),
         payload: "p".to_string(),
         snapshot: SnapshotToken {
             captured_at_epoch_secs: 100,
@@ -262,7 +271,7 @@ fn insert_verified_rejects_empty_snapshot_unverified_result_and_wrong_permission
         contract: &contract,
         key_input: &key_input,
         authorized_permissions: &wrong_perms,
-        verified_by_contract: true,
+        verification_receipt: receipt,
         payload: "p".to_string(),
         snapshot: full_snap,
         created_at_epoch_secs: 100,
@@ -293,7 +302,12 @@ fn negative_lookup_and_existence_set_invalidate_when_missing_record_appears() {
             contract: &contract,
             key_input: &make_key_input("u_vendor", "x1", "v001"),
             authorized_permissions: &auth_perms,
-            verified_by_contract: true,
+            verification_receipt: ContractVerificationReceipt::verify_with(
+                "v",
+                "authorized:V-001",
+                |_| Ok(()),
+            )
+            .expect("v"),
             payload: "authorized:V-001".to_string(),
             snapshot: snap.clone(),
             created_at_epoch_secs: 100,
@@ -310,7 +324,12 @@ fn negative_lookup_and_existence_set_invalidate_when_missing_record_appears() {
             contract: &contract,
             key_input: &make_key_input("u_vendor", "x1", "v003"),
             authorized_permissions: &auth_perms,
-            verified_by_contract: true,
+            verification_receipt: ContractVerificationReceipt::verify_with(
+                "v",
+                "not_found:V-003",
+                |_| Ok(()),
+            )
+            .expect("v"),
             payload: "not_found:V-003".to_string(),
             snapshot: snap.clone(),
             created_at_epoch_secs: 100,
@@ -327,7 +346,10 @@ fn negative_lookup_and_existence_set_invalidate_when_missing_record_appears() {
             contract: &contract,
             key_input: &make_key_input("u_vendor", "x1", "set"),
             authorized_permissions: &auth_perms,
-            verified_by_contract: true,
+            verification_receipt: ContractVerificationReceipt::verify_with("v", "count:2", |_| {
+                Ok(())
+            })
+            .expect("v"),
             payload: "count:2".to_string(),
             snapshot: snap,
             created_at_epoch_secs: 100,
@@ -379,13 +401,16 @@ fn clock_skew_toctou_and_transitive_dag_invalidation_are_fail_closed() {
     };
 
     let insert_u = |s: &mut ExactCacheStore, u: &ExecutionUnit, tag: &str| {
+        let payload = format!("res:{tag}");
+        let receipt =
+            ContractVerificationReceipt::verify_with("v", &payload, |_| Ok(())).expect("v");
         s.insert_verified(VerifiedInsertRequest {
             unit: u,
             contract: &contract,
             key_input: &make_key_input(u.id.as_str(), "x1", tag),
             authorized_permissions: &auth_perms,
-            verified_by_contract: true,
-            payload: format!("res:{tag}"),
+            verification_receipt: receipt,
+            payload,
             snapshot: snap_t0.clone(),
             created_at_epoch_secs: 1000,
             tracked_targets: vec![DependencyTarget::RecordKey {

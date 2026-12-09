@@ -15,8 +15,8 @@ pub use contract::{
     can_safely_reuse, canonical_validity_key,
 };
 pub use store::{
-    CacheEntry, ChangeEvent, ExactCacheStore, InsertRejection, LookupResult, MissReason,
-    RevDepNode, VerifiedInsertRequest,
+    CacheEntry, ChangeEvent, ContractVerificationReceipt, ExactCacheStore, InsertRejection,
+    LookupResult, MissReason, RevDepNode, VerifiedInsertRequest,
 };
 pub use types::{
     ContextClass, ContextPlan, DependencyCompleteness, DependencyEvidence, DependencyKind,

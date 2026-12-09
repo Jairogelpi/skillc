@@ -1,0 +1,39 @@
+{
+  "seed": 20261209,
+  "total_products": 30,
+  "dev_products": [
+    "ActionGenie",
+    "CollaborateForce",
+    "ContentForce",
+    "ContextForce",
+    "EdgeForce",
+    "ExplainabilityForce",
+    "FeedbackForce",
+    "FlowForce",
+    "InsightForce",
+    "PitchForce",
+    "SearchFlow",
+    "SentimentForce",
+    "SummarizeForce",
+    "SupportForce",
+    "VizForce"
+  ],
+  "holdout_products": [
+    "AnomalyForce",
+    "AutoTuneForce",
+    "CoachForce",
+    "CollaborationForce",
+    "ConnectForce",
+    "ForecastForce",
+    "KnowledgeForce",
+    "LeadForce",
+    "MonitorForce",
+    "PersonalizeForce",
+    "ProposalForce",
+    "SearchForce",
+    "SecurityForce",
+    "TrendForce",
+    "WorkFlowGenie"
+  ],
+  "note": "CoachForce y PersonalizeForce fijados en holdout para separar las 3 preguntas oficiales de SkillsBench."
+}

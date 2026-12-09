@@ -1,0 +1,156 @@
+{
+  "model": "claude-haiku-4-5-20251001",
+  "budget_cap_usd": 0.1,
+  "total_spent_usd": 0.044545,
+  "runs": [
+    {
+      "query_id": "dev_pilot_1",
+      "product": "ActionGenie",
+      "mode": "standard_tfidf",
+      "input_tokens": 16252,
+      "output_tokens": 143,
+      "cost_usd": 0.016967,
+      "latency_ms": 2339.9,
+      "pred_ids": [
+        "eid_13fdff84",
+        "eid_802e8eff",
+        "eid_e96d2f38",
+        "eid_3bcf2a20",
+        "eid_bed67c52",
+        "eid_4afd9484",
+        "eid_f1c8f4a5",
+        "eid_839bc5eb",
+        "eid_fd8cecea",
+        "eid_ce2f3276"
+      ],
+      "gold_ids": [
+        "eid_13fdff84",
+        "eid_802e8eff",
+        "eid_e96d2f38",
+        "eid_3bcf2a20",
+        "eid_bed67c52",
+        "eid_4afd9484",
+        "eid_f1c8f4a5",
+        "eid_839bc5eb"
+      ],
+      "exact_match": false,
+      "precision": 0.8,
+      "recall": 1.0,
+      "f1": 0.889
+    },
+    {
+      "query_id": "dev_pilot_1",
+      "product": "ActionGenie",
+      "mode": "compiled_ctx",
+      "input_tokens": 2224,
+      "output_tokens": 120,
+      "cost_usd": 0.002824,
+      "latency_ms": 1378.1,
+      "pred_ids": [
+        "eid_13fdff84",
+        "eid_802e8eff",
+        "eid_e96d2f38",
+        "eid_3bcf2a20",
+        "eid_bed67c52",
+        "eid_4afd9484",
+        "eid_f1c8f4a5",
+        "eid_839bc5eb"
+      ],
+      "gold_ids": [
+        "eid_13fdff84",
+        "eid_802e8eff",
+        "eid_e96d2f38",
+        "eid_3bcf2a20",
+        "eid_bed67c52",
+        "eid_4afd9484",
+        "eid_f1c8f4a5",
+        "eid_839bc5eb"
+      ],
+      "exact_match": true,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "query_id": "dev_pilot_2",
+      "product": "CollaborateForce",
+      "mode": "standard_tfidf",
+      "input_tokens": 10203,
+      "output_tokens": 68,
+      "cost_usd": 0.010543,
+      "latency_ms": 1374.3,
+      "pred_ids": [
+        "eid_94fb5d84",
+        "eid_782010a4",
+        "eid_131494b8",
+        "eid_53a6add1"
+      ],
+      "gold_ids": [
+        "eid_94fb5d84"
+      ],
+      "exact_match": false,
+      "precision": 0.25,
+      "recall": 1.0,
+      "f1": 0.4
+    },
+    {
+      "query_id": "dev_pilot_2",
+      "product": "CollaborateForce",
+      "mode": "compiled_ctx",
+      "input_tokens": 737,
+      "output_tokens": 28,
+      "cost_usd": 0.000877,
+      "latency_ms": 787.0,
+      "pred_ids": [
+        "eid_94fb5d84"
+      ],
+      "gold_ids": [
+        "eid_94fb5d84"
+      ],
+      "exact_match": true,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "query_id": "dev_pilot_3",
+      "product": "ContentForce",
+      "mode": "standard_tfidf",
+      "input_tokens": 12200,
+      "output_tokens": 50,
+      "cost_usd": 0.01245,
+      "latency_ms": 1210.6,
+      "pred_ids": [
+        "eid_1e9356f5",
+        "eid_c3f3eff2",
+        "eid_4350bf70"
+      ],
+      "gold_ids": [
+        "eid_1e9356f5"
+      ],
+      "exact_match": false,
+      "precision": 0.333,
+      "recall": 1.0,
+      "f1": 0.5
+    },
+    {
+      "query_id": "dev_pilot_3",
+      "product": "ContentForce",
+      "mode": "compiled_ctx",
+      "input_tokens": 739,
+      "output_tokens": 29,
+      "cost_usd": 0.000884,
+      "latency_ms": 705.1,
+      "pred_ids": [
+        "eid_1e9356f5"
+      ],
+      "gold_ids": [
+        "eid_1e9356f5"
+      ],
+      "exact_match": true,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  ]
+}

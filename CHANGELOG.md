@@ -193,6 +193,11 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
     `ContextPlan::validate_against_unit` con pruebas adversariales;
   - scripts de inspección `experiments/c3/inspect_{corpus,queries,queries_detail,uniformity}.py` y prerregistro
     `docs/research/C3.02-preregistration.md` (banco `dev`/`holdout`, `B2-equal` y presupuesto pendiente de aprobar).
+- C3.03 (piloto, 0,0445 USD de 0,10 USD):
+  - `ContractVerificationReceipt` en `src/reuse/store.rs` (sustituye al booleano abierto, 93/93 tests);
+  - `experiments/c3/{prepare_pilot.py,run_pilot.py}`, partición congelada `experiments/c3/evaluation/split.json`,
+    referencias `dev_pilot_references.json` e informe `docs/research/C3.03-pilot-results.md` (`compiled_ctx` vs.
+    `standard_tfidf`: −90,4 % tokens, −88,5 % coste, 3/3 vs. 0/3).
 
 ### Changed
 

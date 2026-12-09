@@ -1,0 +1,33 @@
+{
+  "note": "Referencias independientes congeladas antes de ejecutar el piloto C3.03 (0 USD). Verificadas sobre los fragmentos originales.",
+  "references": {
+    "dev_pilot_1": {
+      "product": "ActionGenie",
+      "expected_ids": [
+        "eid_13fdff84",
+        "eid_802e8eff",
+        "eid_e96d2f38",
+        "eid_3bcf2a20",
+        "eid_bed67c52",
+        "eid_4afd9484",
+        "eid_f1c8f4a5",
+        "eid_839bc5eb"
+      ],
+      "evidence": "latest_onforcex_market_research_report (author eid_13fdff84) + onForceX_planning_1 (7 participantes que aportan feedback sustantivo por sección)."
+    },
+    "dev_pilot_2": {
+      "product": "CollaborateForce",
+      "expected_ids": [
+        "eid_94fb5d84"
+      ],
+      "evidence": "final_abaix_market_research_report (author eid_94fb5d84); sin ThreadReplies ni reunión de Market Research Report."
+    },
+    "dev_pilot_3": {
+      "product": "ContentForce",
+      "expected_ids": [
+        "eid_1e9356f5"
+      ],
+      "evidence": "final_entaix_market_research_report (author eid_1e9356f5); sin ThreadReplies ni reunión de Market Research Report."
+    }
+  }
+}

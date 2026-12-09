@@ -149,12 +149,53 @@ pub enum MissReason {
     },
 }
 
+/// Testigo tipado que certifica que un resultado ha superado una comprobación contractual efectiva.
+///
+/// Corrección C3.02 §5: sustituye al booleano abierto `verified_by_contract: bool` para impedir
+/// que un llamador marque un resultado como verificado sin pasar por un verificador real.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ContractVerificationReceipt {
+    verifier_id: String,
+    payload_sha256: String,
+}
+
+impl ContractVerificationReceipt {
+    /// Emite un testigo tras ejecutar una función de verificación determinista sobre `payload`.
+    ///
+    /// # Errors
+    /// Devuelve el error del verificador si `verifier_id` está vacío o la comprobación falla.
+    pub fn verify_with<F>(
+        verifier_id: impl Into<String>,
+        payload: &str,
+        check: F,
+    ) -> Result<Self, String>
+    where
+        F: FnOnce(&str) -> Result<(), String>,
+    {
+        let vid = verifier_id.into();
+        if vid.trim().is_empty() {
+            return Err("verifier_id no puede estar vacío".to_string());
+        }
+        check(payload)?;
+        Ok(Self {
+            verifier_id: vid,
+            payload_sha256: crate::compiler::sha256::hex(payload.as_bytes()),
+        })
+    }
+
+    /// Identificador del verificador que emitió el testigo.
+    #[must_use]
+    pub fn verifier_id(&self) -> &str {
+        &self.verifier_id
+    }
+}
+
 /// Motivo de rechazo al intentar incorporar una entrada al almacén de producción.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum InsertRejection {
     /// La unidad o el contrato no admiten reutilización segura.
     ContractViolation(Vec<ReuseRejection>),
-    /// El resultado no ha superado el verificador de la habilidad/unidad.
+    /// El testigo de verificación no corresponde al `payload` suministrado.
     UnverifiedResult,
     /// Los permisos de `key_input` no coinciden con el ámbito autorizado.
     PermissionScopeMismatch,
@@ -180,8 +221,8 @@ pub struct VerifiedInsertRequest<'a> {
     pub key_input: &'a ValidityKeyInput,
     /// Permisos autorizados esperados (`key_input.permissions` debe coincidir exactamente).
     pub authorized_permissions: &'a BTreeMap<String, String>,
-    /// Debe ser `true` (el resultado ha superado el verificador contractual).
-    pub verified_by_contract: bool,
+    /// Testigo emitido por un verificador contractual efectivo sobre `payload`.
+    pub verification_receipt: ContractVerificationReceipt,
     /// Resultado serializado verificado.
     pub payload: String,
     /// Instantánea completa de huellas de todas las dependencias obligatorias.
@@ -278,7 +319,8 @@ impl ExactCacheStore {
         &mut self,
         req: VerifiedInsertRequest<'_>,
     ) -> Result<String, InsertRejection> {
-        if !req.verified_by_contract {
+        let actual_digest = crate::compiler::sha256::hex(req.payload.as_bytes());
+        if req.verification_receipt.payload_sha256 != actual_digest {
             return Err(InsertRejection::UnverifiedResult);
         }
         if req.key_input.unit_id != req.unit.id {
