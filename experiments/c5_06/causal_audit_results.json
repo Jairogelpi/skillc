@@ -1,0 +1,845 @@
+{
+  "api_cost_usd": 0.0,
+  "dev_cases_total": 9,
+  "dev_cases_non_empty": 7,
+  "dev_cases_empty_expected": [
+    "dev_q11",
+    "dev_q13"
+  ],
+  "data_metadata_files": [
+    "customers_data.json",
+    "employee.json",
+    "salesforce_team.json"
+  ],
+  "aggregate_entity_recall_non_empty_7": {
+    "std_ctx": {
+      "entities_found": 44,
+      "entities_total": 49,
+      "micro_recall": 0.898,
+      "macro_recall_non_empty_7": 0.8061
+    },
+    "struct_ctx": {
+      "entities_found": 46,
+      "entities_total": 49,
+      "micro_recall": 0.9388,
+      "macro_recall_non_empty_7": 0.8946
+    },
+    "compiled_ctx_c3": {
+      "entities_found": 49,
+      "entities_total": 49,
+      "micro_recall": 1.0,
+      "macro_recall_non_empty_7": 1.0
+    },
+    "cand_b_prep_c505": {
+      "entities_found": 2,
+      "entities_total": 49,
+      "micro_recall": 0.0408,
+      "macro_recall_non_empty_7": 0.0281
+    },
+    "cand_c_prep_c505": {
+      "entities_found": 0,
+      "entities_total": 49,
+      "micro_recall": 0.0,
+      "macro_recall_non_empty_7": 0.0
+    },
+    "b2_prepare_c505": {
+      "entities_found": 24,
+      "entities_total": 49,
+      "micro_recall": 0.4898,
+      "macro_recall_non_empty_7": 0.5561
+    }
+  },
+  "c3_historical_f1_on_same_dev_n9": {
+    "X3_haiku__standard_tfidf": {
+      "mean_f1_all_9": 0.6533,
+      "mean_f1_non_empty_7": 0.5543
+    },
+    "X3_haiku__structured_tfidf": {
+      "mean_f1_all_9": 0.7959,
+      "mean_f1_non_empty_7": 0.7376
+    },
+    "X3_haiku__compiled_ctx": {
+      "mean_f1_all_9": 0.8218,
+      "mean_f1_non_empty_7": 0.7709
+    },
+    "X4_sonnet__structured_tfidf": {
+      "mean_f1_all_9": 0.6037,
+      "mean_f1_non_empty_7": 0.6333
+    },
+    "X4_sonnet__compiled_ctx": {
+      "mean_f1_all_9": 0.8814,
+      "mean_f1_non_empty_7": 0.8476
+    }
+  },
+  "cases": [
+    {
+      "query_id": "dev_q01",
+      "product": "ActionGenie",
+      "task_type": "doc_reviewers",
+      "n_expected": 8,
+      "is_empty_expected": false,
+      "evidence_note": "doc=latest_onforcex_market_research_report author=eid_13fdff84, meetings=['onForceX_planning_1']",
+      "chars": {
+        "std_ctx": 79562,
+        "struct_ctx": 20544,
+        "compiled_ctx": 6236,
+        "cand_b_out": 1397,
+        "cand_c_out": 244,
+        "b2_out": 86
+      },
+      "expected_recall_in_context": {
+        "std_ctx": {
+          "found": 8,
+          "total": 8,
+          "recall": 1.0
+        },
+        "struct_ctx": {
+          "found": 8,
+          "total": 8,
+          "recall": 1.0
+        },
+        "compiled_ctx_c3": {
+          "found": 8,
+          "total": 8,
+          "recall": 1.0
+        },
+        "cand_b_prep_c505": {
+          "found": 1,
+          "total": 8,
+          "recall": 0.125
+        },
+        "cand_c_prep_c505": {
+          "found": 0,
+          "total": 8,
+          "recall": 0.0
+        },
+        "b2_prepare_c505": {
+          "found": 2,
+          "total": 8,
+          "recall": 0.25
+        }
+      },
+      "alias_presence": {
+        "in_std_ctx": {
+          "product_in_text": true,
+          "alias": "onforcex",
+          "alias_in_text": true
+        },
+        "in_full_product_json": {
+          "product_in_text": false,
+          "alias": "onforcex",
+          "alias_in_text": false
+        }
+      },
+      "c3_neural_scores": {
+        "X3_haiku__standard_tfidf": {
+          "f1": 1.0,
+          "em": true
+        },
+        "X3_haiku__structured_tfidf": {
+          "f1": 1.0,
+          "em": true
+        },
+        "X3_haiku__compiled_ctx": {
+          "f1": 1.0,
+          "em": true
+        },
+        "X4_sonnet__structured_tfidf": {
+          "f1": 1.0,
+          "em": true
+        },
+        "X4_sonnet__compiled_ctx": {
+          "f1": 1.0,
+          "em": true
+        }
+      }
+    },
+    {
+      "query_id": "dev_q02",
+      "product": "ExplainabilityForce",
+      "task_type": "doc_reviewers",
+      "n_expected": 2,
+      "is_empty_expected": false,
+      "evidence_note": "doc=latest_ainaix_product_vision_document author=eid_5318af37, meetings=['ainAIX_planning_2']",
+      "chars": {
+        "std_ctx": 57090,
+        "struct_ctx": 18016,
+        "compiled_ctx": 4449,
+        "cand_b_out": 1412,
+        "cand_c_out": 261,
+        "b2_out": 118
+      },
+      "expected_recall_in_context": {
+        "std_ctx": {
+          "found": 2,
+          "total": 2,
+          "recall": 1.0
+        },
+        "struct_ctx": {
+          "found": 2,
+          "total": 2,
+          "recall": 1.0
+        },
+        "compiled_ctx_c3": {
+          "found": 2,
+          "total": 2,
+          "recall": 1.0
+        },
+        "cand_b_prep_c505": {
+          "found": 0,
+          "total": 2,
+          "recall": 0.0
+        },
+        "cand_c_prep_c505": {
+          "found": 0,
+          "total": 2,
+          "recall": 0.0
+        },
+        "b2_prepare_c505": {
+          "found": 2,
+          "total": 2,
+          "recall": 1.0
+        }
+      },
+      "alias_presence": {
+        "in_std_ctx": {
+          "product_in_text": true,
+          "alias": "ainaix",
+          "alias_in_text": true
+        },
+        "in_full_product_json": {
+          "product_in_text": false,
+          "alias": "ainaix",
+          "alias_in_text": false
+        }
+      },
+      "c3_neural_scores": {
+        "X3_haiku__standard_tfidf": {
+          "f1": 0.8,
+          "em": false
+        },
+        "X3_haiku__structured_tfidf": {
+          "f1": 1.0,
+          "em": true
+        },
+        "X3_haiku__compiled_ctx": {
+          "f1": 1.0,
+          "em": true
+        },
+        "X4_sonnet__structured_tfidf": {
+          "f1": 1.0,
+          "em": true
+        },
+        "X4_sonnet__compiled_ctx": {
+          "f1": 1.0,
+          "em": true
+        }
+      }
+    },
+    {
+      "query_id": "dev_q03",
+      "product": "FeedbackForce",
+      "task_type": "doc_reviewers",
+      "n_expected": 14,
+      "is_empty_expected": false,
+      "evidence_note": "doc=latest_backaix_product_requirements_document author=eid_e42b000f, meetings=['backAIX_planning_3']",
+      "chars": {
+        "std_ctx": 63545,
+        "struct_ctx": 23410,
+        "compiled_ctx": 8671,
+        "cand_b_out": 274,
+        "cand_c_out": 255,
+        "b2_out": 102
+      },
+      "expected_recall_in_context": {
+        "std_ctx": {
+          "found": 14,
+          "total": 14,
+          "recall": 1.0
+        },
+        "struct_ctx": {
+          "found": 14,
+          "total": 14,
+          "recall": 1.0
+        },
+        "compiled_ctx_c3": {
+          "found": 14,
+          "total": 14,
+          "recall": 1.0
+        },
+        "cand_b_prep_c505": {
+          "found": 0,
+          "total": 14,
+          "recall": 0.0
+        },
+        "cand_c_prep_c505": {
+          "found": 0,
+          "total": 14,
+          "recall": 0.0
+        },
+        "b2_prepare_c505": {
+          "found": 2,
+          "total": 14,
+          "recall": 0.1429
+        }
+      },
+      "alias_presence": {
+        "in_std_ctx": {
+          "product_in_text": true,
+          "alias": "backaix",
+          "alias_in_text": true
+        },
+        "in_full_product_json": {
+          "product_in_text": false,
+          "alias": "backaix",
+          "alias_in_text": false
+        }
+      },
+      "c3_neural_scores": {
+        "X3_haiku__standard_tfidf": {
+          "f1": 0.0,
+          "em": false
+        },
+        "X3_haiku__structured_tfidf": {
+          "f1": 0.963,
+          "em": false
+        },
+        "X3_haiku__compiled_ctx": {
+          "f1": 0.963,
+          "em": false
+        },
+        "X4_sonnet__structured_tfidf": {
+          "f1": 0.0,
+          "em": false
+        },
+        "X4_sonnet__compiled_ctx": {
+          "f1": 1.0,
+          "em": true
+        }
+      }
+    },
+    {
+      "query_id": "dev_q06",
+      "product": "CollaborateForce",
+      "task_type": "competitor_insights",
+      "n_expected": 7,
+      "is_empty_expected": false,
+      "evidence_note": [
+        "20260525-2-b1a34(eid_272ed674): Great point, Alice. Also, in the Market Overview section, it might be helpful to include some recent statistics or trend",
+        "20260915-0-b8e59(eid_782010a4): Hi team, I was reading about a competitor product called VizTeam Connect. It's quite interesting because it offers AI-po",
+        "20260916-0-1b08d(eid_16935c12): Hi team, I was reading about DataSync Pro and thought it would be useful to discuss its strengths and weaknesses. One ma",
+        "20260622-0-baa3c(eid_131494b8): Hi team, I was reading about InsightCollab, a competitor product that's gaining traction. It offers collaborative data e",
+        "20260801-0-3c496(eid_97d7392d): Hi team, I was reading about DataSync Pro, a competitor product that's gaining traction. It's quite interesting because ",
+        "20260916-0-dfed3(eid_131494b8): Hi team, I was reading about VizTeam Connect and thought it would be useful to discuss its strengths and weaknesses. One",
+        "20260905-0-0613c(eid_b7a6e7f9): Hi team, I was reading about InsightCollab, one of our competitors, and thought I'd share some insights. While it's a de",
+        "20261230-4-05969(eid_63ea0ec4): This is definitely relevant to our security issue. I'll review their approach to patching this vulnerability. It might h"
+      ],
+      "chars": {
+        "std_ctx": 20224,
+        "struct_ctx": 4582,
+        "compiled_ctx": 4557,
+        "cand_b_out": 2071,
+        "cand_c_out": 268,
+        "b2_out": 835
+      },
+      "expected_recall_in_context": {
+        "std_ctx": {
+          "found": 6,
+          "total": 7,
+          "recall": 0.8571
+        },
+        "struct_ctx": {
+          "found": 7,
+          "total": 7,
+          "recall": 1.0
+        },
+        "compiled_ctx_c3": {
+          "found": 7,
+          "total": 7,
+          "recall": 1.0
+        },
+        "cand_b_prep_c505": {
+          "found": 0,
+          "total": 7,
+          "recall": 0.0
+        },
+        "cand_c_prep_c505": {
+          "found": 0,
+          "total": 7,
+          "recall": 0.0
+        },
+        "b2_prepare_c505": {
+          "found": 6,
+          "total": 7,
+          "recall": 0.8571
+        }
+      },
+      "alias_presence": {
+        "in_std_ctx": {
+          "product_in_text": true,
+          "alias": null,
+          "alias_in_text": null
+        },
+        "in_full_product_json": {
+          "product_in_text": false,
+          "alias": null,
+          "alias_in_text": null
+        }
+      },
+      "c3_neural_scores": {
+        "X3_haiku__standard_tfidf": {
+          "f1": 0.727,
+          "em": false
+        },
+        "X3_haiku__structured_tfidf": {
+          "f1": 0.6,
+          "em": false
+        },
+        "X3_haiku__compiled_ctx": {
+          "f1": 0.833,
+          "em": false
+        },
+        "X4_sonnet__structured_tfidf": {
+          "f1": 0.833,
+          "em": false
+        },
+        "X4_sonnet__compiled_ctx": {
+          "f1": 0.833,
+          "em": false
+        }
+      }
+    },
+    {
+      "query_id": "dev_q07",
+      "product": "ContentForce",
+      "task_type": "competitor_insights",
+      "n_expected": 14,
+      "is_empty_expected": false,
+      "evidence_note": [
+        "20260302-2-037a3(eid_99835861): @eid_06cddbb3, I agree with Ian. Including metrics like conversion rate improvements or time saved could really strength",
+        "20260302-3-bcd63(eid_2d72674d): Good points, @eid_99835861 and @eid_06cddbb3. On the Competitive Analysis section, could we add a bit more detail on how",
+        "20260302-4-7f27e(eid_c3f3eff2): I like the idea of a comparison chart, Fiona. It could visually highlight entAIX's strengths. Also, in the Customer Need",
+        "20260820-0-9b146(eid_c3f3eff2): Hi team, I was reading about PitchPerfect AI, and I think it's worth discussing. It's a competitor product with some int",
+        "20260809-0-a9984(eid_eba4d825): Hi team, I was reading about SalesMate AI, and I thought it would be useful to discuss its strengths and weaknesses. One",
+        "20260307-8-32758(eid_f6ae6dd8): All excellent suggestions! I think adding a section on competitive analysis could also be beneficial. How do we stack up",
+        "20260628-0-e71c0(eid_b48f959b): Hi team, I was reading about ConvoSuggest, a competitor product that's gaining some traction. It uses Natural Language P",
+        "20260628-11-e1ee8(eid_4f30e22e): Thanks, Hannah T.! This was really helpful. Let's brainstorm how we can leverage our strengths in these areas. 💡",
+        "20260313-2-339cd(eid_40589c87): Great point, Emma! Also, in the 'Compliance and Security' section, could we add more details about the specific security",
+        "20260611-0-172ae(eid_ccd7c214): Hi team, I was reading about SalesMate AI, a competitor product that's gaining traction. It offers AI-driven content rec",
+        "20260710-0-400c9(eid_8bab7c9d): Hi team, I was reading about ConvoSuggest, one of our competitors, and I thought it would be useful to discuss some of i",
+        "20260722-0-f9cea(eid_55f01e31): Hi team, I was reading about PitchPerfect AI and thought it would be useful to discuss some of its weaknesses. It seems ",
+        "20260613-2-d61fa(eid_3f4b2681): First up, we have a PR from Kubernetes titled 'Enhance RBAC Security Policies'. It focuses on reviewing and strengthenin",
+        "20260613-3-4840d(eid_c39dc658): @eid_3f4b2681 This is interesting! RBAC is crucial for managing permissions effectively. We should definitely consider h",
+        "20260925-2-41d5d(eid_284b912c): Thanks, Emma G! This is definitely relevant. I'll review their approach to strengthening the hashing mechanism and see i"
+      ],
+      "chars": {
+        "std_ctx": 20975,
+        "struct_ctx": 4984,
+        "compiled_ctx": 5267,
+        "cand_b_out": 967,
+        "cand_c_out": 260,
+        "b2_out": 595
+      },
+      "expected_recall_in_context": {
+        "std_ctx": {
+          "found": 11,
+          "total": 14,
+          "recall": 0.7857
+        },
+        "struct_ctx": {
+          "found": 13,
+          "total": 14,
+          "recall": 0.9286
+        },
+        "compiled_ctx_c3": {
+          "found": 14,
+          "total": 14,
+          "recall": 1.0
+        },
+        "cand_b_prep_c505": {
+          "found": 1,
+          "total": 14,
+          "recall": 0.0714
+        },
+        "cand_c_prep_c505": {
+          "found": 0,
+          "total": 14,
+          "recall": 0.0
+        },
+        "b2_prepare_c505": {
+          "found": 9,
+          "total": 14,
+          "recall": 0.6429
+        }
+      },
+      "alias_presence": {
+        "in_std_ctx": {
+          "product_in_text": true,
+          "alias": null,
+          "alias_in_text": null
+        },
+        "in_full_product_json": {
+          "product_in_text": false,
+          "alias": null,
+          "alias_in_text": null
+        }
+      },
+      "c3_neural_scores": {
+        "X3_haiku__standard_tfidf": {
+          "f1": 0.353,
+          "em": false
+        },
+        "X3_haiku__structured_tfidf": {
+          "f1": 0.6,
+          "em": false
+        },
+        "X3_haiku__compiled_ctx": {
+          "f1": 0.6,
+          "em": false
+        },
+        "X4_sonnet__structured_tfidf": {
+          "f1": 0.6,
+          "em": false
+        },
+        "X4_sonnet__compiled_ctx": {
+          "f1": 0.6,
+          "em": false
+        }
+      }
+    },
+    {
+      "query_id": "dev_q08",
+      "product": "ContextForce",
+      "task_type": "competitor_insights",
+      "n_expected": 1,
+      "is_empty_expected": false,
+      "evidence_note": [
+        "20260902-3-1a21a(eid_6d14c4ec): Sure thing, Alice! I'll start gathering data on competitors. Should have a draft by next week. 📊"
+      ],
+      "chars": {
+        "std_ctx": 29763,
+        "struct_ctx": 504,
+        "compiled_ctx": 479,
+        "cand_b_out": 1412,
+        "cand_c_out": 260,
+        "b2_out": 275
+      },
+      "expected_recall_in_context": {
+        "std_ctx": {
+          "found": 0,
+          "total": 1,
+          "recall": 0.0
+        },
+        "struct_ctx": {
+          "found": 1,
+          "total": 1,
+          "recall": 1.0
+        },
+        "compiled_ctx_c3": {
+          "found": 1,
+          "total": 1,
+          "recall": 1.0
+        },
+        "cand_b_prep_c505": {
+          "found": 0,
+          "total": 1,
+          "recall": 0.0
+        },
+        "cand_c_prep_c505": {
+          "found": 0,
+          "total": 1,
+          "recall": 0.0
+        },
+        "b2_prepare_c505": {
+          "found": 0,
+          "total": 1,
+          "recall": 0.0
+        }
+      },
+      "alias_presence": {
+        "in_std_ctx": {
+          "product_in_text": true,
+          "alias": null,
+          "alias_in_text": null
+        },
+        "in_full_product_json": {
+          "product_in_text": false,
+          "alias": null,
+          "alias_in_text": null
+        }
+      },
+      "c3_neural_scores": {
+        "X3_haiku__standard_tfidf": {
+          "f1": 0.0,
+          "em": false
+        },
+        "X3_haiku__structured_tfidf": {
+          "f1": 0.5,
+          "em": false
+        },
+        "X3_haiku__compiled_ctx": {
+          "f1": 0.0,
+          "em": false
+        },
+        "X4_sonnet__structured_tfidf": {
+          "f1": 0.5,
+          "em": false
+        },
+        "X4_sonnet__compiled_ctx": {
+          "f1": 0.5,
+          "em": false
+        }
+      }
+    },
+    {
+      "query_id": "dev_q11",
+      "product": "PitchForce",
+      "task_type": "competitor_demo_urls",
+      "n_expected": 0,
+      "is_empty_expected": true,
+      "evidence_note": [],
+      "chars": {
+        "std_ctx": 4849,
+        "struct_ctx": 2466,
+        "compiled_ctx": 260,
+        "cand_b_out": 246,
+        "cand_c_out": 227,
+        "b2_out": 2037
+      },
+      "expected_recall_in_context": {
+        "std_ctx": {
+          "found": 0,
+          "total": 0,
+          "recall": 1.0
+        },
+        "struct_ctx": {
+          "found": 0,
+          "total": 0,
+          "recall": 1.0
+        },
+        "compiled_ctx_c3": {
+          "found": 0,
+          "total": 0,
+          "recall": 1.0
+        },
+        "cand_b_prep_c505": {
+          "found": 0,
+          "total": 0,
+          "recall": 1.0
+        },
+        "cand_c_prep_c505": {
+          "found": 0,
+          "total": 0,
+          "recall": 1.0
+        },
+        "b2_prepare_c505": {
+          "found": 0,
+          "total": 0,
+          "recall": 1.0
+        }
+      },
+      "alias_presence": {
+        "in_std_ctx": {
+          "product_in_text": true,
+          "alias": null,
+          "alias_in_text": null
+        },
+        "in_full_product_json": {
+          "product_in_text": false,
+          "alias": null,
+          "alias_in_text": null
+        }
+      },
+      "c3_neural_scores": {
+        "X3_haiku__standard_tfidf": {
+          "f1": 1.0,
+          "em": true
+        },
+        "X3_haiku__structured_tfidf": {
+          "f1": 1.0,
+          "em": true
+        },
+        "X3_haiku__compiled_ctx": {
+          "f1": 1.0,
+          "em": true
+        },
+        "X4_sonnet__structured_tfidf": {
+          "f1": 0.0,
+          "em": false
+        },
+        "X4_sonnet__compiled_ctx": {
+          "f1": 1.0,
+          "em": true
+        }
+      }
+    },
+    {
+      "query_id": "dev_q12",
+      "product": "SearchFlow",
+      "task_type": "competitor_demo_urls",
+      "n_expected": 3,
+      "is_empty_expected": false,
+      "evidence_note": [
+        "20260526-0-4e9d2: https://smartsearchforslack.com/demo",
+        "20260605-0-656d0: https://slacksense.com/demo",
+        "20260606-0-fb97a: https://insightbotforslack.com/demo"
+      ],
+      "chars": {
+        "std_ctx": 4409,
+        "struct_ctx": 2070,
+        "compiled_ctx": 765,
+        "cand_b_out": 544,
+        "cand_c_out": 227,
+        "b2_out": 1197
+      },
+      "expected_recall_in_context": {
+        "std_ctx": {
+          "found": 3,
+          "total": 3,
+          "recall": 1.0
+        },
+        "struct_ctx": {
+          "found": 1,
+          "total": 3,
+          "recall": 0.3333
+        },
+        "compiled_ctx_c3": {
+          "found": 3,
+          "total": 3,
+          "recall": 1.0
+        },
+        "cand_b_prep_c505": {
+          "found": 0,
+          "total": 3,
+          "recall": 0.0
+        },
+        "cand_c_prep_c505": {
+          "found": 0,
+          "total": 3,
+          "recall": 0.0
+        },
+        "b2_prepare_c505": {
+          "found": 3,
+          "total": 3,
+          "recall": 1.0
+        }
+      },
+      "alias_presence": {
+        "in_std_ctx": {
+          "product_in_text": true,
+          "alias": null,
+          "alias_in_text": null
+        },
+        "in_full_product_json": {
+          "product_in_text": false,
+          "alias": null,
+          "alias_in_text": null
+        }
+      },
+      "c3_neural_scores": {
+        "X3_haiku__standard_tfidf": {
+          "f1": 1.0,
+          "em": true
+        },
+        "X3_haiku__structured_tfidf": {
+          "f1": 0.5,
+          "em": false
+        },
+        "X3_haiku__compiled_ctx": {
+          "f1": 1.0,
+          "em": true
+        },
+        "X4_sonnet__structured_tfidf": {
+          "f1": 0.5,
+          "em": false
+        },
+        "X4_sonnet__compiled_ctx": {
+          "f1": 1.0,
+          "em": true
+        }
+      }
+    },
+    {
+      "query_id": "dev_q13",
+      "product": "SentimentForce",
+      "task_type": "competitor_demo_urls",
+      "n_expected": 0,
+      "is_empty_expected": true,
+      "evidence_note": [],
+      "chars": {
+        "std_ctx": 5079,
+        "struct_ctx": 2358,
+        "compiled_ctx": 376,
+        "cand_b_out": 254,
+        "cand_c_out": 235,
+        "b2_out": 2073
+      },
+      "expected_recall_in_context": {
+        "std_ctx": {
+          "found": 0,
+          "total": 0,
+          "recall": 1.0
+        },
+        "struct_ctx": {
+          "found": 0,
+          "total": 0,
+          "recall": 1.0
+        },
+        "compiled_ctx_c3": {
+          "found": 0,
+          "total": 0,
+          "recall": 1.0
+        },
+        "cand_b_prep_c505": {
+          "found": 0,
+          "total": 0,
+          "recall": 1.0
+        },
+        "cand_c_prep_c505": {
+          "found": 0,
+          "total": 0,
+          "recall": 1.0
+        },
+        "b2_prepare_c505": {
+          "found": 0,
+          "total": 0,
+          "recall": 1.0
+        }
+      },
+      "alias_presence": {
+        "in_std_ctx": {
+          "product_in_text": true,
+          "alias": null,
+          "alias_in_text": null
+        },
+        "in_full_product_json": {
+          "product_in_text": false,
+          "alias": null,
+          "alias_in_text": null
+        }
+      },
+      "c3_neural_scores": {
+        "X3_haiku__standard_tfidf": {
+          "f1": 1.0,
+          "em": true
+        },
+        "X3_haiku__structured_tfidf": {
+          "f1": 1.0,
+          "em": true
+        },
+        "X3_haiku__compiled_ctx": {
+          "f1": 1.0,
+          "em": true
+        },
+        "X4_sonnet__structured_tfidf": {
+          "f1": 1.0,
+          "em": true
+        },
+        "X4_sonnet__compiled_ctx": {
+          "f1": 1.0,
+          "em": true
+        }
+      }
+    }
+  ]
+}
