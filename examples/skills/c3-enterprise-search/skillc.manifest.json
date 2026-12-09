@@ -1,0 +1,185 @@
+{
+  "manifest_version": "skillc-v1",
+  "skill_id": "c3-enterprise-search",
+  "origin": "manual",
+  "skill_md_sha256": "9656125b65de9f0adc7b55b94ac16f865e2b9866e0e49c780754a761b3099e0e",
+  "validity_domain": "enterprise-information-search",
+  "units": [
+    {
+      "id": "u_search",
+      "description": "Consulta empresarial con ContextPlan",
+      "depends_on": [],
+      "contract": {
+        "allowed_effects": [
+          "READ_TASK",
+          "NETWORK"
+        ],
+        "required_enforcement": "observed_only",
+        "min_quality": null,
+        "min_coverage": null
+      },
+      "info_completeness": "verified_complete",
+      "info_dependencies": [
+        {
+          "dep_id": "product:linked_artifacts",
+          "kind": {
+            "kind": "external_state"
+          },
+          "target": {
+            "scope": "record_key",
+            "source": "products",
+            "key": "CoachForce"
+          },
+          "observability": "digestable",
+          "class": "mandatory",
+          "evidence": "declared"
+        },
+        {
+          "dep_id": "product:irrelevant_logs",
+          "kind": {
+            "kind": "external_state"
+          },
+          "target": {
+            "scope": "record_key",
+            "source": "logs",
+            "key": "all"
+          },
+          "observability": "digestable",
+          "class": "redundant",
+          "evidence": "declared"
+        }
+      ]
+    }
+  ],
+  "executors": [
+    {
+      "executor": {
+        "id": "x3_compiled_ctx",
+        "unit_id": "u_search",
+        "class": "x3_small_llm",
+        "description": "Haiku + ContextPlan compilado",
+        "output_tags": [],
+        "required_upstream_tags": [],
+        "profile": {
+          "origin": "measured",
+          "provenance": "c4_05_example",
+          "version": "v1",
+          "validity_domain": "enterprise-information-search",
+          "quality": {
+            "kind": "empirical",
+            "successes": 8,
+            "trials": 15
+          },
+          "coverage": {
+            "kind": "empirical",
+            "successes": 15,
+            "trials": 15
+          },
+          "cost": {
+            "build_usd": 0.0,
+            "exec_usd": 0.0017,
+            "verify_usd": 0.0001
+          },
+          "latency_p50_ms": 20,
+          "latency_p95_ms": 50,
+          "effects_potential": [
+            "READ_TASK",
+            "NETWORK"
+          ],
+          "effect_enforcement": "observed_only"
+        },
+        "context_plan": {
+          "id": "compiled_ctx_v1",
+          "version": "v1",
+          "included_deps": [
+            "product:linked_artifacts"
+          ],
+          "derived_deps": [],
+          "derivation_sources": {},
+          "excluded_deps": [
+            "product:irrelevant_logs"
+          ],
+          "redundancy_evidence": {
+            "kind": "structurally_proven",
+            "justification": "logs no referenciados en consultas de artefactos"
+          },
+          "select_cost_usd": 0.0,
+          "select_latency_p95_ms": 5
+        }
+      },
+      "adapter": {
+        "adapter": "llm",
+        "model_id": "haiku-4.5",
+        "mode": "unconfigured"
+      },
+      "artifacts": []
+    }
+  ],
+  "cascades": [],
+  "reuse_specs": [
+    {
+      "id": "x0_enterprise",
+      "unit_id": "u_search",
+      "backing_executor": "x3_compiled_ctx",
+      "validity": {
+        "key_deps": [
+          "product:linked_artifacts"
+        ],
+        "requires_version_digest": true,
+        "requires_permission_digest": true,
+        "requires_config_digest": true,
+        "max_age_secs": 3600,
+        "network_policy": "pure_snapshot_inference",
+        "enforcement": "enforced"
+      },
+      "reuse_cost": {
+        "build_usd": 0.0,
+        "retrieve_usd": 5e-05,
+        "validate_usd": 5e-05,
+        "write_usd": 5e-05,
+        "hit_verify_usd": 0.0,
+        "storage_usd_per_run": 0.0,
+        "maintenance_usd_per_run": 0.0
+      },
+      "hit_latency_p95_ms": 2,
+      "hit_rate": {
+        "successes": 70,
+        "trials": 100
+      },
+      "hit_quality": {
+        "kind": "empirical",
+        "successes": 8,
+        "trials": 15
+      },
+      "miss_quality": {
+        "kind": "empirical",
+        "successes": 8,
+        "trials": 15
+      },
+      "hit_coverage": {
+        "kind": "empirical",
+        "successes": 15,
+        "trials": 15
+      },
+      "miss_coverage": {
+        "kind": "empirical",
+        "successes": 15,
+        "trials": 15
+      },
+      "stale_risk": {
+        "kind": "empirical",
+        "successes": 0,
+        "trials": 200
+      }
+    }
+  ],
+  "requested_verifiers": [
+    "json_valid"
+  ],
+  "default_constraints": {
+    "min_quality": 0.25,
+    "min_coverage": 0.75,
+    "max_latency_p95_ms": 5000,
+    "confidence_z": 1.96
+  }
+}

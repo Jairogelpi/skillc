@@ -1,0 +1,260 @@
+{
+  "manifest_version": "skillc-v1",
+  "skill_id": "c4-integrated-demo",
+  "origin": "manual",
+  "skill_md_sha256": "dd0f68a738a28086853f7e517f255ddf243554a1908583c7a93c0d60e739004d",
+  "validity_domain": "c4-demo",
+  "units": [
+    {
+      "id": "u_c1",
+      "description": "Calculo C1",
+      "depends_on": [],
+      "contract": {
+        "allowed_effects": [
+          "READ_TASK"
+        ],
+        "required_enforcement": "observed_only",
+        "min_quality": null,
+        "min_coverage": null
+      },
+      "info_completeness": "verified_complete",
+      "info_dependencies": []
+    },
+    {
+      "id": "u_c2",
+      "description": "Clasificador C2 + ContextPlan C3 + X0",
+      "depends_on": [
+        "u_c1"
+      ],
+      "contract": {
+        "allowed_effects": [
+          "READ_TASK"
+        ],
+        "required_enforcement": "observed_only",
+        "min_quality": null,
+        "min_coverage": null
+      },
+      "info_completeness": "verified_complete",
+      "info_dependencies": [
+        {
+          "dep_id": "kb:rules",
+          "kind": {
+            "kind": "external_state"
+          },
+          "target": {
+            "scope": "record_key",
+            "source": "kb",
+            "key": "rules"
+          },
+          "observability": "digestable",
+          "class": "mandatory",
+          "evidence": "declared"
+        },
+        {
+          "dep_id": "kb:noise_doc",
+          "kind": {
+            "kind": "external_state"
+          },
+          "target": {
+            "scope": "record_key",
+            "source": "kb",
+            "key": "noise_doc"
+          },
+          "observability": "digestable",
+          "class": "redundant",
+          "evidence": "declared"
+        }
+      ]
+    }
+  ],
+  "executors": [
+    {
+      "executor": {
+        "id": "x1_c1",
+        "unit_id": "u_c1",
+        "class": "x1_code",
+        "description": "SkillProgram C1",
+        "output_tags": [],
+        "required_upstream_tags": [],
+        "profile": {
+          "origin": "measured",
+          "provenance": "c4_05_example",
+          "version": "v1",
+          "validity_domain": "c4-demo",
+          "quality": {
+            "kind": "empirical",
+            "successes": 100,
+            "trials": 100
+          },
+          "coverage": {
+            "kind": "empirical",
+            "successes": 100,
+            "trials": 100
+          },
+          "cost": {
+            "build_usd": 0.0,
+            "exec_usd": 0.0,
+            "verify_usd": 0.0001
+          },
+          "latency_p50_ms": 20,
+          "latency_p95_ms": 50,
+          "effects_potential": [
+            "READ_TASK"
+          ],
+          "effect_enforcement": "observed_only"
+        },
+        "context_plan": null
+      },
+      "adapter": {
+        "adapter": "skill_program_x1",
+        "program_path": "c1_program.json"
+      },
+      "artifacts": [
+        {
+          "path": "c1_program.json",
+          "sha256": "a474a945409244e28aa38d535f9828bc25477f0944f87a0659614466308e33d7"
+        },
+        {
+          "path": "c1_calc.py",
+          "sha256": "1846ab65672d3d6f2d24cec38205f2333c897f4a34c460667e9306792bc28758"
+        }
+      ]
+    },
+    {
+      "executor": {
+        "id": "x2_c2",
+        "unit_id": "u_c2",
+        "class": "x2_local_model",
+        "description": "Clasificador local C2",
+        "output_tags": [],
+        "required_upstream_tags": [],
+        "profile": {
+          "origin": "measured",
+          "provenance": "c4_05_example",
+          "version": "v1",
+          "validity_domain": "c4-demo",
+          "quality": {
+            "kind": "empirical",
+            "successes": 99,
+            "trials": 100
+          },
+          "coverage": {
+            "kind": "empirical",
+            "successes": 100,
+            "trials": 100
+          },
+          "cost": {
+            "build_usd": 0.0,
+            "exec_usd": 0.005,
+            "verify_usd": 0.0001
+          },
+          "latency_p50_ms": 20,
+          "latency_p95_ms": 50,
+          "effects_potential": [
+            "READ_TASK"
+          ],
+          "effect_enforcement": "observed_only"
+        },
+        "context_plan": {
+          "id": "c3_ctx",
+          "version": "v1",
+          "included_deps": [
+            "kb:rules"
+          ],
+          "derived_deps": [],
+          "derivation_sources": {},
+          "excluded_deps": [
+            "kb:noise_doc"
+          ],
+          "redundancy_evidence": {
+            "kind": "structurally_proven",
+            "justification": "no usado"
+          },
+          "select_cost_usd": 0.0,
+          "select_latency_p95_ms": 1
+        }
+      },
+      "adapter": {
+        "adapter": "subprocess",
+        "command": "python3",
+        "args": [
+          "c2_classify.py"
+        ],
+        "requires_isolation": false
+      },
+      "artifacts": [
+        {
+          "path": "c2_classify.py",
+          "sha256": "17eb964ecc9c9dfe49d95d4d5a137d43b5efd3d9067fa8971f3608d41eec5408"
+        }
+      ]
+    }
+  ],
+  "cascades": [],
+  "reuse_specs": [
+    {
+      "id": "x0_c2",
+      "unit_id": "u_c2",
+      "backing_executor": "x2_c2",
+      "validity": {
+        "key_deps": [
+          "kb:rules"
+        ],
+        "requires_version_digest": true,
+        "requires_permission_digest": true,
+        "requires_config_digest": true,
+        "max_age_secs": 3600,
+        "network_policy": "forbidden",
+        "enforcement": "enforced"
+      },
+      "reuse_cost": {
+        "build_usd": 0.0,
+        "retrieve_usd": 5e-05,
+        "validate_usd": 5e-05,
+        "write_usd": 5e-05,
+        "hit_verify_usd": 0.0,
+        "storage_usd_per_run": 0.0,
+        "maintenance_usd_per_run": 0.0
+      },
+      "hit_latency_p95_ms": 2,
+      "hit_rate": {
+        "successes": 80,
+        "trials": 100
+      },
+      "hit_quality": {
+        "kind": "empirical",
+        "successes": 98,
+        "trials": 100
+      },
+      "miss_quality": {
+        "kind": "empirical",
+        "successes": 98,
+        "trials": 100
+      },
+      "hit_coverage": {
+        "kind": "empirical",
+        "successes": 100,
+        "trials": 100
+      },
+      "miss_coverage": {
+        "kind": "empirical",
+        "successes": 100,
+        "trials": 100
+      },
+      "stale_risk": {
+        "kind": "empirical",
+        "successes": 0,
+        "trials": 200
+      }
+    }
+  ],
+  "requested_verifiers": [
+    "json_ok"
+  ],
+  "default_constraints": {
+    "min_quality": 0.85,
+    "min_coverage": 0.9,
+    "max_latency_p95_ms": 2000,
+    "confidence_z": 1.96
+  }
+}

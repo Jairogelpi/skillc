@@ -1,0 +1,135 @@
+{
+  "manifest_version": "skillc-v1",
+  "skill_id": "c2-doc-classifier",
+  "origin": "manual",
+  "skill_md_sha256": "9346d7c302306cf70856f53d7f41b98e081d152991de3fccb8e8526e7be33011",
+  "validity_domain": "organize-messy-files",
+  "units": [
+    {
+      "id": "u_classify",
+      "description": "Clasificar documento",
+      "depends_on": [],
+      "contract": {
+        "allowed_effects": [
+          "READ_TASK",
+          "NETWORK"
+        ],
+        "required_enforcement": "observed_only",
+        "min_quality": null,
+        "min_coverage": null
+      },
+      "info_completeness": "unknown",
+      "info_dependencies": []
+    }
+  ],
+  "executors": [
+    {
+      "executor": {
+        "id": "x2_local_clf",
+        "unit_id": "u_classify",
+        "class": "x2_local_model",
+        "description": "Clasificador local C2",
+        "output_tags": [],
+        "required_upstream_tags": [],
+        "profile": {
+          "origin": "measured",
+          "provenance": "c4_05_example",
+          "version": "v1",
+          "validity_domain": "organize-messy-files",
+          "quality": {
+            "kind": "empirical",
+            "successes": 51,
+            "trials": 51
+          },
+          "coverage": {
+            "kind": "empirical",
+            "successes": 51,
+            "trials": 51
+          },
+          "cost": {
+            "build_usd": 0.0,
+            "exec_usd": 0.0,
+            "verify_usd": 0.0001
+          },
+          "latency_p50_ms": 20,
+          "latency_p95_ms": 50,
+          "effects_potential": [
+            "READ_TASK"
+          ],
+          "effect_enforcement": "observed_only"
+        },
+        "context_plan": null
+      },
+      "adapter": {
+        "adapter": "subprocess",
+        "command": "python3",
+        "args": [
+          "classify.py"
+        ],
+        "requires_isolation": false
+      },
+      "artifacts": [
+        {
+          "path": "classify.py",
+          "sha256": "eda44163b2e7c8e8707a6be76f6d1e0e9ea9cdbb2b5a6883256060fb0a5e2ae8"
+        }
+      ]
+    },
+    {
+      "executor": {
+        "id": "x3_llm_clf",
+        "unit_id": "u_classify",
+        "class": "x3_small_llm",
+        "description": "LLM pequeno C2",
+        "output_tags": [],
+        "required_upstream_tags": [],
+        "profile": {
+          "origin": "measured",
+          "provenance": "c4_05_example",
+          "version": "v1",
+          "validity_domain": "organize-messy-files",
+          "quality": {
+            "kind": "empirical",
+            "successes": 51,
+            "trials": 51
+          },
+          "coverage": {
+            "kind": "empirical",
+            "successes": 51,
+            "trials": 51
+          },
+          "cost": {
+            "build_usd": 0.0,
+            "exec_usd": 0.0014,
+            "verify_usd": 0.0001
+          },
+          "latency_p50_ms": 20,
+          "latency_p95_ms": 50,
+          "effects_potential": [
+            "READ_TASK",
+            "NETWORK"
+          ],
+          "effect_enforcement": "observed_only"
+        },
+        "context_plan": null
+      },
+      "adapter": {
+        "adapter": "llm",
+        "model_id": "haiku-4.5",
+        "mode": "unconfigured"
+      },
+      "artifacts": []
+    }
+  ],
+  "cascades": [],
+  "reuse_specs": [],
+  "requested_verifiers": [
+    "json_ok"
+  ],
+  "default_constraints": {
+    "min_quality": 0.85,
+    "min_coverage": 0.9,
+    "max_latency_p95_ms": 2000,
+    "confidence_z": 1.96
+  }
+}

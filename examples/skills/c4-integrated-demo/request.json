@@ -1,0 +1,12 @@
+{
+  "request_id": "demo-1",
+  "input_json": {
+    "revenue": 1000,
+    "cost": 700
+  },
+  "files": {},
+  "principal_scope": {
+    "cli_user": "local"
+  },
+  "raw_text": null
+}

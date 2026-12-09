@@ -3,6 +3,7 @@
 //! La biblioteca contiene el modelo y los análisis del compilador; el binario
 //! (`src/main.rs`) es una demo que la consume.
 
+pub mod cli;
 pub mod compiler;
 pub mod engine;
 pub mod manifest;

@@ -1,0 +1,89 @@
+{
+  "manifest_version": "skillc-v1",
+  "skill_id": "c1-energy-market",
+  "origin": "manual",
+  "skill_md_sha256": "b6120faedcd01ae310ab369d882d756c9b9aa35a481cfd1bed8cb204e5626f49",
+  "validity_domain": "energy-market-pricing",
+  "units": [
+    {
+      "id": "u_dc_opf",
+      "description": "Calculo determinista C1",
+      "depends_on": [],
+      "contract": {
+        "allowed_effects": [
+          "READ_TASK"
+        ],
+        "required_enforcement": "observed_only",
+        "min_quality": null,
+        "min_coverage": null
+      },
+      "info_completeness": "verified_complete",
+      "info_dependencies": []
+    }
+  ],
+  "executors": [
+    {
+      "executor": {
+        "id": "x1_c1_program",
+        "unit_id": "u_dc_opf",
+        "class": "x1_code",
+        "description": "SkillProgram C1",
+        "output_tags": [],
+        "required_upstream_tags": [],
+        "profile": {
+          "origin": "measured",
+          "provenance": "c4_05_example",
+          "version": "v1",
+          "validity_domain": "energy-market-pricing",
+          "quality": {
+            "kind": "empirical",
+            "successes": 9,
+            "trials": 9
+          },
+          "coverage": {
+            "kind": "empirical",
+            "successes": 9,
+            "trials": 9
+          },
+          "cost": {
+            "build_usd": 0.0,
+            "exec_usd": 0.0,
+            "verify_usd": 0.0001
+          },
+          "latency_p50_ms": 20,
+          "latency_p95_ms": 50,
+          "effects_potential": [
+            "READ_TASK"
+          ],
+          "effect_enforcement": "observed_only"
+        },
+        "context_plan": null
+      },
+      "adapter": {
+        "adapter": "skill_program_x1",
+        "program_path": "program.json"
+      },
+      "artifacts": [
+        {
+          "path": "program.json",
+          "sha256": "01909c81e763289a3aefb0469dd66b7cbb4e16580fdf71674d4933b934c39fb6"
+        },
+        {
+          "path": "c1_calc.py",
+          "sha256": "d3b5ed8ab82583e0b47ddafd6de80715fd521367228b973bbacd5c47bea4633b"
+        }
+      ]
+    }
+  ],
+  "cascades": [],
+  "reuse_specs": [],
+  "requested_verifiers": [
+    "json_ok"
+  ],
+  "default_constraints": {
+    "min_quality": 0.65,
+    "min_coverage": 0.65,
+    "max_latency_p95_ms": 10000,
+    "confidence_z": 1.96
+  }
+}

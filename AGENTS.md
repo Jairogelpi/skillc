@@ -98,7 +98,8 @@ Reorganizada el 2026-12-07 para empezar por trazas reales antes de seguir diseñ
 | **C4.01** | **Manifiesto común, `RuntimePolicy`, puente C1 y persistencia `.skillc/`** ([informe](docs/research/C4.01-manifest-and-persistence.md)) | **Aprobado con C4.01-R1 completado (2026-12-09, 0 USD)**: endurecidos A–F (`resolve_safe_path` con `canonicalize`, artefactos obligatorios con SHA-256, compatibilidad `ExecutorClass`↔adaptador, `RuntimePolicy::authorize_and_filter`, `ContractBridge` sin métricas inventadas, `SkillRequest` con hash de contenido, `PlanBinding` completo, `StateStore::update` + `revision` + recuperación de `.lock` obsoleto, `ExactCacheStore::sanitize_after_restore`); **103/103** tests en verde, `clippy` limpio. GO para C4.02 |
 | **C4.02** | **Orquestador común `SkillEngine` y adaptadores `UnitExecutorAdapter`** ([informe](docs/research/C4.02-engine-and-adapters.md)) | **Aprobado con P0/P1 resueltos en C4.03 (2026-12-09, 0 USD)**: commit `c5d0879` con CI en verde |
 | **C4.03** | **Aislamiento P0, proyección `ContextPlan`, disponibilidad y ejecución integrada C1+C2+C3** ([informe](docs/research/C4.03-integrated-execution.md)) | **Aprobado (2026-12-09, 0 USD)**: commit `447ea81` con CI en verde |
-| **C4.04** | **Verificación, ejecución aislada real de C1 y telemetría** ([informe](docs/research/C4.04-verification-and-telemetry.md)) | **Completado (2026-12-09, 0 USD)**: `DockerC1RuntimeRunner` conectado a la CLI real de `skillc-run` + ejecución en vivo de `data/raw/e1_c1/artifact/C1` (D01 en Docker, 14,06 s, `Enforced`, 0 violaciones); aborto de caché ante deriva `obs_commit != obs_check`; timeout concurrente sin bloqueo de tuberías; bloqueo de `Single` solo-caché; `strict_replay_key`; `CostAccounting`, `PhaseTimingsMs` y `EffectsAuditSummary`; **114/114** tests + 1 Docker live |
+| **C4.04** | **Verificación, ejecución aislada real de C1 y telemetría** ([informe](docs/research/C4.04-verification-and-telemetry.md)) | **Completado (2026-12-09, 0 USD)**: `DockerC1RuntimeRunner` conectado a la CLI real de `skillc-run` + ejecución en vivo de `data/raw/e1_c1/artifact/C1` (D01 en Docker, 14,06 s, `Enforced`, 0 violaciones); aborto de caché ante deriva `obs_commit != obs_check`; timeout concurrente sin bloqueo de tuberías; bloqueo de `Single` solo-caché; `strict_replay_key`; `CostAccounting`, `PhaseTimingsMs` y `EffectsAuditSummary`; **114/114** tests + 1 Docker live (`fdb31c5`) |
+| **C4.05** | **CLI unificada `skillc` y manifiestos de ejemplo** ([informe](docs/research/C4.05-unified-cli-and-examples.md)) | **Completado (2026-12-09, 0 USD)**: `src/cli.rs` + `src/main.rs` (`register`, `inspect`, `plan`, `execute`, `explain`, `stats`, `invalidate` delegando exclusivamente en `SkillEngine`); 4 manifiestos de ejemplo en `examples/skills/` (C1, C2, C3 e integrada C4) y pruebas E2E en `tests/cli_c4_05.rs`; **116/116** tests en verde. Detenido antes de C4.06 |
 
 **Hoja de ruta posterior a E1** (actualizada 2026-12-09 para priorizar integración y automatización hacia producto):
 
@@ -431,7 +432,8 @@ skillc/
 │   ├── dependabot.yml   # Actualizaciones semanales (cargo y actions)
 │   └── pull_request_template.md
 ├── src/
-│   ├── lib.rs     # Biblioteca `skillc`: `pub mod compiler; engine; manifest; optimizer; program; registry; reuse; runtime; state; syntax; trace; value;`
+│   ├── lib.rs     # Biblioteca `skillc`: `pub mod cli; compiler; engine; manifest; optimizer; program; registry; reuse; runtime; state; syntax; trace; value;`
+│   ├── cli.rs     # CLI unificada C4.05 (`register`, `inspect`, `plan`, `execute`, `explain`, `stats`, `invalidate`) sobre `SkillEngine`
 │   ├── engine.rs  # Orquestador común C4.02 (`SkillEngine`: `register_skill`, `plan`, `execute`, `X0` + TOCTOU + cascadas + verificadores)
 │   ├── engine/    # `adapters.rs` (`UnitExecutorAdapter`, `SkillProgramAdapter`, `SubprocessAdapter`, `LlmAdapter`, `AgentX5Adapter`), `tests.rs`
 │   ├── manifest.rs # Manifiesto ejecutable C4 (`SkillManifest`), `RuntimePolicy`, `ContractBridge` C1→C2, `SkillRequest` y `PlanBinding`
@@ -1256,3 +1258,8 @@ Añade las entradas nuevas al final, con fecha (AAAA-MM-DD), qué se hizo y por 
   - **Caché, timeout, disponibilidad y replays:** aborto de guardado si `obs_commit != obs_check`; drenaje concurrente `stdin`/`stdout`/`stderr` en `run_child_with_timeout`; bloqueo de `Single` en ejecutores solo-caché; `strict_replay_key` por defecto.
   - **Telemetría y auditoría:** `CostAccounting`, `PhaseTimingsMs` y `EffectsAuditSummary` (`prevented`, `observed`, `unchecked`, `violations`).
   - **Verificación:** `cargo fmt --all --check`, `cargo clippy --all-targets --locked -- -D warnings` (0 avisos), **114/114 tests en verde** + 1 prueba Docker real. Avance autorizado a C4.05.
+- **2026-12-09 — C4.05: CLI unificada `skillc` y manifiestos de ejemplo C1/C2/C3/C4 (0 USD)**
+  (`src/cli.rs`, `src/main.rs`, `src/lib.rs`, `examples/skills/{c1-energy-market,c2-doc-classifier,c3-enterprise-search,c4-integrated-demo}/`, `tests/cli_c4_05.rs`, `docs/research/C4.05-unified-cli-and-examples.md`).
+  - **CLI unificada:** implementados los 7 subcomandos (`register`, `inspect`, `plan`, `execute`, `explain`, `stats`, `invalidate`) delegando exclusivamente en `SkillEngine` y conservando `skillc-compile`, `skillc-run` y `skillc-optimize`.
+  - **Manifiestos de ejemplo:** 4 habilidades versionadas con SHA-256 verificados para C1, C2, C3 y la habilidad integrada multi-unidad C4.
+  - **Verificación:** `cargo fmt --all --check`, `cargo clippy --all-targets --locked -- -D warnings` (0 avisos) y **116/116 tests en verde** (114 en `lib` + 2 suites E2E en `tests/cli_c4_05.rs`). Detenido antes de C4.06 para revisión.

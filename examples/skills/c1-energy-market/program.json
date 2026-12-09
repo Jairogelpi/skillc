@@ -1,0 +1,50 @@
+{
+  "ir_version": 1,
+  "skill_id": "c1-energy-market",
+  "parameters": [],
+  "artifacts": [
+    {
+      "id": "c1_calc.py",
+      "language": "python",
+      "sha256": "d3b5ed8ab82583e0b47ddafd6de80715fd521367228b973bbacd5c47bea4633b",
+      "origins": [
+        {
+          "unit": "c1_ref",
+          "file": "c1_calc.py",
+          "provenance": "recorded"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "run": "c1_calc.py",
+      "imports": [],
+      "depends_on": [],
+      "reads": [],
+      "writes": [],
+      "operations": []
+    }
+  ],
+  "contract": {
+    "inputs": [],
+    "outputs": [],
+    "preconditions": [],
+    "postconditions": [],
+    "allowed_reads": [],
+    "allowed_writes": [],
+    "scratch_dir": null,
+    "network": "none",
+    "rejection_exit_code": 2
+  },
+  "environment": {
+    "base_image": "ubuntu:24.04",
+    "interpreter": {
+      "language": "python",
+      "version": "3.12.3"
+    },
+    "packages": [],
+    "workdir": "/root"
+  }
+}

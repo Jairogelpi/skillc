@@ -1,0 +1,50 @@
+{
+  "ir_version": 1,
+  "skill_id": "c4-integrated-demo",
+  "parameters": [],
+  "artifacts": [
+    {
+      "id": "c1_calc.py",
+      "language": "python",
+      "sha256": "1846ab65672d3d6f2d24cec38205f2333c897f4a34c460667e9306792bc28758",
+      "origins": [
+        {
+          "unit": "demo",
+          "file": "c1_calc.py",
+          "provenance": "recorded"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "run": "c1_calc.py",
+      "imports": [],
+      "depends_on": [],
+      "reads": [],
+      "writes": [],
+      "operations": []
+    }
+  ],
+  "contract": {
+    "inputs": [],
+    "outputs": [],
+    "preconditions": [],
+    "postconditions": [],
+    "allowed_reads": [],
+    "allowed_writes": [],
+    "scratch_dir": null,
+    "network": "none",
+    "rejection_exit_code": 2
+  },
+  "environment": {
+    "base_image": "ubuntu:24.04",
+    "interpreter": {
+      "language": "python",
+      "version": "3.12.3"
+    },
+    "packages": [],
+    "workdir": "/root"
+  }
+}
