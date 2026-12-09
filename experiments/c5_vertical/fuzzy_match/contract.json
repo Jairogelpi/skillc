@@ -1,0 +1,20 @@
+{
+  "skill_id": "fuzzy-match-reconcile",
+  "task_description": "Reconcile a list of dirty entity names against a clean reference directory using normalization, containment check, and fuzzy fallback with configurable cutoff (default 0.6). Return a JSON object mapping each dirty name to its best matching clean name or null if no candidate meets the cutoff.",
+  "input_schema": {
+    "dirty_names": ["Acme  Corporation, Inc.", "Microsft", "Unknown Co"],
+    "clean_names": ["Acme Corp Inc", "Microsoft Corp", "Apple Inc"],
+    "cutoff": 0.6
+  },
+  "output_schema": {
+    "matches": {
+      "Acme  Corporation, Inc.": "Acme Corp Inc",
+      "Microsft": "Microsoft Corp",
+      "Unknown Co": null
+    }
+  },
+  "allowed_effects": ["READ_TASK"],
+  "min_quality": 0.65,
+  "min_coverage": 0.65,
+  "max_latency_p95_ms": 2000
+}

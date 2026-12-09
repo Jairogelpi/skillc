@@ -1,0 +1,134 @@
+[
+  {
+    "id": "fm_01_exact_after_norm",
+    "input_json": {
+      "dirty_names": ["Acme  Corporation, Inc."],
+      "clean_names": ["Acme Corp Inc", "Globex LLC"],
+      "cutoff": 0.6
+    },
+    "expected_json": {
+      "matches": {
+        "Acme  Corporation, Inc.": "Acme Corp Inc"
+      }
+    }
+  },
+  {
+    "id": "fm_02_typo_and_containment",
+    "input_json": {
+      "dirty_names": ["google", "Microsft", "Apple"],
+      "clean_names": ["Google LLC", "Microsoft Corp", "Apple Inc"],
+      "cutoff": 0.6
+    },
+    "expected_json": {
+      "matches": {
+        "google": "Google LLC",
+        "Microsft": "Microsoft Corp",
+        "Apple": "Apple Inc"
+      }
+    }
+  },
+  {
+    "id": "fm_03_limited_abbrev",
+    "input_json": {
+      "dirty_names": ["Northwind Limited"],
+      "clean_names": ["Northwind Ltd", "Southwind Corp"],
+      "cutoff": 0.6
+    },
+    "expected_json": {
+      "matches": {
+        "Northwind Limited": "Northwind Ltd"
+      }
+    }
+  },
+  {
+    "id": "fm_04_no_match_abstain_null",
+    "input_json": {
+      "dirty_names": ["Zebra Quantum Labs"],
+      "clean_names": ["Google LLC", "Microsoft Corp", "Apple Inc"],
+      "cutoff": 0.6
+    },
+    "expected_json": {
+      "matches": {
+        "Zebra Quantum Labs": null
+      }
+    }
+  },
+  {
+    "id": "fm_05_punctuation_whitespace",
+    "input_json": {
+      "dirty_names": ["  Beta-Systems,   LLC! "],
+      "clean_names": ["Beta Systems LLC", "Alpha Tech Inc"],
+      "cutoff": 0.6
+    },
+    "expected_json": {
+      "matches": {
+        "  Beta-Systems,   LLC! ": "Beta Systems LLC"
+      }
+    }
+  },
+  {
+    "id": "fm_06_multi_entity_mixed",
+    "input_json": {
+      "dirty_names": ["Amazn", "Oracle Corporation", "NonExistent XYZ"],
+      "clean_names": ["Amazon Web Services", "Oracle Corp", "IBM"],
+      "cutoff": 0.6
+    },
+    "expected_json": {
+      "matches": {
+        "Amazn": "Amazon Web Services",
+        "Oracle Corporation": "Oracle Corp",
+        "NonExistent XYZ": null
+      }
+    }
+  },
+  {
+    "id": "fm_07_high_cutoff_strict",
+    "input_json": {
+      "dirty_names": ["Appl"],
+      "clean_names": ["Apple Inc", "Applied Materials"],
+      "cutoff": 0.9
+    },
+    "expected_json": {
+      "matches": {
+        "Appl": "Apple Inc"
+      }
+    }
+  },
+  {
+    "id": "fm_08_case_insensitive_exact",
+    "input_json": {
+      "dirty_names": ["STRIPE INC."],
+      "clean_names": ["Stripe Inc", "Square Inc"],
+      "cutoff": 0.6
+    },
+    "expected_json": {
+      "matches": {
+        "STRIPE INC.": "Stripe Inc"
+      }
+    }
+  },
+  {
+    "id": "fm_09_empty_dirty_list",
+    "input_json": {
+      "dirty_names": [],
+      "clean_names": ["Apple Inc"],
+      "cutoff": 0.6
+    },
+    "expected_json": {
+      "matches": {}
+    }
+  },
+  {
+    "id": "fm_10_empty_clean_list",
+    "input_json": {
+      "dirty_names": ["Apple"],
+      "clean_names": [],
+      "cutoff": 0.6
+    },
+    "expected_json": {
+      "matches": {
+        "Apple": null
+      }
+    }
+  }
+]

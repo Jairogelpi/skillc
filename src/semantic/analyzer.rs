@@ -134,7 +134,7 @@ struct ParseState<'a> {
     in_heading: Option<(u8, usize, String)>,
     in_metadata: Option<(usize, String)>,
     in_code_block: Option<(Option<String>, usize, String)>,
-    in_text_block: Option<(BlockContext, usize, String)>,
+    text_block_stack: Vec<(BlockContext, usize, String)>,
     in_link: Option<(String, usize, String)>,
 
     objectives: Vec<Objective>,
@@ -169,7 +169,7 @@ impl<'a> ParseState<'a> {
             in_heading: None,
             in_metadata: None,
             in_code_block: None,
-            in_text_block: None,
+            text_block_stack: Vec::new(),
             in_link: None,
             objectives: Vec::new(),
             instructions: Vec::new(),
@@ -207,6 +207,7 @@ impl<'a> ParseState<'a> {
         }
     }
 
+    #[allow(clippy::too_many_lines)]
     fn handle_event(&mut self, event: Event<'_>, start: usize, end: usize) {
         match event {
             Event::Start(Tag::MetadataBlock(MetadataBlockKind::YamlStyle)) => {
@@ -264,31 +265,49 @@ impl<'a> ParseState<'a> {
                 }
             }
             Event::Start(Tag::Paragraph) => {
-                if self.in_text_block.is_none() {
-                    self.in_text_block = Some((BlockContext::Paragraph, start, String::new()));
-                }
+                self.text_block_stack
+                    .push((BlockContext::Paragraph, start, String::new()));
             }
             Event::End(TagEnd::Paragraph) => {
-                if matches!(self.in_text_block, Some((BlockContext::Paragraph, _, _))) {
-                    if let Some((_, b_start, text)) = self.in_text_block.take() {
-                        self.process_text_block(&text, b_start, end, false);
+                if matches!(
+                    self.text_block_stack.last(),
+                    Some((BlockContext::Paragraph, _, _))
+                ) {
+                    if let Some((_, b_start, text)) = self.text_block_stack.pop() {
+                        let inside_item = self
+                            .text_block_stack
+                            .iter()
+                            .any(|(c, _, _)| *c == BlockContext::ListItem);
+                        self.process_text_block(&text, b_start, end, inside_item);
                     }
                 }
             }
             Event::Start(Tag::Item) => {
-                self.in_text_block = Some((BlockContext::ListItem, start, String::new()));
+                self.text_block_stack
+                    .push((BlockContext::ListItem, start, String::new()));
             }
             Event::End(TagEnd::Item) => {
-                if let Some((_, b_start, text)) = self.in_text_block.take() {
-                    self.process_text_block(&text, b_start, end, true);
+                if matches!(
+                    self.text_block_stack.last(),
+                    Some((BlockContext::ListItem, _, _))
+                ) {
+                    if let Some((_, b_start, text)) = self.text_block_stack.pop() {
+                        self.process_text_block(&text, b_start, end, true);
+                    }
                 }
             }
             Event::Start(Tag::TableRow) => {
-                self.in_text_block = Some((BlockContext::TableRow, start, String::new()));
+                self.text_block_stack
+                    .push((BlockContext::TableRow, start, String::new()));
             }
             Event::End(TagEnd::TableRow) => {
-                if let Some((_, b_start, text)) = self.in_text_block.take() {
-                    self.process_text_block(&text, b_start, end, false);
+                if matches!(
+                    self.text_block_stack.last(),
+                    Some((BlockContext::TableRow, _, _))
+                ) {
+                    if let Some((_, b_start, text)) = self.text_block_stack.pop() {
+                        self.process_text_block(&text, b_start, end, false);
+                    }
                 }
             }
             Event::Text(t) => self.push_text(&t),
@@ -316,7 +335,7 @@ impl<'a> ParseState<'a> {
         if let Some((_, _, buf)) = &mut self.in_link {
             buf.push_str(s);
         }
-        if let Some((ctx, _, buf)) = &mut self.in_text_block {
+        if let Some((ctx, _, buf)) = self.text_block_stack.last_mut() {
             if *ctx == BlockContext::TableRow && !buf.is_empty() && !buf.ends_with(" | ") {
                 buf.push_str(" | ");
             }
@@ -484,7 +503,7 @@ impl<'a> ParseState<'a> {
         self.push_instruction(
             kind,
             nature,
-            truncate_excerpt(trimmed, 240),
+            trimmed.to_string(),
             lang,
             SemanticProvenance::Explicit,
             span,
@@ -1016,7 +1035,7 @@ fn classify_section_kind(section_path: &[String]) -> InstructionKind {
             return InstructionKind::Documentation;
         }
     }
-    InstructionKind::Operational
+    InstructionKind::Documentation
 }
 
 fn detect_constraint(
@@ -1263,8 +1282,11 @@ fn looks_like_file_path(token: &str) -> bool {
 }
 
 fn collect_sibling_files(dir: &Path) -> Vec<String> {
+    let Ok(canon_root) = fs::canonicalize(dir) else {
+        return Vec::new();
+    };
     let mut out = Vec::new();
-    collect_siblings_rec(dir, dir, &mut out);
+    collect_siblings_rec(&canon_root, &canon_root, &mut out);
     out.sort();
     out
 }
@@ -1277,16 +1299,29 @@ fn collect_siblings_rec(root: &Path, cur: &Path, out: &mut Vec<String>) {
         let p = entry.path();
         let name = entry.file_name();
         let name_s = name.to_string_lossy();
-        if name_s == ".git" || name_s == "__pycache__" || name_s == ".skillc" {
+        if name_s == ".git"
+            || name_s == "__pycache__"
+            || name_s == ".skillc"
+            || name_s == "compiled"
+        {
             continue;
         }
-        if p.is_dir() {
+        // Nunca seguir enlaces simbólicos (evita escapes de directorio y ciclos)
+        let Ok(meta) = fs::symlink_metadata(&p) else {
+            continue;
+        };
+        if meta.file_type().is_symlink() {
+            continue;
+        }
+        if meta.is_dir() {
             collect_siblings_rec(root, &p, out);
-        } else if p.is_file() {
-            if let Ok(rel) = p.strip_prefix(root) {
-                let norm = rel.to_string_lossy().replace('\\', "/");
-                if norm != "SKILL.md" {
-                    out.push(norm);
+        } else if meta.is_file() {
+            if let Ok(canon) = fs::canonicalize(&p) {
+                if let Ok(rel) = canon.strip_prefix(root) {
+                    let norm = rel.to_string_lossy().replace('\\', "/");
+                    if norm != "SKILL.md" {
+                        out.push(norm);
+                    }
                 }
             }
         }

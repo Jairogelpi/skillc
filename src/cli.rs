@@ -118,6 +118,10 @@ pub fn run_cli_with_exit(args: &[String]) -> Result<CliOutput, String> {
             stdout: cmd_analyze(rest)?,
             exit_code: 0,
         }),
+        "compile" => Ok(CliOutput {
+            stdout: cmd_compile(rest)?,
+            exit_code: 0,
+        }),
         other => Err(format!("subcomando desconocido: '{other}'\n\n{USAGE}")),
     }
 }
@@ -598,4 +602,72 @@ fn cmd_analyze(args: &[String]) -> Result<String, String> {
         fs::write(&out_path, format!("{json}\n")).map_err(|e| format!("{out_path}: {e}"))?;
     }
     Ok(json)
+}
+
+fn cmd_compile(args: &[String]) -> Result<String, String> {
+    use crate::autocompile::{
+        CompileOptions, CompileTestCase, ExternalCommandBackend, PromptOnlyBackend, TaskContract,
+        compile_skill,
+    };
+
+    let target = first_positional(args).ok_or_else(|| {
+        "uso: skillc compile <SKILL.md|skill_dir> [--contract <json>] [--tests <json>] [--llm-cmd <cmd>] [--out <dir>] [--state <dir>] [--allow-host]".to_string()
+    })?;
+    let target_path = PathBuf::from(target);
+    let default_out = if target_path.is_dir() {
+        target_path.join("compiled")
+    } else {
+        target_path
+            .parent()
+            .unwrap_or_else(|| Path::new("."))
+            .join("compiled")
+    };
+    let output_dir = parse_flag_value(args, "--out")?.map_or(default_out, PathBuf::from);
+    let state_dir = parse_flag_value(args, "--state")?.map(PathBuf::from);
+    let allow_host_eval = has_flag(args, "--allow-host");
+
+    let contract: Option<TaskContract> = match parse_flag_value(args, "--contract")? {
+        Some(p) => {
+            let raw = fs::read_to_string(&p).map_err(|e| format!("{p}: {e}"))?;
+            Some(serde_json::from_str(&raw).map_err(|e| format!("contract JSON inválido: {e}"))?)
+        }
+        None => None,
+    };
+    let test_cases: Vec<CompileTestCase> = match parse_flag_value(args, "--tests")? {
+        Some(p) => {
+            let raw = fs::read_to_string(&p).map_err(|e| format!("{p}: {e}"))?;
+            serde_json::from_str(&raw).map_err(|e| format!("tests JSON inválido: {e}"))?
+        }
+        None => Vec::new(),
+    };
+    let python_cmd = parse_flag_value(args, "--python")?
+        .unwrap_or_else(|| if cfg!(windows) { "python" } else { "python3" }.to_string());
+
+    let opts = CompileOptions {
+        skill_md_path: target_path,
+        output_dir,
+        contract,
+        test_cases,
+        state_dir,
+        allow_host_eval,
+        python_cmd,
+    };
+
+    let report = if let Some(cmd_str) = parse_flag_value(args, "--llm-cmd")? {
+        let mut parts = cmd_str.split_whitespace();
+        let cmd = parts
+            .next()
+            .ok_or_else(|| "--llm-cmd no puede estar vacío".to_string())?
+            .to_string();
+        let cmd_args: Vec<String> = parts.map(String::from).collect();
+        let backend = ExternalCommandBackend {
+            command: cmd,
+            args: cmd_args,
+        };
+        compile_skill(&opts, &backend).map_err(|e| e.to_string())?
+    } else {
+        compile_skill(&opts, &PromptOnlyBackend).map_err(|e| e.to_string())?
+    };
+
+    serde_json::to_string_pretty(&report).map_err(|e| e.to_string())
 }

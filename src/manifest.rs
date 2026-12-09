@@ -32,6 +32,8 @@ pub enum ManifestOrigin {
     Manual,
     /// Generado automáticamente a partir de `SKILL.md` y trazas (C5+).
     GeneratedFromTraces,
+    /// Compilado automáticamente a partir de un archivo `SKILL.md` original (C5 vertical).
+    CompiledFromSkillMd,
 }
 
 /// Referencia a un artefacto en disco con su SHA-256 esperado.
