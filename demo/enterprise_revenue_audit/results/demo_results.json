@@ -1,0 +1,913 @@
+{
+  "demo": "enterprise-revenue-audit",
+  "mode": "dry-run",
+  "cost_is_simulated": true,
+  "real_api_cost_usd": 0.0,
+  "skillc_register": {
+    "executors": 3,
+    "manifest_sha256": "453f678e87a78b12540cafa6ae2d7ffc8c716ca3189826631f5ccc3ab4c2ece2",
+    "manifest_version": "skillc-v1",
+    "registered": true,
+    "reuse_specs": 1,
+    "skill_id": "enterprise-revenue-audit",
+    "units": 2
+  },
+  "skillc_stats": {
+    "abstained": 0,
+    "cache_hits": 1,
+    "completed": 4,
+    "historical_replayed_usd": 0.0,
+    "incurred_usd": 0.00725,
+    "registered_skills": 1,
+    "total_latency_ms": 3019,
+    "total_runs": 4
+  },
+  "synthesis_meta": {
+    "mode": "dry_run_simulated_synthesis",
+    "cost_is_simulated": true,
+    "real_api_cost_usd": 0.0,
+    "input_tokens": 1450,
+    "output_tokens": 520,
+    "cost_usd": 0.00405
+  },
+  "summary": {
+    "arm1": {
+      "passed": 4,
+      "total_tokens": 18120,
+      "total_cost_usd": 0.029
+    },
+    "arm2": {
+      "passed": 3,
+      "build_tokens": 6500,
+      "recurrent_tokens": 0,
+      "total_cost_usd": 0.0113
+    },
+    "arm3": {
+      "passed": 4,
+      "build_tokens": 6500,
+      "recurrent_tokens": 4530,
+      "recurrent_cost_usd": 0.00725,
+      "total_cost_usd": 0.01855,
+      "token_reduction_vs_arm1_pct": 75.0
+    }
+  },
+  "cases": [
+    {
+      "case_id": "Q1",
+      "quarter": "2026-Q1",
+      "db_file": "erp_q1_2026.db",
+      "description": "Datos base (Esquema ERP v1)",
+      "arm1_conventional_agent": {
+        "verified_correct": true,
+        "outcome_label": "Agente (4 turnos) · coincide exactamente con ground truth",
+        "total_tokens": 4530,
+        "cost_usd": 0.00725,
+        "latency_ms": 10.95,
+        "payload": {
+          "ok": true,
+          "quarter": "2026-Q1",
+          "total_revenue_eur": 1535000.0,
+          "total_expense_eur": 1044000.0,
+          "total_profit_eur": 491000.0,
+          "overall_margin_pct": 31.99,
+          "departments": [
+            {
+              "dept_code": "ANALYTICS",
+              "dept_name": "Analytics & BI",
+              "revenue_eur": 195000.0,
+              "expense_eur": 130000.0,
+              "profit_eur": 65000.0,
+              "margin_pct": 33.33,
+              "budget_expense_eur": 135000.0,
+              "budget_variance_eur": -5000.0
+            },
+            {
+              "dept_code": "CLOUD",
+              "dept_name": "Cloud Platform",
+              "revenue_eur": 430000.0,
+              "expense_eur": 273000.0,
+              "profit_eur": 157000.0,
+              "margin_pct": 36.51,
+              "budget_expense_eur": 280000.0,
+              "budget_variance_eur": -7000.0
+            },
+            {
+              "dept_code": "ENT",
+              "dept_name": "Enterprise SaaS",
+              "revenue_eur": 500000.0,
+              "expense_eur": 302000.0,
+              "profit_eur": 198000.0,
+              "margin_pct": 39.6,
+              "budget_expense_eur": 310000.0,
+              "budget_variance_eur": -8000.0
+            },
+            {
+              "dept_code": "HW",
+              "dept_name": "Hardware Devices",
+              "revenue_eur": 250000.0,
+              "expense_eur": 227000.0,
+              "profit_eur": 23000.0,
+              "margin_pct": 9.2,
+              "budget_expense_eur": 210000.0,
+              "budget_variance_eur": 17000.0
+            },
+            {
+              "dept_code": "SUPP",
+              "dept_name": "Customer Support",
+              "revenue_eur": 160000.0,
+              "expense_eur": 112000.0,
+              "profit_eur": 48000.0,
+              "margin_pct": 30.0,
+              "budget_expense_eur": 110000.0,
+              "budget_variance_eur": 2000.0
+            }
+          ],
+          "anomalies": [
+            "HW"
+          ]
+        }
+      },
+      "arm2_direct_reusable_script": {
+        "verified_correct": true,
+        "outcome_label": "Script directo X1 · coincide exactamente con ground truth",
+        "total_tokens": 0,
+        "cost_usd": 0.0,
+        "latency_ms": 314.84,
+        "error": null,
+        "payload": {
+          "ok": true,
+          "quarter": "2026-Q1",
+          "total_revenue_eur": 1535000.0,
+          "total_expense_eur": 1044000.0,
+          "total_profit_eur": 491000.0,
+          "overall_margin_pct": 31.99,
+          "departments": [
+            {
+              "dept_code": "ANALYTICS",
+              "dept_name": "Analytics & BI",
+              "revenue_eur": 195000.0,
+              "expense_eur": 130000.0,
+              "profit_eur": 65000.0,
+              "margin_pct": 33.33,
+              "budget_expense_eur": 135000.0,
+              "budget_variance_eur": -5000.0
+            },
+            {
+              "dept_code": "CLOUD",
+              "dept_name": "Cloud Platform",
+              "revenue_eur": 430000.0,
+              "expense_eur": 273000.0,
+              "profit_eur": 157000.0,
+              "margin_pct": 36.51,
+              "budget_expense_eur": 280000.0,
+              "budget_variance_eur": -7000.0
+            },
+            {
+              "dept_code": "ENT",
+              "dept_name": "Enterprise SaaS",
+              "revenue_eur": 500000.0,
+              "expense_eur": 302000.0,
+              "profit_eur": 198000.0,
+              "margin_pct": 39.6,
+              "budget_expense_eur": 310000.0,
+              "budget_variance_eur": -8000.0
+            },
+            {
+              "dept_code": "HW",
+              "dept_name": "Hardware Devices",
+              "revenue_eur": 250000.0,
+              "expense_eur": 227000.0,
+              "profit_eur": 23000.0,
+              "margin_pct": 9.2,
+              "budget_expense_eur": 210000.0,
+              "budget_variance_eur": 17000.0
+            },
+            {
+              "dept_code": "SUPP",
+              "dept_name": "Customer Support",
+              "revenue_eur": 160000.0,
+              "expense_eur": 112000.0,
+              "profit_eur": 48000.0,
+              "margin_pct": 30.0,
+              "budget_expense_eur": 110000.0,
+              "budget_variance_eur": 2000.0
+            }
+          ],
+          "anomalies": [
+            "HW"
+          ]
+        }
+      },
+      "arm3_skillc_runtime": {
+        "verified_correct": true,
+        "outcome_label": "X1 verificado (0 tokens) · coincide exactamente con ground truth",
+        "exit_code": 0,
+        "run_id": "run-enterprise-revenue-audit-1796840365-29960-1",
+        "total_tokens": 0,
+        "cost_usd": 0.0,
+        "latency_ms": 748.69,
+        "attempts": [
+          "u_query_and_analyze:cascade_primary(completed)",
+          "u_executive_summary:cache_backing(completed)"
+        ],
+        "payload": {
+          "ok": true,
+          "quarter": "2026-Q1",
+          "executive_summary": "Trimestre 2026-Q1: ingresos 1,535,000.00 EUR, gastos 1,044,000.00 EUR, beneficio 491,000.00 EUR (margen global 31.99 %). Anomalías detectadas: HW.",
+          "audit": {
+            "ok": true,
+            "quarter": "2026-Q1",
+            "total_revenue_eur": 1535000.0,
+            "total_expense_eur": 1044000.0,
+            "total_profit_eur": 491000.0,
+            "overall_margin_pct": 31.99,
+            "departments": [
+              {
+                "dept_code": "ANALYTICS",
+                "dept_name": "Analytics & BI",
+                "revenue_eur": 195000.0,
+                "expense_eur": 130000.0,
+                "profit_eur": 65000.0,
+                "margin_pct": 33.33,
+                "budget_expense_eur": 135000.0,
+                "budget_variance_eur": -5000.0
+              },
+              {
+                "dept_code": "CLOUD",
+                "dept_name": "Cloud Platform",
+                "revenue_eur": 430000.0,
+                "expense_eur": 273000.0,
+                "profit_eur": 157000.0,
+                "margin_pct": 36.51,
+                "budget_expense_eur": 280000.0,
+                "budget_variance_eur": -7000.0
+              },
+              {
+                "dept_code": "ENT",
+                "dept_name": "Enterprise SaaS",
+                "revenue_eur": 500000.0,
+                "expense_eur": 302000.0,
+                "profit_eur": 198000.0,
+                "margin_pct": 39.6,
+                "budget_expense_eur": 310000.0,
+                "budget_variance_eur": -8000.0
+              },
+              {
+                "dept_code": "HW",
+                "dept_name": "Hardware Devices",
+                "revenue_eur": 250000.0,
+                "expense_eur": 227000.0,
+                "profit_eur": 23000.0,
+                "margin_pct": 9.2,
+                "budget_expense_eur": 210000.0,
+                "budget_variance_eur": 17000.0
+              },
+              {
+                "dept_code": "SUPP",
+                "dept_name": "Customer Support",
+                "revenue_eur": 160000.0,
+                "expense_eur": 112000.0,
+                "profit_eur": 48000.0,
+                "margin_pct": 30.0,
+                "budget_expense_eur": 110000.0,
+                "budget_variance_eur": 2000.0
+              }
+            ],
+            "anomalies": [
+              "HW"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "case_id": "Q2",
+      "quarter": "2026-Q2",
+      "db_file": "erp_q2_2026.db",
+      "description": "Datos diferentes (Esquema ERP v1)",
+      "arm1_conventional_agent": {
+        "verified_correct": true,
+        "outcome_label": "Agente (4 turnos) · coincide exactamente con ground truth",
+        "total_tokens": 4530,
+        "cost_usd": 0.00725,
+        "latency_ms": 6.53,
+        "payload": {
+          "ok": true,
+          "quarter": "2026-Q2",
+          "total_revenue_eur": 1652000.0,
+          "total_expense_eur": 1146000.0,
+          "total_profit_eur": 506000.0,
+          "overall_margin_pct": 30.63,
+          "departments": [
+            {
+              "dept_code": "ANALYTICS",
+              "dept_name": "Analytics & BI",
+              "revenue_eur": 222000.0,
+              "expense_eur": 139000.0,
+              "profit_eur": 83000.0,
+              "margin_pct": 37.39,
+              "budget_expense_eur": 140000.0,
+              "budget_variance_eur": -1000.0
+            },
+            {
+              "dept_code": "CLOUD",
+              "dept_name": "Cloud Platform",
+              "revenue_eur": 480000.0,
+              "expense_eur": 289000.0,
+              "profit_eur": 191000.0,
+              "margin_pct": 39.79,
+              "budget_expense_eur": 295000.0,
+              "budget_variance_eur": -6000.0
+            },
+            {
+              "dept_code": "ENT",
+              "dept_name": "Enterprise SaaS",
+              "revenue_eur": 540000.0,
+              "expense_eur": 318000.0,
+              "profit_eur": 222000.0,
+              "margin_pct": 41.11,
+              "budget_expense_eur": 325000.0,
+              "budget_variance_eur": -7000.0
+            },
+            {
+              "dept_code": "HW",
+              "dept_name": "Hardware Devices",
+              "revenue_eur": 240000.0,
+              "expense_eur": 250000.0,
+              "profit_eur": -10000.0,
+              "margin_pct": -4.17,
+              "budget_expense_eur": 215000.0,
+              "budget_variance_eur": 35000.0
+            },
+            {
+              "dept_code": "SUPP",
+              "dept_name": "Customer Support",
+              "revenue_eur": 170000.0,
+              "expense_eur": 150000.0,
+              "profit_eur": 20000.0,
+              "margin_pct": 11.76,
+              "budget_expense_eur": 115000.0,
+              "budget_variance_eur": 35000.0
+            }
+          ],
+          "anomalies": [
+            "HW",
+            "SUPP"
+          ]
+        }
+      },
+      "arm2_direct_reusable_script": {
+        "verified_correct": true,
+        "outcome_label": "Script directo X1 · coincide exactamente con ground truth",
+        "total_tokens": 0,
+        "cost_usd": 0.0,
+        "latency_ms": 325.72,
+        "error": null,
+        "payload": {
+          "ok": true,
+          "quarter": "2026-Q2",
+          "total_revenue_eur": 1652000.0,
+          "total_expense_eur": 1146000.0,
+          "total_profit_eur": 506000.0,
+          "overall_margin_pct": 30.63,
+          "departments": [
+            {
+              "dept_code": "ANALYTICS",
+              "dept_name": "Analytics & BI",
+              "revenue_eur": 222000.0,
+              "expense_eur": 139000.0,
+              "profit_eur": 83000.0,
+              "margin_pct": 37.39,
+              "budget_expense_eur": 140000.0,
+              "budget_variance_eur": -1000.0
+            },
+            {
+              "dept_code": "CLOUD",
+              "dept_name": "Cloud Platform",
+              "revenue_eur": 480000.0,
+              "expense_eur": 289000.0,
+              "profit_eur": 191000.0,
+              "margin_pct": 39.79,
+              "budget_expense_eur": 295000.0,
+              "budget_variance_eur": -6000.0
+            },
+            {
+              "dept_code": "ENT",
+              "dept_name": "Enterprise SaaS",
+              "revenue_eur": 540000.0,
+              "expense_eur": 318000.0,
+              "profit_eur": 222000.0,
+              "margin_pct": 41.11,
+              "budget_expense_eur": 325000.0,
+              "budget_variance_eur": -7000.0
+            },
+            {
+              "dept_code": "HW",
+              "dept_name": "Hardware Devices",
+              "revenue_eur": 240000.0,
+              "expense_eur": 250000.0,
+              "profit_eur": -10000.0,
+              "margin_pct": -4.17,
+              "budget_expense_eur": 215000.0,
+              "budget_variance_eur": 35000.0
+            },
+            {
+              "dept_code": "SUPP",
+              "dept_name": "Customer Support",
+              "revenue_eur": 170000.0,
+              "expense_eur": 150000.0,
+              "profit_eur": 20000.0,
+              "margin_pct": 11.76,
+              "budget_expense_eur": 115000.0,
+              "budget_variance_eur": 35000.0
+            }
+          ],
+          "anomalies": [
+            "HW",
+            "SUPP"
+          ]
+        }
+      },
+      "arm3_skillc_runtime": {
+        "verified_correct": true,
+        "outcome_label": "X1 verificado (0 tokens) · coincide exactamente con ground truth",
+        "exit_code": 0,
+        "run_id": "run-enterprise-revenue-audit-1796840365-21284-1",
+        "total_tokens": 0,
+        "cost_usd": 0.0,
+        "latency_ms": 658.28,
+        "attempts": [
+          "u_query_and_analyze:cascade_primary(completed)",
+          "u_executive_summary:cache_backing(completed)"
+        ],
+        "payload": {
+          "ok": true,
+          "quarter": "2026-Q2",
+          "executive_summary": "Trimestre 2026-Q2: ingresos 1,652,000.00 EUR, gastos 1,146,000.00 EUR, beneficio 506,000.00 EUR (margen global 30.63 %). Anomalías detectadas: HW, SUPP.",
+          "audit": {
+            "ok": true,
+            "quarter": "2026-Q2",
+            "total_revenue_eur": 1652000.0,
+            "total_expense_eur": 1146000.0,
+            "total_profit_eur": 506000.0,
+            "overall_margin_pct": 30.63,
+            "departments": [
+              {
+                "dept_code": "ANALYTICS",
+                "dept_name": "Analytics & BI",
+                "revenue_eur": 222000.0,
+                "expense_eur": 139000.0,
+                "profit_eur": 83000.0,
+                "margin_pct": 37.39,
+                "budget_expense_eur": 140000.0,
+                "budget_variance_eur": -1000.0
+              },
+              {
+                "dept_code": "CLOUD",
+                "dept_name": "Cloud Platform",
+                "revenue_eur": 480000.0,
+                "expense_eur": 289000.0,
+                "profit_eur": 191000.0,
+                "margin_pct": 39.79,
+                "budget_expense_eur": 295000.0,
+                "budget_variance_eur": -6000.0
+              },
+              {
+                "dept_code": "ENT",
+                "dept_name": "Enterprise SaaS",
+                "revenue_eur": 540000.0,
+                "expense_eur": 318000.0,
+                "profit_eur": 222000.0,
+                "margin_pct": 41.11,
+                "budget_expense_eur": 325000.0,
+                "budget_variance_eur": -7000.0
+              },
+              {
+                "dept_code": "HW",
+                "dept_name": "Hardware Devices",
+                "revenue_eur": 240000.0,
+                "expense_eur": 250000.0,
+                "profit_eur": -10000.0,
+                "margin_pct": -4.17,
+                "budget_expense_eur": 215000.0,
+                "budget_variance_eur": 35000.0
+              },
+              {
+                "dept_code": "SUPP",
+                "dept_name": "Customer Support",
+                "revenue_eur": 170000.0,
+                "expense_eur": 150000.0,
+                "profit_eur": 20000.0,
+                "margin_pct": 11.76,
+                "budget_expense_eur": 115000.0,
+                "budget_variance_eur": 35000.0
+              }
+            ],
+            "anomalies": [
+              "HW",
+              "SUPP"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "case_id": "Q2-repeat",
+      "quarter": "2026-Q2",
+      "db_file": "erp_q2_2026.db",
+      "description": "Petición repetida Q2 (prueba caché X0)",
+      "arm1_conventional_agent": {
+        "verified_correct": true,
+        "outcome_label": "Agente (4 turnos) · coincide exactamente con ground truth",
+        "total_tokens": 4530,
+        "cost_usd": 0.00725,
+        "latency_ms": 12.21,
+        "payload": {
+          "ok": true,
+          "quarter": "2026-Q2",
+          "total_revenue_eur": 1652000.0,
+          "total_expense_eur": 1146000.0,
+          "total_profit_eur": 506000.0,
+          "overall_margin_pct": 30.63,
+          "departments": [
+            {
+              "dept_code": "ANALYTICS",
+              "dept_name": "Analytics & BI",
+              "revenue_eur": 222000.0,
+              "expense_eur": 139000.0,
+              "profit_eur": 83000.0,
+              "margin_pct": 37.39,
+              "budget_expense_eur": 140000.0,
+              "budget_variance_eur": -1000.0
+            },
+            {
+              "dept_code": "CLOUD",
+              "dept_name": "Cloud Platform",
+              "revenue_eur": 480000.0,
+              "expense_eur": 289000.0,
+              "profit_eur": 191000.0,
+              "margin_pct": 39.79,
+              "budget_expense_eur": 295000.0,
+              "budget_variance_eur": -6000.0
+            },
+            {
+              "dept_code": "ENT",
+              "dept_name": "Enterprise SaaS",
+              "revenue_eur": 540000.0,
+              "expense_eur": 318000.0,
+              "profit_eur": 222000.0,
+              "margin_pct": 41.11,
+              "budget_expense_eur": 325000.0,
+              "budget_variance_eur": -7000.0
+            },
+            {
+              "dept_code": "HW",
+              "dept_name": "Hardware Devices",
+              "revenue_eur": 240000.0,
+              "expense_eur": 250000.0,
+              "profit_eur": -10000.0,
+              "margin_pct": -4.17,
+              "budget_expense_eur": 215000.0,
+              "budget_variance_eur": 35000.0
+            },
+            {
+              "dept_code": "SUPP",
+              "dept_name": "Customer Support",
+              "revenue_eur": 170000.0,
+              "expense_eur": 150000.0,
+              "profit_eur": 20000.0,
+              "margin_pct": 11.76,
+              "budget_expense_eur": 115000.0,
+              "budget_variance_eur": 35000.0
+            }
+          ],
+          "anomalies": [
+            "HW",
+            "SUPP"
+          ]
+        }
+      },
+      "arm2_direct_reusable_script": {
+        "verified_correct": true,
+        "outcome_label": "Script directo X1 · coincide exactamente con ground truth",
+        "total_tokens": 0,
+        "cost_usd": 0.0,
+        "latency_ms": 276.88,
+        "error": null,
+        "payload": {
+          "ok": true,
+          "quarter": "2026-Q2",
+          "total_revenue_eur": 1652000.0,
+          "total_expense_eur": 1146000.0,
+          "total_profit_eur": 506000.0,
+          "overall_margin_pct": 30.63,
+          "departments": [
+            {
+              "dept_code": "ANALYTICS",
+              "dept_name": "Analytics & BI",
+              "revenue_eur": 222000.0,
+              "expense_eur": 139000.0,
+              "profit_eur": 83000.0,
+              "margin_pct": 37.39,
+              "budget_expense_eur": 140000.0,
+              "budget_variance_eur": -1000.0
+            },
+            {
+              "dept_code": "CLOUD",
+              "dept_name": "Cloud Platform",
+              "revenue_eur": 480000.0,
+              "expense_eur": 289000.0,
+              "profit_eur": 191000.0,
+              "margin_pct": 39.79,
+              "budget_expense_eur": 295000.0,
+              "budget_variance_eur": -6000.0
+            },
+            {
+              "dept_code": "ENT",
+              "dept_name": "Enterprise SaaS",
+              "revenue_eur": 540000.0,
+              "expense_eur": 318000.0,
+              "profit_eur": 222000.0,
+              "margin_pct": 41.11,
+              "budget_expense_eur": 325000.0,
+              "budget_variance_eur": -7000.0
+            },
+            {
+              "dept_code": "HW",
+              "dept_name": "Hardware Devices",
+              "revenue_eur": 240000.0,
+              "expense_eur": 250000.0,
+              "profit_eur": -10000.0,
+              "margin_pct": -4.17,
+              "budget_expense_eur": 215000.0,
+              "budget_variance_eur": 35000.0
+            },
+            {
+              "dept_code": "SUPP",
+              "dept_name": "Customer Support",
+              "revenue_eur": 170000.0,
+              "expense_eur": 150000.0,
+              "profit_eur": 20000.0,
+              "margin_pct": 11.76,
+              "budget_expense_eur": 115000.0,
+              "budget_variance_eur": 35000.0
+            }
+          ],
+          "anomalies": [
+            "HW",
+            "SUPP"
+          ]
+        }
+      },
+      "arm3_skillc_runtime": {
+        "verified_correct": true,
+        "outcome_label": "X1 + CACHÉ X0 hit · coincide exactamente con ground truth",
+        "exit_code": 0,
+        "run_id": "run-enterprise-revenue-audit-1796840366-30264-1",
+        "total_tokens": 0,
+        "cost_usd": 0.0,
+        "latency_ms": 420.32,
+        "attempts": [
+          "u_query_and_analyze:cascade_primary(completed)",
+          "u_executive_summary:cache_hit(completed)"
+        ],
+        "payload": {
+          "ok": true,
+          "quarter": "2026-Q2",
+          "executive_summary": "Trimestre 2026-Q2: ingresos 1,652,000.00 EUR, gastos 1,146,000.00 EUR, beneficio 506,000.00 EUR (margen global 30.63 %). Anomalías detectadas: HW, SUPP.",
+          "audit": {
+            "ok": true,
+            "quarter": "2026-Q2",
+            "total_revenue_eur": 1652000.0,
+            "total_expense_eur": 1146000.0,
+            "total_profit_eur": 506000.0,
+            "overall_margin_pct": 30.63,
+            "departments": [
+              {
+                "dept_code": "ANALYTICS",
+                "dept_name": "Analytics & BI",
+                "revenue_eur": 222000.0,
+                "expense_eur": 139000.0,
+                "profit_eur": 83000.0,
+                "margin_pct": 37.39,
+                "budget_expense_eur": 140000.0,
+                "budget_variance_eur": -1000.0
+              },
+              {
+                "dept_code": "CLOUD",
+                "dept_name": "Cloud Platform",
+                "revenue_eur": 480000.0,
+                "expense_eur": 289000.0,
+                "profit_eur": 191000.0,
+                "margin_pct": 39.79,
+                "budget_expense_eur": 295000.0,
+                "budget_variance_eur": -6000.0
+              },
+              {
+                "dept_code": "ENT",
+                "dept_name": "Enterprise SaaS",
+                "revenue_eur": 540000.0,
+                "expense_eur": 318000.0,
+                "profit_eur": 222000.0,
+                "margin_pct": 41.11,
+                "budget_expense_eur": 325000.0,
+                "budget_variance_eur": -7000.0
+              },
+              {
+                "dept_code": "HW",
+                "dept_name": "Hardware Devices",
+                "revenue_eur": 240000.0,
+                "expense_eur": 250000.0,
+                "profit_eur": -10000.0,
+                "margin_pct": -4.17,
+                "budget_expense_eur": 215000.0,
+                "budget_variance_eur": 35000.0
+              },
+              {
+                "dept_code": "SUPP",
+                "dept_name": "Customer Support",
+                "revenue_eur": 170000.0,
+                "expense_eur": 150000.0,
+                "profit_eur": 20000.0,
+                "margin_pct": 11.76,
+                "budget_expense_eur": 115000.0,
+                "budget_variance_eur": 35000.0
+              }
+            ],
+            "anomalies": [
+              "HW",
+              "SUPP"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "case_id": "Q3-schema-v2",
+      "quarter": "2026-Q3",
+      "db_file": "erp_q3_2026_v2.db",
+      "description": "Cambio de esquema (ERP v1 → v2)",
+      "arm1_conventional_agent": {
+        "verified_correct": true,
+        "outcome_label": "Agente (4 turnos) · coincide exactamente con ground truth",
+        "total_tokens": 4530,
+        "cost_usd": 0.00725,
+        "latency_ms": 12.93,
+        "payload": {
+          "ok": true,
+          "quarter": "2026-Q3",
+          "total_revenue_eur": 1745000.0,
+          "total_expense_eur": 1134000.0,
+          "total_profit_eur": 611000.0,
+          "overall_margin_pct": 35.01,
+          "departments": [
+            {
+              "dept_code": "ANALYTICS",
+              "dept_name": "Analytics & BI",
+              "revenue_eur": 200000.0,
+              "expense_eur": 176000.0,
+              "profit_eur": 24000.0,
+              "margin_pct": 12.0,
+              "budget_expense_eur": 150000.0,
+              "budget_variance_eur": 26000.0
+            },
+            {
+              "dept_code": "CLOUD",
+              "dept_name": "Cloud Platform",
+              "revenue_eur": 510000.0,
+              "expense_eur": 298000.0,
+              "profit_eur": 212000.0,
+              "margin_pct": 41.57,
+              "budget_expense_eur": 300000.0,
+              "budget_variance_eur": -2000.0
+            },
+            {
+              "dept_code": "ENT",
+              "dept_name": "Enterprise SaaS",
+              "revenue_eur": 570000.0,
+              "expense_eur": 327000.0,
+              "profit_eur": 243000.0,
+              "margin_pct": 42.63,
+              "budget_expense_eur": 330000.0,
+              "budget_variance_eur": -3000.0
+            },
+            {
+              "dept_code": "HW",
+              "dept_name": "Hardware Devices",
+              "revenue_eur": 280000.0,
+              "expense_eur": 203000.0,
+              "profit_eur": 77000.0,
+              "margin_pct": 27.5,
+              "budget_expense_eur": 190000.0,
+              "budget_variance_eur": 13000.0
+            },
+            {
+              "dept_code": "SUPP",
+              "dept_name": "Customer Support",
+              "revenue_eur": 185000.0,
+              "expense_eur": 130000.0,
+              "profit_eur": 55000.0,
+              "margin_pct": 29.73,
+              "budget_expense_eur": 118000.0,
+              "budget_variance_eur": 12000.0
+            }
+          ],
+          "anomalies": [
+            "ANALYTICS"
+          ]
+        }
+      },
+      "arm2_direct_reusable_script": {
+        "verified_correct": false,
+        "outcome_label": "CRASH sin recuperación: sqlite3.OperationalError: no such table: transactions",
+        "total_tokens": 0,
+        "cost_usd": 0.0,
+        "latency_ms": 446.27,
+        "error": "sqlite3.OperationalError: no such table: transactions",
+        "payload": null
+      },
+      "arm3_skillc_runtime": {
+        "verified_correct": true,
+        "outcome_label": "RECUPERADO vía cascada X1→Agente · coincide exactamente con ground truth",
+        "exit_code": 0,
+        "run_id": "run-enterprise-revenue-audit-1796840367-20680-1",
+        "total_tokens": 4530,
+        "cost_usd": 0.00725,
+        "latency_ms": 1731.11,
+        "attempts": [
+          "u_query_and_analyze:cascade_primary(executor_failed)",
+          "u_query_and_analyze:cascade_fallback(completed)",
+          "u_executive_summary:cache_backing(completed)"
+        ],
+        "payload": {
+          "ok": true,
+          "quarter": "2026-Q3",
+          "executive_summary": "Trimestre 2026-Q3: ingresos 1,745,000.00 EUR, gastos 1,134,000.00 EUR, beneficio 611,000.00 EUR (margen global 35.01 %). Anomalías detectadas: ANALYTICS.",
+          "audit": {
+            "ok": true,
+            "quarter": "2026-Q3",
+            "total_revenue_eur": 1745000.0,
+            "total_expense_eur": 1134000.0,
+            "total_profit_eur": 611000.0,
+            "overall_margin_pct": 35.01,
+            "departments": [
+              {
+                "dept_code": "ANALYTICS",
+                "dept_name": "Analytics & BI",
+                "revenue_eur": 200000.0,
+                "expense_eur": 176000.0,
+                "profit_eur": 24000.0,
+                "margin_pct": 12.0,
+                "budget_expense_eur": 150000.0,
+                "budget_variance_eur": 26000.0
+              },
+              {
+                "dept_code": "CLOUD",
+                "dept_name": "Cloud Platform",
+                "revenue_eur": 510000.0,
+                "expense_eur": 298000.0,
+                "profit_eur": 212000.0,
+                "margin_pct": 41.57,
+                "budget_expense_eur": 300000.0,
+                "budget_variance_eur": -2000.0
+              },
+              {
+                "dept_code": "ENT",
+                "dept_name": "Enterprise SaaS",
+                "revenue_eur": 570000.0,
+                "expense_eur": 327000.0,
+                "profit_eur": 243000.0,
+                "margin_pct": 42.63,
+                "budget_expense_eur": 330000.0,
+                "budget_variance_eur": -3000.0
+              },
+              {
+                "dept_code": "HW",
+                "dept_name": "Hardware Devices",
+                "revenue_eur": 280000.0,
+                "expense_eur": 203000.0,
+                "profit_eur": 77000.0,
+                "margin_pct": 27.5,
+                "budget_expense_eur": 190000.0,
+                "budget_variance_eur": 13000.0
+              },
+              {
+                "dept_code": "SUPP",
+                "dept_name": "Customer Support",
+                "revenue_eur": 185000.0,
+                "expense_eur": 130000.0,
+                "profit_eur": 55000.0,
+                "margin_pct": 29.73,
+                "budget_expense_eur": 118000.0,
+                "budget_variance_eur": 12000.0
+              }
+            ],
+            "anomalies": [
+              "ANALYTICS"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

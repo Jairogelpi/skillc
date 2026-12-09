@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>skillc — Demo de Producto: Enterprise Revenue Audit</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; padding: 28px; }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  .header { display: flex; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 1px solid #334155; padding-bottom: 16px; margin-bottom: 22px; }
+  h1 { margin: 0; font-size: 24px; color: #f8fafc; }
+  .badge { background: #1e3a5f; color: #f8fafc; padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+  .note { background: #1e293b; border-left: 4px solid #38bdf8; padding: 12px 16px; border-radius: 6px; margin-bottom: 22px; font-size: 14px; line-height: 1.5; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 16px; }
+  .card h2 { margin: 0 0 10px 0; font-size: 16px; color: #93c5fd; }
+  .metric { font-size: 26px; font-weight: 700; color: #f8fafc; margin: 4px 0; }
+  .sub { font-size: 13px; color: #94a3b8; line-height: 1.5; }
+  table { width: 100%; border-collapse: collapse; background: #1e293b; border-radius: 10px; overflow: hidden; }
+  th, td { padding: 12px 14px; border-bottom: 1px solid #334155; text-align: left; vertical-align: top; font-size: 13.5px; }
+  th { background: #0b1220; color: #94a3b8; text-transform: uppercase; font-size: 11.5px; letter-spacing: 0.05em; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .muted { color: #94a3b8; font-size: 12px; }
+  .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+  .pill.ok { background: #14532d; color: #86efac; }
+  .pill.cache { background: #1e3a8a; color: #93c5fd; }
+  .pill.warn { background: #78350f; color: #fde68a; }
+  .pill.fail { background: #7f1d1d; color: #fca5a5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div>
+      <h1>skillc — Demo funcional: Auditoría Financiera ERP (Solo Lectura)</h1>
+      <div class="muted">Flujo: Q1 (base v1) → Q2 (datos distintos v1) → Q2-repeat (caché X0) → Q3 (cambio de esquema ERP v1 → v2)</div>
+    </div>
+    <div class="badge">DRY-RUN (Agente simulado sobre SQLite real · $0.00 API reales)</div>
+  </div>
+
+  <div class="note">Nota: en modo <code>dry-run</code>, los tokens y costes USD del agente son <strong>estimaciones simuladas</strong> ($0.00 API reales gastados). El runtime Rust de <code>skillc</code>, las consultas SQLite de solo lectura, el fallo del script directo en Q3 y la recuperación por cascada de <code>skillc</code> se han ejecutado realmente.</div>
+
+  <div class="cards">
+    <div class="card">
+      <h2>1. Agente convencional</h2>
+      <div class="metric">4/4 correctas</div>
+      <div class="sub">
+        Tokens totales: <strong>18,120</strong><br>
+        Coste total: <strong>$0.02900</strong><br>
+        Se adapta al cambio de esquema Q3, pero repite toda la inferencia en cada ejecución.
+      </div>
+    </div>
+    <div class="card">
+      <h2>2. Programa directo del agente</h2>
+      <div class="metric">3/4 correctas</div>
+      <div class="sub">
+        Tokens recurrentes: <strong>0</strong> (+ 6,500 generación)<br>
+        Coste total: <strong>$0.01130</strong><br>
+        Ahorra inferencia en Q1/Q2, pero <strong>falla sin recuperación en Q3</strong> ante el cambio de esquema.
+      </div>
+    </div>
+    <div class="card">
+      <h2>3. skillc (Runtime Rust real)</h2>
+      <div class="metric">4/4 correctas</div>
+      <div class="sub">
+        Tokens recurrentes: <strong>4,530</strong> (+75.0 % vs Agente)<br>
+        Coste total (incl. Q1 + síntesis): <strong>$0.01855</strong><br>
+        Reutiliza X1/X0 con 0 tokens en Q1/Q2 y <strong>detecta + recupera automáticamente Q3</strong> vía cascada.
+      </div>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Escenario</th>
+        <th>Brazo</th>
+        <th>Resultado y mecanismo</th>
+        <th class="num">Tokens</th>
+        <th class="num">Coste</th>
+        <th class="num">Latencia</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Q1</strong><br><span class='muted'>Datos base (Esquema ERP v1)</span></td><td>1. Agente convencional</td><td><span class="pill ok">PASS</span><br><span class='muted'>Agente (4 turnos) · coincide exactamente con ground truth</span></td><td class='num'>4,530</td><td class='num'>$0.00725</td><td class='num'>10.9 ms</td></tr><tr><td><strong>Q1</strong><br><span class='muted'>Datos base (Esquema ERP v1)</span></td><td>2. Programa directo del agente</td><td><span class="pill ok">PASS</span><br><span class='muted'>Script directo X1 · coincide exactamente con ground truth</span></td><td class='num'>0</td><td class='num'>$0.00000</td><td class='num'>314.8 ms</td></tr><tr><td><strong>Q1</strong><br><span class='muted'>Datos base (Esquema ERP v1)</span></td><td>3. skillc (X1 + X0 + verificación + recuperación)</td><td><span class="pill ok">PASS</span><br><span class='muted'>X1 verificado (0 tokens) · coincide exactamente con ground truth</span></td><td class='num'>0</td><td class='num'>$0.00000</td><td class='num'>748.7 ms</td></tr><tr><td><strong>Q2</strong><br><span class='muted'>Datos diferentes (Esquema ERP v1)</span></td><td>1. Agente convencional</td><td><span class="pill ok">PASS</span><br><span class='muted'>Agente (4 turnos) · coincide exactamente con ground truth</span></td><td class='num'>4,530</td><td class='num'>$0.00725</td><td class='num'>6.5 ms</td></tr><tr><td><strong>Q2</strong><br><span class='muted'>Datos diferentes (Esquema ERP v1)</span></td><td>2. Programa directo del agente</td><td><span class="pill ok">PASS</span><br><span class='muted'>Script directo X1 · coincide exactamente con ground truth</span></td><td class='num'>0</td><td class='num'>$0.00000</td><td class='num'>325.7 ms</td></tr><tr><td><strong>Q2</strong><br><span class='muted'>Datos diferentes (Esquema ERP v1)</span></td><td>3. skillc (X1 + X0 + verificación + recuperación)</td><td><span class="pill ok">PASS</span><br><span class='muted'>X1 verificado (0 tokens) · coincide exactamente con ground truth</span></td><td class='num'>0</td><td class='num'>$0.00000</td><td class='num'>658.3 ms</td></tr><tr><td><strong>Q2-repeat</strong><br><span class='muted'>Petición repetida Q2 (prueba caché X0)</span></td><td>1. Agente convencional</td><td><span class="pill ok">PASS</span><br><span class='muted'>Agente (4 turnos) · coincide exactamente con ground truth</span></td><td class='num'>4,530</td><td class='num'>$0.00725</td><td class='num'>12.2 ms</td></tr><tr><td><strong>Q2-repeat</strong><br><span class='muted'>Petición repetida Q2 (prueba caché X0)</span></td><td>2. Programa directo del agente</td><td><span class="pill ok">PASS</span><br><span class='muted'>Script directo X1 · coincide exactamente con ground truth</span></td><td class='num'>0</td><td class='num'>$0.00000</td><td class='num'>276.9 ms</td></tr><tr><td><strong>Q2-repeat</strong><br><span class='muted'>Petición repetida Q2 (prueba caché X0)</span></td><td>3. skillc (X1 + X0 + verificación + recuperación)</td><td><span class="pill cache">PASS · CACHÉ X0</span><br><span class='muted'>X1 + CACHÉ X0 hit · coincide exactamente con ground truth</span></td><td class='num'>0</td><td class='num'>$0.00000</td><td class='num'>420.3 ms</td></tr><tr><td><strong>Q3-schema-v2</strong><br><span class='muted'>Cambio de esquema (ERP v1 → v2)</span></td><td>1. Agente convencional</td><td><span class="pill ok">PASS</span><br><span class='muted'>Agente (4 turnos) · coincide exactamente con ground truth</span></td><td class='num'>4,530</td><td class='num'>$0.00725</td><td class='num'>12.9 ms</td></tr><tr><td><strong>Q3-schema-v2</strong><br><span class='muted'>Cambio de esquema (ERP v1 → v2)</span></td><td>2. Programa directo del agente</td><td><span class="pill fail">FALLO</span><br><span class='muted'>CRASH sin recuperación: sqlite3.OperationalError: no such table: transactions</span></td><td class='num'>0</td><td class='num'>$0.00000</td><td class='num'>446.3 ms</td></tr><tr><td><strong>Q3-schema-v2</strong><br><span class='muted'>Cambio de esquema (ERP v1 → v2)</span></td><td>3. skillc (X1 + X0 + verificación + recuperación)</td><td><span class="pill warn">RECUPERADO (Cascada)</span><br><span class='muted'>RECUPERADO vía cascada X1→Agente · coincide exactamente con ground truth</span></td><td class='num'>4,530</td><td class='num'>$0.00725</td><td class='num'>1731.1 ms</td></tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>
