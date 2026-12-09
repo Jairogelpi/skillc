@@ -1,0 +1,12 @@
+{
+  "granted_effects": [
+    "READ_TASK",
+    "NETWORK"
+  ],
+  "authorized_verifiers": [
+    "json_valid"
+  ],
+  "isolation": "container_isolated",
+  "allow_unisolated_subprocess": false,
+  "principal_scope": {}
+}

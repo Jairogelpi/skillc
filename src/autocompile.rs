@@ -433,7 +433,7 @@ pub fn compile_skill(
     let mut total_out = 0_u64;
     let mut attempts = 0_u32;
     let mut attempt_notes: Vec<String> = Vec::new();
-    let (mut synth, script_paths, test_outcomes, p50_ms, p95_ms) = loop {
+    let (mut synth, script_paths, test_outcomes, p50_ms, p95_ms, unit_stats) = loop {
         attempts += 1;
         let full_prompt = if feedback.is_empty() {
             prompt.clone()
@@ -483,7 +483,7 @@ pub fn compile_skill(
         let can_run_x1 = opts.allow_host_eval || opts.docker_image.is_some();
         let can_eval =
             can_run_x1 && (!has_llm || opts.llm_exec_cmd.is_some()) && !opts.test_cases.is_empty();
-        let (outcomes, p50, p95) = if can_eval {
+        let (outcomes, p50, p95, unit_stats) = if can_eval {
             run_empirical_tests(
                 &opts.output_dir,
                 &synth.units,
@@ -494,7 +494,7 @@ pub fn compile_skill(
                 opts.llm_exec_cmd.as_deref(),
             )
         } else {
-            (Vec::new(), 50, 150)
+            (Vec::new(), 50, 150, Vec::new())
         };
 
         let dev_failed: Vec<&TestCaseOutcome> = outcomes
@@ -513,7 +513,7 @@ pub fn compile_skill(
         ));
         let budget_exhausted = total_cost >= opts.max_cost_usd;
         if dev_failed.is_empty() || attempts >= max_attempts || budget_exhausted || !can_eval {
-            break (synth, script_paths, outcomes, p50, p95);
+            break (synth, script_paths, outcomes, p50, p95, unit_stats);
         }
         feedback = build_dev_feedback(&dev_failed);
     };
@@ -530,13 +530,8 @@ pub fn compile_skill(
     let passed = test_outcomes.iter().filter(|o| o.passed).count() as u64;
     let total = test_outcomes.len() as u64;
 
-    // El perfil del manifiesto usa exclusivamente los ensayos `dev` (nunca `holdout`)
-    // y reparte la latencia medida del pipeline entre las unidades para que la suma
-    // del DAG coincida con la latencia real observada.
-    let n_units = (synth.units.len().max(1)) as u64;
-    let unit_p50 = (p50_ms / n_units).max(1);
-    let unit_p95 = p95_ms.div_ceil(n_units).max(unit_p50);
-
+    // El perfil del manifiesto usa exclusivamente mediciones `dev` por unidad (nunca `holdout`),
+    // sin duplicar incertidumbre estadística, `build_usd` ni latencias entre unidades del pipeline.
     let manifest = build_manifest_from_synthesis(
         &skill_id,
         &skill_md_sha256,
@@ -546,8 +541,7 @@ pub fn compile_skill(
         &opts.python_cmd,
         dev_passed,
         dev_total,
-        unit_p50,
-        unit_p95,
+        &unit_stats,
     )?;
 
     let manifest_json = serde_json::to_string_pretty(&manifest)
@@ -647,7 +641,21 @@ fn validate_safe_unit_id(id: &str) -> Result<(), CompileError> {
     Ok(())
 }
 
-#[allow(clippy::too_many_arguments, clippy::too_many_lines)]
+/// Métricas empíricas medidas individualmente por unidad en `dev`.
+#[derive(Debug, Clone, Default)]
+struct UnitEmpiricalStats {
+    valid_outputs: u64,
+    dev_trials: u64,
+    p50_ms: u64,
+    p95_ms: u64,
+    mean_exec_usd: f64,
+}
+
+#[allow(
+    clippy::too_many_arguments,
+    clippy::too_many_lines,
+    clippy::cast_precision_loss
+)]
 fn build_manifest_from_synthesis(
     skill_id: &str,
     skill_md_sha256: &str,
@@ -657,13 +665,14 @@ fn build_manifest_from_synthesis(
     python_cmd: &str,
     passed: u64,
     total: u64,
-    p50_ms: u64,
-    p95_ms: u64,
+    unit_stats: &[UnitEmpiricalStats],
 ) -> Result<SkillManifest, CompileError> {
     let mut units = Vec::new();
     let mut executors = Vec::new();
+    let n_units = synth.units.len().max(1);
+    let build_usd_share = synth.compilation_cost_usd / (n_units as f64);
 
-    for u in &synth.units {
+    for (idx, u) in synth.units.iter().enumerate() {
         let uid = UnitId::new(&u.id).map_err(|e| CompileError::InvalidSynthesis(e.to_string()))?;
         let deps: Vec<UnitId> = u
             .depends_on
@@ -695,7 +704,13 @@ fn build_manifest_from_synthesis(
             info_dependencies: Vec::new(),
         });
 
+        let u_stat = unit_stats.get(idx).cloned().unwrap_or_default();
         let (exec_id, class, adapter, artifacts, exec_usd) = if u.requires_llm {
+            let measured_exec = if u_stat.dev_trials > 0 && u_stat.mean_exec_usd > 0.0 {
+                u_stat.mean_exec_usd
+            } else {
+                0.002
+            };
             (
                 ExecutorId::new(format!("x3_{}", u.id))
                     .map_err(|e| CompileError::InvalidSynthesis(e.to_string()))?,
@@ -709,7 +724,7 @@ fn build_manifest_from_synthesis(
                     prompt_template: u.llm_prompt_template.clone(),
                 },
                 Vec::new(),
-                0.002,
+                measured_exec,
             )
         } else {
             let (rel, digest) = script_paths.get(&u.id).ok_or_else(|| {
@@ -738,6 +753,50 @@ fn build_manifest_from_synthesis(
             ProfileOrigin::Synthetic
         };
 
+        let is_terminal = idx + 1 == n_units;
+        let u_valid = if u_stat.dev_trials > 0 {
+            u_stat.valid_outputs
+        } else {
+            total
+        };
+        let (quality, coverage) = if is_terminal {
+            (
+                ReliabilityEvidence::Empirical(SampleEstimate {
+                    successes: passed,
+                    trials: total,
+                }),
+                ReliabilityEvidence::Empirical(SampleEstimate {
+                    successes: u_valid.min(total),
+                    trials: total,
+                }),
+            )
+        } else if total > 0 && u_valid == total {
+            (
+                ReliabilityEvidence::Deterministic {
+                    guaranteed_min: 1.0,
+                    justification: "pipeline end-to-end quality attributed to terminal unit to avoid union-bound double counting".to_string(),
+                },
+                ReliabilityEvidence::Deterministic {
+                    guaranteed_min: 1.0,
+                    justification: "intermediate unit produced valid JSON on 100% of dev trials; pipeline coverage attributed to terminal unit".to_string(),
+                },
+            )
+        } else {
+            (
+                ReliabilityEvidence::Empirical(SampleEstimate {
+                    successes: u_valid.min(total),
+                    trials: total,
+                }),
+                ReliabilityEvidence::Empirical(SampleEstimate {
+                    successes: u_valid.min(total),
+                    trials: total,
+                }),
+            )
+        };
+
+        let u_p50 = u_stat.p50_ms.max(1);
+        let u_p95 = u_stat.p95_ms.max(u_p50);
+
         executors.push(ManifestExecutor {
             executor: Executor {
                 id: exec_id,
@@ -751,21 +810,15 @@ fn build_manifest_from_synthesis(
                     provenance: format!("autocompile:{}", synth.backend_name),
                     version: "v1".to_string(),
                     validity_domain: skill_id.to_string(),
-                    quality: ReliabilityEvidence::Empirical(SampleEstimate {
-                        successes: passed,
-                        trials: total,
-                    }),
-                    coverage: ReliabilityEvidence::Empirical(SampleEstimate {
-                        successes: total,
-                        trials: total,
-                    }),
+                    quality,
+                    coverage,
                     cost: CostModel {
-                        build_usd: synth.compilation_cost_usd,
+                        build_usd: build_usd_share,
                         exec_usd,
                         verify_usd: 0.0,
                     },
-                    latency_p50_ms: p50_ms.max(1),
-                    latency_p95_ms: p95_ms.max(p50_ms.max(1)),
+                    latency_p50_ms: u_p50,
+                    latency_p95_ms: u_p95,
                     effects_potential: allowed_effects.into_iter().collect(),
                     effect_enforcement: EffectEnforcement::ObservedOnly,
                 },
@@ -801,7 +854,7 @@ fn build_manifest_from_synthesis(
     })
 }
 
-#[allow(clippy::too_many_lines)]
+#[allow(clippy::too_many_lines, clippy::cast_precision_loss)]
 fn run_empirical_tests(
     out_dir: &Path,
     units: &[SynthesizedUnit],
@@ -810,17 +863,23 @@ fn run_empirical_tests(
     python_cmd: &str,
     docker_image: Option<&str>,
     llm_exec_cmd: Option<&str>,
-) -> (Vec<TestCaseOutcome>, u64, u64) {
+) -> (Vec<TestCaseOutcome>, u64, u64, Vec<UnitEmpiricalStats>) {
     let mut outcomes = Vec::with_capacity(cases.len());
     let mut latencies = Vec::with_capacity(cases.len());
+    let mut unit_latencies: Vec<Vec<u64>> = vec![Vec::new(); units.len()];
+    let mut unit_valid: Vec<u64> = vec![0; units.len()];
+    let mut unit_dev_trials: Vec<u64> = vec![0; units.len()];
+    let mut unit_cost_sum: Vec<f64> = vec![0.0; units.len()];
 
     for case in cases {
         let t0 = Instant::now();
+        let is_dev = case.split == "dev";
         let mut upstream: BTreeMap<String, String> = BTreeMap::new();
         let mut last_output: Option<String> = None;
         let mut case_err: Option<String> = None;
 
-        for u in units {
+        for (u_idx, u) in units.iter().enumerate() {
+            let t_u = Instant::now();
             let ctx = serde_json::json!({
                 "plan_id": null,
                 "included_inputs": case.input_json,
@@ -828,7 +887,7 @@ fn run_empirical_tests(
                 "included_upstream": upstream,
                 "omitted_keys": [],
             });
-            let unit_res = if u.requires_llm {
+            let unit_res: Result<(String, f64), String> = if u.requires_llm {
                 if let Some(cmd_str) = llm_exec_cmd {
                     run_llm_eval_unit(
                         cmd_str,
@@ -845,11 +904,24 @@ fn run_empirical_tests(
             } else if let Some((rel, _)) = script_paths.get(&u.id) {
                 let stdin_bytes = serde_json::to_vec(&ctx).unwrap_or_default();
                 run_python_unit(out_dir, python_cmd, rel, &stdin_bytes, docker_image)
+                    .map(|s| (s, 0.0))
             } else {
                 Err(format!("falta script para '{}'", u.id))
             };
+            #[allow(clippy::cast_possible_truncation)]
+            let u_ms = t_u.elapsed().as_millis().max(1) as u64;
+            if is_dev {
+                unit_dev_trials[u_idx] += 1;
+                unit_latencies[u_idx].push(u_ms);
+            }
             match unit_res {
-                Ok(stdout) => {
+                Ok((stdout, cost_usd)) => {
+                    if is_dev {
+                        unit_cost_sum[u_idx] += cost_usd;
+                        if serde_json::from_str::<Value>(&stdout).is_ok() {
+                            unit_valid[u_idx] += 1;
+                        }
+                    }
                     upstream.insert(u.id.clone(), stdout.clone());
                     last_output = Some(stdout);
                 }
@@ -879,7 +951,6 @@ fn run_empirical_tests(
             false
         };
 
-        let is_dev = case.split == "dev";
         let actual = if is_dev { last_output_for_report } else { None };
         outcomes.push(TestCaseOutcome {
             case_id: case.id.clone(),
@@ -909,7 +980,37 @@ fn run_empirical_tests(
     latencies.sort_unstable();
     let p50 = percentile(&latencies, 50);
     let p95 = percentile(&latencies, 95);
-    (outcomes, p50, p95)
+
+    let mut stats = Vec::with_capacity(units.len());
+    for i in 0..units.len() {
+        let mut ul = unit_latencies[i].clone();
+        ul.sort_unstable();
+        let dt = unit_dev_trials[i];
+        let u_p50 = if ul.is_empty() {
+            1
+        } else {
+            percentile(&ul, 50).max(1)
+        };
+        let u_p95 = if ul.is_empty() {
+            u_p50
+        } else {
+            percentile(&ul, 95).max(u_p50)
+        };
+        let mean_cost = if dt > 0 {
+            unit_cost_sum[i] / (dt as f64)
+        } else {
+            0.0
+        };
+        stats.push(UnitEmpiricalStats {
+            valid_outputs: unit_valid[i],
+            dev_trials: dt,
+            p50_ms: u_p50,
+            p95_ms: u_p95,
+            mean_exec_usd: mean_cost,
+        });
+    }
+
+    (outcomes, p50, p95, stats)
 }
 
 fn run_llm_eval_unit(
@@ -918,7 +1019,7 @@ fn run_llm_eval_unit(
     unit_id: &str,
     prompt_template: Option<&str>,
     ctx: &Value,
-) -> Result<String, String> {
+) -> Result<(String, f64), String> {
     let mut parts = cmd_str.split_whitespace();
     let cmd = parts
         .next()
@@ -953,14 +1054,19 @@ fn run_llm_eval_unit(
     }
     let parsed: Value = serde_json::from_slice(&out.stdout)
         .map_err(|e| format!("JSON inválido de llm_exec: {e}"))?;
-    parsed
+    let cost_usd = parsed
+        .get("cost_usd")
+        .and_then(Value::as_f64)
+        .unwrap_or(0.0);
+    let payload = parsed
         .get("payload")
         .and_then(|v| {
             v.as_str()
                 .map(String::from)
                 .or_else(|| serde_json::to_string(v).ok())
         })
-        .ok_or_else(|| "falta 'payload' en respuesta de llm_exec".to_string())
+        .ok_or_else(|| "falta 'payload' en respuesta de llm_exec".to_string())?;
+    Ok((payload, cost_usd))
 }
 
 #[allow(clippy::too_many_lines)]
@@ -1209,6 +1315,164 @@ mod tests {
         assert_eq!(
             res.unit_outputs[&UnitId::new("u_double").expect("uid")].payload,
             "{\"result\": 42}"
+        );
+
+        let _ = fs::remove_dir_all(&base);
+    }
+
+    struct TwoUnitStubBackend;
+    impl CompilationBackend for TwoUnitStubBackend {
+        fn name(&self) -> &'static str {
+            "stub_two_unit"
+        }
+
+        fn synthesize(&self, _req: &SynthesisRequest) -> Result<SynthesisResponse, CompileError> {
+            Ok(SynthesisResponse {
+                backend_name: "stub_two_unit".to_string(),
+                skill_archetype: "procedure".to_string(),
+                units: vec![
+                    SynthesizedUnit {
+                        id: "u_prep".to_string(),
+                        description: "Preparar entrada".to_string(),
+                        nature: OperationNature::Execute,
+                        depends_on: Vec::new(),
+                        allowed_effects: vec![Effect::ReadTask],
+                        python_code: Some(
+                            "import json, sys\nd = json.load(sys.stdin)['included_inputs']\nprint(json.dumps({'val': d['x']}))\n".to_string(),
+                        ),
+                        requires_llm: false,
+                        llm_model_hint: None,
+                        llm_prompt_template: None,
+                        source_evidence: "L1".to_string(),
+                    },
+                    SynthesizedUnit {
+                        id: "u_calc".to_string(),
+                        description: "Calcular resultado".to_string(),
+                        nature: OperationNature::Execute,
+                        depends_on: vec!["u_prep".to_string()],
+                        allowed_effects: vec![Effect::ReadTask],
+                        python_code: Some(
+                            "import json, sys\nup = json.loads(json.load(sys.stdin)['included_upstream']['u_prep'])\nprint(json.dumps({'result': up['val'] * 3}))\n".to_string(),
+                        ),
+                        requires_llm: false,
+                        llm_model_hint: None,
+                        llm_prompt_template: None,
+                        source_evidence: "L2".to_string(),
+                    },
+                ],
+                compilation_cost_usd: 0.02,
+                input_tokens: 200,
+                output_tokens: 100,
+                notes: vec![],
+            })
+        }
+    }
+
+    #[test]
+    fn multi_unit_pipeline_does_not_double_count_uncertainty_or_build_cost() {
+        let base = std::env::temp_dir().join(format!("skillc_multi_unit_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&base);
+        let skill_dir = base.join("triple-skill");
+        let out_dir = skill_dir.join("compiled");
+        let state_dir = base.join("state");
+        fs::create_dir_all(&skill_dir).expect("mkdir");
+        fs::write(
+            skill_dir.join("SKILL.md"),
+            "---\nname: triple-skill\ndescription: Triple x.\n---\n# Triple\n1. Read x.\n2. Multiply by 3.\n",
+        )
+        .expect("write SKILL.md");
+
+        // 6 casos dev (Wilson lower 6/6 = 0.6097 >= 0.60). Si se duplicara la incertidumbre
+        // en ambas unidades, 1 - 2*(1 - 0.6097) = 0.219 < 0.60 y SkillEngine se abstendría.
+        let cases: Vec<CompileTestCase> = (1..=6)
+            .map(|i| CompileTestCase {
+                id: format!("t{i}"),
+                split: "dev".to_string(),
+                input_json: serde_json::json!({"x": i}),
+                expected_json: serde_json::json!({"result": i * 3}),
+            })
+            .collect();
+
+        let py = if cfg!(windows) { "python" } else { "python3" };
+        let opts = CompileOptions {
+            skill_md_path: skill_dir.join("SKILL.md"),
+            output_dir: out_dir.clone(),
+            contract: Some(TaskContract {
+                skill_id: None,
+                task_description: "Triple x".to_string(),
+                input_schema: serde_json::json!({"x": 2}),
+                output_schema: serde_json::json!({"result": 6}),
+                allowed_effects: vec![Effect::ReadTask],
+                min_quality: 0.60,
+                min_coverage: 0.60,
+                max_latency_p95_ms: Some(5_000),
+            }),
+            test_cases: cases,
+            state_dir: Some(state_dir.clone()),
+            allow_host_eval: true,
+            python_cmd: py.to_string(),
+            docker_image: None,
+            llm_exec_cmd: None,
+            max_attempts: 1,
+            max_cost_usd: 1.0,
+        };
+
+        let _report = compile_skill(&opts, &TwoUnitStubBackend).expect("compile_skill");
+        let (manifest, _reg) = SkillManifest::load_and_verify(&out_dir).expect("load manifest");
+        assert_eq!(manifest.executors.len(), 2);
+
+        // 1. Suma de build_usd == compilation_cost_usd (0.02), sin doble conteo
+        let build_sum: f64 = manifest
+            .executors
+            .iter()
+            .map(|e| e.executor.profile.cost.build_usd)
+            .sum();
+        assert!((build_sum - 0.02).abs() < 1e-9, "build_sum={build_sum}");
+
+        // 2. Unidad intermedia Deterministic(1.0); terminal Empirical(6/6)
+        assert!(matches!(
+            manifest.executors[0].executor.profile.quality,
+            ReliabilityEvidence::Deterministic { guaranteed_min, .. } if (guaranteed_min - 1.0).abs() < 1e-9
+        ));
+        assert_eq!(
+            manifest.executors[1].executor.profile.quality,
+            ReliabilityEvidence::Empirical(SampleEstimate {
+                successes: 6,
+                trials: 6
+            })
+        );
+
+        // 3. SkillEngine selecciona y ejecuta el pipeline (no se abstiene por doble conteo)
+        let engine = SkillEngine::new(StateStore::new(&state_dir), build_json_verifiers());
+        let policy = RuntimePolicy {
+            granted_effects: BTreeSet::from([Effect::ReadTask]),
+            authorized_verifiers: BTreeSet::from(["json_valid".to_string()]),
+            isolation: IsolationCapability::DetectionOnly,
+            allow_unisolated_subprocess: true,
+            principal_scope: BTreeMap::new(),
+        };
+        let req = SkillRequest {
+            request_id: "exec-multi".to_string(),
+            input_json: serde_json::json!({"x": 7}),
+            files: BTreeMap::new(),
+            principal_scope: BTreeMap::new(),
+            raw_text: None,
+        };
+        let res = engine
+            .execute(
+                "triple-skill",
+                &req,
+                &policy,
+                100,
+                &BTreeMap::new(),
+                1_000,
+                None,
+            )
+            .expect("execute multi-unit");
+        assert_eq!(res.status, crate::manifest::ExecutionStatus::Completed);
+        assert_eq!(
+            res.unit_outputs[&UnitId::new("u_calc").expect("uid")].payload,
+            "{\"result\": 21}"
         );
 
         let _ = fs::remove_dir_all(&base);

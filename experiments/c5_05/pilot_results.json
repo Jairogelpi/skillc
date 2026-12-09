@@ -1,0 +1,54 @@
+{
+  "pilot_hard_cap_usd": 0.05,
+  "total_spent_usd": 0.044596,
+  "spent_excluding_initial_truncated_attempt_usd": 0.034927,
+  "within_cap": true,
+  "holdout_v2_opened": false,
+  "ledger_calls_ok": 13,
+  "ledger_calls_blocked": 0,
+  "dev_pilot_metrics": {
+    "cand_b": {
+      "pass": "1/3",
+      "wilson_lower_95": 0.0615,
+      "mean_f1": 0.4667,
+      "em": "1/3",
+      "synth_usd": 0.005002,
+      "eval_usd": 0.006034,
+      "mean_exec_usd": 0.002011
+    },
+    "cand_c": {
+      "pass": "1/3",
+      "wilson_lower_95": 0.0615,
+      "mean_f1": 0.5758,
+      "em": "1/3",
+      "synth_usd": 0.005911,
+      "eval_usd": 0.003047,
+      "mean_exec_usd": 0.001016
+    },
+    "b2_strong": {
+      "pass": "1/3",
+      "wilson_lower_95": 0.0615,
+      "mean_f1": 0.6498,
+      "em": "1/3",
+      "synth_usd": 0.00826,
+      "eval_usd": 0.006673,
+      "mean_exec_usd": 0.002224
+    }
+  },
+  "skillc_plan_preregistered_min_q_0_40": {
+    "rc": 3,
+    "stdout": "{\n  \"decision\": \"abstained\",\n  \"outcome\": {\n    \"decision\": {\n      \"decision\": \"abstain\",\n      \"summary\": \"Abstención: 1 unidad(es) sin candidatos localmente admisibles.\",\n      \"units_without_admissible_candidates\": [\n        \"u_extract\"\n      ]\n    },\n    \"rejected_candidates\": [\n      {\n        \"candidate_label\": \"single:x3_cand_b\",\n        \"reasons\": [\n          {\n            \"lower_bound\": 0.061490315276160515,\n            \"reason\": \"quality_below_minimum\",\n            \"required\": 0.4\n          }\n        ],\n        \"unit_id\": \"u_extract\"\n      },\n      {\n        \"candidate_label\": \"single:x3_cand_c\",\n        \"reasons\": [\n          {\n            \"lower_bound\": 0.061490315276160515,\n            \"reason\": \"quality_below_minimum\",\n            \"required\": 0.4\n          }\n        ],\n        \"unit_id\": \"u_extract\"\n      }\n    ],\n    \"uncertainty_notes\": [\n      \"Cotas conservadoras de Wilson individuales (z = 1.96) y cota de la unión sin hipótesis de independencia entre errores.\",\n      \"La combinación de varias estimaciones empíricas no conserva automáticamente el mismo nivel de confianza conjunto (requiere ajuste tipo Bonferroni para garantía conjunta).\",\n      \"La latencia acumulada es una suma presupuestaria de p95 por unidad, no una garantía del p95 global.\",\n      \"Optimalidad garantizada únicamente sobre el espacio de candidatos y perfiles suministrados.\",\n      \"Contiene 4 perfiles medidos.\"\n    ]\n  }\n}",
+    "stderr": ""
+  },
+  "skillc_plan_selection_verification_min_q_0_05": {
+    "rc": 0,
+    "stdout": "{\n  \"binding\": {\n    \"constraints_sha256\": \"606185eac26db3cc8c6bc1e2401785b7c989a1453fe99778b1f01b5ed7264398\",\n    \"executor_fingerprints\": {\n      \"x1_cand_c\": \"17b3f5e37f2cb935370d39b817e3bd34abf2bdc76fe3a683bd4946195b6ebca7\",\n      \"x3_cand_c\": \"25f74dc62090862b1ec0a5f56b9d006aefb4f143ba58bbefde7a623c9f3c1aea\"\n    },\n    \"external_state_sha256\": \"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\",\n    \"manifest_sha256\": \"2dc4971ec452f99fcfff16027d8bf4248c9ca131c2de5f48d58295d929efc8a4\",\n    \"manifest_version\": \"skillc-v1\",\n    \"policy_sha256\": \"1bdfa817e9f1adcdac9d093813e41496341a4a1814bcbbd7d6d811a6e361134a\",\n    \"request_sha256\": \"e3f08bce1ddf25884aeecf82f6deb8ea2713aa3f132288aeab246a576ab59033\",\n    \"selected_strategies\": {\n      \"u_extract\": {\n        \"executor_id\": \"x3_cand_c\",\n        \"type\": \"single\"\n      },\n      \"u_prep\": {\n        \"executor_id\": \"x1_cand_c\",\n        \"type\": \"single\"\n      }\n    },\n    \"skill_id\": \"enterprise-artifact-search-c505\"\n  },\n  \"decision\": \"selected\",\n  \"outcome\": {\n    \"decision\": {\n      \"conservative_coverage\": 0.43849391955098227,\n      \"conservative_quality\": 0.061490315276160556,\n      \"cost\": {\n        \"build_usd\": 0.00591,\n        \"exec_usd\": 0.1016,\n        \"interaction_usd\": 0.0,\n        \"total_usd\": 0.10751,\n        \"verify_usd\": 0.0\n      },\n      \"cumulative_latency_p95_estimate_ms\": 2992,\n      \"decision\": \"selected\",\n      \"feasible_evaluated\": 2,\n      \"pruned_branches\": 2,\n      \"strategy\": {\n        \"u_extract\": {\n          \"executor_id\": \"x3_cand_c\",\n          \"type\": \"single\"\n        },\n        \"u_prep\": {\n          \"executor_id\": \"x1_cand_c\",\n          \"type\": \"single\"\n        }\n      }\n    },\n    \"rejected_candidates\": [],\n    \"uncertainty_notes\": [\n      \"Cotas conservadoras de Wilson individuales (z = 1.96) y cota de la unión sin hipótesis de independencia entre errores.\",\n      \"La combinación de varias estimaciones empíricas no conserva automáticamente el mismo nivel de confianza conjunto (requiere ajuste tipo Bonferroni para garantía conjunta).\",\n      \"La latencia acumulada es una suma presupuestaria de p95 por unidad, no una garantía del p95 global.\",\n      \"Optimalidad garantizada únicamente sobre el espacio de candidatos y perfiles suministrados.\",\n      \"Contiene 4 perfiles medidos.\"\n    ]\n  }\n}",
+    "stderr": ""
+  },
+  "measured_avg_synth_usd": 0.006391,
+  "measured_avg_exec_usd": 0.00175,
+  "projected_full_experiment_dev_n9_usd": 0.3317,
+  "projected_full_experiment_dev_n6_usd": 0.3002,
+  "fits_40_cent_cap_dev_n9": true,
+  "fits_40_cent_cap_dev_n6": true
+}

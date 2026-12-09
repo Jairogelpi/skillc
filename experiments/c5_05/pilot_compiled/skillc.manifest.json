@@ -1,0 +1,259 @@
+{
+  "manifest_version": "skillc-v1",
+  "skill_id": "enterprise-artifact-search-c505",
+  "origin": "compiled_from_skill_md",
+  "skill_md_sha256": "00e31df6ee3a502e9636cdbd3ce45350a8bb307c1840e7aa75823f6da4e0ef41",
+  "validity_domain": "enterprise-artifact-search-c505",
+  "units": [
+    {
+      "id": "u_prep",
+      "description": "Deterministic context preparation/filtering",
+      "depends_on": [],
+      "contract": {
+        "allowed_effects": [
+          "READ_TASK"
+        ],
+        "required_enforcement": "observed_only",
+        "min_quality": null,
+        "min_coverage": null
+      },
+      "info_completeness": "unknown",
+      "info_dependencies": []
+    },
+    {
+      "id": "u_extract",
+      "description": "Residual semantic extraction",
+      "depends_on": [
+        "u_prep"
+      ],
+      "contract": {
+        "allowed_effects": [
+          "READ_TASK",
+          "NETWORK"
+        ],
+        "required_enforcement": "observed_only",
+        "min_quality": null,
+        "min_coverage": null
+      },
+      "info_completeness": "unknown",
+      "info_dependencies": []
+    }
+  ],
+  "executors": [
+    {
+      "executor": {
+        "id": "x1_cand_b",
+        "unit_id": "u_prep",
+        "class": "x1_code",
+        "description": "Candidate cand_b deterministic preprocessing",
+        "output_tags": [
+          "strat_cand_b"
+        ],
+        "required_upstream_tags": [],
+        "profile": {
+          "origin": "measured",
+          "provenance": "c5_05_pilot:claude-haiku-4-5-20251001",
+          "version": "v1",
+          "validity_domain": "enterprise-artifact-search-c505",
+          "quality": {
+            "kind": "deterministic",
+            "guaranteed_min": 1.0,
+            "justification": "pipeline end-to-end quality attributed to terminal unit u_extract"
+          },
+          "coverage": {
+            "kind": "deterministic",
+            "guaranteed_min": 1.0,
+            "justification": "intermediate unit produced valid JSON on 100% of dev trials"
+          },
+          "cost": {
+            "build_usd": 0.002501,
+            "exec_usd": 0.0,
+            "verify_usd": 0.0
+          },
+          "latency_p50_ms": 1170,
+          "latency_p95_ms": 1440,
+          "effects_potential": [
+            "READ_TASK"
+          ],
+          "effect_enforcement": "observed_only"
+        },
+        "context_plan": null
+      },
+      "adapter": {
+        "command": "python3",
+        "args": [
+          "artifacts/cand_b_prep.py"
+        ],
+        "requires_isolation": true,
+        "adapter": "subprocess"
+      },
+      "artifacts": [
+        {
+          "path": "artifacts/cand_b_prep.py",
+          "sha256": "9974d4dc40deea66323a70f3713fabcf77796023ba6b4154183c928ccc6d4533"
+        }
+      ]
+    },
+    {
+      "executor": {
+        "id": "x3_cand_b",
+        "unit_id": "u_extract",
+        "class": "x3_small_llm",
+        "description": "Candidate cand_b residual LLM extraction",
+        "output_tags": [],
+        "required_upstream_tags": [
+          "strat_cand_b"
+        ],
+        "profile": {
+          "origin": "measured",
+          "provenance": "c5_05_pilot:claude-haiku-4-5-20251001",
+          "version": "v1",
+          "validity_domain": "enterprise-artifact-search-c505",
+          "quality": {
+            "kind": "empirical",
+            "successes": 1,
+            "trials": 3
+          },
+          "coverage": {
+            "kind": "empirical",
+            "successes": 3,
+            "trials": 3
+          },
+          "cost": {
+            "build_usd": 0.002501,
+            "exec_usd": 0.002011,
+            "verify_usd": 0.0
+          },
+          "latency_p50_ms": 1312,
+          "latency_p95_ms": 1377,
+          "effects_potential": [
+            "READ_TASK",
+            "NETWORK"
+          ],
+          "effect_enforcement": "observed_only"
+        },
+        "context_plan": null
+      },
+      "adapter": {
+        "model_id": "claude-haiku-4-5-20251001",
+        "mode": "real",
+        "prompt_template": "You are a structured entity extractor for enterprise artifact search. Given a product name, task type, and compact artifact context, extract ONLY the JSON answer.\n\nProduct: {product}\nTask: {task_type}\nQuestion: {question}\n\nContext (top-K scored blocks):\n{compact_context}\n\nFor \"doc_reviewers\": extract author (from [DOC author=...]) and key reviewers (explicit \"reviewer\" tags OR meeting participants who gave substantive feedback/suggestions in transcripts). Deduplicate and sort.\n\nReturn ONLY valid JSON: {{\"answers\": [sorted unique eid_... or https://...]}}",
+        "adapter": "llm"
+      },
+      "artifacts": []
+    },
+    {
+      "executor": {
+        "id": "x1_cand_c",
+        "unit_id": "u_prep",
+        "class": "x1_code",
+        "description": "Candidate cand_c deterministic preprocessing",
+        "output_tags": [
+          "strat_cand_c"
+        ],
+        "required_upstream_tags": [],
+        "profile": {
+          "origin": "measured",
+          "provenance": "c5_05_pilot:claude-haiku-4-5-20251001",
+          "version": "v1",
+          "validity_domain": "enterprise-artifact-search-c505",
+          "quality": {
+            "kind": "deterministic",
+            "guaranteed_min": 1.0,
+            "justification": "pipeline end-to-end quality attributed to terminal unit u_extract"
+          },
+          "coverage": {
+            "kind": "deterministic",
+            "guaranteed_min": 1.0,
+            "justification": "intermediate unit produced valid JSON on 100% of dev trials"
+          },
+          "cost": {
+            "build_usd": 0.002955,
+            "exec_usd": 0.0,
+            "verify_usd": 0.0
+          },
+          "latency_p50_ms": 1138,
+          "latency_p95_ms": 1411,
+          "effects_potential": [
+            "READ_TASK"
+          ],
+          "effect_enforcement": "observed_only"
+        },
+        "context_plan": null
+      },
+      "adapter": {
+        "command": "python3",
+        "args": [
+          "artifacts/cand_c_prep.py"
+        ],
+        "requires_isolation": true,
+        "adapter": "subprocess"
+      },
+      "artifacts": [
+        {
+          "path": "artifacts/cand_c_prep.py",
+          "sha256": "c55ee120490cb814793a6a03b10537dc1053a9e11eca0e015f6757f2cea3378e"
+        }
+      ]
+    },
+    {
+      "executor": {
+        "id": "x3_cand_c",
+        "unit_id": "u_extract",
+        "class": "x3_small_llm",
+        "description": "Candidate cand_c residual LLM extraction",
+        "output_tags": [],
+        "required_upstream_tags": [
+          "strat_cand_c"
+        ],
+        "profile": {
+          "origin": "measured",
+          "provenance": "c5_05_pilot:claude-haiku-4-5-20251001",
+          "version": "v1",
+          "validity_domain": "enterprise-artifact-search-c505",
+          "quality": {
+            "kind": "empirical",
+            "successes": 1,
+            "trials": 3
+          },
+          "coverage": {
+            "kind": "empirical",
+            "successes": 3,
+            "trials": 3
+          },
+          "cost": {
+            "build_usd": 0.002955,
+            "exec_usd": 0.001016,
+            "verify_usd": 0.0
+          },
+          "latency_p50_ms": 1281,
+          "latency_p95_ms": 1581,
+          "effects_potential": [
+            "READ_TASK",
+            "NETWORK"
+          ],
+          "effect_enforcement": "observed_only"
+        },
+        "context_plan": null
+      },
+      "adapter": {
+        "model_id": "claude-haiku-4-5-20251001",
+        "mode": "real",
+        "prompt_template": "You are a structured entity extractor. Given compact artifact context and a task_type (doc_reviewers, competitor_insights, or competitor_demo_urls), extract ONLY the requested entities.\n\nFor doc_reviewers: return author (eid_...) and key reviewers (those who gave substantive feedback, suggestions, or participated in review discussions—NOT all meeting participants).\n\nFor competitor_insights: return relevant insight excerpts or document IDs.\n\nFor competitor_demo_urls: return unique https://... URLs only.\n\nReturn ONLY valid JSON: {\"answers\": [sorted unique strings]}. No explanation.",
+        "adapter": "llm"
+      },
+      "artifacts": []
+    }
+  ],
+  "cascades": [],
+  "reuse_specs": [],
+  "requested_verifiers": [
+    "json_valid"
+  ],
+  "default_constraints": {
+    "min_quality": 0.4,
+    "min_coverage": 0.4,
+    "max_latency_p95_ms": 20000,
+    "confidence_z": 1.96
+  }
+}

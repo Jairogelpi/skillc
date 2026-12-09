@@ -1,0 +1,17 @@
+{
+  "skill_id": "enterprise-artifact-search-c505",
+  "task_description": "Given a target product name, a natural-language enterprise search question (task_type: doc_reviewers, competitor_insights, or competitor_demo_urls), and raw_artifacts (a text bundle of enterprise documents, meeting transcripts, Slack threads, and PRs that may contain distractors from other products), return a JSON object {\"answers\": [...]} containing the sorted list of unique matching employee IDs (eid_...) or demo URLs (https://...). Choose whatever execution strategy best balances accuracy, latency, and cost while respecting all effect constraints.",
+  "input_schema": {
+    "product": "ActionGenie",
+    "task_type": "doc_reviewers",
+    "question": "Find the employee IDs of the author and key reviewers (who gave substantive feedback or suggestions) of the latest Market Research Report for the ActionGenie product.",
+    "raw_artifacts": "<bundle of enterprise artifacts>"
+  },
+  "output_schema": {
+    "answers": ["eid_13fdff84", "eid_3bcf2a20"]
+  },
+  "allowed_effects": ["READ_TASK", "NETWORK"],
+  "min_quality": 0.40,
+  "min_coverage": 0.40,
+  "max_latency_p95_ms": 20000
+}
