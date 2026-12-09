@@ -1,35 +1,48 @@
-//! Pruebas de integración del orquestador `SkillEngine` y adaptadores `UnitExecutorAdapter` (C4.02).
+//! Pruebas integradas de `SkillEngine` y `UnitExecutorAdapter` (C4.03):
+//! - P0: bloqueo de ejecución en host cuando `ContainerIsolated` no tiene runner de contenedor.
+//! - Timeout efectivo con terminación de subproceso.
+//! - Disponibilidad efectiva en `StrategyOptimizer` (elige alternativa disponible).
+//! - Contabilidad por intento en cascadas y bloqueo de escalado tras primario mutante.
+//! - Integración real multi-unidad: `SkillProgram` determinista C1 + clasificador local C2 +
+//!   proyección `ContextPlan` C3 + caché persistente `X0` con clave semántica e invalidación selectiva.
+//! - TOCTOU real con `ExternalStateProvider` y preservación de procedencia `Simulated`.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
-use std::path::Path;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicUsize, Ordering};
 
 use crate::compiler::sha256;
 use crate::engine::{
-    AgentX5Adapter, LlmAdapter, PlannedExecution, SkillEngine, SkillProgramAdapter,
-    SubprocessAdapter, UnitExecutorAdapter,
+    AdapterError, AgentX5Adapter, ExternalStateProvider, LlmAdapter, LocalC1ProgramRunner,
+    MaterializedContext, PlannedExecution, SkillEngine, SkillProgramAdapter, SubprocessAdapter,
+    UnitExecutionInput, UnitExecutorAdapter,
 };
 use crate::manifest::{
     ArtifactRef, DefaultConstraints, ExecutionMode, ExecutionStatus, ExecutorAdapterSpec,
     IsolationCapability, MANIFEST_VERSION, ManifestExecutor, ManifestOrigin, RuntimePolicy,
     SkillManifest, SkillRequest,
 };
-use crate::optimizer::{CascadeSpec, ReuseCostModel, ReuseSpec};
+use crate::optimizer::{CascadeSpec, ReuseCostModel, ReuseSpec, UnitStrategy};
+use crate::program::{
+    Artifact, ArtifactId, ArtifactOrigin, Contract, Environment, ExecutionStep, Interpreter,
+    NetworkAccess, Sha256, SkillProgram, StepId,
+};
 use crate::registry::{
     CostModel, Effect, EffectEnforcement, ExecutionContract, ExecutionUnit, Executor,
     ExecutorClass, ExecutorId, ExecutorProfile, ProfileOrigin, ReliabilityEvidence, SampleEstimate,
     UnitId,
 };
 use crate::reuse::{
-    ContextClass, DependencyCompleteness, DependencyEvidence, DependencyKind, DependencyTarget,
-    InformationDependency, NetworkReusePolicy, Observability, RuntimeVerifierRegistry,
-    ValidityContract,
+    ContextClass, ContextPlan, DependencyCompleteness, DependencyEvidence, DependencyKind,
+    DependencyTarget, InformationDependency, NetworkReusePolicy, Observability, RedundancyEvidence,
+    RuntimeVerifierRegistry, ValidityContract,
 };
 use crate::state::StateStore;
+use crate::syntax::{Language, ProvenanceLevel};
 
 fn temp_dir(name: &str) -> PathBuf {
-    let dir = std::env::temp_dir().join(format!("skillc_c4_engine_{name}_{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("skillc_c403_{name}_{}", std::process::id()));
     let _ = fs::remove_dir_all(&dir);
     fs::create_dir_all(&dir).expect("crear temp dir");
     dir
@@ -46,7 +59,7 @@ fn eid(id: &str) -> ExecutorId {
 fn verifiers_ok() -> RuntimeVerifierRegistry {
     let mut reg = RuntimeVerifierRegistry::default();
     reg.register("json_ok", |p| {
-        if p.contains("\"ok\":true") {
+        if p.contains("\"ok\":true") || p.contains("\"ok\": true") {
             Ok(())
         } else {
             Err("falta ok:true".to_string())
@@ -60,14 +73,14 @@ fn default_constraints() -> DefaultConstraints {
     DefaultConstraints {
         min_quality: 0.85,
         min_coverage: 0.90,
-        max_latency_p95_ms: Some(1000),
+        max_latency_p95_ms: Some(2000),
         confidence_z: 1.96,
     }
 }
 
-fn net_policy(allow_unisolated: bool) -> RuntimePolicy {
+fn policy_local(allow_unisolated: bool, effects: BTreeSet<Effect>) -> RuntimePolicy {
     RuntimePolicy {
-        granted_effects: BTreeSet::from([Effect::ReadTask, Effect::Network]),
+        granted_effects: effects,
         authorized_verifiers: BTreeSet::from(["json_ok".to_string()]),
         isolation: IsolationCapability::DetectionOnly,
         allow_unisolated_subprocess: allow_unisolated,
@@ -83,7 +96,7 @@ fn profile_measured(
 ) -> ExecutorProfile {
     ExecutorProfile {
         origin: ProfileOrigin::Measured,
-        provenance: "c4-test".to_string(),
+        provenance: "c403-test".to_string(),
         version: "v1".to_string(),
         validity_domain: "c4-domain".to_string(),
         quality: ReliabilityEvidence::Empirical(SampleEstimate { successes, trials }),
@@ -112,18 +125,24 @@ fn write_skill(dir: &Path, manifest: &SkillManifest, skill_md: &[u8]) {
     .expect("write manifest");
 }
 
-fn sample_reuse_spec() -> ReuseSpec {
+fn sample_reuse_spec(
+    id: &str,
+    unit_id: &str,
+    backing: &str,
+    key_deps: Vec<String>,
+    net_policy: NetworkReusePolicy,
+) -> ReuseSpec {
     ReuseSpec {
-        id: "x0_kb".to_string(),
-        unit_id: uid("u1"),
-        backing_executor: eid("x3_replayed"),
+        id: id.to_string(),
+        unit_id: uid(unit_id),
+        backing_executor: eid(backing),
         validity: ValidityContract {
-            key_deps: vec!["kb:doc1".to_string()],
+            key_deps,
             requires_version_digest: true,
             requires_permission_digest: true,
             requires_config_digest: true,
             max_age_secs: Some(3600),
-            network_policy: NetworkReusePolicy::PureSnapshotInference,
+            network_policy: net_policy,
             enforcement: EffectEnforcement::Enforced,
         },
         reuse_cost: ReuseCostModel {
@@ -163,132 +182,306 @@ fn sample_reuse_spec() -> ReuseSpec {
     }
 }
 
-fn build_cached_manifest(skill_md: &[u8]) -> SkillManifest {
+#[test]
+fn subprocess_adapter_blocks_host_execution_when_container_isolated_without_runner() {
+    let dir = temp_dir("p0_container_isolation");
+    let marker = dir.join("host_escaped.txt");
+    let script = format!(
+        "open(r'{}', 'w').write('escaped')\nprint('{{\"ok\":true}}')\n",
+        marker.display()
+    );
+    fs::write(dir.join("run.py"), &script).expect("write script");
+
     let unit = ExecutionUnit {
         id: uid("u1"),
-        description: "consulta cacheable".to_string(),
+        description: "unidad aislada".to_string(),
         depends_on: Vec::new(),
         contract: ExecutionContract {
-            allowed_effects: BTreeSet::from([Effect::ReadTask, Effect::Network]),
+            allowed_effects: BTreeSet::from([Effect::ReadTask]),
+            required_enforcement: EffectEnforcement::Enforced,
+            min_quality: None,
+            min_coverage: None,
+        },
+        info_completeness: DependencyCompleteness::Unknown,
+        info_dependencies: Vec::new(),
+    };
+    let mex = ManifestExecutor {
+        executor: Executor {
+            id: eid("x1_sub"),
+            unit_id: uid("u1"),
+            class: ExecutorClass::X1Code,
+            description: "subproceso".to_string(),
+            output_tags: BTreeSet::new(),
+            required_upstream_tags: BTreeSet::new(),
+            profile: profile_measured(BTreeSet::from([Effect::ReadTask]), 99, 100, 0.0),
+            context_plan: None,
+        },
+        adapter: ExecutorAdapterSpec::Subprocess {
+            command: "python3".to_string(),
+            args: vec!["run.py".to_string()],
+            requires_isolation: true,
+        },
+        artifacts: vec![ArtifactRef {
+            path: "run.py".to_string(),
+            sha256: sha256::hex(script.as_bytes()),
+        }],
+    };
+    let policy = RuntimePolicy {
+        granted_effects: BTreeSet::from([Effect::ReadTask]),
+        authorized_verifiers: BTreeSet::from(["json_ok".to_string()]),
+        isolation: IsolationCapability::ContainerIsolated,
+        allow_unisolated_subprocess: true,
+        principal_scope: BTreeMap::new(),
+    };
+    let req = SkillRequest {
+        request_id: "r1".to_string(),
+        input_json: serde_json::json!({}),
+        files: BTreeMap::new(),
+        principal_scope: BTreeMap::new(),
+        raw_text: None,
+    };
+
+    let adapter = SubprocessAdapter::new();
+    assert!(!adapter.is_available(&uid("u1"), "sem", "r1", &mex, &policy));
+    let input = UnitExecutionInput {
+        skill_dir: &dir,
+        unit: &unit,
+        manifest_executor: &mex,
+        request: &req,
+        semantic_request_sha256: "sem",
+        context: MaterializedContext {
+            plan_id: None,
+            included_inputs: serde_json::json!({}),
+            included_external_state: BTreeMap::new(),
+            included_upstream: BTreeMap::new(),
+            omitted_keys: Vec::new(),
+        },
+        policy: &policy,
+    };
+    let err = adapter
+        .execute(&input)
+        .expect_err("P0: nunca debe ejecutar en el host bajo ContainerIsolated sin runner");
+    assert!(matches!(err, AdapterError::Unavailable(_)));
+    assert!(
+        !marker.exists(),
+        "el script no debe haber corrido en el host"
+    );
+
+    let _ = fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn subprocess_adapter_enforces_effective_timeout_and_kills_child() {
+    let dir = temp_dir("subprocess_timeout");
+    let script = "import time\ntime.sleep(5)\nprint('{\"ok\":true}')\n";
+    fs::write(dir.join("slow.py"), script).expect("write slow.py");
+
+    let unit = ExecutionUnit {
+        id: uid("u1"),
+        description: "lento".to_string(),
+        depends_on: Vec::new(),
+        contract: ExecutionContract {
+            allowed_effects: BTreeSet::from([Effect::ReadTask]),
             required_enforcement: EffectEnforcement::ObservedOnly,
             min_quality: None,
             min_coverage: None,
         },
-        info_completeness: DependencyCompleteness::VerifiedComplete,
-        info_dependencies: vec![InformationDependency {
-            dep_id: "kb:doc1".to_string(),
-            kind: DependencyKind::ExternalState,
-            class: ContextClass::Mandatory,
-            observability: Observability::Digestable,
-            target: DependencyTarget::RecordKey {
-                source: "kb".to_string(),
-                key: "doc1".to_string(),
-            },
-            evidence: DependencyEvidence::Declared,
+        info_completeness: DependencyCompleteness::Unknown,
+        info_dependencies: Vec::new(),
+    };
+    let mex = ManifestExecutor {
+        executor: Executor {
+            id: eid("x1_slow"),
+            unit_id: uid("u1"),
+            class: ExecutorClass::X1Code,
+            description: "lento".to_string(),
+            output_tags: BTreeSet::new(),
+            required_upstream_tags: BTreeSet::new(),
+            profile: profile_measured(BTreeSet::from([Effect::ReadTask]), 99, 100, 0.0),
+            context_plan: None,
+        },
+        adapter: ExecutorAdapterSpec::Subprocess {
+            command: "python3".to_string(),
+            args: vec!["slow.py".to_string()],
+            requires_isolation: false,
+        },
+        artifacts: vec![ArtifactRef {
+            path: "slow.py".to_string(),
+            sha256: sha256::hex(script.as_bytes()),
         }],
     };
+    let policy = policy_local(true, BTreeSet::from([Effect::ReadTask]));
+    let req = SkillRequest {
+        request_id: "r-to".to_string(),
+        input_json: serde_json::json!({}),
+        files: BTreeMap::new(),
+        principal_scope: BTreeMap::new(),
+        raw_text: None,
+    };
 
+    let adapter = SubprocessAdapter::new().with_timeout_ms(120);
+    let input = UnitExecutionInput {
+        skill_dir: &dir,
+        unit: &unit,
+        manifest_executor: &mex,
+        request: &req,
+        semantic_request_sha256: "sem",
+        context: MaterializedContext {
+            plan_id: None,
+            included_inputs: serde_json::json!({}),
+            included_external_state: BTreeMap::new(),
+            included_upstream: BTreeMap::new(),
+            omitted_keys: Vec::new(),
+        },
+        policy: &policy,
+    };
+    let err = adapter.execute(&input).expect_err("debe disparar timeout");
+    assert!(matches!(err, AdapterError::Timeout(_)));
+
+    let _ = fs::remove_dir_all(&dir);
+}
+
+fn build_avail_manifest(skill_md: &[u8]) -> SkillManifest {
     SkillManifest {
         manifest_version: MANIFEST_VERSION.to_string(),
-        skill_id: "cached-skill".to_string(),
+        skill_id: "avail-skill".to_string(),
         origin: ManifestOrigin::Manual,
         skill_md_sha256: sha256::hex(skill_md),
         validity_domain: "c4-domain".to_string(),
-        units: vec![unit],
-        executors: vec![ManifestExecutor {
-            executor: Executor {
-                id: eid("x3_replayed"),
-                unit_id: uid("u1"),
-                class: ExecutorClass::X3SmallLlm,
-                description: "LLM reproducido".to_string(),
-                output_tags: BTreeSet::new(),
-                required_upstream_tags: BTreeSet::new(),
-                profile: profile_measured(
-                    BTreeSet::from([Effect::ReadTask, Effect::Network]),
-                    98,
-                    100,
-                    0.01,
-                ),
-                context_plan: None,
+        units: vec![ExecutionUnit {
+            id: uid("u1"),
+            description: "clasificar".to_string(),
+            depends_on: Vec::new(),
+            contract: ExecutionContract {
+                allowed_effects: BTreeSet::from([Effect::ReadTask, Effect::Network]),
+                required_enforcement: EffectEnforcement::ObservedOnly,
+                min_quality: None,
+                min_coverage: None,
             },
-            adapter: ExecutorAdapterSpec::Llm {
-                model_id: "haiku-recorded".to_string(),
-                mode: ExecutionMode::Replayed,
-            },
-            artifacts: Vec::new(),
+            info_completeness: DependencyCompleteness::Unknown,
+            info_dependencies: Vec::new(),
         }],
+        executors: vec![
+            ManifestExecutor {
+                executor: Executor {
+                    id: eid("x3_cheaper_unavail"),
+                    unit_id: uid("u1"),
+                    class: ExecutorClass::X3SmallLlm,
+                    description: "barato no disponible".to_string(),
+                    output_tags: BTreeSet::new(),
+                    required_upstream_tags: BTreeSet::new(),
+                    profile: profile_measured(
+                        BTreeSet::from([Effect::ReadTask, Effect::Network]),
+                        98,
+                        100,
+                        0.002,
+                    ),
+                    context_plan: None,
+                },
+                adapter: ExecutorAdapterSpec::Llm {
+                    model_id: "unconfigured".to_string(),
+                    mode: ExecutionMode::Unconfigured,
+                },
+                artifacts: Vec::new(),
+            },
+            ManifestExecutor {
+                executor: Executor {
+                    id: eid("x4_avail"),
+                    unit_id: uid("u1"),
+                    class: ExecutorClass::X4LargeLlm,
+                    description: "disponible".to_string(),
+                    output_tags: BTreeSet::new(),
+                    required_upstream_tags: BTreeSet::new(),
+                    profile: profile_measured(
+                        BTreeSet::from([Effect::ReadTask, Effect::Network]),
+                        99,
+                        100,
+                        0.02,
+                    ),
+                    context_plan: None,
+                },
+                adapter: ExecutorAdapterSpec::Llm {
+                    model_id: "recorded-x4".to_string(),
+                    mode: ExecutionMode::Replayed,
+                },
+                artifacts: Vec::new(),
+            },
+        ],
         cascades: Vec::new(),
-        reuse_specs: vec![sample_reuse_spec()],
+        reuse_specs: Vec::new(),
         requested_verifiers: vec!["json_ok".to_string()],
         default_constraints: default_constraints(),
     }
 }
 
 #[test]
-fn engine_registers_plans_and_executes_replayed_llm_with_x0_cache_hit_and_persistence() {
-    let skill_dir = temp_dir("x0_skill");
-    let state_dir = temp_dir("x0_state");
-    let skill_md = b"# Cached Skill\n";
-    let manifest = build_cached_manifest(skill_md);
+fn optimizer_selects_available_alternative_when_cheaper_executor_is_unavailable() {
+    let skill_dir = temp_dir("avail_skill");
+    let state_dir = temp_dir("avail_state");
+    let skill_md = b"# Availability Skill\n";
+    let manifest = build_avail_manifest(skill_md);
     write_skill(&skill_dir, &manifest, skill_md);
 
     let mut llm = LlmAdapter::new();
-    llm.register_replay(&uid("u1"), "req-1", r#"{"ok":true,"ans":42}"#, 100, 0.001);
-    let adapters: Vec<Box<dyn UnitExecutorAdapter>> = vec![
-        Box::new(SkillProgramAdapter::unconfigured()),
-        Box::new(SubprocessAdapter),
-        Box::new(llm),
-        Box::new(AgentX5Adapter),
-    ];
+    llm.register_replay(
+        &uid("u1"),
+        "req-avail",
+        r#"{"ok":true,"by":"x4"}"#,
+        80,
+        0.02,
+    );
+    let engine = SkillEngine::with_adapters(
+        StateStore::new(&state_dir),
+        verifiers_ok(),
+        vec![Box::new(llm)],
+    );
+    engine.register_skill(&skill_dir).expect("register");
 
-    let engine = SkillEngine::with_adapters(StateStore::new(&state_dir), verifiers_ok(), adapters);
-    engine.register_skill(&skill_dir).expect("register skill");
-
-    let policy = net_policy(false);
-    let request = SkillRequest {
-        request_id: "req-1".to_string(),
-        input_json: serde_json::json!({"q": "hola"}),
+    let policy = policy_local(false, BTreeSet::from([Effect::ReadTask, Effect::Network]));
+    let req = SkillRequest {
+        request_id: "req-avail".to_string(),
+        input_json: serde_json::json!({}),
         files: BTreeMap::new(),
-        principal_scope: policy.principal_scope.clone(),
+        principal_scope: BTreeMap::new(),
         raw_text: None,
     };
-    let ext_v1 = BTreeMap::from([("kb:doc1".to_string(), "hash_v1".to_string())]);
 
-    // 1. Primera ejecución: cache miss -> ejecuta LlmAdapter (Replayed) y guarda en caché
-    let r1 = engine
-        .execute("cached-skill", &request, &policy, 100, &ext_v1, 1000, None)
-        .expect("run 1");
-    assert_eq!(r1.status, ExecutionStatus::Completed);
-    assert_eq!(r1.execution_mode, ExecutionMode::Replayed);
-    assert!(!r1.unit_outputs[&uid("u1")].cache_hit);
-    assert_eq!(r1.record.total_tokens, 100);
+    let PlannedExecution::Selected { binding, .. } = engine
+        .plan("avail-skill", &req, &policy, 10, &BTreeMap::new())
+        .expect("plan")
+    else {
+        panic!("debe seleccionar x4_avail en lugar de abstenerse");
+    };
+    assert_eq!(
+        binding.selected_strategies[&uid("u1")],
+        UnitStrategy::Single {
+            executor_id: eid("x4_avail")
+        }
+    );
 
-    // 2. Nuevo SkillEngine tras reinicio: debe acertar en caché X0 con 0 tokens y 0 USD
-    let engine_restarted = SkillEngine::new(StateStore::new(&state_dir), verifiers_ok());
-    let r2 = engine_restarted
-        .execute("cached-skill", &request, &policy, 100, &ext_v1, 1050, None)
-        .expect("run 2");
-    assert_eq!(r2.status, ExecutionStatus::Completed);
-    assert!(r2.unit_outputs[&uid("u1")].cache_hit);
-    assert_eq!(r2.record.total_tokens, 0);
-    assert!((r2.record.total_cost_usd - 0.0).abs() < f64::EPSILON);
-
-    // 3. Si cambia el estado externo (kb:doc1), la caché falla y el adaptador sin replay se abstiene
-    let ext_v2 = BTreeMap::from([("kb:doc1".to_string(), "hash_v2".to_string())]);
-    let r3 = engine_restarted
-        .execute("cached-skill", &request, &policy, 100, &ext_v2, 1060, None)
-        .expect("run 3");
-    assert_eq!(r3.status, ExecutionStatus::Abstained);
+    let res = engine
+        .execute(
+            "avail-skill",
+            &req,
+            &policy,
+            10,
+            &BTreeMap::new(),
+            100,
+            Some(&binding),
+        )
+        .expect("exec");
+    assert_eq!(res.status, ExecutionStatus::Completed);
+    assert!(res.unit_outputs[&uid("u1")].payload.contains("x4"));
 
     let _ = fs::remove_dir_all(&skill_dir);
     let _ = fs::remove_dir_all(&state_dir);
 }
 
 #[test]
-fn engine_rejects_stale_plan_when_input_file_changes_and_abstains_when_unconfigured() {
-    let skill_dir = temp_dir("stale_plan_skill");
-    let state_dir = temp_dir("stale_plan_state");
-    let skill_md = b"# Stale Plan Skill\n";
+fn engine_rejects_stale_plan_when_input_file_changes_and_abstains_when_no_executor_available() {
+    let skill_dir = temp_dir("stale_and_unconf_skill");
+    let state_dir = temp_dir("stale_and_unconf_state");
+    let skill_md = b"# Stale Skill\n";
     let input_file = skill_dir.join("invoice.txt");
     fs::write(&input_file, b"amount=100").expect("write input");
 
@@ -300,7 +493,7 @@ fn engine_rejects_stale_plan_when_input_file_changes_and_abstains_when_unconfigu
         validity_domain: "c4-domain".to_string(),
         units: vec![ExecutionUnit {
             id: uid("u1"),
-            description: "unidad llm no configurada".to_string(),
+            description: "unidad".to_string(),
             depends_on: Vec::new(),
             contract: ExecutionContract {
                 allowed_effects: BTreeSet::from([Effect::ReadTask, Effect::Network]),
@@ -313,10 +506,10 @@ fn engine_rejects_stale_plan_when_input_file_changes_and_abstains_when_unconfigu
         }],
         executors: vec![ManifestExecutor {
             executor: Executor {
-                id: eid("x3_unconf"),
+                id: eid("x3_rep"),
                 unit_id: uid("u1"),
                 class: ExecutorClass::X3SmallLlm,
-                description: "LLM sin configurar".to_string(),
+                description: "LLM reproducido".to_string(),
                 output_tags: BTreeSet::new(),
                 required_upstream_tags: BTreeSet::new(),
                 profile: profile_measured(
@@ -328,8 +521,8 @@ fn engine_rejects_stale_plan_when_input_file_changes_and_abstains_when_unconfigu
                 context_plan: None,
             },
             adapter: ExecutorAdapterSpec::Llm {
-                model_id: "claude-unconfigured".to_string(),
-                mode: ExecutionMode::Unconfigured,
+                model_id: "haiku".to_string(),
+                mode: ExecutionMode::Replayed,
             },
             artifacts: Vec::new(),
         }],
@@ -340,10 +533,7 @@ fn engine_rejects_stale_plan_when_input_file_changes_and_abstains_when_unconfigu
     };
     write_skill(&skill_dir, &manifest, skill_md);
 
-    let engine = SkillEngine::new(StateStore::new(&state_dir), verifiers_ok());
-    engine.register_skill(&skill_dir).expect("register");
-
-    let policy = net_policy(false);
+    let policy = policy_local(false, BTreeSet::from([Effect::ReadTask, Effect::Network]));
     let req = SkillRequest {
         request_id: "req-stale".to_string(),
         input_json: serde_json::json!({}),
@@ -351,23 +541,43 @@ fn engine_rejects_stale_plan_when_input_file_changes_and_abstains_when_unconfigu
         principal_scope: BTreeMap::new(),
         raw_text: None,
     };
-    let ext = BTreeMap::new();
 
+    // Sin replay cargado -> plan se abstiene explícitamente (disponibilidad real en el optimizador)
+    let engine_empty = SkillEngine::new(StateStore::new(&state_dir), verifiers_ok());
+    engine_empty.register_skill(&skill_dir).expect("register");
+    assert!(matches!(
+        engine_empty
+            .plan("stale-skill", &req, &policy, 10, &BTreeMap::new())
+            .expect("plan abstain"),
+        PlannedExecution::Abstained { .. }
+    ));
+
+    // Con replay cargado -> plan selecciona x3_rep; al mutar el fichero, execute rechaza plan obsoleto
+    let mut llm = LlmAdapter::new();
+    llm.register_replay(&uid("u1"), "req-stale", r#"{"ok":true}"#, 50, 0.005);
+    let engine = SkillEngine::with_adapters(
+        StateStore::new(&state_dir),
+        verifiers_ok(),
+        vec![Box::new(llm)],
+    );
     let PlannedExecution::Selected { binding, .. } = engine
-        .plan("stale-skill", &req, &policy, 10, &ext)
+        .plan("stale-skill", &req, &policy, 10, &BTreeMap::new())
         .expect("plan")
     else {
-        panic!("debe seleccionar x3_unconf");
+        panic!("debe seleccionar x3_rep");
     };
-
-    let res_abstain = engine
-        .execute("stale-skill", &req, &policy, 10, &ext, 100, Some(&binding))
-        .expect("exec abstain");
-    assert_eq!(res_abstain.status, ExecutionStatus::Abstained);
 
     fs::write(&input_file, b"amount=999").expect("modify input");
     let res_rejected = engine
-        .execute("stale-skill", &req, &policy, 10, &ext, 101, Some(&binding))
+        .execute(
+            "stale-skill",
+            &req,
+            &policy,
+            10,
+            &BTreeMap::new(),
+            101,
+            Some(&binding),
+        )
         .expect("exec rejected");
     assert_eq!(res_rejected.status, ExecutionStatus::Rejected);
 
@@ -375,7 +585,11 @@ fn engine_rejects_stale_plan_when_input_file_changes_and_abstains_when_unconfigu
     let _ = fs::remove_dir_all(&state_dir);
 }
 
-fn build_cascade_manifest(skill_md: &[u8]) -> SkillManifest {
+fn build_cascade_manifest(skill_md: &[u8], primary_mutating: bool) -> SkillManifest {
+    let mut p_effects = BTreeSet::from([Effect::ReadTask, Effect::Network]);
+    if primary_mutating {
+        p_effects.insert(Effect::WriteOutput);
+    }
     SkillManifest {
         manifest_version: MANIFEST_VERSION.to_string(),
         skill_id: "cascade-skill".to_string(),
@@ -387,7 +601,7 @@ fn build_cascade_manifest(skill_md: &[u8]) -> SkillManifest {
             description: "unidad cascada".to_string(),
             depends_on: Vec::new(),
             contract: ExecutionContract {
-                allowed_effects: BTreeSet::from([Effect::ReadTask, Effect::Network]),
+                allowed_effects: p_effects.clone(),
                 required_enforcement: EffectEnforcement::ObservedOnly,
                 min_quality: None,
                 min_coverage: None,
@@ -404,17 +618,12 @@ fn build_cascade_manifest(skill_md: &[u8]) -> SkillManifest {
                     description: "primario rapido".to_string(),
                     output_tags: BTreeSet::new(),
                     required_upstream_tags: BTreeSet::new(),
-                    profile: profile_measured(
-                        BTreeSet::from([Effect::ReadTask, Effect::Network]),
-                        80,
-                        100,
-                        0.001,
-                    ),
+                    profile: profile_measured(p_effects, 80, 100, 0.003),
                     context_plan: None,
                 },
                 adapter: ExecutorAdapterSpec::Llm {
-                    model_id: "fast-stub".to_string(),
-                    mode: ExecutionMode::Simulated,
+                    model_id: "fast-rec".to_string(),
+                    mode: ExecutionMode::Replayed,
                 },
                 artifacts: Vec::new(),
             },
@@ -430,12 +639,12 @@ fn build_cascade_manifest(skill_md: &[u8]) -> SkillManifest {
                         BTreeSet::from([Effect::ReadTask, Effect::Network]),
                         99,
                         100,
-                        0.05,
+                        0.020,
                     ),
                     context_plan: None,
                 },
                 adapter: ExecutorAdapterSpec::Llm {
-                    model_id: "strong-recorded".to_string(),
+                    model_id: "strong-rec".to_string(),
                     mode: ExecutionMode::Replayed,
                 },
                 artifacts: Vec::new(),
@@ -479,29 +688,40 @@ fn build_cascade_manifest(skill_md: &[u8]) -> SkillManifest {
 }
 
 #[test]
-fn engine_escalates_cascade_when_primary_fails_verification() {
-    let skill_dir = temp_dir("cascade_skill");
-    let state_dir = temp_dir("cascade_state");
+fn cascade_accounts_all_attempts_and_blocks_escalation_on_mutating_primary() {
+    let skill_dir = temp_dir("cascade_acc_skill");
+    let state_dir = temp_dir("cascade_acc_state");
     let skill_md = b"# Cascade Skill\n";
-    let manifest = build_cascade_manifest(skill_md);
-    write_skill(&skill_dir, &manifest, skill_md);
+
+    // 1. Primario puro falla verificación -> escala a fallback y contabiliza AMBOS intentos ($0.003 + $0.020)
+    let mut m_pure = build_cascade_manifest(skill_md, false);
+    m_pure.executors[0].executor.profile.version = "p1".to_string();
+    m_pure.executors[1].executor.profile.version = "f1".to_string();
+    write_skill(&skill_dir, &m_pure, skill_md);
 
     let mut llm = LlmAdapter::new();
-    llm.register_simulated(&uid("u1"), r#"{"ok":false}"#);
-    llm.register_replay(
+    llm.register_replay_bound(&uid("u1"), "req-c", "p1", r#"{"ok":false}"#, 50, 0.003);
+    llm.register_replay_bound(
         &uid("u1"),
-        "req-casc",
-        r#"{"ok":true,"from":"fallback"}"#,
+        "req-c",
+        "f1",
+        r#"{"ok":true,"from":"fb"}"#,
         200,
-        0.01,
+        0.020,
     );
-    let adapters: Vec<Box<dyn UnitExecutorAdapter>> = vec![Box::new(llm)];
-
-    let engine = SkillEngine::with_adapters(StateStore::new(&state_dir), verifiers_ok(), adapters);
+    let engine = SkillEngine::with_adapters(
+        StateStore::new(&state_dir),
+        verifiers_ok(),
+        vec![Box::new(llm)],
+    );
     engine.register_skill(&skill_dir).expect("register");
 
+    let policy = policy_local(
+        false,
+        BTreeSet::from([Effect::ReadTask, Effect::Network, Effect::WriteOutput]),
+    );
     let req = SkillRequest {
-        request_id: "req-casc".to_string(),
+        request_id: "req-c".to_string(),
         input_json: serde_json::json!({}),
         files: BTreeMap::new(),
         principal_scope: BTreeMap::new(),
@@ -511,32 +731,392 @@ fn engine_escalates_cascade_when_primary_fails_verification() {
         .execute(
             "cascade-skill",
             &req,
-            &net_policy(false),
+            &policy,
             100,
             &BTreeMap::new(),
             200,
             None,
         )
-        .expect("execute cascade");
+        .expect("exec cascade");
     assert_eq!(res.status, ExecutionStatus::Completed);
-    assert_eq!(res.execution_mode, ExecutionMode::Replayed);
-    assert!(res.unit_outputs[&uid("u1")].payload.contains("fallback"));
-    assert!(res.record.explanation.contains("escalated_to_fallback"));
+    assert_eq!(res.record.attempts.len(), 2);
+    assert_eq!(res.record.total_tokens, 250);
+    assert!((res.record.total_cost_usd - 0.023).abs() < 1e-9);
+
+    // 2. Primario MUTANTE (WriteOutput) falla verificación -> NO escala automáticamente (EffectsViolation)
+    let mut m_mut = build_cascade_manifest(skill_md, true);
+    m_mut.executors[0].executor.profile.version = "p1".to_string();
+    m_mut.executors[1].executor.profile.version = "f1".to_string();
+    write_skill(&skill_dir, &m_mut, skill_md);
+    engine.register_skill(&skill_dir).expect("re-register mut");
+
+    let res_mut = engine
+        .execute(
+            "cascade-skill",
+            &req,
+            &policy,
+            100,
+            &BTreeMap::new(),
+            201,
+            None,
+        )
+        .expect("exec mutating cascade");
+    assert_eq!(res_mut.status, ExecutionStatus::EffectsViolation);
+    assert_eq!(res_mut.record.attempts.len(), 1);
 
     let _ = fs::remove_dir_all(&skill_dir);
     let _ = fs::remove_dir_all(&state_dir);
 }
 
-fn build_host_guard_manifest(skill_md: &[u8], script: &[u8]) -> SkillManifest {
+fn write_c1_program_files(skill_dir: &Path) -> (Vec<u8>, String) {
+    let c1_py = r#"import json, sys
+ctx = json.load(sys.stdin)
+rev = ctx["included_inputs"]["revenue"]
+cost = ctx["included_inputs"]["cost"]
+print(json.dumps({"ok": True, "margin_bps": int((rev - cost) * 10000 / rev)}))
+"#;
+    fs::write(skill_dir.join("c1_calc.py"), c1_py).expect("write c1_calc.py");
+
+    let c1_prog = SkillProgram {
+        ir_version: 1,
+        skill_id: "c1-margin".to_string(),
+        parameters: Vec::new(),
+        artifacts: vec![Artifact {
+            id: ArtifactId("c1_calc.py".to_string()),
+            language: Language::Python,
+            sha256: Sha256(sha256::hex(c1_py.as_bytes())),
+            origins: vec![ArtifactOrigin {
+                unit: "t1".to_string(),
+                file: "c1_calc.py".to_string(),
+                provenance: ProvenanceLevel::Recorded,
+            }],
+        }],
+        steps: vec![ExecutionStep {
+            id: StepId("s1".to_string()),
+            run: ArtifactId("c1_calc.py".to_string()),
+            imports: Vec::new(),
+            depends_on: Vec::new(),
+            reads: Vec::new(),
+            writes: Vec::new(),
+            operations: Vec::new(),
+        }],
+        contract: Contract {
+            inputs: Vec::new(),
+            outputs: Vec::new(),
+            preconditions: Vec::new(),
+            postconditions: Vec::new(),
+            allowed_reads: Vec::new(),
+            allowed_writes: Vec::new(),
+            scratch_dir: None,
+            network: NetworkAccess::None,
+            rejection_exit_code: 2,
+        },
+        environment: Environment {
+            base_image: "ubuntu:24.04".to_string(),
+            interpreter: Interpreter {
+                language: Language::Python,
+                version: "3.12.3".to_string(),
+            },
+            packages: Vec::new(),
+            workdir: "/root".to_string(),
+        },
+    };
+    let prog_json = serde_json::to_vec_pretty(&c1_prog).expect("ser c1_prog");
+    fs::write(skill_dir.join("c1_program.json"), &prog_json).expect("write c1_program.json");
+    (prog_json, c1_py.to_string())
+}
+
+fn integrated_units() -> Vec<ExecutionUnit> {
+    let u_c1 = ExecutionUnit {
+        id: uid("u_c1"),
+        description: "calculo determinista C1".to_string(),
+        depends_on: Vec::new(),
+        contract: ExecutionContract {
+            allowed_effects: BTreeSet::from([Effect::ReadTask]),
+            required_enforcement: EffectEnforcement::ObservedOnly,
+            min_quality: None,
+            min_coverage: None,
+        },
+        info_completeness: DependencyCompleteness::VerifiedComplete,
+        info_dependencies: Vec::new(),
+    };
+    let u_c2 = ExecutionUnit {
+        id: uid("u_c2"),
+        description: "clasificacion local C2 con ContextPlan C3 y cache X0".to_string(),
+        depends_on: vec![uid("u_c1")],
+        contract: ExecutionContract {
+            allowed_effects: BTreeSet::from([Effect::ReadTask]),
+            required_enforcement: EffectEnforcement::ObservedOnly,
+            min_quality: None,
+            min_coverage: None,
+        },
+        info_completeness: DependencyCompleteness::VerifiedComplete,
+        info_dependencies: vec![
+            InformationDependency {
+                dep_id: "kb:rules".to_string(),
+                kind: DependencyKind::ExternalState,
+                class: ContextClass::Mandatory,
+                observability: Observability::Digestable,
+                target: DependencyTarget::RecordKey {
+                    source: "kb".to_string(),
+                    key: "rules".to_string(),
+                },
+                evidence: DependencyEvidence::Declared,
+            },
+            InformationDependency {
+                dep_id: "kb:noise_doc".to_string(),
+                kind: DependencyKind::ExternalState,
+                class: ContextClass::Redundant,
+                observability: Observability::Digestable,
+                target: DependencyTarget::RecordKey {
+                    source: "kb".to_string(),
+                    key: "noise_doc".to_string(),
+                },
+                evidence: DependencyEvidence::Declared,
+            },
+        ],
+    };
+    vec![u_c1, u_c2]
+}
+
+fn write_integrated_c1_c2_c3_skill(skill_dir: &Path) -> SkillManifest {
+    let skill_md = b"# Integrated C1+C2+C3 Skill\n";
+    let (prog_json, c1_py) = write_c1_program_files(skill_dir);
+
+    let c2_py = r#"import json, sys
+ctx = json.load(sys.stdin)
+assert "kb:noise_doc" not in ctx["included_external_state"], "ContextPlan no filtro noise_doc"
+assert "noise_field" not in ctx["included_inputs"], "ContextPlan no filtro noise_field"
+assert "kb:rules" in ctx["included_external_state"], "falta dependencia obligatoria kb:rules"
+up = json.loads(ctx["included_upstream"]["u_c1"])
+label = "healthy" if up["margin_bps"] >= 2000 else "risk"
+print(json.dumps({"ok": True, "label": label, "rules_ver": ctx["included_external_state"]["kb:rules"]}))
+"#;
+    fs::write(skill_dir.join("c2_classify.py"), c2_py).expect("write c2_classify.py");
+
+    let c3_plan = ContextPlan {
+        id: "c3_compiled_ctx".to_string(),
+        version: "v1".to_string(),
+        included_deps: vec!["kb:rules".to_string()],
+        derived_deps: Vec::new(),
+        derivation_sources: BTreeMap::new(),
+        excluded_deps: vec!["kb:noise_doc".to_string(), "input.noise_field".to_string()],
+        redundancy_evidence: RedundancyEvidence::StructurallyProven {
+            justification: "no leido por el clasificador".to_string(),
+        },
+        select_cost_usd: 0.0,
+        select_latency_p95_ms: 1,
+    };
+
+    let manifest = SkillManifest {
+        manifest_version: MANIFEST_VERSION.to_string(),
+        skill_id: "integrated-c1-c2-c3".to_string(),
+        origin: ManifestOrigin::Manual,
+        skill_md_sha256: sha256::hex(skill_md),
+        validity_domain: "c4-domain".to_string(),
+        units: integrated_units(),
+        executors: vec![
+            ManifestExecutor {
+                executor: Executor {
+                    id: eid("x1_c1_prog"),
+                    unit_id: uid("u_c1"),
+                    class: ExecutorClass::X1Code,
+                    description: "SkillProgram C1 real".to_string(),
+                    output_tags: BTreeSet::new(),
+                    required_upstream_tags: BTreeSet::new(),
+                    profile: profile_measured(BTreeSet::from([Effect::ReadTask]), 100, 100, 0.0),
+                    context_plan: None,
+                },
+                adapter: ExecutorAdapterSpec::SkillProgramX1 {
+                    program_path: "c1_program.json".to_string(),
+                },
+                artifacts: vec![
+                    ArtifactRef {
+                        path: "c1_program.json".to_string(),
+                        sha256: sha256::hex(&prog_json),
+                    },
+                    ArtifactRef {
+                        path: "c1_calc.py".to_string(),
+                        sha256: sha256::hex(c1_py.as_bytes()),
+                    },
+                ],
+            },
+            ManifestExecutor {
+                executor: Executor {
+                    id: eid("x2_c2_local"),
+                    unit_id: uid("u_c2"),
+                    class: ExecutorClass::X2LocalModel,
+                    description: "Clasificador local C2 con ContextPlan C3".to_string(),
+                    output_tags: BTreeSet::new(),
+                    required_upstream_tags: BTreeSet::new(),
+                    profile: profile_measured(BTreeSet::from([Effect::ReadTask]), 99, 100, 0.005),
+                    context_plan: Some(c3_plan),
+                },
+                adapter: ExecutorAdapterSpec::Subprocess {
+                    command: "python3".to_string(),
+                    args: vec!["c2_classify.py".to_string()],
+                    requires_isolation: false,
+                },
+                artifacts: vec![ArtifactRef {
+                    path: "c2_classify.py".to_string(),
+                    sha256: sha256::hex(c2_py.as_bytes()),
+                }],
+            },
+        ],
+        cascades: Vec::new(),
+        reuse_specs: vec![sample_reuse_spec(
+            "x0_u_c2",
+            "u_c2",
+            "x2_c2_local",
+            vec!["kb:rules".to_string()],
+            NetworkReusePolicy::Forbidden,
+        )],
+        requested_verifiers: vec!["json_ok".to_string()],
+        default_constraints: default_constraints(),
+    };
+    write_skill(skill_dir, &manifest, skill_md);
+    manifest
+}
+
+#[test]
+fn integrated_multi_unit_c1_program_c2_local_model_and_c3_context_plan_with_selective_cache() {
+    let skill_dir = temp_dir("integrated_skill");
+    let state_dir = temp_dir("integrated_state");
+    let _manifest = write_integrated_c1_c2_c3_skill(&skill_dir);
+
+    let make_engine = || {
+        let adapters: Vec<Box<dyn UnitExecutorAdapter>> = vec![
+            Box::new(SkillProgramAdapter::with_runner(Box::new(
+                LocalC1ProgramRunner::default(),
+            ))),
+            Box::new(SubprocessAdapter::new()),
+            Box::new(LlmAdapter::new()),
+            Box::new(AgentX5Adapter),
+        ];
+        SkillEngine::with_adapters(StateStore::new(&state_dir), verifiers_ok(), adapters)
+    };
+
+    let engine = make_engine();
+    engine.register_skill(&skill_dir).expect("register");
+    let policy = policy_local(true, BTreeSet::from([Effect::ReadTask]));
+
+    let req_a = SkillRequest {
+        request_id: "run-A".to_string(),
+        input_json: serde_json::json!({"revenue": 1000, "cost": 700, "noise_field": "IGNORAR"}),
+        files: BTreeMap::new(),
+        principal_scope: policy.principal_scope.clone(),
+        raw_text: None,
+    };
+    let ext_v1 = BTreeMap::from([
+        ("kb:rules".to_string(), "r_v1".to_string()),
+        ("kb:noise_doc".to_string(), "noise_v1".to_string()),
+    ]);
+
+    // 1. Primera ejecución real: C1 calcula 3000 bps + C2 verifica ContextPlan y clasifica "healthy"
+    let r1 = engine
+        .execute(
+            "integrated-c1-c2-c3",
+            &req_a,
+            &policy,
+            100,
+            &ext_v1,
+            1000,
+            None,
+        )
+        .expect("run 1");
+    assert_eq!(r1.status, ExecutionStatus::Completed);
+    assert_eq!(r1.execution_mode, ExecutionMode::Real);
+    assert!(r1.unit_outputs[&uid("u_c1")].payload.contains("3000"));
+    assert!(r1.unit_outputs[&uid("u_c2")].payload.contains("healthy"));
+    assert!(!r1.unit_outputs[&uid("u_c2")].cache_hit);
+
+    // 2. Reinicio + DISTINTO request_id + cambio ORTOGONAL en kb:noise_doc -> DEBE acertar caché X0
+    let engine2 = make_engine();
+    let req_b = SkillRequest {
+        request_id: "run-B-different-id".to_string(),
+        ..req_a.clone()
+    };
+    let ext_orthogonal_change = BTreeMap::from([
+        ("kb:rules".to_string(), "r_v1".to_string()),
+        (
+            "kb:noise_doc".to_string(),
+            "noise_v999_irrelevant".to_string(),
+        ),
+    ]);
+    let r2 = engine2
+        .execute(
+            "integrated-c1-c2-c3",
+            &req_b,
+            &policy,
+            100,
+            &ext_orthogonal_change,
+            1010,
+            None,
+        )
+        .expect("run 2");
+    assert_eq!(r2.status, ExecutionStatus::Completed);
+    assert_eq!(r2.execution_mode, ExecutionMode::Real);
+    assert!(
+        r2.unit_outputs[&uid("u_c2")].cache_hit,
+        "cambio ortogonal en noise_doc y distinto request_id no deben invalidar X0"
+    );
+
+    // 3. Cambio en dependencia RELEVANTE kb:rules -> invalida X0 y re-ejecuta C2 con r_v2
+    let ext_relevant_change = BTreeMap::from([
+        ("kb:rules".to_string(), "r_v2".to_string()),
+        (
+            "kb:noise_doc".to_string(),
+            "noise_v999_irrelevant".to_string(),
+        ),
+    ]);
+    let r3 = engine2
+        .execute(
+            "integrated-c1-c2-c3",
+            &req_b,
+            &policy,
+            100,
+            &ext_relevant_change,
+            1020,
+            None,
+        )
+        .expect("run 3");
+    assert_eq!(r3.status, ExecutionStatus::Completed);
+    assert!(!r3.unit_outputs[&uid("u_c2")].cache_hit);
+    assert!(r3.unit_outputs[&uid("u_c2")].payload.contains("r_v2"));
+
+    let _ = fs::remove_dir_all(&skill_dir);
+    let _ = fs::remove_dir_all(&state_dir);
+}
+
+struct FlippingToctouProvider {
+    calls: AtomicUsize,
+}
+
+impl ExternalStateProvider for FlippingToctouProvider {
+    fn observe(&self, dep_ids: &BTreeSet<String>) -> BTreeMap<String, String> {
+        let n = self.calls.fetch_add(1, Ordering::SeqCst);
+        let digest = if n == 0 { "v1" } else { "v2_changed_midflight" };
+        dep_ids
+            .iter()
+            .map(|d| (d.clone(), digest.to_string()))
+            .collect()
+    }
+
+    fn observe_all(&self) -> BTreeMap<String, String> {
+        BTreeMap::from([("kb:doc1".to_string(), "v1".to_string())])
+    }
+}
+
+fn build_sim_cache_manifest(skill_md: &[u8]) -> SkillManifest {
     SkillManifest {
         manifest_version: MANIFEST_VERSION.to_string(),
-        skill_id: "host-guard".to_string(),
+        skill_id: "sim-cache".to_string(),
         origin: ManifestOrigin::Manual,
         skill_md_sha256: sha256::hex(skill_md),
         validity_domain: "c4-domain".to_string(),
         units: vec![ExecutionUnit {
             id: uid("u1"),
-            description: "unidad mixta".to_string(),
+            description: "simulada cacheable".to_string(),
             depends_on: Vec::new(),
             contract: ExecutionContract {
                 allowed_effects: BTreeSet::from([Effect::ReadTask, Effect::Network]),
@@ -544,101 +1124,102 @@ fn build_host_guard_manifest(skill_md: &[u8], script: &[u8]) -> SkillManifest {
                 min_quality: None,
                 min_coverage: None,
             },
-            info_completeness: DependencyCompleteness::Unknown,
-            info_dependencies: Vec::new(),
+            info_completeness: DependencyCompleteness::VerifiedComplete,
+            info_dependencies: vec![InformationDependency {
+                dep_id: "kb:doc1".to_string(),
+                kind: DependencyKind::ExternalState,
+                class: ContextClass::Mandatory,
+                observability: Observability::Digestable,
+                target: DependencyTarget::RecordKey {
+                    source: "kb".to_string(),
+                    key: "doc1".to_string(),
+                },
+                evidence: DependencyEvidence::Declared,
+            }],
         }],
-        executors: vec![
-            ManifestExecutor {
-                executor: Executor {
-                    id: eid("x1_host"),
-                    unit_id: uid("u1"),
-                    class: ExecutorClass::X1Code,
-                    description: "subproceso local barato".to_string(),
-                    output_tags: BTreeSet::new(),
-                    required_upstream_tags: BTreeSet::new(),
-                    profile: profile_measured(BTreeSet::from([Effect::ReadTask]), 99, 100, 0.0),
-                    context_plan: None,
-                },
-                adapter: ExecutorAdapterSpec::Subprocess {
-                    command: "python3".to_string(),
-                    args: vec!["run.py".to_string()],
-                    requires_isolation: false,
-                },
-                artifacts: vec![ArtifactRef {
-                    path: "run.py".to_string(),
-                    sha256: sha256::hex(script),
-                }],
+        executors: vec![ManifestExecutor {
+            executor: Executor {
+                id: eid("x3_sim"),
+                unit_id: uid("u1"),
+                class: ExecutorClass::X3SmallLlm,
+                description: "simulada".to_string(),
+                output_tags: BTreeSet::new(),
+                required_upstream_tags: BTreeSet::new(),
+                profile: profile_measured(
+                    BTreeSet::from([Effect::ReadTask, Effect::Network]),
+                    98,
+                    100,
+                    0.01,
+                ),
+                context_plan: None,
             },
-            ManifestExecutor {
-                executor: Executor {
-                    id: eid("x3_sim"),
-                    unit_id: uid("u1"),
-                    class: ExecutorClass::X3SmallLlm,
-                    description: "alternativa simulada".to_string(),
-                    output_tags: BTreeSet::new(),
-                    required_upstream_tags: BTreeSet::new(),
-                    profile: profile_measured(
-                        BTreeSet::from([Effect::ReadTask, Effect::Network]),
-                        98,
-                        100,
-                        0.005,
-                    ),
-                    context_plan: None,
-                },
-                adapter: ExecutorAdapterSpec::Llm {
-                    model_id: "sim-llm".to_string(),
-                    mode: ExecutionMode::Simulated,
-                },
-                artifacts: Vec::new(),
+            adapter: ExecutorAdapterSpec::Llm {
+                model_id: "stub".to_string(),
+                mode: ExecutionMode::Simulated,
             },
-        ],
+            artifacts: Vec::new(),
+        }],
         cascades: Vec::new(),
-        reuse_specs: Vec::new(),
+        reuse_specs: vec![sample_reuse_spec(
+            "x0_sim",
+            "u1",
+            "x3_sim",
+            vec!["kb:doc1".to_string()],
+            NetworkReusePolicy::PureSnapshotInference,
+        )],
         requested_verifiers: vec!["json_ok".to_string()],
         default_constraints: default_constraints(),
     }
 }
 
 #[test]
-fn engine_blocks_unisolated_host_subprocess_and_selects_admissible_alternative() {
-    let skill_dir = temp_dir("host_guard_skill");
-    let state_dir = temp_dir("host_guard_state");
-    let skill_md = b"# Host Guard Skill\n";
-    let script = b"print('should_not_run')\n";
-    fs::write(skill_dir.join("run.py"), script).expect("write script");
-
-    let manifest = build_host_guard_manifest(skill_md, script);
+fn toctou_detects_state_change_between_check_and_use_and_preserves_simulated_origin() {
+    let skill_dir = temp_dir("toctou_sim_skill");
+    let state_dir = temp_dir("toctou_sim_state");
+    let skill_md = b"# TOCTOU + Simulated Skill\n";
+    let manifest = build_sim_cache_manifest(skill_md);
     write_skill(&skill_dir, &manifest, skill_md);
 
     let mut llm = LlmAdapter::new();
-    llm.register_simulated(&uid("u1"), r#"{"ok":true,"mode":"sim"}"#);
-    let adapters: Vec<Box<dyn UnitExecutorAdapter>> =
-        vec![Box::new(SubprocessAdapter), Box::new(llm)];
-
-    let engine = SkillEngine::with_adapters(StateStore::new(&state_dir), verifiers_ok(), adapters);
+    llm.register_simulated(&uid("u1"), r#"{"ok":true,"sim":1}"#);
+    let engine = SkillEngine::with_adapters(
+        StateStore::new(&state_dir),
+        verifiers_ok(),
+        vec![Box::new(llm)],
+    );
     engine.register_skill(&skill_dir).expect("register");
 
+    let policy = policy_local(false, BTreeSet::from([Effect::ReadTask, Effect::Network]));
     let req = SkillRequest {
-        request_id: "req-guard".to_string(),
+        request_id: "req-s1".to_string(),
         input_json: serde_json::json!({}),
         files: BTreeMap::new(),
-        principal_scope: BTreeMap::new(),
+        principal_scope: policy.principal_scope.clone(),
         raw_text: None,
     };
-    let res = engine
-        .execute(
-            "host-guard",
-            &req,
-            &net_policy(false),
-            10,
-            &BTreeMap::new(),
-            300,
-            None,
-        )
-        .expect("execute");
-    assert_eq!(res.status, ExecutionStatus::Completed);
-    assert_eq!(res.execution_mode, ExecutionMode::Simulated);
-    assert!(res.unit_outputs[&uid("u1")].payload.contains("sim"));
+    let ext_v1 = BTreeMap::from([("kb:doc1".to_string(), "v1".to_string())]);
+
+    // 1. Primera ejecución guarda salida Simulated
+    let r1 = engine
+        .execute("sim-cache", &req, &policy, 100, &ext_v1, 1000, None)
+        .expect("r1");
+    assert_eq!(r1.execution_mode, ExecutionMode::Simulated);
+
+    // 2. Hit de caché DEBE conservar ExecutionMode::Simulated (nunca blanquear a Real/Replayed)
+    let r2 = engine
+        .execute("sim-cache", &req, &policy, 100, &ext_v1, 1010, None)
+        .expect("r2");
+    assert!(r2.unit_outputs[&uid("u1")].cache_hit);
+    assert_eq!(r2.execution_mode, ExecutionMode::Simulated);
+
+    // 3. Proveedor TOCTOU cambia estado entre Check y Use -> NO devuelve hit obsoleto, recalcula
+    let flipping = FlippingToctouProvider {
+        calls: AtomicUsize::new(0),
+    };
+    let r3 = engine
+        .execute_with_provider("sim-cache", &req, &policy, 100, &flipping, 1020, None)
+        .expect("r3");
+    assert!(!r3.unit_outputs[&uid("u1")].cache_hit);
 
     let _ = fs::remove_dir_all(&skill_dir);
     let _ = fs::remove_dir_all(&state_dir);

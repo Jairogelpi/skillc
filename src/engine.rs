@@ -1,41 +1,89 @@
-//! Orquestador común del runtime integrado de `skillc` (C4.02).
+//! Orquestador común del runtime integrado de `skillc` (C4.03).
 //!
 //! Conecta sin duplicar lógica los motores existentes:
 //! - [`crate::manifest`] (`SkillManifest`, `RuntimePolicy`, `PlanBinding`, `SkillRequest`)
 //! - [`crate::registry`] (`CapabilityRegistry`)
-//! - [`crate::optimizer`] (`optimize`)
-//! - [`crate::reuse`] (`ExactCacheStore`, `RuntimeVerifierRegistry`, TOCTOU)
-//! - [`crate::state`] (`StateStore`, persistencia atómica y saneamiento de caché)
-//! - [`adapters`] (`UnitExecutorAdapter` `X1`–`X5`)
+//! - [`crate::optimizer`] (`optimize`, filtrado por política y disponibilidad real de adaptadores)
+//! - [`crate::reuse`] (`ExactCacheStore`, `RuntimeVerifierRegistry`, proyección `ContextPlan`, TOCTOU)
+//! - [`crate::state`] (`StateStore`, bloqueo de ejecución por habilidad, contabilidad por intento)
+//! - [`adapters`] (`UnitExecutorAdapter` `X1`–`X5`, aislamiento P0 y timeout efectivo)
 
 pub mod adapters;
 
 #[cfg(test)]
 mod tests;
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 use std::time::{SystemTime, UNIX_EPOCH};
 
+use serde_json::Value;
+
 use crate::compiler::sha256;
 use crate::manifest::{
-    AuthorizedManifestView, ExecutionMode, ExecutionStatus, ManifestError, PlanBinding,
-    PlanConstraintsDigestInput, PolicyViolation, RuntimePolicy, SkillManifest, SkillRequest,
+    AuthorizedManifestView, ExecutionMode, ExecutionStatus, ManifestError, ManifestExecutor,
+    PlanBinding, PlanConstraintsDigestInput, PolicyViolation, RuntimePolicy, SkillManifest,
+    SkillRequest,
 };
 use crate::optimizer::{
     Decision, OptimizationOutcome, OptimizationProblem, ReuseSpec, UnitStrategy, optimize,
 };
-use crate::registry::{ExecutionUnit, ExecutorId, UnitId};
+use crate::registry::{CapabilityRegistry, Effect, ExecutionUnit, ExecutorId, UnitId};
 use crate::reuse::{
-    ContractVerificationReceipt, ExactCacheStore, LookupResult, RuntimeVerifierRegistry,
-    SnapshotToken, ValidityKeyInput, VerifiedInsertRequest, canonical_validity_key,
+    ContextClass, ContractVerificationReceipt, ExactCacheStore, LookupResult,
+    RuntimeVerifierRegistry, SnapshotToken, ValidityKeyInput, VerifiedInsertRequest,
+    canonical_validity_key,
 };
-use crate::state::{ExecutionRecord, RegisteredSkill, StateError, StateStore};
+use crate::state::{ExecutionAttempt, ExecutionRecord, RegisteredSkill, StateError, StateStore};
 
 pub use adapters::{
-    AdapterError, AgentX5Adapter, C1IsolatedRunner, LlmAdapter, SkillProgramAdapter,
-    SubprocessAdapter, UnitExecutionInput, UnitExecutionOutput, UnitExecutorAdapter,
+    AdapterError, AgentX5Adapter, C1IsolatedRunner, DEFAULT_SUBPROCESS_TIMEOUT_MS,
+    DockerC1RuntimeRunner, IsolatedSubprocessRunner, LlmAdapter, LocalC1ProgramRunner,
+    MaterializedContext, SkillProgramAdapter, SubprocessAdapter, UnitExecutionInput,
+    UnitExecutionOutput, UnitExecutorAdapter,
 };
+
+/// Proveedor de observaciones del estado externo para comprobación TOCTOU real (C4.03 P1).
+///
+/// Permite que la comprobación previa a confirmar efectos (*Time of Use*) obtenga una nueva
+/// observación en lugar de comparar el mismo mapa en memoria.
+pub trait ExternalStateProvider: Send + Sync {
+    /// Observa las huellas actuales de las dependencias solicitadas (`dep_ids`).
+    fn observe(&self, dep_ids: &BTreeSet<String>) -> BTreeMap<String, String>;
+
+    /// Observa el mapa completo disponible para construir la huella de planificación.
+    fn observe_all(&self) -> BTreeMap<String, String>;
+}
+
+/// Proveedor estático sobre un mapa inmutable de huellas (útil para instantáneas inmutables).
+#[derive(Debug, Clone)]
+pub struct StaticStateProvider {
+    state: BTreeMap<String, String>,
+}
+
+impl StaticStateProvider {
+    /// Crea un proveedor estático a partir de un mapa de huellas.
+    #[must_use]
+    pub const fn new(state: BTreeMap<String, String>) -> Self {
+        Self { state }
+    }
+}
+
+impl ExternalStateProvider for StaticStateProvider {
+    fn observe(&self, dep_ids: &BTreeSet<String>) -> BTreeMap<String, String> {
+        if dep_ids.is_empty() {
+            return BTreeMap::new();
+        }
+        dep_ids
+            .iter()
+            .filter_map(|id| self.state.get(id).map(|v| (id.clone(), v.clone())))
+            .collect()
+    }
+
+    fn observe_all(&self) -> BTreeMap<String, String> {
+        self.state.clone()
+    }
+}
 
 /// Error de nivel de orquestación en [`SkillEngine`].
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -44,9 +92,9 @@ pub enum EngineError {
     SkillNotRegistered(String),
     /// Error en el manifiesto o integridad de ficheros.
     Manifest(ManifestError),
-    /// Error de persistencia en `.skillc/`.
+    /// Error de persistencia o bloqueo en `.skillc/`.
     State(StateError),
-    /// La política del runtime bloqueó la planificación (p. ej. verificador no autorizado o unidad sin candidatos).
+    /// La política del runtime bloqueó la planificación.
     PolicyBlocked(Vec<PolicyViolation>),
     /// Error del optimizador al resolver el problema.
     Optimizer(String),
@@ -75,10 +123,10 @@ pub enum PlannedExecution {
         binding: Box<PlanBinding>,
         /// Salida completa del optimizador (incluyendo descartes y explicación).
         outcome: OptimizationOutcome,
-        /// Vista autorizada y filtrada del manifiesto.
+        /// Vista autorizada y filtrada por política y disponibilidad real de adaptadores.
         authorized_view: Box<AuthorizedManifestView>,
     },
-    /// El optimizador se abstuvo explícitamente (no existe estrategia admisible).
+    /// El optimizador se abstuvo explícitamente (no existe estrategia admisible o disponible).
     Abstained {
         /// Informe completo de abstención y rechazos.
         outcome: OptimizationOutcome,
@@ -88,6 +136,7 @@ pub enum PlannedExecution {
 struct TopologicalRun {
     status: ExecutionStatus,
     outputs: BTreeMap<UnitId, UnitExecutionOutput>,
+    attempts: Vec<ExecutionAttempt>,
     notes: Vec<String>,
 }
 
@@ -100,11 +149,11 @@ pub struct ExecutionResult {
     pub execution_mode: ExecutionMode,
     /// Salidas producidas por cada unidad ejecutada.
     pub unit_outputs: BTreeMap<UnitId, UnitExecutionOutput>,
-    /// Registro persistido en `StateStore` (para `explain` y `stats`).
+    /// Registro persistido en `StateStore` (incluyendo `attempts` y totales reales).
     pub record: ExecutionRecord,
 }
 
-/// Orquestador común del runtime de `skillc` (C4.02).
+/// Orquestador común del runtime de `skillc` (C4.03).
 pub struct SkillEngine {
     state_store: StateStore,
     verifiers: RuntimeVerifierRegistry,
@@ -124,7 +173,7 @@ impl std::fmt::Debug for SkillEngine {
 
 impl SkillEngine {
     /// Crea un orquestador con los adaptadores por defecto (`SkillProgramAdapter::unconfigured`,
-    /// `SubprocessAdapter`, `LlmAdapter::new`, `AgentX5Adapter`).
+    /// `SubprocessAdapter::new`, `LlmAdapter::new`, `AgentX5Adapter`).
     #[must_use]
     pub fn new(state_store: StateStore, verifiers: RuntimeVerifierRegistry) -> Self {
         Self {
@@ -132,14 +181,14 @@ impl SkillEngine {
             verifiers,
             adapters: vec![
                 Box::new(SkillProgramAdapter::unconfigured()),
-                Box::new(SubprocessAdapter),
+                Box::new(SubprocessAdapter::new()),
                 Box::new(LlmAdapter::new()),
                 Box::new(AgentX5Adapter),
             ],
         }
     }
 
-    /// Reemplaza la lista de adaptadores (útil para inyectar `C1IsolatedRunner` o `LlmAdapter` con replays).
+    /// Reemplaza la lista de adaptadores (p. ej. `DockerC1RuntimeRunner`, `LocalC1ProgramRunner` o `LlmAdapter`).
     #[must_use]
     pub fn with_adapters(
         state_store: StateStore,
@@ -183,8 +232,8 @@ impl SkillEngine {
         Ok(registered)
     }
 
-    /// Planifica la estrategia óptima admisible para `skill_id` bajo `policy` y `horizon`,
-    /// filtrando ejecutores no autorizados sin rechazar la habilidad si quedan alternativas.
+    /// Planifica la estrategia óptima admisible para `skill_id` bajo `policy`, `horizon` y la
+    /// **disponibilidad efectiva** de los adaptadores y cachés vigentes (C4.03 P1).
     ///
     /// # Errors
     /// Devuelve [`EngineError`] si la habilidad no existe, la política bloquea o el optimizador falla.
@@ -196,25 +245,23 @@ impl SkillEngine {
         horizon: u64,
         external_state: &BTreeMap<String, String>,
     ) -> Result<PlannedExecution, EngineError> {
-        let state = self.state_store.load().map_err(EngineError::State)?;
+        let (state, _) = self
+            .state_store
+            .load_and_sanitize(policy)
+            .map_err(EngineError::State)?;
         let registered = state
             .skills
             .get(skill_id)
             .ok_or_else(|| EngineError::SkillNotRegistered(skill_id.to_string()))?;
-        plan_registered(registered, request, policy, horizon, external_state)
+        let cache = state.caches.get(skill_id);
+        let provider = StaticStateProvider::new(external_state.clone());
+        self.plan_registered(registered, request, policy, horizon, &provider, cache, 0)
     }
 
-    /// Ejecuta `skill_id` de extremo a extremo:
-    /// 1. Carga y sanea las cachés persistentes frente a `policy` (`load_and_sanitize`).
-    /// 2. Re-planifica bajo `policy` y, si se suministró `precomputed_plan`, verifica que no haya
-    ///    quedado obsoleto (`PlanBinding::verify_current`).
-    /// 3. Ejecuta las unidades en orden topológico (`Single`, `Cascade` o `Cached` `X0` con TOCTOU).
-    /// 4. Comprueba los verificadores autorizados del runtime y persiste caché y `ExecutionRecord`.
+    /// Ejecuta `skill_id` con una instantánea estática de estado externo.
     ///
     /// # Errors
-    /// Devuelve [`EngineError`] solo ante fallos estructurales (habilidad inexistente, fallo de E/S
-    /// de estado); los rechazos de plan, abstenciones o fallos de verificación se devuelven en
-    /// [`ExecutionResult`] con su [`ExecutionStatus`] explícito.
+    /// Devuelve [`EngineError`] ante errores estructurales o bloqueo concurrente.
     #[allow(clippy::too_many_arguments)]
     pub fn execute(
         &self,
@@ -226,6 +273,40 @@ impl SkillEngine {
         now_epoch_secs: u64,
         precomputed_plan: Option<&PlanBinding>,
     ) -> Result<ExecutionResult, EngineError> {
+        let provider = StaticStateProvider::new(external_state.clone());
+        self.execute_with_provider(
+            skill_id,
+            request,
+            policy,
+            horizon,
+            &provider,
+            now_epoch_secs,
+            precomputed_plan,
+        )
+    }
+
+    /// Ejecuta `skill_id` serializando ejecuciones mutantes sobre el ámbito de caché (`acquire_execution_lock`)
+    /// y usando un [`ExternalStateProvider`] real para TOCTOU (C4.03 P1).
+    ///
+    /// # Errors
+    /// Devuelve [`EngineError`] ante errores estructurales o bloqueo concurrente (`StateError::Locked`).
+    #[allow(clippy::too_many_arguments)]
+    pub fn execute_with_provider(
+        &self,
+        skill_id: &str,
+        request: &SkillRequest,
+        policy: &RuntimePolicy,
+        horizon: u64,
+        provider: &dyn ExternalStateProvider,
+        now_epoch_secs: u64,
+        precomputed_plan: Option<&PlanBinding>,
+    ) -> Result<ExecutionResult, EngineError> {
+        // Serializar ejecuciones sobre la misma habilidad para evitar sobrescrituras concurrentes de caché
+        let _exec_lock = self
+            .state_store
+            .acquire_execution_lock(skill_id)
+            .map_err(EngineError::State)?;
+
         let (state, _restore_reports) = self
             .state_store
             .load_and_sanitize(policy)
@@ -236,22 +317,31 @@ impl SkillEngine {
             .cloned()
             .ok_or_else(|| EngineError::SkillNotRegistered(skill_id.to_string()))?;
 
-        let planned = plan_registered(&registered, request, policy, horizon, external_state)?;
+        let mut cache = state
+            .caches
+            .get(skill_id)
+            .cloned()
+            .unwrap_or_else(ExactCacheStore::new);
+        cache.sanitize_after_restore(&policy.authorized_verifiers);
+
+        let planned = self.plan_registered(
+            &registered,
+            request,
+            policy,
+            horizon,
+            provider,
+            Some(&cache),
+            now_epoch_secs,
+        )?;
+
         let (binding, authorized_view) = match planned {
             PlannedExecution::Abstained { outcome } => {
-                let record = build_non_exec_record(
+                return self.finish_non_exec(
                     &registered,
                     ExecutionStatus::Abstained,
                     format!("optimizador abstuvo: {:?}", outcome.decision),
                     precomputed_plan,
                 );
-                self.persist_run(record.clone(), None)?;
-                return Ok(ExecutionResult {
-                    status: ExecutionStatus::Abstained,
-                    execution_mode: ExecutionMode::Unconfigured,
-                    unit_outputs: BTreeMap::new(),
-                    record,
-                });
             }
             PlannedExecution::Selected {
                 binding,
@@ -262,28 +352,14 @@ impl SkillEngine {
 
         if let Some(expected_plan) = precomputed_plan {
             if let Err(reason) = expected_plan.verify_current(&binding) {
-                let record = build_non_exec_record(
+                return self.finish_non_exec(
                     &registered,
                     ExecutionStatus::Rejected,
                     format!("plan obsoleto rechazado antes de ejecutar: {reason}"),
                     Some(&binding),
                 );
-                self.persist_run(record.clone(), None)?;
-                return Ok(ExecutionResult {
-                    status: ExecutionStatus::Rejected,
-                    execution_mode: ExecutionMode::Unconfigured,
-                    unit_outputs: BTreeMap::new(),
-                    record,
-                });
             }
         }
-
-        let mut cache = state
-            .caches
-            .get(skill_id)
-            .cloned()
-            .unwrap_or_else(ExactCacheStore::new);
-        cache.sanitize_after_restore(&policy.authorized_verifiers);
 
         let topo_run = self.run_topological_plan(
             &registered,
@@ -291,18 +367,15 @@ impl SkillEngine {
             &binding,
             request,
             policy,
-            external_state,
+            provider,
             now_epoch_secs,
             &mut cache,
         )?;
-        let final_status = topo_run.status;
-        let unit_outputs = topo_run.outputs;
-        let explanation_notes = topo_run.notes;
 
-        let total_tokens: u64 = unit_outputs.values().map(|o| o.tokens_used).sum();
-        let total_cost_usd: f64 = unit_outputs.values().map(|o| o.cost_usd).sum();
-        let latency_ms: u64 = unit_outputs.values().map(|o| o.latency_ms).sum();
-        let execution_mode = dominant_mode(&unit_outputs);
+        let total_tokens: u64 = topo_run.attempts.iter().map(|a| a.tokens_used).sum();
+        let total_cost_usd: f64 = topo_run.attempts.iter().map(|a| a.cost_usd).sum();
+        let latency_ms: u64 = topo_run.attempts.iter().map(|a| a.latency_ms).sum();
+        let execution_mode = dominant_mode(&topo_run.outputs, &topo_run.attempts);
 
         let record = ExecutionRecord {
             run_id: format!(
@@ -311,23 +384,221 @@ impl SkillEngine {
                 now_epoch_secs_fallback(now_epoch_secs)
             ),
             skill_id: skill_id.to_string(),
-            status: final_status,
+            status: topo_run.status,
             execution_mode,
             plan_binding: (*binding).clone(),
             strategies: binding.selected_strategies,
+            attempts: topo_run.attempts,
             total_tokens,
             total_cost_usd,
             latency_ms,
-            explanation: explanation_notes.join("; "),
+            explanation: topo_run.notes.join("; "),
         };
 
         self.persist_run(record.clone(), Some((skill_id.to_string(), cache)))?;
 
         Ok(ExecutionResult {
-            status: final_status,
+            status: topo_run.status,
             execution_mode,
-            unit_outputs,
+            unit_outputs: topo_run.outputs,
             record,
+        })
+    }
+
+    fn finish_non_exec(
+        &self,
+        registered: &RegisteredSkill,
+        status: ExecutionStatus,
+        explanation: String,
+        binding: Option<&PlanBinding>,
+    ) -> Result<ExecutionResult, EngineError> {
+        let record = build_non_exec_record(registered, status, explanation, binding);
+        self.persist_run(record.clone(), None)?;
+        Ok(ExecutionResult {
+            status,
+            execution_mode: ExecutionMode::Unconfigured,
+            unit_outputs: BTreeMap::new(),
+            record,
+        })
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn plan_registered(
+        &self,
+        registered: &RegisteredSkill,
+        request: &SkillRequest,
+        policy: &RuntimePolicy,
+        horizon: u64,
+        provider: &dyn ExternalStateProvider,
+        cache: Option<&ExactCacheStore>,
+        now_epoch_secs: u64,
+    ) -> Result<PlannedExecution, EngineError> {
+        let manifest = &registered.manifest;
+        let policy_view = policy
+            .authorize_and_filter(manifest)
+            .map_err(EngineError::PolicyBlocked)?;
+
+        let semantic_key = request.semantic_sha256().map_err(EngineError::Manifest)?;
+        let observed_all = provider.observe_all();
+
+        let filtered_view = self.filter_by_availability(
+            registered,
+            &policy_view,
+            request,
+            &semantic_key,
+            policy,
+            &observed_all,
+            cache,
+            now_epoch_secs,
+        )?;
+
+        let units: Vec<UnitId> = manifest.units.iter().map(|u| u.id.clone()).collect();
+        let problem = OptimizationProblem {
+            units,
+            horizon: horizon.max(1),
+            min_quality: manifest.default_constraints.min_quality,
+            min_coverage: manifest.default_constraints.min_coverage,
+            max_latency_p95_ms: manifest.default_constraints.max_latency_p95_ms,
+            confidence_z: manifest.default_constraints.confidence_z,
+            required_validity_domain: Some(manifest.validity_domain.clone()),
+            cascades: filtered_view.admissible_cascades.clone(),
+            reuse_specs: filtered_view.admissible_reuse_specs.clone(),
+            interactions: Vec::new(),
+        };
+
+        let outcome = optimize(&filtered_view.registry, &problem)
+            .map_err(|e| EngineError::Optimizer(e.to_string()))?;
+
+        match &outcome.decision {
+            Decision::Abstain(_) => Ok(PlannedExecution::Abstained { outcome }),
+            Decision::Selected(plan) => {
+                let constraints = PlanConstraintsDigestInput {
+                    horizon: problem.horizon,
+                    min_quality: problem.min_quality,
+                    min_coverage: problem.min_coverage,
+                    max_latency_p95_ms: problem.max_latency_p95_ms,
+                    confidence_z: problem.confidence_z,
+                };
+                let ext_sha = hash_external_state(&observed_all)?;
+                let binding = PlanBinding::build(
+                    manifest,
+                    policy,
+                    request,
+                    constraints,
+                    plan.strategy.clone(),
+                    ext_sha,
+                )
+                .map_err(EngineError::Manifest)?;
+                Ok(PlannedExecution::Selected {
+                    binding: Box::new(binding),
+                    outcome,
+                    authorized_view: Box::new(filtered_view),
+                })
+            }
+        }
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn filter_by_availability(
+        &self,
+        registered: &RegisteredSkill,
+        policy_view: &AuthorizedManifestView,
+        request: &SkillRequest,
+        semantic_key: &str,
+        policy: &RuntimePolicy,
+        observed_all: &BTreeMap<String, String>,
+        cache: Option<&ExactCacheStore>,
+        now_epoch_secs: u64,
+    ) -> Result<AuthorizedManifestView, EngineError> {
+        let mut available_ids = BTreeSet::new();
+        let mut cache_hit_backings = BTreeSet::new();
+
+        for mex in &registered.manifest.executors {
+            if !policy_view.admissible_executors.contains(&mex.executor.id) {
+                continue;
+            }
+            if let Some(adapter) = self.adapters.iter().find(|a| a.supports(&mex.adapter)) {
+                if adapter.is_available(
+                    &mex.executor.unit_id,
+                    semantic_key,
+                    &request.request_id,
+                    mex,
+                    policy,
+                ) {
+                    available_ids.insert(mex.executor.id.clone());
+                }
+            }
+        }
+
+        // Distinguir hit de caché válido cuando el backing no está disponible
+        if let Some(store) = cache {
+            let mut probe_store = store.clone();
+            for reuse in &policy_view.admissible_reuse_specs {
+                if available_ids.contains(&reuse.backing_executor) {
+                    continue;
+                }
+                if let Some(unit) = policy_view.registry.unit(&reuse.unit_id) {
+                    let rel_deps = relevant_dep_ids(unit, reuse);
+                    let rel_state = filter_state_map(observed_all, &rel_deps);
+                    if let Ok(ki) = build_validity_key_input(
+                        registered,
+                        unit,
+                        &reuse.backing_executor,
+                        request,
+                        policy,
+                        &BTreeMap::new(),
+                        &rel_state,
+                    ) {
+                        let key_sha = canonical_validity_key(&ki);
+                        if matches!(
+                            probe_store.lookup_and_verify(&key_sha, &rel_state, now_epoch_secs),
+                            LookupResult::Hit { .. }
+                        ) {
+                            cache_hit_backings.insert(reuse.backing_executor.clone());
+                        }
+                    }
+                }
+            }
+        }
+
+        let mut reg = CapabilityRegistry::new();
+        for unit in &registered.manifest.units {
+            reg.register_unit(unit.clone())
+                .map_err(|e| EngineError::Optimizer(e.to_string()))?;
+        }
+        let mut kept_executors = BTreeSet::new();
+        for mex in &registered.manifest.executors {
+            if available_ids.contains(&mex.executor.id)
+                || cache_hit_backings.contains(&mex.executor.id)
+            {
+                reg.register_executor(mex.executor.clone())
+                    .map_err(|e| EngineError::Optimizer(e.to_string()))?;
+                kept_executors.insert(mex.executor.id.clone());
+            }
+        }
+
+        let admissible_cascades = policy_view
+            .admissible_cascades
+            .iter()
+            .filter(|c| available_ids.contains(&c.primary) && available_ids.contains(&c.fallback))
+            .cloned()
+            .collect();
+        let admissible_reuse_specs = policy_view
+            .admissible_reuse_specs
+            .iter()
+            .filter(|r| {
+                available_ids.contains(&r.backing_executor)
+                    || cache_hit_backings.contains(&r.backing_executor)
+            })
+            .cloned()
+            .collect();
+
+        Ok(AuthorizedManifestView {
+            registry: reg,
+            admissible_executors: kept_executors,
+            excluded_executors: policy_view.excluded_executors.clone(),
+            admissible_cascades,
+            admissible_reuse_specs,
         })
     }
 
@@ -339,7 +610,7 @@ impl SkillEngine {
         binding: &PlanBinding,
         request: &SkillRequest,
         policy: &RuntimePolicy,
-        external_state: &BTreeMap<String, String>,
+        provider: &dyn ExternalStateProvider,
         now_epoch_secs: u64,
         cache: &mut ExactCacheStore,
     ) -> Result<TopologicalRun, EngineError> {
@@ -347,11 +618,13 @@ impl SkillEngine {
             .registry
             .topological_order()
             .map_err(|e| EngineError::Optimizer(e.to_string()))?;
+        let semantic_key = request.semantic_sha256().map_err(EngineError::Manifest)?;
 
-        let mut unit_outputs: BTreeMap<UnitId, UnitExecutionOutput> = BTreeMap::new();
+        let mut outputs: BTreeMap<UnitId, UnitExecutionOutput> = BTreeMap::new();
         let mut upstream_payloads: BTreeMap<UnitId, String> = BTreeMap::new();
+        let mut attempts: Vec<ExecutionAttempt> = Vec::new();
         let mut final_status = ExecutionStatus::Completed;
-        let mut explanation_notes = Vec::new();
+        let mut notes = Vec::new();
 
         for unit_id in topo {
             let Some(unit) = authorized_view.registry.unit(&unit_id) else {
@@ -359,7 +632,7 @@ impl SkillEngine {
             };
             let Some(strategy) = binding.selected_strategies.get(&unit_id) else {
                 final_status = ExecutionStatus::Abstained;
-                explanation_notes.push(format!("sin estrategia para unidad '{unit_id}'"));
+                notes.push(format!("sin estrategia para unidad '{unit_id}'"));
                 break;
             };
 
@@ -368,30 +641,33 @@ impl SkillEngine {
                 unit,
                 strategy,
                 request,
+                &semantic_key,
                 policy,
                 &upstream_payloads,
-                external_state,
+                provider,
                 now_epoch_secs,
                 cache,
+                &mut attempts,
             );
 
             match step_res {
                 Ok(out) => {
-                    explanation_notes.extend(out.notes.iter().cloned());
+                    notes.extend(out.notes.iter().cloned());
                     upstream_payloads.insert(unit_id.clone(), out.payload.clone());
-                    unit_outputs.insert(unit_id, out);
+                    outputs.insert(unit_id, out);
                 }
                 Err((status, msg)) => {
                     final_status = status;
-                    explanation_notes.push(msg);
+                    notes.push(msg);
                     break;
                 }
             }
         }
         Ok(TopologicalRun {
             status: final_status,
-            outputs: unit_outputs,
-            notes: explanation_notes,
+            outputs,
+            attempts,
+            notes,
         })
     }
 
@@ -402,77 +678,237 @@ impl SkillEngine {
         unit: &ExecutionUnit,
         strategy: &UnitStrategy,
         request: &SkillRequest,
+        semantic_key: &str,
         policy: &RuntimePolicy,
-        upstream_payloads: &BTreeMap<UnitId, String>,
-        external_state: &BTreeMap<String, String>,
+        all_upstream: &BTreeMap<UnitId, String>,
+        provider: &dyn ExternalStateProvider,
         now_epoch_secs: u64,
         cache: &mut ExactCacheStore,
+        attempts: &mut Vec<ExecutionAttempt>,
     ) -> Result<UnitExecutionOutput, (ExecutionStatus, String)> {
         match strategy {
             UnitStrategy::Single { executor_id } => {
-                let out = self.run_single_executor(
+                let res = self.run_single_executor(
                     registered,
                     unit,
                     executor_id,
                     request,
+                    semantic_key,
                     policy,
-                    upstream_payloads,
-                    external_state,
-                )?;
-                self.verify_payload_against_manifest(&registered.manifest, &out.payload)?;
-                Ok(out)
+                    all_upstream,
+                    provider,
+                );
+                match res {
+                    Ok(out) => {
+                        let ver = self
+                            .verify_payload_against_manifest(&registered.manifest, &out.payload);
+                        let st = if ver.is_ok() {
+                            ExecutionStatus::Completed
+                        } else {
+                            ExecutionStatus::VerificationFailed
+                        };
+                        attempts.push(attempt_from_output(unit, executor_id, "single", st, &out));
+                        ver?;
+                        Ok(out)
+                    }
+                    Err((status, msg)) => {
+                        attempts.push(attempt_from_error(
+                            unit,
+                            executor_id,
+                            "single",
+                            status,
+                            &msg,
+                        ));
+                        Err((status, msg))
+                    }
+                }
             }
             UnitStrategy::Cascade {
                 cascade_id,
                 primary,
                 fallback,
-            } => {
-                let primary_out = self.run_single_executor(
-                    registered,
-                    unit,
-                    primary,
-                    request,
-                    policy,
-                    upstream_payloads,
-                    external_state,
-                );
-                if let Ok(mut out) = primary_out {
-                    if self
-                        .verify_payload_against_manifest(&registered.manifest, &out.payload)
-                        .is_ok()
-                    {
-                        out.notes
-                            .push(format!("cascade:{cascade_id}:resolved_by_primary"));
-                        return Ok(out);
-                    }
-                }
-                let mut fb_out = self.run_single_executor(
-                    registered,
-                    unit,
-                    fallback,
-                    request,
-                    policy,
-                    upstream_payloads,
-                    external_state,
-                )?;
-                self.verify_payload_against_manifest(&registered.manifest, &fb_out.payload)?;
-                fb_out
-                    .notes
-                    .push(format!("cascade:{cascade_id}:escalated_to_fallback"));
-                Ok(fb_out)
-            }
+            } => self.run_cascade_strategy(
+                registered,
+                unit,
+                cascade_id,
+                primary,
+                fallback,
+                request,
+                semantic_key,
+                policy,
+                all_upstream,
+                provider,
+                attempts,
+            ),
             UnitStrategy::Cached { cache_id, backing } => self.run_cached_strategy(
                 registered,
                 unit,
                 cache_id,
                 backing,
                 request,
+                semantic_key,
                 policy,
-                upstream_payloads,
-                external_state,
+                all_upstream,
+                provider,
                 now_epoch_secs,
                 cache,
+                attempts,
             ),
+        }
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn run_cascade_strategy(
+        &self,
+        registered: &RegisteredSkill,
+        unit: &ExecutionUnit,
+        cascade_id: &str,
+        primary: &ExecutorId,
+        fallback: &ExecutorId,
+        request: &SkillRequest,
+        semantic_key: &str,
+        policy: &RuntimePolicy,
+        all_upstream: &BTreeMap<UnitId, String>,
+        provider: &dyn ExternalStateProvider,
+        attempts: &mut Vec<ExecutionAttempt>,
+    ) -> Result<UnitExecutionOutput, (ExecutionStatus, String)> {
+        let primary_may_mutate = registered
+            .manifest
+            .manifest_executor(primary)
+            .is_some_and(executor_may_mutate);
+
+        let primary_res = self.run_single_executor(
+            registered,
+            unit,
+            primary,
+            request,
+            semantic_key,
+            policy,
+            all_upstream,
+            provider,
+        );
+        match primary_res {
+            Ok(mut out) => {
+                if self
+                    .verify_payload_against_manifest(&registered.manifest, &out.payload)
+                    .is_ok()
+                {
+                    out.notes
+                        .push(format!("cascade:{cascade_id}:resolved_by_primary"));
+                    attempts.push(attempt_from_output(
+                        unit,
+                        primary,
+                        "cascade_primary",
+                        ExecutionStatus::Completed,
+                        &out,
+                    ));
+                    return Ok(out);
+                }
+                attempts.push(attempt_from_output(
+                    unit,
+                    primary,
+                    "cascade_primary",
+                    ExecutionStatus::VerificationFailed,
+                    &out,
+                ));
+                if primary_may_mutate {
+                    return Err((
+                        ExecutionStatus::EffectsViolation,
+                        format!(
+                            "cascade:{cascade_id}: no se escala tras posible efecto parcial del primario mutante '{primary}'"
+                        ),
+                    ));
+                }
+            }
+            Err((status, msg)) => {
+                attempts.push(attempt_from_error(
+                    unit,
+                    primary,
+                    "cascade_primary",
+                    status,
+                    &msg,
+                ));
+                if primary_may_mutate {
+                    return Err((
+                        ExecutionStatus::EffectsViolation,
+                        format!(
+                            "cascade:{cascade_id}: no se escala tras fallo de primario mutante '{primary}': {msg}"
+                        ),
+                    ));
+                }
+            }
+        }
+
+        self.run_cascade_fallback(
+            registered,
+            unit,
+            cascade_id,
+            fallback,
+            request,
+            semantic_key,
+            policy,
+            all_upstream,
+            provider,
+            attempts,
+        )
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn run_cascade_fallback(
+        &self,
+        registered: &RegisteredSkill,
+        unit: &ExecutionUnit,
+        cascade_id: &str,
+        fallback: &ExecutorId,
+        request: &SkillRequest,
+        semantic_key: &str,
+        policy: &RuntimePolicy,
+        all_upstream: &BTreeMap<UnitId, String>,
+        provider: &dyn ExternalStateProvider,
+        attempts: &mut Vec<ExecutionAttempt>,
+    ) -> Result<UnitExecutionOutput, (ExecutionStatus, String)> {
+        let fb_res = self.run_single_executor(
+            registered,
+            unit,
+            fallback,
+            request,
+            semantic_key,
+            policy,
+            all_upstream,
+            provider,
+        );
+        match fb_res {
+            Ok(mut fb_out) => {
+                let ver =
+                    self.verify_payload_against_manifest(&registered.manifest, &fb_out.payload);
+                let st = if ver.is_ok() {
+                    ExecutionStatus::Completed
+                } else {
+                    ExecutionStatus::VerificationFailed
+                };
+                fb_out
+                    .notes
+                    .push(format!("cascade:{cascade_id}:escalated_to_fallback"));
+                attempts.push(attempt_from_output(
+                    unit,
+                    fallback,
+                    "cascade_fallback",
+                    st,
+                    &fb_out,
+                ));
+                ver?;
+                Ok(fb_out)
+            }
+            Err((status, msg)) => {
+                attempts.push(attempt_from_error(
+                    unit,
+                    fallback,
+                    "cascade_fallback",
+                    status,
+                    &msg,
+                ));
+                Err((status, msg))
+            }
         }
     }
 
@@ -484,11 +920,13 @@ impl SkillEngine {
         cache_id: &str,
         backing: &ExecutorId,
         request: &SkillRequest,
+        semantic_key: &str,
         policy: &RuntimePolicy,
-        upstream_payloads: &BTreeMap<UnitId, String>,
-        external_state: &BTreeMap<String, String>,
+        all_upstream: &BTreeMap<UnitId, String>,
+        provider: &dyn ExternalStateProvider,
         now_epoch_secs: u64,
         cache: &mut ExactCacheStore,
+        attempts: &mut Vec<ExecutionAttempt>,
     ) -> Result<UnitExecutionOutput, (ExecutionStatus, String)> {
         let reuse_spec: &ReuseSpec = registered
             .manifest
@@ -502,73 +940,147 @@ impl SkillEngine {
                 )
             })?;
 
+        let rel_deps = relevant_dep_ids(unit, reuse_spec);
+        let obs_check = provider.observe(&rel_deps);
+        let allowed_upstream = filter_upstream_for_unit(unit, all_upstream);
+
         let key_input = build_validity_key_input(
             registered,
             unit,
             backing,
             request,
             policy,
-            upstream_payloads,
-            external_state,
+            &allowed_upstream,
+            &obs_check,
         )
         .map_err(|e| (ExecutionStatus::Rejected, e.to_string()))?;
         let key_sha = canonical_validity_key(&key_input);
 
-        if let LookupResult::Hit { payload, snapshot } =
-            cache.lookup_and_verify(&key_sha, external_state, now_epoch_secs)
-        {
-            if cache
-                .reverify_before_commit(&snapshot, external_state)
-                .is_ok()
-            {
-                return Ok(UnitExecutionOutput {
-                    payload,
-                    mode: ExecutionMode::Replayed,
-                    tokens_used: 0,
-                    cost_usd: 0.0,
-                    latency_ms: 0,
-                    cache_hit: true,
-                    notes: vec![format!("x0_cache_hit:{cache_id}")],
-                });
-            }
+        // 1. Consulta en caché + nueva observación real para TOCTOU + re-verificación contractual vigente
+        if let Some(hit_out) = self.try_cache_hit(
+            registered,
+            unit,
+            cache_id,
+            backing,
+            &key_sha,
+            &rel_deps,
+            &obs_check,
+            provider,
+            now_epoch_secs,
+            cache,
+            attempts,
+        ) {
+            return Ok(hit_out);
         }
 
-        // Cache miss -> ejecutar backing, verificar y almacenar en ExactCacheStore
-        let mut out = self.run_single_executor(
+        // 2. Miss (o TOCTOU detectado) -> ejecutar backing, verificar y registrar resultado de insert_verified
+        let backing_res = self.run_single_executor(
             registered,
             unit,
             backing,
             request,
+            semantic_key,
             policy,
-            upstream_payloads,
-            external_state,
-        )?;
-        let receipt = self.verify_payload_against_manifest(&registered.manifest, &out.payload)?;
+            all_upstream,
+            provider,
+        );
+        let mut out = match backing_res {
+            Ok(o) => o,
+            Err((st, msg)) => {
+                attempts.push(attempt_from_error(unit, backing, "cache_backing", st, &msg));
+                return Err((st, msg));
+            }
+        };
+
+        let receipt = match self.verify_payload_against_manifest(&registered.manifest, &out.payload)
+        {
+            Ok(r) => r,
+            Err((st, msg)) => {
+                attempts.push(attempt_from_output(
+                    unit,
+                    backing,
+                    "cache_backing",
+                    st,
+                    &out,
+                ));
+                return Err((st, msg));
+            }
+        };
 
         if let Some(first_receipt) = receipt {
-            let snapshot = SnapshotToken {
-                captured_at_epoch_secs: now_epoch_secs,
-                state_digests: external_state.clone(),
-            };
-            let tracked_targets = unit
-                .info_dependencies
-                .iter()
-                .map(|d| d.target.clone())
-                .collect();
-            let _ = cache.insert_verified(VerifiedInsertRequest {
+            store_cache_entry(
+                cache,
                 unit,
-                contract: &reuse_spec.validity,
-                key_input: &key_input,
-                authorized_permissions: &policy.principal_scope,
-                verification_receipt: first_receipt,
-                payload: out.payload.clone(),
-                snapshot,
-                created_at_epoch_secs: now_epoch_secs,
-                tracked_targets,
-            });
-            out.notes.push(format!("x0_cache_miss_stored:{cache_id}"));
+                reuse_spec,
+                &key_input,
+                policy,
+                first_receipt,
+                &mut out,
+                provider,
+                &rel_deps,
+                now_epoch_secs,
+                cache_id,
+            );
         }
+
+        attempts.push(attempt_from_output(
+            unit,
+            backing,
+            "cache_backing",
+            ExecutionStatus::Completed,
+            &out,
+        ));
         Ok(out)
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn try_cache_hit(
+        &self,
+        registered: &RegisteredSkill,
+        unit: &ExecutionUnit,
+        cache_id: &str,
+        backing: &ExecutorId,
+        key_sha: &str,
+        rel_deps: &BTreeSet<String>,
+        obs_check: &BTreeMap<String, String>,
+        provider: &dyn ExternalStateProvider,
+        now_epoch_secs: u64,
+        cache: &mut ExactCacheStore,
+        attempts: &mut Vec<ExecutionAttempt>,
+    ) -> Option<UnitExecutionOutput> {
+        let LookupResult::Hit {
+            payload,
+            source_mode,
+            snapshot,
+        } = cache.lookup_and_verify(key_sha, obs_check, now_epoch_secs)
+        else {
+            return None;
+        };
+        let obs_use = provider.observe(rel_deps);
+        if cache.reverify_before_commit(&snapshot, &obs_use).is_ok()
+            && self
+                .verify_payload_against_manifest(&registered.manifest, &payload)
+                .is_ok()
+        {
+            let hit_out = UnitExecutionOutput {
+                payload,
+                mode: source_mode,
+                tokens_used: 0,
+                cost_usd: 0.0,
+                latency_ms: 0,
+                cache_hit: true,
+                notes: vec![format!("x0_cache_hit:{cache_id}:origin={source_mode:?}")],
+            };
+            attempts.push(attempt_from_output(
+                unit,
+                backing,
+                "cache_hit",
+                ExecutionStatus::Completed,
+                &hit_out,
+            ));
+            return Some(hit_out);
+        }
+        None
     }
 
     #[allow(clippy::too_many_arguments)]
@@ -578,9 +1090,10 @@ impl SkillEngine {
         unit: &ExecutionUnit,
         executor_id: &ExecutorId,
         request: &SkillRequest,
+        semantic_key: &str,
         policy: &RuntimePolicy,
-        upstream_payloads: &BTreeMap<UnitId, String>,
-        external_state: &BTreeMap<String, String>,
+        all_upstream: &BTreeMap<UnitId, String>,
+        provider: &dyn ExternalStateProvider,
     ) -> Result<UnitExecutionOutput, (ExecutionStatus, String)> {
         let mex = registered
             .manifest
@@ -602,14 +1115,16 @@ impl SkillEngine {
             ));
         };
 
+        let context = materialize_context(unit, mex, request, all_upstream, provider);
+
         let input = UnitExecutionInput {
             skill_dir: &registered.source_dir,
             unit,
             manifest_executor: mex,
             request,
-            upstream_outputs: upstream_payloads,
+            semantic_request_sha256: semantic_key,
+            context,
             policy,
-            external_state,
         };
 
         adapter
@@ -653,61 +1168,213 @@ impl SkillEngine {
     }
 }
 
-fn plan_registered(
-    registered: &RegisteredSkill,
+/// Materializa el [`MaterializedContext`] aplicando `ContextPlan` y filtrando `upstream_outputs`
+/// exclusivamente a las dependencias declaradas en `unit.depends_on` (C4.03 P1).
+#[must_use]
+pub fn materialize_context(
+    unit: &ExecutionUnit,
+    mex: &ManifestExecutor,
     request: &SkillRequest,
-    policy: &RuntimePolicy,
-    horizon: u64,
-    external_state: &BTreeMap<String, String>,
-) -> Result<PlannedExecution, EngineError> {
-    let manifest = &registered.manifest;
-    let authorized_view = policy
-        .authorize_and_filter(manifest)
-        .map_err(EngineError::PolicyBlocked)?;
+    all_upstream: &BTreeMap<UnitId, String>,
+    provider: &dyn ExternalStateProvider,
+) -> MaterializedContext {
+    let included_upstream = filter_upstream_for_unit(unit, all_upstream);
+    let observed_all = provider.observe_all();
 
-    let units: Vec<UnitId> = manifest.units.iter().map(|u| u.id.clone()).collect();
-    let problem = OptimizationProblem {
-        units,
-        horizon: horizon.max(1),
-        min_quality: manifest.default_constraints.min_quality,
-        min_coverage: manifest.default_constraints.min_coverage,
-        max_latency_p95_ms: manifest.default_constraints.max_latency_p95_ms,
-        confidence_z: manifest.default_constraints.confidence_z,
-        required_validity_domain: Some(manifest.validity_domain.clone()),
-        cascades: authorized_view.admissible_cascades.clone(),
-        reuse_specs: authorized_view.admissible_reuse_specs.clone(),
-        interactions: Vec::new(),
+    let Some(plan) = &mex.executor.context_plan else {
+        let unit_deps: BTreeSet<String> = unit
+            .info_dependencies
+            .iter()
+            .map(|d| d.dep_id.clone())
+            .collect();
+        let included_external_state = if unit_deps.is_empty() {
+            observed_all
+        } else {
+            filter_state_map(&observed_all, &unit_deps)
+        };
+        return MaterializedContext {
+            plan_id: None,
+            included_inputs: request.input_json.clone(),
+            included_external_state,
+            included_upstream,
+            omitted_keys: Vec::new(),
+        };
     };
 
-    let outcome = optimize(&authorized_view.registry, &problem)
-        .map_err(|e| EngineError::Optimizer(e.to_string()))?;
-
-    match &outcome.decision {
-        Decision::Abstain(_) => Ok(PlannedExecution::Abstained { outcome }),
-        Decision::Selected(plan) => {
-            let constraints = PlanConstraintsDigestInput {
-                horizon: problem.horizon,
-                min_quality: problem.min_quality,
-                min_coverage: problem.min_coverage,
-                max_latency_p95_ms: problem.max_latency_p95_ms,
-                confidence_z: problem.confidence_z,
-            };
-            let ext_sha = hash_external_state(external_state)?;
-            let binding = PlanBinding::build(
-                manifest,
-                policy,
-                request,
-                constraints,
-                plan.strategy.clone(),
-                ext_sha,
-            )
-            .map_err(EngineError::Manifest)?;
-            Ok(PlannedExecution::Selected {
-                binding: Box::new(binding),
-                outcome,
-                authorized_view: Box::new(authorized_view),
-            })
+    let mut allowed_deps: BTreeSet<String> = plan.included_deps.iter().cloned().collect();
+    for dep in &unit.info_dependencies {
+        if dep.class == ContextClass::Mandatory {
+            allowed_deps.insert(dep.dep_id.clone());
         }
+    }
+    let excluded_set: BTreeSet<&str> = plan.excluded_deps.iter().map(String::as_str).collect();
+
+    let mut included_external_state = BTreeMap::new();
+    let mut omitted_keys = Vec::new();
+    for (k, v) in &observed_all {
+        if excluded_set.contains(k.as_str()) || !allowed_deps.contains(k) {
+            omitted_keys.push(k.clone());
+        } else {
+            included_external_state.insert(k.clone(), v.clone());
+        }
+    }
+
+    let included_inputs = match &request.input_json {
+        Value::Object(map) => {
+            let mut filtered = serde_json::Map::new();
+            for (k, v) in map {
+                let prefixed = format!("input.{k}");
+                if excluded_set.contains(k.as_str()) || excluded_set.contains(prefixed.as_str()) {
+                    omitted_keys.push(prefixed);
+                } else {
+                    filtered.insert(k.clone(), v.clone());
+                }
+            }
+            Value::Object(filtered)
+        }
+        other => other.clone(),
+    };
+
+    MaterializedContext {
+        plan_id: Some(plan.id.clone()),
+        included_inputs,
+        included_external_state,
+        included_upstream,
+        omitted_keys,
+    }
+}
+
+#[allow(clippy::too_many_arguments)]
+fn store_cache_entry(
+    cache: &mut ExactCacheStore,
+    unit: &ExecutionUnit,
+    reuse_spec: &ReuseSpec,
+    key_input: &ValidityKeyInput,
+    policy: &RuntimePolicy,
+    receipt: ContractVerificationReceipt,
+    out: &mut UnitExecutionOutput,
+    provider: &dyn ExternalStateProvider,
+    rel_deps: &BTreeSet<String>,
+    now_epoch_secs: u64,
+    cache_id: &str,
+) {
+    let obs_commit = provider.observe(rel_deps);
+    let snapshot = SnapshotToken {
+        captured_at_epoch_secs: now_epoch_secs,
+        state_digests: obs_commit,
+    };
+    let tracked_targets = unit
+        .info_dependencies
+        .iter()
+        .map(|d| d.target.clone())
+        .collect();
+    match cache.insert_verified(VerifiedInsertRequest {
+        unit,
+        contract: &reuse_spec.validity,
+        key_input,
+        authorized_permissions: &policy.principal_scope,
+        verification_receipt: receipt,
+        payload: out.payload.clone(),
+        source_mode: out.mode,
+        snapshot,
+        created_at_epoch_secs: now_epoch_secs,
+        tracked_targets,
+    }) {
+        Ok(_) => out.notes.push(format!("x0_cache_miss_stored:{cache_id}")),
+        Err(rej) => out
+            .notes
+            .push(format!("x0_cache_store_rejected:{cache_id}:{rej:?}")),
+    }
+}
+
+fn filter_upstream_for_unit(
+    unit: &ExecutionUnit,
+    all_upstream: &BTreeMap<UnitId, String>,
+) -> BTreeMap<UnitId, String> {
+    unit.depends_on
+        .iter()
+        .filter_map(|dep_id| {
+            all_upstream
+                .get(dep_id)
+                .map(|v| (dep_id.clone(), v.clone()))
+        })
+        .collect()
+}
+
+fn relevant_dep_ids(unit: &ExecutionUnit, reuse_spec: &ReuseSpec) -> BTreeSet<String> {
+    let mut ids: BTreeSet<String> = unit
+        .info_dependencies
+        .iter()
+        .filter(|d| d.class != ContextClass::Redundant)
+        .map(|d| d.dep_id.clone())
+        .collect();
+    for k in &reuse_spec.validity.key_deps {
+        ids.insert(k.clone());
+    }
+    ids
+}
+
+fn filter_state_map(
+    state: &BTreeMap<String, String>,
+    keys: &BTreeSet<String>,
+) -> BTreeMap<String, String> {
+    keys.iter()
+        .filter_map(|k| state.get(k).map(|v| (k.clone(), v.clone())))
+        .collect()
+}
+
+fn executor_may_mutate(mex: &ManifestExecutor) -> bool {
+    mex.executor.profile.effects_potential.iter().any(|e| {
+        matches!(
+            e,
+            Effect::WriteOutput
+                | Effect::ModifyInput
+                | Effect::ModifyAux
+                | Effect::Env
+                | Effect::Unknown
+        )
+    })
+}
+
+fn attempt_from_output(
+    unit: &ExecutionUnit,
+    executor_id: &ExecutorId,
+    role: &str,
+    status: ExecutionStatus,
+    out: &UnitExecutionOutput,
+) -> ExecutionAttempt {
+    ExecutionAttempt {
+        unit_id: unit.id.clone(),
+        executor_id: executor_id.clone(),
+        role: role.to_string(),
+        mode: out.mode,
+        status,
+        tokens_used: out.tokens_used,
+        cost_usd: out.cost_usd,
+        latency_ms: out.latency_ms,
+        cache_hit: out.cache_hit,
+        note: out.notes.join("; "),
+    }
+}
+
+fn attempt_from_error(
+    unit: &ExecutionUnit,
+    executor_id: &ExecutorId,
+    role: &str,
+    status: ExecutionStatus,
+    msg: &str,
+) -> ExecutionAttempt {
+    ExecutionAttempt {
+        unit_id: unit.id.clone(),
+        executor_id: executor_id.clone(),
+        role: role.to_string(),
+        mode: ExecutionMode::Unconfigured,
+        status,
+        tokens_used: 0,
+        cost_usd: 0.0,
+        latency_ms: 0,
+        cache_hit: false,
+        note: msg.to_string(),
     }
 }
 
@@ -723,39 +1390,47 @@ fn build_validity_key_input(
     backing: &ExecutorId,
     request: &SkillRequest,
     policy: &RuntimePolicy,
-    upstream_payloads: &BTreeMap<UnitId, String>,
-    external_state: &BTreeMap<String, String>,
+    allowed_upstream: &BTreeMap<UnitId, String>,
+    relevant_external_state: &BTreeMap<String, String>,
 ) -> Result<ValidityKeyInput, ManifestError> {
-    let req_sha = request.canonical_sha256()?;
+    let sem_sha = request.semantic_sha256()?;
     let mex = registered
         .manifest
         .manifest_executor(backing)
         .ok_or_else(|| ManifestError::Structural(format!("backing '{backing}' inexistente")))?;
 
     let mut upstream_digests = BTreeMap::new();
-    for (u, p) in upstream_payloads {
+    for (u, p) in allowed_upstream {
         upstream_digests.insert(u.as_str().to_string(), sha256::hex(p.as_bytes()));
+    }
+
+    let mut versions = BTreeMap::from([
+        (
+            "manifest_sha256".to_string(),
+            registered.manifest_sha256.clone(),
+        ),
+        (
+            "executor_version".to_string(),
+            mex.executor.profile.version.clone(),
+        ),
+        (
+            "skill_md_sha256".to_string(),
+            registered.manifest.skill_md_sha256.clone(),
+        ),
+    ]);
+    if let Some(plan) = &mex.executor.context_plan {
+        let plan_bytes =
+            serde_json::to_vec(plan).map_err(|e| ManifestError::Structural(e.to_string()))?;
+        versions.insert("context_plan_id".to_string(), plan.id.clone());
+        versions.insert("context_plan_sha256".to_string(), sha256::hex(&plan_bytes));
     }
 
     Ok(ValidityKeyInput {
         unit_id: unit.id.clone(),
         executor_id: backing.clone(),
-        inputs: BTreeMap::from([("request_sha256".to_string(), req_sha)]),
-        versions: BTreeMap::from([
-            (
-                "manifest_sha256".to_string(),
-                registered.manifest_sha256.clone(),
-            ),
-            (
-                "executor_version".to_string(),
-                mex.executor.profile.version.clone(),
-            ),
-            (
-                "skill_md_sha256".to_string(),
-                registered.manifest.skill_md_sha256.clone(),
-            ),
-        ]),
-        external_state: external_state.clone(),
+        inputs: BTreeMap::from([("semantic_request_sha256".to_string(), sem_sha)]),
+        versions,
+        external_state: relevant_external_state.clone(),
         permissions: policy.principal_scope.clone(),
         config: BTreeMap::from([("policy_sha256".to_string(), policy.canonical_sha256()?)]),
         dependencies: upstream_digests,
@@ -777,11 +1452,13 @@ const fn adapter_err_to_status(err: &AdapterError) -> ExecutionStatus {
     }
 }
 
-fn dominant_mode(outputs: &BTreeMap<UnitId, UnitExecutionOutput>) -> ExecutionMode {
-    if outputs.is_empty() {
-        return ExecutionMode::Unconfigured;
-    }
-    if outputs.values().any(|o| o.mode == ExecutionMode::Simulated) {
+fn dominant_mode(
+    outputs: &BTreeMap<UnitId, UnitExecutionOutput>,
+    attempts: &[ExecutionAttempt],
+) -> ExecutionMode {
+    if outputs.values().any(|o| o.mode == ExecutionMode::Simulated)
+        || attempts.iter().any(|a| a.mode == ExecutionMode::Simulated)
+    {
         return ExecutionMode::Simulated;
     }
     if outputs.values().any(|o| o.mode == ExecutionMode::Real) {
@@ -830,6 +1507,7 @@ fn build_non_exec_record(
         execution_mode: ExecutionMode::Unconfigured,
         strategies: plan_binding.selected_strategies.clone(),
         plan_binding,
+        attempts: Vec::new(),
         total_tokens: 0,
         total_cost_usd: 0.0,
         latency_ms: 0,

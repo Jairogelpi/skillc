@@ -4,6 +4,7 @@ use std::collections::{BTreeMap, BTreeSet, VecDeque};
 
 use serde::{Deserialize, Serialize};
 
+use crate::manifest::ExecutionMode;
 use crate::registry::{ExecutionUnit, UnitId};
 
 use super::contract::{
@@ -127,6 +128,9 @@ pub struct CacheEntry {
     /// Verificador autorizado del runtime que emitió el testigo contractual (C4.01-R1 F).
     #[serde(default)]
     pub verifier_id: String,
+    /// Procedencia original de ejecución (`Real`, `Simulated`, `Replayed`, `Unconfigured`; C4.03).
+    #[serde(default)]
+    pub source_mode: ExecutionMode,
     /// Instantánea de huellas en el momento de creación.
     pub snapshot: SnapshotToken,
     /// Instante de creación (segundos Unix).
@@ -287,6 +291,8 @@ pub struct VerifiedInsertRequest<'a> {
     pub verification_receipt: ContractVerificationReceipt,
     /// Resultado serializado verificado.
     pub payload: String,
+    /// Procedencia original del resultado (`Real`, `Simulated`, `Replayed`, `Unconfigured`).
+    pub source_mode: ExecutionMode,
     /// Instantánea completa de huellas de todas las dependencias obligatorias.
     pub snapshot: SnapshotToken,
     /// Instante de creación (segundos Unix).
@@ -302,6 +308,8 @@ pub enum LookupResult {
     Hit {
         /// Resultado almacenado.
         payload: String,
+        /// Procedencia original de ejecución del resultado almacenado (C4.03).
+        source_mode: ExecutionMode,
         /// Instantánea asociada para recomprobación TOCTOU antes de aplicar efectos.
         snapshot: SnapshotToken,
     },
@@ -469,6 +477,7 @@ impl ExactCacheStore {
             payload: req.payload,
             payload_sha256: actual_digest,
             verifier_id: req.verification_receipt.verifier_id().to_string(),
+            source_mode: req.source_mode,
             snapshot: req.snapshot,
             created_at_epoch_secs: req.created_at_epoch_secs,
             max_age_secs: req.contract.max_age_secs,
@@ -639,6 +648,7 @@ impl ExactCacheStore {
                 let entry = &self.entries[key];
                 LookupResult::Hit {
                     payload: entry.payload.clone(),
+                    source_mode: entry.source_mode,
                     snapshot: entry.snapshot.clone(),
                 }
             }

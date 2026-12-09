@@ -1070,7 +1070,41 @@ pub struct SkillRequest {
 }
 
 impl SkillRequest {
-    /// Calcula la huella SHA-256 canónica de la petición incluyendo el **contenido real** de todos
+    /// Calcula la huella SHA-256 semántica de la petición (entradas JSON, contenido real de
+    /// ficheros, ámbito de permisos y texto), excluyendo `request_id` para permitir reutilización
+    /// entre invocaciones semánticamente equivalentes (C4.03).
+    ///
+    /// # Errors
+    /// Devuelve [`ManifestError::Io`] si no puede leer algún fichero de entrada o
+    /// [`ManifestError::Structural`] si falla la serialización.
+    pub fn semantic_sha256(&self) -> Result<String, ManifestError> {
+        #[derive(Serialize)]
+        struct SemanticRequest<'a> {
+            input_json: &'a Value,
+            file_digests: BTreeMap<String, String>,
+            principal_scope: &'a BTreeMap<String, String>,
+            raw_text: &'a Option<String>,
+        }
+
+        let mut file_digests = BTreeMap::new();
+        for (name, path) in &self.files {
+            let bytes = fs::read(path)
+                .map_err(|e| ManifestError::Io(format!("{}: {e}", path.display())))?;
+            file_digests.insert(name.clone(), sha256::hex(&bytes));
+        }
+
+        let semantic = SemanticRequest {
+            input_json: &self.input_json,
+            file_digests,
+            principal_scope: &self.principal_scope,
+            raw_text: &self.raw_text,
+        };
+        let bytes =
+            serde_json::to_vec(&semantic).map_err(|e| ManifestError::Structural(e.to_string()))?;
+        Ok(sha256::hex(&bytes))
+    }
+
+    /// Calcula la huella SHA-256 canónica de la petición incluyendo `request_id` y el **contenido real** de todos
     /// los ficheros en `self.files` (no solo sus rutas; C4.01-R1 D).
     ///
     /// # Errors

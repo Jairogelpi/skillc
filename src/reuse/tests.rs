@@ -253,6 +253,7 @@ fn insert_verified_rejects_empty_snapshot_unverified_result_and_wrong_permission
         authorized_permissions: &auth_perms,
         verification_receipt: rogue_receipt,
         payload: "p".to_string(),
+        source_mode: crate::manifest::ExecutionMode::Real,
         snapshot: full_snap.clone(),
         created_at_epoch_secs: 100,
         tracked_targets: Vec::new(),
@@ -272,6 +273,7 @@ fn insert_verified_rejects_empty_snapshot_unverified_result_and_wrong_permission
         authorized_permissions: &auth_perms,
         verification_receipt: vreg.verify("test_verifier", "other").expect("other"),
         payload: "p".to_string(),
+        source_mode: crate::manifest::ExecutionMode::Real,
         snapshot: full_snap.clone(),
         created_at_epoch_secs: 100,
         tracked_targets: Vec::new(),
@@ -286,6 +288,7 @@ fn insert_verified_rejects_empty_snapshot_unverified_result_and_wrong_permission
         authorized_permissions: &auth_perms,
         verification_receipt: receipt.clone(),
         payload: "p".to_string(),
+        source_mode: crate::manifest::ExecutionMode::Real,
         snapshot: SnapshotToken {
             captured_at_epoch_secs: 100,
             state_digests: BTreeMap::new(),
@@ -307,6 +310,7 @@ fn insert_verified_rejects_empty_snapshot_unverified_result_and_wrong_permission
         authorized_permissions: &wrong_perms,
         verification_receipt: receipt,
         payload: "p".to_string(),
+        source_mode: crate::manifest::ExecutionMode::Real,
         snapshot: full_snap,
         created_at_epoch_secs: 100,
         tracked_targets: Vec::new(),
@@ -340,6 +344,7 @@ fn negative_lookup_and_existence_set_invalidate_when_missing_record_appears() {
             authorized_permissions: &auth_perms,
             verification_receipt: vreg.verify("test_verifier", "authorized:V-001").expect("v"),
             payload: "authorized:V-001".to_string(),
+            source_mode: crate::manifest::ExecutionMode::Real,
             snapshot: snap.clone(),
             created_at_epoch_secs: 100,
             tracked_targets: vec![DependencyTarget::RecordKey {
@@ -357,6 +362,7 @@ fn negative_lookup_and_existence_set_invalidate_when_missing_record_appears() {
             authorized_permissions: &auth_perms,
             verification_receipt: vreg.verify("test_verifier", "not_found:V-003").expect("v"),
             payload: "not_found:V-003".to_string(),
+            source_mode: crate::manifest::ExecutionMode::Real,
             snapshot: snap.clone(),
             created_at_epoch_secs: 100,
             tracked_targets: vec![DependencyTarget::NegativeLookup {
@@ -374,6 +380,7 @@ fn negative_lookup_and_existence_set_invalidate_when_missing_record_appears() {
             authorized_permissions: &auth_perms,
             verification_receipt: vreg.verify("test_verifier", "count:2").expect("v"),
             payload: "count:2".to_string(),
+            source_mode: crate::manifest::ExecutionMode::Real,
             snapshot: snap,
             created_at_epoch_secs: 100,
             tracked_targets: vec![DependencyTarget::ExistenceSet {
@@ -435,6 +442,7 @@ fn clock_skew_toctou_and_transitive_dag_invalidation_are_fail_closed() {
             authorized_permissions: &auth_perms,
             verification_receipt: receipt,
             payload,
+            source_mode: crate::manifest::ExecutionMode::Real,
             snapshot: snap_t0.clone(),
             created_at_epoch_secs: 1000,
             tracked_targets: vec![DependencyTarget::RecordKey {

@@ -12,7 +12,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::manifest::{ExecutionMode, ExecutionStatus, PlanBinding, RuntimePolicy, SkillManifest};
 use crate::optimizer::UnitStrategy;
-use crate::registry::UnitId;
+use crate::registry::{ExecutorId, UnitId};
 use crate::reuse::{ExactCacheStore, RestoreReport};
 
 /// Versión actual del esquema persistido en `.skillc/`.
@@ -125,6 +125,31 @@ pub struct RegisteredSkill {
     pub manifest: SkillManifest,
 }
 
+/// Registro de un intento individual de ejecución (incluidos primarios rechazados y fallbacks; C4.03).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct ExecutionAttempt {
+    /// Unidad ejecutada.
+    pub unit_id: UnitId,
+    /// Ejecutor invocado en este intento.
+    pub executor_id: ExecutorId,
+    /// Papel del intento (`single`, `cascade_primary`, `cascade_fallback`, `cache_hit`, `cache_backing`).
+    pub role: String,
+    /// Modo real de ejecución del intento (`Real`, `Simulated`, `Replayed`, `Unconfigured`).
+    pub mode: ExecutionMode,
+    /// Resultado de este intento concreto.
+    pub status: ExecutionStatus,
+    /// Tokens incurridos en este intento.
+    pub tokens_used: u64,
+    /// Coste en USD incurrido en este intento.
+    pub cost_usd: f64,
+    /// Latencia medida en milisegundos.
+    pub latency_ms: u64,
+    /// Indica si este intento fue un acierto de caché `X0`.
+    pub cache_hit: bool,
+    /// Nota diagnóstica del intento.
+    pub note: String,
+}
+
 /// Registro persistente de una ejecución (`skillc execute`) para `explain` y `stats`.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct ExecutionRecord {
@@ -140,11 +165,14 @@ pub struct ExecutionRecord {
     pub plan_binding: PlanBinding,
     /// Estrategia elegida por unidad.
     pub strategies: BTreeMap<UnitId, UnitStrategy>,
-    /// Tokens reales consumidos.
+    /// Contabilidad detallada por intento (incluidos intentos fallidos, rechazados y escalados).
+    #[serde(default)]
+    pub attempts: Vec<ExecutionAttempt>,
+    /// Tokens reales acumulados de todos los intentos.
     pub total_tokens: u64,
-    /// Coste real en USD.
+    /// Coste real acumulado en USD de todos los intentos.
     pub total_cost_usd: f64,
-    /// Latencia total en milisegundos.
+    /// Latencia total acumulada en milisegundos.
     pub latency_ms: u64,
     /// Resumen explicable de decisiones o abstenciones.
     pub explanation: String,
@@ -225,12 +253,36 @@ pub struct StateStore {
 
 impl StateStore {
     /// Crea un gestor de estado apuntando a `state_dir` (p. ej. `.skillc`).
+    ///
+    /// Por seguridad (C4.03), la recuperación automática de bloqueos basada únicamente en antigüedad
+    /// está **desactivada por defecto** (`None`), para evitar robar un `.lock` de un proceso aún vivo.
     #[must_use]
     pub fn new(state_dir: impl Into<PathBuf>) -> Self {
         Self {
             state_dir: state_dir.into(),
-            stale_lock_timeout_secs: Some(DEFAULT_STALE_LOCK_TIMEOUT_SECS),
+            stale_lock_timeout_secs: None,
         }
+    }
+
+    /// Adquiere un bloqueo de ejecución exclusivo para `skill_id`, serializando ejecuciones
+    /// mutantes sobre el mismo ámbito de caché para evitar sobrescrituras concurrentes (C4.03).
+    ///
+    /// # Errors
+    /// Devuelve [`StateError::Locked`] si ya hay una ejecución en curso para `skill_id`.
+    pub fn acquire_execution_lock(&self, skill_id: &str) -> Result<StateLock, StateError> {
+        fs::create_dir_all(&self.state_dir).map_err(|e| StateError::Io(e.to_string()))?;
+        let safe_id: String = skill_id
+            .chars()
+            .map(|c| {
+                if c.is_ascii_alphanumeric() || c == '-' || c == '_' {
+                    c
+                } else {
+                    '_'
+                }
+            })
+            .collect();
+        let lock_path = self.state_dir.join(format!(".exec.{safe_id}.lock"));
+        StateLock::try_create(&lock_path)
     }
 
     /// Configura el tiempo (segundos) tras el cual un `.lock` abandonado puede recuperarse.
@@ -497,6 +549,7 @@ mod tests {
                 authorized_permissions: &authorized_permissions,
                 verification_receipt: receipt,
                 payload: "payload_ok".to_string(),
+                source_mode: ExecutionMode::Real,
                 snapshot: snapshot.clone(),
                 created_at_epoch_secs: 100,
                 tracked_targets: vec![
@@ -542,6 +595,7 @@ mod tests {
                     executor_id: eid("x3"),
                 },
             )]),
+            attempts: Vec::new(),
             total_tokens: 120,
             total_cost_usd: 0.0002,
             latency_ms: 45,
@@ -615,7 +669,23 @@ mod tests {
         assert!(!orphan_tmp.exists());
         assert_eq!(store.load().expect("load").runs.len(), 1);
 
-        // En cambio, un bloqueo fresco NO debe robarse
+        // En cambio, StateStore::new() por defecto NO roba bloqueos por antigüedad (C4.03 P1)
+        let default_store = StateStore::new(&dir);
+        fs::write(
+            dir.join(".lock"),
+            format!(
+                "pid=999999\ncreated_at={}\n",
+                now_epoch_secs().saturating_sub(1000)
+            ),
+        )
+        .expect("write old lock");
+        let err_default = default_store
+            .update(|st| st.runs.push(sample_run("must-not-steal")))
+            .expect_err("por defecto no debe robar bloqueos por antigüedad");
+        assert!(matches!(err_default, StateError::Locked(_)));
+        let _ = fs::remove_file(dir.join(".lock"));
+
+        // Un bloqueo fresco tampoco debe robarse aunque haya timeout explícito
         let _active_lock = StateLock::acquire(&dir).expect("active lock");
         let err = store
             .update(|st| st.runs.push(sample_run("blocked")))

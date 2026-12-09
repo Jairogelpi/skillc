@@ -139,6 +139,7 @@ fn main() {
                         authorized_permissions: &perms_a,
                         verification_receipt: receipt,
                         payload,
+                        source_mode: skillc::manifest::ExecutionMode::Simulated,
                         snapshot: SnapshotToken {
                             captured_at_epoch_secs: now_t + i,
                             state_digests: state.clone(),
@@ -209,6 +210,7 @@ fn main() {
                         authorized_permissions: &perms_a,
                         verification_receipt: receipt,
                         payload,
+                        source_mode: skillc::manifest::ExecutionMode::Simulated,
                         snapshot: SnapshotToken {
                             captured_at_epoch_secs: now_t + 40 + i,
                             state_digests: state.clone(),
