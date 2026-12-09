@@ -1,0 +1,117 @@
+{
+  "dev_q01": [
+    "eid_13fdff84"
+  ],
+  "dev_q02": [
+    "eid_5318af37",
+    "eid_e0273792"
+  ],
+  "dev_q03": [
+    "eid_e42b000f"
+  ],
+  "dev_q04": [
+    "eid_ec5cb5c2"
+  ],
+  "dev_q05": [
+    "eid_15cf6612",
+    "eid_1faba5d2",
+    "eid_3adf7b8a",
+    "eid_3c2f2069",
+    "eid_4e8b2cdc",
+    "eid_50da4819",
+    "eid_51f50b3a",
+    "eid_55db4c6f",
+    "eid_6936f36d",
+    "eid_6a7cba73",
+    "eid_6b76916e",
+    "eid_6e2f3e2b",
+    "eid_71bfb0a9",
+    "eid_9da87309",
+    "eid_f95e63d8"
+  ],
+  "dev_q06": [
+    "eid_131494b8",
+    "eid_16935c12",
+    "eid_1e7c8290",
+    "eid_272ed674",
+    "eid_294dc39d",
+    "eid_63ea0ec4",
+    "eid_76d9cb07",
+    "eid_782010a4",
+    "eid_839e5084",
+    "eid_84600d40",
+    "eid_97d7392d",
+    "eid_9c876927",
+    "eid_a88ee967",
+    "eid_b7a6e7f9",
+    "eid_bd791efc",
+    "eid_ec5cb5c2"
+  ],
+  "dev_q07": [
+    "eid_0d55ede9",
+    "eid_0ea67e63",
+    "eid_1e9356f5",
+    "eid_24dbff62",
+    "eid_284b912c",
+    "eid_2d72674d",
+    "eid_3f4b2681",
+    "eid_40589c87",
+    "eid_4f30e22e",
+    "eid_55f01e31",
+    "eid_5af96a7d",
+    "eid_8bab7c9d",
+    "eid_8df92d08",
+    "eid_99835861",
+    "eid_b48f959b",
+    "eid_c39dc658",
+    "eid_c3f3eff2",
+    "eid_ccd7c214",
+    "eid_eba4d825",
+    "eid_f6ae6dd8"
+  ],
+  "dev_q08": [
+    "eid_439a052b",
+    "eid_6d14c4ec",
+    "eid_82e9fcef",
+    "eid_9a9cf08a",
+    "eid_fa16fefb"
+  ],
+  "dev_q09": [
+    "eid_2347b567",
+    "eid_7d27f1fd",
+    "eid_8c71a7a9",
+    "eid_91523bad",
+    "eid_b67edbb4",
+    "eid_c9c3d8d5",
+    "eid_df282afb",
+    "eid_e42b000f",
+    "eid_edf6a3fc"
+  ],
+  "dev_q10": [
+    "eid_3a0795f3",
+    "eid_5636d3f5",
+    "eid_9a7b2132",
+    "eid_c38fb1b4",
+    "eid_fc0f17c3"
+  ],
+  "dev_q11": [],
+  "dev_q12": [
+    "https://smartsearchforslack.com/demo",
+    "https://slacksense.com/demo",
+    "https://insightbotforslack.com/demo"
+  ],
+  "dev_q13": [],
+  "dev_q14": [
+    "https://chatbrief.com/demo",
+    "https://threaddigest.com/demo",
+    "https://github.com/pallets/flask/pull/3420",
+    "https://convoclip.com/demo"
+  ],
+  "dev_q15": [
+    "https://www.insightgraphai.com/demo",
+    "https://www.smartvizai.com/demo",
+    "https://www.datavisionpro.com/demo",
+    "https://github.com/apache/spark/pull/3856",
+    "https://github.com/salesforce/VizForce/pull/21"
+  ]
+}

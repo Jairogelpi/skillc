@@ -198,6 +198,10 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
   - `experiments/c3/{prepare_pilot.py,run_pilot.py}`, partición congelada `experiments/c3/evaluation/split.json`,
     referencias `dev_pilot_references.json` e informe `docs/research/C3.03-pilot-results.md` (`compiled_ctx` vs.
     `standard_tfidf`: −90,4 % tokens, −88,5 % coste, 3/3 vs. 0/3).
+- C3.03 completo en `dev` (0,9616 USD adicionales; total C3.03 = 1,0061 USD):
+  - `RuntimeVerifierRegistry` en `src/reuse/store.rs` (verificadores autorizados por runtime, 93/93 tests);
+  - `experiments/c3/{build_dev_benchmark.py,profile_dev.py,run_b2_dev.py,regen_b2_equal.py,run_optimizer_matrix.py}`;
+  - resultados completos en `docs/research/C3.03-dev-profiling-results.md` (`holdout` intacto para C3.04).
 
 ### Changed
 

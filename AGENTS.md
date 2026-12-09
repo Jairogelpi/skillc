@@ -93,7 +93,7 @@ Reorganizada el 2026-12-07 para empezar por trazas reales antes de seguir diseñ
 | **C3.00** | **Arquitectura de Context Compiler y Reuse Engine** ([documento](docs/research/C3.00-context-reuse-architecture.md)) | **Aprobado con 6 correcciones (2026-12-09, 0 USD)**: completitud explícita de dependencias, búsquedas negativas/conjuntos, protección TOCTOU, calidad condicionada a *hits*/*misses*, redundancia estructural vs. empírica y dependencia temporal de $h$ |
 | **C3.01** | **Selección de tarea e implementación genérica en Rust** ([informe](docs/research/C3.01-task-and-reuse-engine.md)) | **Aprobado como prototipo (0 USD)**: `enterprise-information-search` seleccionada; corregidos en Rust 7 puntos antes de C3.02 (`insert_verified`, invalidación transitiva en DAG, reloj/TTL, `stale_risk` no anulado por `Enforced`, `NetworkReusePolicy`, validación estructural de `ContextPlan` y pruebas adversariales) |
 | **C3.02** | **Prerregistro experimental en `enterprise-information-search`** ([prerregistro](docs/research/C3.02-preregistration.md)) | **Aprobado conceptualmente (0 USD)**: GO condicionado para piloto de 0,10 USD |
-| **C3.03** | **Piloto en `dev` y perfilado** ([piloto](docs/research/C3.03-pilot-results.md)) | **Piloto completado (0,0445 USD de 0,10 USD)**: `ContractVerificationReceipt` añadido (93/93 tests); `split.json` 15/15 congelado; `compiled_ctx` vs `standard_tfidf` logra **−90,4 % tokens** (`38 655 → 3 700`), **−88,5 % coste**, **−41,7 % latencia** y **3/3** frente a **0/3**. Detenido a la espera de autorización para el perfilado completo en `dev` (tope revisado 2,50 USD) |
+| **C3.03** | **Piloto y perfilado completo en `dev`** ([piloto](docs/research/C3.03-pilot-results.md), [resultados .03](docs/research/C3.03-dev-profiling-results.md)) | **Completado en `dev` (1,0061 USD de 1,40 USD; detenido antes de C3.04)**: `RuntimeVerifierRegistry` (93/93 tests); 15 consultas variadas en `dev` (`B2-plain` 4/15, `B2-equal` 2/15, `X3_std` 6/15, `X3_struct` 5/15, `X3_compiled` **8/15** F1=0,820 −86,2 % tokens, `X4_compiled` **9/15** F1=0,833); `skillc-optimize` cambia entre `Abstain`, `single:x3_haiku_compiled`, `cached:x0_haiku_cmp` y `cached:x0_sonnet_cmp`. `holdout` intacto; 1,20 USD reservados para C3.04 |
 
 **Hoja de ruta posterior a E1** (actualizada 2026-12-09 para priorizar integración y automatización hacia producto):
 
@@ -1187,3 +1187,13 @@ Añade las entradas nuevas al final, con fecha (AAAA-MM-DD), qué se hizo y por 
     distractores léxicos) a **3/3** (`F1 = 1,000`). Gasto real: **0,044545 USD**.
   - **Estimación revisada restante (C3.03–C3.04):** **1,35 USD** est. / **2,50 USD** tope (`holdout` intacto).
     **Detenido a la espera de autorización.**
+- **2026-12-09 — C3.03 completo en `dev`: `RuntimeVerifierRegistry`, 15 consultas variadas, B2 y matriz `skillc-optimize` (0,9616 USD adicionales; total C3.03 = 1,0061 USD)**
+  (`src/reuse/store.rs`, `experiments/c3/{build_dev_benchmark.py,profile_dev.py,run_b2_dev.py,regen_b2_equal.py,run_optimizer_matrix.py}`,
+  `docs/research/C3.03-dev-profiling-results.md`).
+  - **`RuntimeVerifierRegistry`:** vincula `ContractVerificationReceipt` a verificadores autorizados por el runtime (**93/93 tests**).
+  - **Perfilado en `dev` (15 consultas variadas):** `B2-plain` (325 LOC) 4/15 (`0,644` F1); `B2-equal` (219 LOC, 2 intentos) 2/15 (`0,417` F1);
+    `X3_haiku__standard_tfidf` 6/15 (120 980 tok); `X3_haiku__structured_tfidf` 5/15 (33 689 tok); `X3_haiku__compiled_ctx`
+    **8/15** (`0,820` F1, 16 659 tok, **−86,2 %**); `X4_sonnet__compiled_ctx` **9/15** (`0,833` F1).
+  - **`skillc-optimize` con perfiles reales:** `Abstain` sin C3 (`qmin=0,20`), `single:x3_haiku_compiled` sin caché (`$1,77`),
+    `cached:x0_haiku_cmp` con $h=70/100$ (`$0,88`, −50,2 %), `cached:x0_sonnet_cmp` con $Q_{\min}=0,35$ (`$3,99`), desactivación
+    de `X0` con $h=5/100$ y `Abstain` con $Q_{\min}=0,85$. **Detenido antes de C3.04 (`holdout`).**

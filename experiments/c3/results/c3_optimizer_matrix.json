@@ -1,0 +1,64 @@
+[
+  {
+    "scenario": "S1_c2_no_c3_standard",
+    "decision": "abstain",
+    "strategy": {
+      "type": "abstain",
+      "summary": "Abstención: 1 unidad(es) sin candidatos localmente admisibles."
+    },
+    "total_usd": null,
+    "q_low": null
+  },
+  {
+    "scenario": "S2_context_only_q030",
+    "decision": "selected",
+    "strategy": {
+      "type": "single",
+      "executor_id": "x3_haiku_compiled"
+    },
+    "total_usd": 1.7699,
+    "q_low": 0.3012
+  },
+  {
+    "scenario": "S3_full_high_hit_q030",
+    "decision": "selected",
+    "strategy": {
+      "type": "cached",
+      "cache_id": "x0_haiku_cmp",
+      "backing": "x3_haiku_compiled"
+    },
+    "total_usd": 0.8806,
+    "q_low": 0.3012
+  },
+  {
+    "scenario": "S4_full_high_hit_q035_sonnet",
+    "decision": "selected",
+    "strategy": {
+      "type": "cached",
+      "cache_id": "x0_sonnet_cmp",
+      "backing": "x4_sonnet_compiled"
+    },
+    "total_usd": 3.9927,
+    "q_low": 0.3575
+  },
+  {
+    "scenario": "S5_full_low_hit_disables_x0",
+    "decision": "selected",
+    "strategy": {
+      "type": "single",
+      "executor_id": "x3_haiku_compiled"
+    },
+    "total_usd": 1.7699,
+    "q_low": 0.3012
+  },
+  {
+    "scenario": "S6_q085_abstains_n15",
+    "decision": "abstain",
+    "strategy": {
+      "type": "abstain",
+      "summary": "Abstención: 1 unidad(es) sin candidatos localmente admisibles."
+    },
+    "total_usd": null,
+    "q_low": null
+  }
+]

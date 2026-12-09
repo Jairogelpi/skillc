@@ -1,0 +1,232 @@
+{
+  "references": {
+    "dev_q01": {
+      "product": "ActionGenie",
+      "task_type": "doc_reviewers",
+      "expected": [
+        "eid_13fdff84",
+        "eid_3bcf2a20",
+        "eid_4afd9484",
+        "eid_802e8eff",
+        "eid_839bc5eb",
+        "eid_bed67c52",
+        "eid_e96d2f38",
+        "eid_f1c8f4a5"
+      ],
+      "evidence": "doc=latest_onforcex_market_research_report author=eid_13fdff84, meetings=['onForceX_planning_1']"
+    },
+    "dev_q02": {
+      "product": "ExplainabilityForce",
+      "task_type": "doc_reviewers",
+      "expected": [
+        "eid_5318af37",
+        "eid_e0273792"
+      ],
+      "evidence": "doc=latest_ainaix_product_vision_document author=eid_5318af37, meetings=['ainAIX_planning_2']"
+    },
+    "dev_q03": {
+      "product": "FeedbackForce",
+      "task_type": "doc_reviewers",
+      "expected": [
+        "eid_061285c7",
+        "eid_0719bc3e",
+        "eid_1a7d9807",
+        "eid_2490c02c",
+        "eid_35e32fec",
+        "eid_6f719d21",
+        "eid_7f22371d",
+        "eid_8c71a7a9",
+        "eid_9c46088d",
+        "eid_a9002ae2",
+        "eid_b67edbb4",
+        "eid_b6a30126",
+        "eid_c9c3d8d5",
+        "eid_e42b000f"
+      ],
+      "evidence": "doc=latest_backaix_product_requirements_document author=eid_e42b000f, meetings=['backAIX_planning_3']"
+    },
+    "dev_q04": {
+      "product": "InsightForce",
+      "task_type": "doc_reviewers",
+      "expected": [
+        "eid_1330d187",
+        "eid_4988ee2a",
+        "eid_54b986cf",
+        "eid_73a50f06",
+        "eid_839e5084",
+        "eid_9c876927",
+        "eid_9f1ff493",
+        "eid_ec5cb5c2"
+      ],
+      "evidence": "doc=latest_ghtaix_technical_specifications_document author=eid_ec5cb5c2, meetings=['ghtAIX_planning_4']"
+    },
+    "dev_q05": {
+      "product": "SupportForce",
+      "task_type": "doc_reviewers",
+      "expected": [
+        "eid_15cf6612",
+        "eid_1faba5d2",
+        "eid_3adf7b8a",
+        "eid_3c2f2069",
+        "eid_4e8b2cdc",
+        "eid_51f50b3a",
+        "eid_55db4c6f",
+        "eid_6936f36d",
+        "eid_6a7cba73",
+        "eid_6b76916e",
+        "eid_6e2f3e2b",
+        "eid_71bfb0a9",
+        "eid_9da87309",
+        "eid_d7acdc4c",
+        "eid_f95e63d8"
+      ],
+      "evidence": "doc=latest_ortaix_system_design_document author=eid_f95e63d8, meetings=['ortAIX_planning_5']"
+    },
+    "dev_q06": {
+      "product": "CollaborateForce",
+      "task_type": "competitor_insights",
+      "expected": [
+        "eid_131494b8",
+        "eid_16935c12",
+        "eid_272ed674",
+        "eid_63ea0ec4",
+        "eid_782010a4",
+        "eid_97d7392d",
+        "eid_b7a6e7f9"
+      ],
+      "evidence": [
+        "20260525-2-b1a34(eid_272ed674): Great point, Alice. Also, in the Market Overview section, it might be helpful to include some recent statistics or trend",
+        "20260915-0-b8e59(eid_782010a4): Hi team, I was reading about a competitor product called VizTeam Connect. It's quite interesting because it offers AI-po",
+        "20260916-0-1b08d(eid_16935c12): Hi team, I was reading about DataSync Pro and thought it would be useful to discuss its strengths and weaknesses. One ma",
+        "20260622-0-baa3c(eid_131494b8): Hi team, I was reading about InsightCollab, a competitor product that's gaining traction. It offers collaborative data e",
+        "20260801-0-3c496(eid_97d7392d): Hi team, I was reading about DataSync Pro, a competitor product that's gaining traction. It's quite interesting because ",
+        "20260916-0-dfed3(eid_131494b8): Hi team, I was reading about VizTeam Connect and thought it would be useful to discuss its strengths and weaknesses. One",
+        "20260905-0-0613c(eid_b7a6e7f9): Hi team, I was reading about InsightCollab, one of our competitors, and thought I'd share some insights. While it's a de",
+        "20261230-4-05969(eid_63ea0ec4): This is definitely relevant to our security issue. I'll review their approach to patching this vulnerability. It might h"
+      ]
+    },
+    "dev_q07": {
+      "product": "ContentForce",
+      "task_type": "competitor_insights",
+      "expected": [
+        "eid_284b912c",
+        "eid_2d72674d",
+        "eid_3f4b2681",
+        "eid_40589c87",
+        "eid_4f30e22e",
+        "eid_55f01e31",
+        "eid_8bab7c9d",
+        "eid_99835861",
+        "eid_b48f959b",
+        "eid_c39dc658",
+        "eid_c3f3eff2",
+        "eid_ccd7c214",
+        "eid_eba4d825",
+        "eid_f6ae6dd8"
+      ],
+      "evidence": [
+        "20260302-2-037a3(eid_99835861): @eid_06cddbb3, I agree with Ian. Including metrics like conversion rate improvements or time saved could really strength",
+        "20260302-3-bcd63(eid_2d72674d): Good points, @eid_99835861 and @eid_06cddbb3. On the Competitive Analysis section, could we add a bit more detail on how",
+        "20260302-4-7f27e(eid_c3f3eff2): I like the idea of a comparison chart, Fiona. It could visually highlight entAIX's strengths. Also, in the Customer Need",
+        "20260820-0-9b146(eid_c3f3eff2): Hi team, I was reading about PitchPerfect AI, and I think it's worth discussing. It's a competitor product with some int",
+        "20260809-0-a9984(eid_eba4d825): Hi team, I was reading about SalesMate AI, and I thought it would be useful to discuss its strengths and weaknesses. One",
+        "20260307-8-32758(eid_f6ae6dd8): All excellent suggestions! I think adding a section on competitive analysis could also be beneficial. How do we stack up",
+        "20260628-0-e71c0(eid_b48f959b): Hi team, I was reading about ConvoSuggest, a competitor product that's gaining some traction. It uses Natural Language P",
+        "20260628-11-e1ee8(eid_4f30e22e): Thanks, Hannah T.! This was really helpful. Let's brainstorm how we can leverage our strengths in these areas. 💡",
+        "20260313-2-339cd(eid_40589c87): Great point, Emma! Also, in the 'Compliance and Security' section, could we add more details about the specific security",
+        "20260611-0-172ae(eid_ccd7c214): Hi team, I was reading about SalesMate AI, a competitor product that's gaining traction. It offers AI-driven content rec",
+        "20260710-0-400c9(eid_8bab7c9d): Hi team, I was reading about ConvoSuggest, one of our competitors, and I thought it would be useful to discuss some of i",
+        "20260722-0-f9cea(eid_55f01e31): Hi team, I was reading about PitchPerfect AI and thought it would be useful to discuss some of its weaknesses. It seems ",
+        "20260613-2-d61fa(eid_3f4b2681): First up, we have a PR from Kubernetes titled 'Enhance RBAC Security Policies'. It focuses on reviewing and strengthenin",
+        "20260613-3-4840d(eid_c39dc658): @eid_3f4b2681 This is interesting! RBAC is crucial for managing permissions effectively. We should definitely consider h",
+        "20260925-2-41d5d(eid_284b912c): Thanks, Emma G! This is definitely relevant. I'll review their approach to strengthening the hashing mechanism and see i"
+      ]
+    },
+    "dev_q08": {
+      "product": "ContextForce",
+      "task_type": "competitor_insights",
+      "expected": [
+        "eid_6d14c4ec"
+      ],
+      "evidence": [
+        "20260902-3-1a21a(eid_6d14c4ec): Sure thing, Alice! I'll start gathering data on competitors. Should have a draft by next week. 📊"
+      ]
+    },
+    "dev_q09": {
+      "product": "EdgeForce",
+      "task_type": "competitor_insights",
+      "expected": [
+        "eid_edf6a3fc"
+      ],
+      "evidence": [
+        "20261010-9-7e31c(eid_edf6a3fc): Awesome insights, everyone! It sounds like each project has its strengths. I'll take a closer look at these features and"
+      ]
+    },
+    "dev_q10": {
+      "product": "FlowForce",
+      "task_type": "competitor_insights",
+      "expected": [
+        "eid_9a7b2132",
+        "eid_fc0f17c3"
+      ],
+      "evidence": [
+        "20260616-4-e4f49(eid_9a7b2132): Sure, the tokens are set to expire after 30 minutes, and we use a secret key for validation. However, I understand there",
+        "20261015-6-f9c69(eid_fc0f17c3): Thanks, Alice! This is spot on. The token validation issue in OAuth2 Proxy could provide valuable insights into strength"
+      ]
+    },
+    "dev_q11": {
+      "product": "PitchForce",
+      "task_type": "competitor_demo_urls",
+      "expected": [],
+      "evidence": []
+    },
+    "dev_q12": {
+      "product": "SearchFlow",
+      "task_type": "competitor_demo_urls",
+      "expected": [
+        "https://insightbotforslack.com/demo",
+        "https://slacksense.com/demo",
+        "https://smartsearchforslack.com/demo"
+      ],
+      "evidence": [
+        "20260526-0-4e9d2: https://smartsearchforslack.com/demo",
+        "20260605-0-656d0: https://slacksense.com/demo",
+        "20260606-0-fb97a: https://insightbotforslack.com/demo"
+      ]
+    },
+    "dev_q13": {
+      "product": "SentimentForce",
+      "task_type": "competitor_demo_urls",
+      "expected": [],
+      "evidence": []
+    },
+    "dev_q14": {
+      "product": "SummarizeForce",
+      "task_type": "competitor_demo_urls",
+      "expected": [
+        "https://chatbrief.com/demo",
+        "https://convoclip.com/demo",
+        "https://threaddigest.com/demo"
+      ],
+      "evidence": [
+        "20261026-0-442b6: https://chatbrief.com/demo",
+        "20270124-0-40d33: https://threaddigest.com/demo",
+        "20270103-0-9da39: https://convoclip.com/demo"
+      ]
+    },
+    "dev_q15": {
+      "product": "VizForce",
+      "task_type": "competitor_demo_urls",
+      "expected": [
+        "https://www.datavisionpro.com/demo",
+        "https://www.insightgraphai.com/demo",
+        "https://www.smartvizai.com/demo"
+      ],
+      "evidence": [
+        "20260730-0-b8468: https://www.insightgraphai.com/demo",
+        "20260807-0-fcbff: https://www.smartvizai.com/demo",
+        "20260824-0-2323c: https://www.datavisionpro.com/demo"
+      ]
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "budget_cap_usd": 0.5,
+  "total_spent_usd": 0.397866,
+  "comparators": {
+    "b2_plain": {
+      "build_cost_usd": 0.105957,
+      "build_input_tokens": 749,
+      "build_output_tokens": 6914,
+      "build_latency_ms": 45418.4,
+      "loc": 325,
+      "dev_eval": {
+        "ok": true,
+        "latency_ms": 1163.2,
+        "exact_matches": 4,
+        "n": 15,
+        "exact_rate": 0.2667,
+        "avg_f1": 0.6437
+      }
+    },
+    "b2_equal": {
+      "build_cost_usd": 0.291909,
+      "attempts": 2,
+      "build_input_tokens": 765,
+      "build_output_tokens": 10958,
+      "build_latency_ms": 82351.4,
+      "loc": 219,
+      "dev_eval": {
+        "ok": true,
+        "latency_ms": 995.6,
+        "exact_matches": 2,
+        "n": 15,
+        "exact_rate": 0.1333,
+        "avg_f1": 0.4173
+      }
+    }
+  }
+}

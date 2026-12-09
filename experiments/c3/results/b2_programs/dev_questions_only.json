@@ -1,0 +1,92 @@
+[
+  {
+    "query_id": "dev_q01",
+    "product": "ActionGenie",
+    "task_type": "doc_reviewers",
+    "question": "Find the employee IDs of the author and key reviewers (who gave substantive feedback or suggestions) of the latest Market Research Report for the ActionGenie product."
+  },
+  {
+    "query_id": "dev_q02",
+    "product": "ExplainabilityForce",
+    "task_type": "doc_reviewers",
+    "question": "Find the employee IDs of the author and key reviewers (who gave substantive feedback or suggestions) of the latest Product Vision Document for the ExplainabilityForce product."
+  },
+  {
+    "query_id": "dev_q03",
+    "product": "FeedbackForce",
+    "task_type": "doc_reviewers",
+    "question": "Find the employee IDs of the author and key reviewers (who gave substantive feedback or suggestions) of the latest Product Requirements Document for the FeedbackForce product."
+  },
+  {
+    "query_id": "dev_q04",
+    "product": "InsightForce",
+    "task_type": "doc_reviewers",
+    "question": "Find the employee IDs of the author and key reviewers (who gave substantive feedback or suggestions) of the latest Technical Specifications Document for the InsightForce product."
+  },
+  {
+    "query_id": "dev_q05",
+    "product": "SupportForce",
+    "task_type": "doc_reviewers",
+    "question": "Find the employee IDs of the author and key reviewers (who gave substantive feedback or suggestions) of the latest System Design Document for the SupportForce product."
+  },
+  {
+    "query_id": "dev_q06",
+    "product": "CollaborateForce",
+    "task_type": "competitor_insights",
+    "question": "Find the employee IDs of team members who provided substantive insights on the strengths or weaknesses of CollaborateForce's competitor products (exclude short thank-you replies)."
+  },
+  {
+    "query_id": "dev_q07",
+    "product": "ContentForce",
+    "task_type": "competitor_insights",
+    "question": "Find the employee IDs of team members who provided substantive insights on the strengths or weaknesses of ContentForce's competitor products (exclude short thank-you replies)."
+  },
+  {
+    "query_id": "dev_q08",
+    "product": "ContextForce",
+    "task_type": "competitor_insights",
+    "question": "Find the employee IDs of team members who provided substantive insights on the strengths or weaknesses of ContextForce's competitor products (exclude short thank-you replies)."
+  },
+  {
+    "query_id": "dev_q09",
+    "product": "EdgeForce",
+    "task_type": "competitor_insights",
+    "question": "Find the employee IDs of team members who provided substantive insights on the strengths or weaknesses of EdgeForce's competitor products (exclude short thank-you replies)."
+  },
+  {
+    "query_id": "dev_q10",
+    "product": "FlowForce",
+    "task_type": "competitor_insights",
+    "question": "Find the employee IDs of team members who provided substantive insights on the strengths or weaknesses of FlowForce's competitor products (exclude short thank-you replies)."
+  },
+  {
+    "query_id": "dev_q11",
+    "product": "PitchForce",
+    "task_type": "competitor_demo_urls",
+    "question": "Find the external demo URLs shared by team members for PitchForce's competitor products (exclude internal sf-internal.slack.com product demos)."
+  },
+  {
+    "query_id": "dev_q12",
+    "product": "SearchFlow",
+    "task_type": "competitor_demo_urls",
+    "question": "Find the external demo URLs shared by team members for SearchFlow's competitor products (exclude internal sf-internal.slack.com product demos)."
+  },
+  {
+    "query_id": "dev_q13",
+    "product": "SentimentForce",
+    "task_type": "competitor_demo_urls",
+    "question": "Find the external demo URLs shared by team members for SentimentForce's competitor products (exclude internal sf-internal.slack.com product demos)."
+  },
+  {
+    "query_id": "dev_q14",
+    "product": "SummarizeForce",
+    "task_type": "competitor_demo_urls",
+    "question": "Find the external demo URLs shared by team members for SummarizeForce's competitor products (exclude internal sf-internal.slack.com product demos)."
+  },
+  {
+    "query_id": "dev_q15",
+    "product": "VizForce",
+    "task_type": "competitor_demo_urls",
+    "question": "Find the external demo URLs shared by team members for VizForce's competitor products (exclude internal sf-internal.slack.com product demos)."
+  }
+]

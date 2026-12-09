@@ -149,10 +149,72 @@ pub enum MissReason {
     },
 }
 
-/// Testigo tipado que certifica que un resultado ha superado una comprobación contractual efectiva.
+/// Función pura de verificación contractual registrada en el runtime.
+pub type ContractVerifierFn = fn(&str) -> Result<(), String>;
+
+/// Registro de verificadores autorizados por el runtime (C3.03).
 ///
-/// Corrección C3.02 §5: sustituye al booleano abierto `verified_by_contract: bool` para impedir
-/// que un llamador marque un resultado como verificado sin pasar por un verificador real.
+/// Impide que un llamador fabrique un [`ContractVerificationReceipt`] mediante una clausura
+/// trivial (`|_| Ok(())`) sin pasar por un verificador registrado por el runtime.
+/// Nota: certifica comprobación contractual/estructural en ejecución, no equivalencia semántica
+/// frente a respuestas reservadas de evaluación.
+#[derive(Debug, Default)]
+pub struct RuntimeVerifierRegistry {
+    verifiers: BTreeMap<String, ContractVerifierFn>,
+}
+
+impl RuntimeVerifierRegistry {
+    /// Crea un registro vacío de verificadores autorizados.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    /// Registra un verificador autorizado bajo `verifier_id`.
+    ///
+    /// # Errors
+    /// Devuelve error si `verifier_id` está vacío o ya existe.
+    pub fn register(
+        &mut self,
+        verifier_id: impl Into<String>,
+        check: ContractVerifierFn,
+    ) -> Result<(), String> {
+        let vid = verifier_id.into();
+        if vid.trim().is_empty() {
+            return Err("verifier_id no puede estar vacío".to_string());
+        }
+        if self.verifiers.contains_key(&vid) {
+            return Err(format!("verificador duplicado: {vid}"));
+        }
+        self.verifiers.insert(vid, check);
+        Ok(())
+    }
+
+    /// Ejecuta un verificador autorizado y emite un [`ContractVerificationReceipt`] ligado al `payload`.
+    ///
+    /// # Errors
+    /// Devuelve error si el verificador no está registrado o si la comprobación falla.
+    pub fn verify(
+        &self,
+        verifier_id: &str,
+        payload: &str,
+    ) -> Result<ContractVerificationReceipt, String> {
+        let check = self
+            .verifiers
+            .get(verifier_id)
+            .ok_or_else(|| format!("verificador no autorizado por el runtime: {verifier_id}"))?;
+        check(payload)?;
+        Ok(ContractVerificationReceipt {
+            verifier_id: verifier_id.to_string(),
+            payload_sha256: crate::compiler::sha256::hex(payload.as_bytes()),
+        })
+    }
+}
+
+/// Testigo tipado que certifica que un resultado ha superado un verificador autorizado por el runtime.
+///
+/// Nota: certifica comprobación estructural/contractual en runtime, nunca corrección semántica
+/// frente a etiquetas reservadas del benchmark.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ContractVerificationReceipt {
     verifier_id: String,
@@ -160,29 +222,6 @@ pub struct ContractVerificationReceipt {
 }
 
 impl ContractVerificationReceipt {
-    /// Emite un testigo tras ejecutar una función de verificación determinista sobre `payload`.
-    ///
-    /// # Errors
-    /// Devuelve el error del verificador si `verifier_id` está vacío o la comprobación falla.
-    pub fn verify_with<F>(
-        verifier_id: impl Into<String>,
-        payload: &str,
-        check: F,
-    ) -> Result<Self, String>
-    where
-        F: FnOnce(&str) -> Result<(), String>,
-    {
-        let vid = verifier_id.into();
-        if vid.trim().is_empty() {
-            return Err("verifier_id no puede estar vacío".to_string());
-        }
-        check(payload)?;
-        Ok(Self {
-            verifier_id: vid,
-            payload_sha256: crate::compiler::sha256::hex(payload.as_bytes()),
-        })
-    }
-
     /// Identificador del verificador que emitió el testigo.
     #[must_use]
     pub fn verifier_id(&self) -> &str {
@@ -197,6 +236,8 @@ pub enum InsertRejection {
     ContractViolation(Vec<ReuseRejection>),
     /// El testigo de verificación no corresponde al `payload` suministrado.
     UnverifiedResult,
+    /// El verificador que emitió el testigo no está autorizado por este almacén/runtime.
+    UnauthorizedVerifier(String),
     /// Los permisos de `key_input` no coinciden con el ámbito autorizado.
     PermissionScopeMismatch,
     /// Faltan huellas obligatorias en la instantánea (`SnapshotToken` incompleto o vacío).
@@ -270,6 +311,9 @@ pub struct ExactCacheStore {
     /// Mapa de propagación aguas abajo (`upstream -> {downstreams}`) para invalidación transitiva.
     #[serde(default)]
     downstream_units: BTreeMap<UnitId, BTreeSet<UnitId>>,
+    /// Verificadores autorizados por el runtime para aceptar entradas en caché.
+    #[serde(default)]
+    authorized_verifiers: BTreeSet<String>,
     metrics: StoreMetrics,
 }
 
@@ -278,6 +322,11 @@ impl ExactCacheStore {
     #[must_use]
     pub fn new() -> Self {
         Self::default()
+    }
+
+    /// Autoriza un identificador de verificador del runtime en este almacén.
+    pub fn authorize_verifier(&mut self, verifier_id: impl Into<String>) {
+        self.authorized_verifiers.insert(verifier_id.into());
     }
 
     /// Registra las dependencias aguas arriba de una unidad para habilitar invalidación transitiva.
@@ -319,6 +368,14 @@ impl ExactCacheStore {
         &mut self,
         req: VerifiedInsertRequest<'_>,
     ) -> Result<String, InsertRejection> {
+        if !self
+            .authorized_verifiers
+            .contains(req.verification_receipt.verifier_id())
+        {
+            return Err(InsertRejection::UnauthorizedVerifier(
+                req.verification_receipt.verifier_id().to_string(),
+            ));
+        }
         let actual_digest = crate::compiler::sha256::hex(req.payload.as_bytes());
         if req.verification_receipt.payload_sha256 != actual_digest {
             return Err(InsertRejection::UnverifiedResult);

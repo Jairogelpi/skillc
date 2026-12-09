@@ -17,8 +17,8 @@ use super::contract::{
     canonical_validity_key,
 };
 use super::store::{
-    ChangeEvent, ContractVerificationReceipt, ExactCacheStore, InsertRejection, LookupResult,
-    MissReason, VerifiedInsertRequest,
+    ChangeEvent, ExactCacheStore, InsertRejection, LookupResult, MissReason,
+    RuntimeVerifierRegistry, VerifiedInsertRequest,
 };
 use super::types::{
     ContextClass, ContextPlan, DependencyCompleteness, DependencyEvidence, DependencyKind,
@@ -207,9 +207,25 @@ fn canonical_key_changes_across_all_seven_dimensions() {
     assert_ne!(k0, canonical_validity_key(&m7));
 }
 
+fn non_empty_verifier(payload: &str) -> Result<(), String> {
+    if payload.trim().is_empty() {
+        return Err("payload vacío".to_string());
+    }
+    Ok(())
+}
+
+fn test_verifier_registry() -> RuntimeVerifierRegistry {
+    let mut reg = RuntimeVerifierRegistry::new();
+    reg.register("test_verifier", non_empty_verifier)
+        .expect("reg");
+    reg
+}
+
 #[test]
 fn insert_verified_rejects_empty_snapshot_unverified_result_and_wrong_permissions() {
     let mut store = ExactCacheStore::new();
+    store.authorize_verifier("test_verifier");
+    let vreg = test_verifier_registry();
     let unit = sample_unit("u_v", DependencyCompleteness::VerifiedComplete);
     let contract = strict_validity_contract(vec!["query.text", "vendors.row"]);
     let key_input = make_key_input("u_v", "x3", "a");
@@ -222,8 +238,31 @@ fn insert_verified_rejects_empty_snapshot_unverified_result_and_wrong_permission
         ]),
     };
 
-    let receipt = ContractVerificationReceipt::verify_with("test_verifier", "p", |_| Ok(()))
-        .expect("receipt");
+    let receipt = vreg.verify("test_verifier", "p").expect("receipt");
+
+    // 0. Verificador no autorizado por el almacén -> rechazado
+    let mut rogue_vreg = RuntimeVerifierRegistry::new();
+    rogue_vreg
+        .register("rogue_verifier", non_empty_verifier)
+        .expect("rogue");
+    let rogue_receipt = rogue_vreg.verify("rogue_verifier", "p").expect("r");
+    let err0 = store.insert_verified(VerifiedInsertRequest {
+        unit: &unit,
+        contract: &contract,
+        key_input: &key_input,
+        authorized_permissions: &auth_perms,
+        verification_receipt: rogue_receipt,
+        payload: "p".to_string(),
+        snapshot: full_snap.clone(),
+        created_at_epoch_secs: 100,
+        tracked_targets: Vec::new(),
+    });
+    assert_eq!(
+        err0,
+        Err(InsertRejection::UnauthorizedVerifier(
+            "rogue_verifier".to_string()
+        ))
+    );
 
     // 1. Testigo emitido para otro payload ("other") -> rechazado (UnverifiedResult)
     let err1 = store.insert_verified(VerifiedInsertRequest {
@@ -231,12 +270,7 @@ fn insert_verified_rejects_empty_snapshot_unverified_result_and_wrong_permission
         contract: &contract,
         key_input: &key_input,
         authorized_permissions: &auth_perms,
-        verification_receipt: ContractVerificationReceipt::verify_with(
-            "test_verifier",
-            "other",
-            |_| Ok(()),
-        )
-        .expect("other"),
+        verification_receipt: vreg.verify("test_verifier", "other").expect("other"),
         payload: "p".to_string(),
         snapshot: full_snap.clone(),
         created_at_epoch_secs: 100,
@@ -284,6 +318,8 @@ fn insert_verified_rejects_empty_snapshot_unverified_result_and_wrong_permission
 #[test]
 fn negative_lookup_and_existence_set_invalidate_when_missing_record_appears() {
     let mut store = ExactCacheStore::new();
+    store.authorize_verifier("test_verifier");
+    let vreg = test_verifier_registry();
     let unit = sample_unit("u_vendor", DependencyCompleteness::VerifiedComplete);
     let contract = strict_validity_contract(vec!["query.text", "vendors.row"]);
     let auth_perms = BTreeMap::from([("scope".to_string(), "tenant_a".to_string())]);
@@ -302,12 +338,7 @@ fn negative_lookup_and_existence_set_invalidate_when_missing_record_appears() {
             contract: &contract,
             key_input: &make_key_input("u_vendor", "x1", "v001"),
             authorized_permissions: &auth_perms,
-            verification_receipt: ContractVerificationReceipt::verify_with(
-                "v",
-                "authorized:V-001",
-                |_| Ok(()),
-            )
-            .expect("v"),
+            verification_receipt: vreg.verify("test_verifier", "authorized:V-001").expect("v"),
             payload: "authorized:V-001".to_string(),
             snapshot: snap.clone(),
             created_at_epoch_secs: 100,
@@ -324,12 +355,7 @@ fn negative_lookup_and_existence_set_invalidate_when_missing_record_appears() {
             contract: &contract,
             key_input: &make_key_input("u_vendor", "x1", "v003"),
             authorized_permissions: &auth_perms,
-            verification_receipt: ContractVerificationReceipt::verify_with(
-                "v",
-                "not_found:V-003",
-                |_| Ok(()),
-            )
-            .expect("v"),
+            verification_receipt: vreg.verify("test_verifier", "not_found:V-003").expect("v"),
             payload: "not_found:V-003".to_string(),
             snapshot: snap.clone(),
             created_at_epoch_secs: 100,
@@ -346,10 +372,7 @@ fn negative_lookup_and_existence_set_invalidate_when_missing_record_appears() {
             contract: &contract,
             key_input: &make_key_input("u_vendor", "x1", "set"),
             authorized_permissions: &auth_perms,
-            verification_receipt: ContractVerificationReceipt::verify_with("v", "count:2", |_| {
-                Ok(())
-            })
-            .expect("v"),
+            verification_receipt: vreg.verify("test_verifier", "count:2").expect("v"),
             payload: "count:2".to_string(),
             snapshot: snap,
             created_at_epoch_secs: 100,
@@ -382,6 +405,8 @@ fn negative_lookup_and_existence_set_invalidate_when_missing_record_appears() {
 #[test]
 fn clock_skew_toctou_and_transitive_dag_invalidation_are_fail_closed() {
     let mut store = ExactCacheStore::new();
+    store.authorize_verifier("test_verifier");
+    let vreg = test_verifier_registry();
     let mut unit_a = sample_unit("u_a", DependencyCompleteness::VerifiedComplete);
     unit_a.info_dependencies.truncate(1);
     let mut unit_b = sample_unit("u_b", DependencyCompleteness::VerifiedComplete);
@@ -402,8 +427,7 @@ fn clock_skew_toctou_and_transitive_dag_invalidation_are_fail_closed() {
 
     let insert_u = |s: &mut ExactCacheStore, u: &ExecutionUnit, tag: &str| {
         let payload = format!("res:{tag}");
-        let receipt =
-            ContractVerificationReceipt::verify_with("v", &payload, |_| Ok(())).expect("v");
+        let receipt = vreg.verify("test_verifier", &payload).expect("v");
         s.insert_verified(VerifiedInsertRequest {
             unit: u,
             contract: &contract,
