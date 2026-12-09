@@ -11,10 +11,13 @@ pub mod types;
 mod tests;
 
 pub use contract::{
-    ReuseRejection, SnapshotToken, ValidityContract, ValidityKeyInput, can_safely_reuse,
-    canonical_validity_key,
+    NetworkReusePolicy, ReuseRejection, SnapshotToken, ValidityContract, ValidityKeyInput,
+    can_safely_reuse, canonical_validity_key,
 };
-pub use store::{CacheEntry, ChangeEvent, ExactCacheStore, LookupResult, MissReason, RevDepNode};
+pub use store::{
+    CacheEntry, ChangeEvent, ExactCacheStore, InsertRejection, LookupResult, MissReason,
+    RevDepNode, VerifiedInsertRequest,
+};
 pub use types::{
     ContextClass, ContextPlan, DependencyCompleteness, DependencyEvidence, DependencyKind,
     DependencyTarget, InformationDependency, Observability, RedundancyEvidence,

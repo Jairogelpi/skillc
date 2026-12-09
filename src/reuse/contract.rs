@@ -9,6 +9,17 @@ use crate::registry::{Effect, EffectEnforcement, ExecutionUnit, ExecutorId, Unit
 
 use super::types::{ContextClass, DependencyCompleteness, DependencyTarget, Observability};
 
+/// Política de red para unidades con [`Effect::Network`].
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum NetworkReusePolicy {
+    /// Prohíbe reutilizar unidades con efecto [`Effect::Network`].
+    #[default]
+    Forbidden,
+    /// Autoriza reutilizar decisiones neuronales puras sobre instantáneas versionadas.
+    PureSnapshotInference,
+}
+
 /// Contrato exigible para reutilizar resultados exactos (`X0`).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ValidityContract {
@@ -22,6 +33,9 @@ pub struct ValidityContract {
     pub requires_config_digest: bool,
     /// Vigencia temporal máxima opcional (segundos) para estado dependiente del tiempo.
     pub max_age_secs: Option<u64>,
+    /// Política respecto a [`Effect::Network`] en decisiones neuronales puras.
+    #[serde(default)]
+    pub network_policy: NetworkReusePolicy,
     /// Nivel de cumplimiento garantizado de las comprobaciones de validez.
     pub enforcement: EffectEnforcement,
 }
@@ -83,8 +97,10 @@ pub fn canonical_validity_key(input: &ValidityKeyInput) -> String {
 
 /// Instantánea inmutable de huellas verificadas para prevenir condiciones TOCTOU.
 ///
-/// Corrección C3.00 §3.3: entre la comprobación de caché (*Time of Check*) y la aplicación
-/// de efectos (*Time of Use*), `reverify_before_commit` verifica que estas huellas siguen vigentes.
+/// Corrección C3.00 §3.3 y C3.01 §3.3: entre la comprobación de caché (*Time of Check*) y la
+/// aplicación de efectos (*Time of Use*), `reverify_before_commit` verifica que estas huellas
+/// siguen vigentes. En C3 se opera sobre instantáneas inmutables del corpus; en sistemas con
+/// mutaciones concurrentes esta guarda no sustituye a transacciones o escrituras condicionadas a versión.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct SnapshotToken {
     /// Instante de captura (segundos desde época Unix).
@@ -132,7 +148,16 @@ pub fn can_safely_reuse(
         .allowed_effects
         .iter()
         .copied()
-        .filter(|e| !matches!(e, Effect::ReadTask | Effect::ReadOutput))
+        .filter(|e| match e {
+            Effect::ReadTask | Effect::ReadOutput => false,
+            Effect::Network => contract.network_policy != NetworkReusePolicy::PureSnapshotInference,
+            Effect::WriteOutput
+            | Effect::ModifyInput
+            | Effect::ModifyAux
+            | Effect::Env
+            | Effect::HarnessState
+            | Effect::Unknown => true,
+        })
         .collect();
     if !mutating.is_empty() {
         errors.push(ReuseRejection::UncacheableSideEffects(mutating));

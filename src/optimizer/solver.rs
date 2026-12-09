@@ -283,7 +283,7 @@ fn build_candidates(
                 &unit.contract,
                 problem,
             );
-            check_context_plan(exec, problem, &mut reasons);
+            check_context_plan(exec, unit, problem, &mut reasons);
             if let Some(req_dom) = &problem.required_validity_domain {
                 if &p.validity_domain != req_dom {
                     reasons.push(RejectionReason::ValidityDomainMismatch {
@@ -505,12 +505,19 @@ fn context_plan_overhead(exec: &Executor) -> (f64, u64) {
 
 fn check_context_plan(
     exec: &Executor,
+    unit: &crate::registry::ExecutionUnit,
     problem: &OptimizationProblem,
     reasons: &mut Vec<RejectionReason>,
 ) {
     let Some(plan) = &exec.context_plan else {
         return;
     };
+    if let Err(detail) = plan.validate_against_unit(unit) {
+        reasons.push(RejectionReason::UnprovenContextExclusion {
+            plan_id: plan.id.clone(),
+            detail,
+        });
+    }
     if plan.excluded_deps.is_empty() {
         return;
     }
@@ -548,10 +555,7 @@ fn check_context_plan(
     }
 }
 
-fn stale_risk_upper(stale: &ReliabilityEvidence, enforcement: EffectEnforcement, z: f64) -> f64 {
-    if enforcement >= EffectEnforcement::Enforced {
-        return 0.0;
-    }
+fn stale_risk_upper(stale: &ReliabilityEvidence, z: f64) -> f64 {
     match stale {
         ReliabilityEvidence::Deterministic { guaranteed_min, .. } => *guaranteed_min,
         ReliabilityEvidence::Empirical(est) => est.wilson_upper(z),
@@ -610,7 +614,8 @@ fn eval_reuse(
     let q_miss_low = r.miss_quality.conservative_lower(z);
     let cov_hit_low = r.hit_coverage.conservative_lower(z);
     let cov_miss_low = r.miss_coverage.conservative_lower(z);
-    let stale_upper = stale_risk_upper(&r.stale_risk, r.validity.enforcement, z);
+    // `stale_risk` siempre respeta la evidencia real (no se anula por declarar `Enforced`).
+    let stale_upper = stale_risk_upper(&r.stale_risk, z);
 
     let err_at = |h: f64| h * (1.0 - q_hit_low) + (1.0 - h) * (1.0 - q_miss_low);
     let err_bound = (err_at(h_low).max(err_at(h_high)) + stale_upper).clamp(0.0, 1.0);
@@ -645,7 +650,7 @@ fn eval_reuse(
         &unit.contract,
         problem,
     );
-    check_context_plan(backing, problem, &mut reasons);
+    check_context_plan(backing, unit, problem, &mut reasons);
     if let Some(req_dom) = &problem.required_validity_domain {
         if &backing.profile.validity_domain != req_dom {
             reasons.push(RejectionReason::ValidityDomainMismatch {

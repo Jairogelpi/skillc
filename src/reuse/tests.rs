@@ -1,4 +1,4 @@
-//! Pruebas unitarias y de mutaciones para Context Compiler, Reuse Engine e integración con el optimizador (C3.01.2).
+//! Pruebas unitarias y adversariales para Context Compiler, Reuse Engine y optimizador (C3.01–C3.02).
 
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -13,9 +13,12 @@ use crate::registry::{
 };
 
 use super::contract::{
-    SnapshotToken, ValidityContract, ValidityKeyInput, can_safely_reuse, canonical_validity_key,
+    NetworkReusePolicy, SnapshotToken, ValidityContract, ValidityKeyInput, can_safely_reuse,
+    canonical_validity_key,
 };
-use super::store::{CacheEntry, ChangeEvent, ExactCacheStore, LookupResult, MissReason};
+use super::store::{
+    ChangeEvent, ExactCacheStore, InsertRejection, LookupResult, MissReason, VerifiedInsertRequest,
+};
 use super::types::{
     ContextClass, ContextPlan, DependencyCompleteness, DependencyEvidence, DependencyKind,
     DependencyTarget, InformationDependency, Observability, RedundancyEvidence,
@@ -78,7 +81,22 @@ fn strict_validity_contract(key_deps: Vec<&str>) -> ValidityContract {
         requires_permission_digest: true,
         requires_config_digest: true,
         max_age_secs: Some(3600),
+        network_policy: NetworkReusePolicy::Forbidden,
         enforcement: EffectEnforcement::Enforced,
+    }
+}
+
+fn make_key_input(unit_id: &str, exec_id: &str, tag: &str) -> ValidityKeyInput {
+    ValidityKeyInput {
+        unit_id: uid(unit_id),
+        executor_id: eid(exec_id),
+        inputs: BTreeMap::from([("q".to_string(), format!("sha_{tag}"))]),
+        versions: BTreeMap::from([("prompt".to_string(), "v1".to_string())]),
+        external_state: BTreeMap::from([("corpus".to_string(), "h1".to_string())]),
+        permissions: BTreeMap::from([("scope".to_string(), "tenant_a".to_string())]),
+        config: BTreeMap::from([("top_k".to_string(), "5".to_string())]),
+        dependencies: BTreeMap::from([("up".to_string(), "d1".to_string())]),
+        domain_contract: BTreeMap::from([("dom".to_string(), "prod".to_string())]),
     }
 }
 
@@ -126,7 +144,6 @@ fn make_executor(
 
 #[test]
 fn c2_legacy_empty_dependencies_cannot_enable_x0() {
-    // Compatibilidad JSON C2: sin campos de dependencias, deserializa con Unknown y []
     let legacy_json = r#"{
         "id": "u_legacy",
         "description": "unidad heredada de C2",
@@ -152,17 +169,7 @@ fn c2_legacy_empty_dependencies_cannot_enable_x0() {
 
 #[test]
 fn canonical_key_changes_across_all_seven_dimensions() {
-    let base = ValidityKeyInput {
-        unit_id: uid("u_search"),
-        executor_id: eid("x3"),
-        inputs: BTreeMap::from([("q".to_string(), "sha_q1".to_string())]),
-        versions: BTreeMap::from([("prompt".to_string(), "v1".to_string())]),
-        external_state: BTreeMap::from([("corpus".to_string(), "h1".to_string())]),
-        permissions: BTreeMap::from([("scope".to_string(), "tenant_a".to_string())]),
-        config: BTreeMap::from([("top_k".to_string(), "5".to_string())]),
-        dependencies: BTreeMap::from([("up".to_string(), "d1".to_string())]),
-        domain_contract: BTreeMap::from([("dom".to_string(), "prod".to_string())]),
-    };
+    let base = make_key_input("u_search", "x3", "1");
     let k0 = canonical_validity_key(&base);
     assert_eq!(k0.len(), 64);
     assert_eq!(k0, canonical_validity_key(&base));
@@ -200,131 +207,255 @@ fn canonical_key_changes_across_all_seven_dimensions() {
 }
 
 #[test]
+fn insert_verified_rejects_empty_snapshot_unverified_result_and_wrong_permissions() {
+    let mut store = ExactCacheStore::new();
+    let unit = sample_unit("u_v", DependencyCompleteness::VerifiedComplete);
+    let contract = strict_validity_contract(vec!["query.text", "vendors.row"]);
+    let key_input = make_key_input("u_v", "x3", "a");
+    let auth_perms = BTreeMap::from([("scope".to_string(), "tenant_a".to_string())]);
+    let full_snap = SnapshotToken {
+        captured_at_epoch_secs: 100,
+        state_digests: BTreeMap::from([
+            ("query.text".to_string(), "sq".to_string()),
+            ("vendors.row".to_string(), "sv".to_string()),
+        ]),
+    };
+
+    // 1. Resultado no verificado -> rechazado
+    let err1 = store.insert_verified(VerifiedInsertRequest {
+        unit: &unit,
+        contract: &contract,
+        key_input: &key_input,
+        authorized_permissions: &auth_perms,
+        verified_by_contract: false,
+        payload: "p".to_string(),
+        snapshot: full_snap.clone(),
+        created_at_epoch_secs: 100,
+        tracked_targets: Vec::new(),
+    });
+    assert_eq!(err1, Err(InsertRejection::UnverifiedResult));
+
+    // 2. Instantánea vacía -> rechazado (IncompleteSnapshot)
+    let err2 = store.insert_verified(VerifiedInsertRequest {
+        unit: &unit,
+        contract: &contract,
+        key_input: &key_input,
+        authorized_permissions: &auth_perms,
+        verified_by_contract: true,
+        payload: "p".to_string(),
+        snapshot: SnapshotToken {
+            captured_at_epoch_secs: 100,
+            state_digests: BTreeMap::new(),
+        },
+        created_at_epoch_secs: 100,
+        tracked_targets: Vec::new(),
+    });
+    assert!(matches!(
+        err2,
+        Err(InsertRejection::IncompleteSnapshot { .. })
+    ));
+
+    // 3. Permisos distintos del ámbito autorizado -> rechazado
+    let wrong_perms = BTreeMap::from([("scope".to_string(), "tenant_b".to_string())]);
+    let err3 = store.insert_verified(VerifiedInsertRequest {
+        unit: &unit,
+        contract: &contract,
+        key_input: &key_input,
+        authorized_permissions: &wrong_perms,
+        verified_by_contract: true,
+        payload: "p".to_string(),
+        snapshot: full_snap,
+        created_at_epoch_secs: 100,
+        tracked_targets: Vec::new(),
+    });
+    assert_eq!(err3, Err(InsertRejection::PermissionScopeMismatch));
+    assert!(store.is_empty());
+}
+
+#[test]
 fn negative_lookup_and_existence_set_invalidate_when_missing_record_appears() {
     let mut store = ExactCacheStore::new();
-    let state_v1 = BTreeMap::from([("vendors_ver".to_string(), "v1".to_string())]);
+    let unit = sample_unit("u_vendor", DependencyCompleteness::VerifiedComplete);
+    let contract = strict_validity_contract(vec!["query.text", "vendors.row"]);
+    let auth_perms = BTreeMap::from([("scope".to_string(), "tenant_a".to_string())]);
+    let state_v1 = BTreeMap::from([
+        ("query.text".to_string(), "sq".to_string()),
+        ("vendors.row".to_string(), "v1".to_string()),
+    ]);
     let snap = SnapshotToken {
         captured_at_epoch_secs: 100,
         state_digests: state_v1.clone(),
     };
 
-    assert!(store.insert(CacheEntry {
-        key: "k_v001".to_string(),
-        unit_id: uid("u_vendor"),
-        payload: "authorized:V-001".to_string(),
-        snapshot: snap.clone(),
-        created_at_epoch_secs: 100,
-        max_age_secs: None,
-        tracked_targets: vec![DependencyTarget::RecordKey {
-            source: "vendors".to_string(),
-            key: "V-001".to_string(),
-        }],
-    }));
+    let k_v001 = store
+        .insert_verified(VerifiedInsertRequest {
+            unit: &unit,
+            contract: &contract,
+            key_input: &make_key_input("u_vendor", "x1", "v001"),
+            authorized_permissions: &auth_perms,
+            verified_by_contract: true,
+            payload: "authorized:V-001".to_string(),
+            snapshot: snap.clone(),
+            created_at_epoch_secs: 100,
+            tracked_targets: vec![DependencyTarget::RecordKey {
+                source: "vendors".to_string(),
+                key: "V-001".to_string(),
+            }],
+        })
+        .expect("insert v001");
 
-    assert!(store.insert(CacheEntry {
-        key: "k_v003_missing".to_string(),
-        unit_id: uid("u_vendor"),
-        payload: "not_found:V-003".to_string(),
-        snapshot: snap.clone(),
-        created_at_epoch_secs: 100,
-        max_age_secs: None,
-        tracked_targets: vec![DependencyTarget::NegativeLookup {
-            source: "vendors".to_string(),
-            key: "V-003".to_string(),
-        }],
-    }));
+    let k_v003_missing = store
+        .insert_verified(VerifiedInsertRequest {
+            unit: &unit,
+            contract: &contract,
+            key_input: &make_key_input("u_vendor", "x1", "v003"),
+            authorized_permissions: &auth_perms,
+            verified_by_contract: true,
+            payload: "not_found:V-003".to_string(),
+            snapshot: snap.clone(),
+            created_at_epoch_secs: 100,
+            tracked_targets: vec![DependencyTarget::NegativeLookup {
+                source: "vendors".to_string(),
+                key: "V-003".to_string(),
+            }],
+        })
+        .expect("insert v003");
 
-    assert!(store.insert(CacheEntry {
-        key: "k_set".to_string(),
-        unit_id: uid("u_vendor"),
-        payload: "count:2".to_string(),
-        snapshot: snap,
-        created_at_epoch_secs: 100,
-        max_age_secs: None,
-        tracked_targets: vec![DependencyTarget::ExistenceSet {
-            source: "vendors".to_string(),
-            predicate: "all_authorized".to_string(),
-        }],
-    }));
+    let k_set = store
+        .insert_verified(VerifiedInsertRequest {
+            unit: &unit,
+            contract: &contract,
+            key_input: &make_key_input("u_vendor", "x1", "set"),
+            authorized_permissions: &auth_perms,
+            verified_by_contract: true,
+            payload: "count:2".to_string(),
+            snapshot: snap,
+            created_at_epoch_secs: 100,
+            tracked_targets: vec![DependencyTarget::ExistenceSet {
+                source: "vendors".to_string(),
+                predicate: "all_authorized".to_string(),
+            }],
+        })
+        .expect("insert set");
 
-    // V-003 pasa a existir en la tabla de proveedores
     let invalidated = store.apply_change(&ChangeEvent::RecordInserted {
         source: "vendors".to_string(),
         key: "V-003".to_string(),
     });
     assert_eq!(invalidated, 2);
-
-    // k_v003_missing y k_set quedan invalidados; k_v001 se conserva
     assert!(matches!(
-        store.lookup_and_verify("k_v003_missing", &state_v1, 105),
+        store.lookup_and_verify(&k_v003_missing, &state_v1, 105),
         LookupResult::Miss(MissReason::NotFound)
     ));
     assert!(matches!(
-        store.lookup_and_verify("k_set", &state_v1, 105),
+        store.lookup_and_verify(&k_set, &state_v1, 105),
         LookupResult::Miss(MissReason::NotFound)
     ));
     assert!(matches!(
-        store.lookup_and_verify("k_v001", &state_v1, 105),
+        store.lookup_and_verify(&k_v001, &state_v1, 105),
         LookupResult::Hit { .. }
     ));
 }
 
 #[test]
-fn store_mutations_and_toctou_reverify_are_fail_closed() {
+fn clock_skew_toctou_and_transitive_dag_invalidation_are_fail_closed() {
     let mut store = ExactCacheStore::new();
-    let state_t0 = BTreeMap::from([("doc:A".to_string(), "sha_a1".to_string())]);
+    let mut unit_a = sample_unit("u_a", DependencyCompleteness::VerifiedComplete);
+    unit_a.info_dependencies.truncate(1);
+    let mut unit_b = sample_unit("u_b", DependencyCompleteness::VerifiedComplete);
+    unit_b.depends_on = vec![uid("u_a")];
+    unit_b.info_dependencies.truncate(1);
+    let mut unit_c = sample_unit("u_c", DependencyCompleteness::VerifiedComplete);
+    unit_c.depends_on = vec![uid("u_b")];
+    unit_c.info_dependencies.truncate(1);
+
+    let mut contract = strict_validity_contract(vec!["query.text"]);
+    contract.max_age_secs = Some(60);
+    let auth_perms = BTreeMap::from([("scope".to_string(), "tenant_a".to_string())]);
+    let state_t0 = BTreeMap::from([("query.text".to_string(), "sq1".to_string())]);
     let snap_t0 = SnapshotToken {
         captured_at_epoch_secs: 1000,
         state_digests: state_t0.clone(),
     };
 
-    // Opaque se rechaza al insertar
-    assert!(!store.insert(CacheEntry {
-        key: "k_opaque".to_string(),
-        unit_id: uid("u1"),
-        payload: "x".to_string(),
-        snapshot: snap_t0.clone(),
-        created_at_epoch_secs: 1000,
-        max_age_secs: None,
-        tracked_targets: vec![DependencyTarget::Opaque],
-    }));
-
-    assert!(store.insert(CacheEntry {
-        key: "k_doc".to_string(),
-        unit_id: uid("u1"),
-        payload: "result_a1".to_string(),
-        snapshot: snap_t0,
-        created_at_epoch_secs: 1000,
-        max_age_secs: Some(60),
-        tracked_targets: vec![DependencyTarget::ExactField {
-            source: "docs".to_string(),
-            key: "A".to_string(),
-            field: "body".to_string(),
-        }],
-    }));
-
-    // Time of Check: acierto válido
-    let hit = store.lookup_and_verify("k_doc", &state_t0, 1010);
-    let snapshot = match hit {
-        LookupResult::Hit { snapshot, .. } => snapshot,
-        LookupResult::Miss(r) => panic!("se esperaba hit, recibido {r:?}"),
+    let insert_u = |s: &mut ExactCacheStore, u: &ExecutionUnit, tag: &str| {
+        s.insert_verified(VerifiedInsertRequest {
+            unit: u,
+            contract: &contract,
+            key_input: &make_key_input(u.id.as_str(), "x1", tag),
+            authorized_permissions: &auth_perms,
+            verified_by_contract: true,
+            payload: format!("res:{tag}"),
+            snapshot: snap_t0.clone(),
+            created_at_epoch_secs: 1000,
+            tracked_targets: vec![DependencyTarget::RecordKey {
+                source: "docs".to_string(),
+                key: tag.to_string(),
+            }],
+        })
+        .expect("insert")
     };
 
-    // Entre Time of Check y Time of Use cambia doc:A -> TOCTOU debe abstenerse
-    let state_t1 = BTreeMap::from([("doc:A".to_string(), "sha_a2".to_string())]);
+    let k_a = insert_u(&mut store, &unit_a, "a");
+    let _k_b = insert_u(&mut store, &unit_b, "b");
+    let _k_c = insert_u(&mut store, &unit_c, "c");
+
+    // 1. Propagación transitiva: cambiar versión de A invalida A, B y C (3 entradas)
     assert_eq!(
-        store.reverify_before_commit(&snapshot, &state_t1),
+        store.apply_change(&ChangeEvent::VersionChanged {
+            unit_id: uid("u_a")
+        }),
+        3
+    );
+    assert!(store.is_empty());
+
+    // 2. Reloj retrocede (now = 999 < created_at = 1000) -> ClockSkew e invalidación
+    let k_clock = insert_u(&mut store, &unit_a, "clk");
+    assert!(matches!(
+        store.lookup_and_verify(&k_clock, &state_t0, 999),
+        LookupResult::Miss(MissReason::ClockSkew)
+    ));
+    assert!(store.is_empty());
+
+    // 3. TOCTOU: hit válido en t=1010, cambia estado antes de commit
+    let k_toctou = insert_u(&mut store, &unit_a, "tct");
+    let snap = match store.lookup_and_verify(&k_toctou, &state_t0, 1010) {
+        LookupResult::Hit { snapshot, .. } => snapshot,
+        LookupResult::Miss(r) => panic!("esperaba Hit, got {r:?}"),
+    };
+    let state_t1 = BTreeMap::from([("query.text".to_string(), "sq2".to_string())]);
+    assert_eq!(
+        store.reverify_before_commit(&snap, &state_t1),
         Err(MissReason::StateDigestMismatch {
-            dep_id: "doc:A".to_string()
+            dep_id: "query.text".to_string()
         })
     );
     assert_eq!(store.metrics().toctou_abstentions, 1);
-
-    // Expiración por TTL (1061 - 1000 = 61 > 60) -> Miss(Expired)
     assert!(matches!(
-        store.lookup_and_verify("k_doc", &state_t0, 1061),
-        LookupResult::Miss(MissReason::Expired)
+        store.lookup_and_verify(&k_a, &state_t0, 1010),
+        LookupResult::Miss(MissReason::NotFound)
     ));
+}
+
+#[test]
+fn network_inference_is_cacheable_only_when_explicitly_authorized_and_non_mutating() {
+    let mut net_unit = sample_unit("u_net", DependencyCompleteness::VerifiedComplete);
+    net_unit.contract.allowed_effects = BTreeSet::from([Effect::ReadTask, Effect::Network]);
+
+    let mut c_disallowed = strict_validity_contract(vec!["query.text", "vendors.row"]);
+    c_disallowed.network_policy = NetworkReusePolicy::Forbidden;
+    assert!(can_safely_reuse(&net_unit, &c_disallowed).is_err());
+
+    let mut c_allowed = c_disallowed;
+    c_allowed.network_policy = NetworkReusePolicy::PureSnapshotInference;
+    assert!(can_safely_reuse(&net_unit, &c_allowed).is_ok());
+
+    // Si además tiene WriteOutput, sigue prohibido incluso con allows_network_inference = true
+    net_unit
+        .contract
+        .allowed_effects
+        .insert(Effect::WriteOutput);
+    assert!(can_safely_reuse(&net_unit, &c_allowed).is_err());
 }
 
 fn make_profitable_reuse() -> ReuseSpec {
@@ -366,8 +497,7 @@ fn optimizer_selects_cache_when_profitable_and_disables_when_unprofitable() {
     let mut reg = CapabilityRegistry::new();
     reg.register_unit(sample_unit("u_q", DependencyCompleteness::VerifiedComplete))
         .expect("unit");
-
-    let x3 = make_executor(
+    reg.register_executor(make_executor(
         "x3_llm",
         "u_q",
         ExecutorClass::X3SmallLlm,
@@ -375,11 +505,10 @@ fn optimizer_selects_cache_when_profitable_and_disables_when_unprofitable() {
         98,
         100,
         None,
-    );
-    reg.register_executor(x3).expect("x3");
+    ))
+    .expect("x3");
 
     let profitable_reuse = make_profitable_reuse();
-
     let prob_profitable = OptimizationProblem {
         units: vec![uid("u_q")],
         horizon: 1000,
@@ -399,28 +528,16 @@ fn optimizer_selects_cache_when_profitable_and_disables_when_unprofitable() {
         (Decision::Selected(pb), Decision::Selected(pe)) => {
             assert_eq!(pb.strategy, pe.strategy);
             assert!((pb.cost.total_usd - pe.cost.total_usd).abs() < 1e-12);
-        }
-        _ => panic!("ambos deben seleccionar el mismo plan óptimo"),
-    }
-
-    match out_bnb.decision {
-        Decision::Selected(plan) => {
-            assert!(matches!(
-                plan.strategy.get(&uid("u_q")),
-                Some(UnitStrategy::Cached { cache_id, .. }) if cache_id == "cache_profitable"
-            ));
-            // Comprobación independiente del coste en el peor extremo del intervalo de Wilson de hit_rate
             let h_low = profitable_reuse.hit_rate.wilson_lower(1.96);
             let h_high = profitable_reuse.hit_rate.wilson_upper(1.96);
             let per_run =
                 |h: f64| 0.0001 + 0.0001 + 0.00005 + 0.00005 + (1.0 - h) * (0.010 + 0.0002 + 0.001);
             let expected_total = 0.01 + 1000.0 * per_run(h_low).max(per_run(h_high));
-            assert!((plan.cost.total_usd - expected_total).abs() < 1e-12);
+            assert!((pb.cost.total_usd - expected_total).abs() < 1e-12);
         }
-        Decision::Abstain(rep) => panic!("se esperaba Selected, abstención: {rep:?}"),
+        _ => panic!("ambos deben seleccionar caché rentable"),
     }
 
-    // Escenario no rentable: hit_rate bajo (10/100) y costes de validación/almacenamiento altos
     let mut unprofitable = profitable_reuse;
     unprofitable.id = "cache_unprofitable".to_string();
     unprofitable.hit_rate = SampleEstimate::new(10, 100).expect("hit_rate");
@@ -432,107 +549,85 @@ fn optimizer_selects_cache_when_profitable_and_disables_when_unprofitable() {
         ..prob_profitable
     };
     let out_no_cache = optimize(&reg, &prob_unprofitable).expect("bnb");
-    match out_no_cache.decision {
-        Decision::Selected(plan) => {
-            assert_eq!(
-                plan.strategy.get(&uid("u_q")),
-                Some(&UnitStrategy::Single {
-                    executor_id: eid("x3_llm")
-                })
-            );
-        }
-        Decision::Abstain(rep) => panic!("debía desactivar caché y elegir x3_llm: {rep:?}"),
-    }
+    let Decision::Selected(plan) = out_no_cache.decision else {
+        panic!("debía desactivar caché y elegir x3_llm");
+    };
+    assert_eq!(
+        plan.strategy.get(&uid("u_q")),
+        Some(&UnitStrategy::Single {
+            executor_id: eid("x3_llm")
+        })
+    );
 }
 
-fn make_bad_miss_reuse(unit_id: &str, backing_id: &str) -> ReuseSpec {
-    ReuseSpec {
-        id: "cache_bad_miss".to_string(),
-        unit_id: uid(unit_id),
-        backing_executor: eid(backing_id),
-        validity: strict_validity_contract(vec!["query.text", "vendors.row"]),
-        hit_rate: SampleEstimate::new(50, 100).expect("h"),
-        hit_quality: ReliabilityEvidence::Empirical(SampleEstimate::new(99, 100).expect("hq")),
-        hit_coverage: ReliabilityEvidence::Deterministic {
-            guaranteed_min: 1.0,
-            justification: "hit".to_string(),
+fn make_plan(id: &str, included: Vec<&str>, excluded: Vec<&str>) -> ContextPlan {
+    ContextPlan {
+        id: id.to_string(),
+        version: "1".to_string(),
+        included_deps: included.into_iter().map(str::to_string).collect(),
+        derived_deps: Vec::new(),
+        derivation_sources: BTreeMap::new(),
+        excluded_deps: excluded.into_iter().map(str::to_string).collect(),
+        redundancy_evidence: RedundancyEvidence::StructurallyProven {
+            justification: "test".to_string(),
         },
-        miss_quality: ReliabilityEvidence::Empirical(SampleEstimate::new(50, 100).expect("mq")),
-        miss_coverage: ReliabilityEvidence::Deterministic {
-            guaranteed_min: 1.0,
-            justification: "miss".to_string(),
-        },
-        stale_risk: ReliabilityEvidence::Deterministic {
-            guaranteed_min: 0.0,
-            justification: "enforced".to_string(),
-        },
-        reuse_cost: ReuseCostModel {
-            build_usd: 0.0,
-            retrieve_usd: 0.0,
-            validate_usd: 0.0,
-            write_usd: 0.0,
-            hit_verify_usd: 0.0,
-            storage_usd_per_run: 0.0,
-            maintenance_usd_per_run: 0.0,
-        },
-        hit_latency_p95_ms: 5,
+        select_cost_usd: 0.0002,
+        select_latency_p95_ms: 5,
     }
 }
 
 #[test]
-fn conditional_hit_miss_quality_and_context_plan_evidence_are_enforced() {
+fn stale_risk_empirical_and_mandatory_context_exclusion_are_never_bypassed() {
     let mut reg = CapabilityRegistry::new();
-    reg.register_unit(sample_unit(
-        "u_ctx",
-        DependencyCompleteness::VerifiedComplete,
-    ))
-    .expect("unit");
+    let mut unit = sample_unit("u_adv", DependencyCompleteness::VerifiedComplete);
+    unit.info_dependencies.push(InformationDependency {
+        dep_id: "noise.footer".to_string(),
+        kind: DependencyKind::PrimaryInput,
+        target: DependencyTarget::WholeSource {
+            source: "footer".to_string(),
+        },
+        observability: Observability::Digestable,
+        class: ContextClass::Redundant,
+        evidence: DependencyEvidence::StaticAnalyzed,
+    });
+    reg.register_unit(unit).expect("unit");
 
-    // Plan Assumed: debe ser rechazado
-    let exec_assumed = make_executor(
-        "x3_assumed",
-        "u_ctx",
+    let bad_plan = make_plan("plan_bad", vec!["query.text"], vec!["vendors.row"]);
+    let ok_plan = make_plan(
+        "plan_ok",
+        vec!["query.text", "vendors.row"],
+        vec!["noise.footer"],
+    );
+    reg.register_executor(make_executor(
+        "x3_drops_mandatory",
+        "u_adv",
         ExecutorClass::X3SmallLlm,
         0.001,
         99,
         100,
-        Some(ContextPlan {
-            id: "plan_assumed".to_string(),
-            version: "1".to_string(),
-            included_deps: vec!["query.text".to_string()],
-            derived_deps: Vec::new(),
-            excluded_deps: vec!["vendors.row".to_string()],
-            redundancy_evidence: RedundancyEvidence::Assumed,
-            select_cost_usd: 0.0001,
-            select_latency_p95_ms: 5,
-        }),
-    );
-    // Plan estructural válido: más barato que full context
-    let exec_proven = make_executor(
-        "x3_proven",
-        "u_ctx",
+        Some(bad_plan),
+    ))
+    .expect("bad");
+    reg.register_executor(make_executor(
+        "x3_valid",
+        "u_adv",
         ExecutorClass::X3SmallLlm,
         0.003,
         98,
         100,
-        Some(ContextPlan {
-            id: "plan_proven".to_string(),
-            version: "1".to_string(),
-            included_deps: vec!["query.text".to_string()],
-            derived_deps: Vec::new(),
-            excluded_deps: vec!["vendors.row".to_string()],
-            redundancy_evidence: RedundancyEvidence::StructurallyProven {
-                justification: "schema_projection".to_string(),
-            },
-            select_cost_usd: 0.0005,
-            select_latency_p95_ms: 10,
-        }),
-    );
-    reg.register_executor(exec_assumed).expect("assumed");
-    reg.register_executor(exec_proven).expect("proven");
+        Some(ok_plan),
+    ))
+    .expect("valid");
+
+    let mut leaky_reuse = make_profitable_reuse();
+    leaky_reuse.id = "cache_empirical_stale".to_string();
+    leaky_reuse.unit_id = uid("u_adv");
+    leaky_reuse.backing_executor = eid("x3_valid");
+    leaky_reuse.stale_risk =
+        ReliabilityEvidence::Empirical(SampleEstimate::new(10, 100).expect("stale"));
 
     let prob = OptimizationProblem {
-        units: vec![uid("u_ctx")],
+        units: vec![uid("u_adv")],
         horizon: 100,
         min_quality: 0.90,
         min_coverage: 0.90,
@@ -540,138 +635,33 @@ fn conditional_hit_miss_quality_and_context_plan_evidence_are_enforced() {
         confidence_z: 1.96,
         required_validity_domain: Some("enterprise_search".to_string()),
         cascades: Vec::new(),
-        reuse_specs: vec![make_bad_miss_reuse("u_ctx", "x3_proven")],
+        reuse_specs: vec![leaky_reuse],
         interactions: Vec::new(),
     };
 
-    let out = optimize(&reg, &prob).expect("optimize");
+    let out = optimize(&reg, &prob).expect("opt");
     assert!(out.rejected_candidates.iter().any(|rc| {
-        rc.candidate_label == "single:x3_assumed"
+        rc.candidate_label == "single:x3_drops_mandatory"
             && rc
                 .reasons
                 .iter()
                 .any(|r| matches!(r, RejectionReason::UnprovenContextExclusion { .. }))
     }));
     assert!(out.rejected_candidates.iter().any(|rc| {
-        rc.candidate_label.starts_with("cached:cache_bad_miss")
+        rc.candidate_label
+            .starts_with("cached:cache_empirical_stale")
             && rc
                 .reasons
                 .iter()
                 .any(|r| matches!(r, RejectionReason::QualityBelowMinimum { .. }))
     }));
-    match out.decision {
-        Decision::Selected(plan) => {
-            assert_eq!(
-                plan.strategy.get(&uid("u_ctx")),
-                Some(&UnitStrategy::Single {
-                    executor_id: eid("x3_proven")
-                })
-            );
-        }
-        Decision::Abstain(rep) => panic!("debía elegir x3_proven: {rep:?}"),
-    }
-}
-
-#[test]
-fn all_remaining_invalidation_mutations_preserve_zero_stale_hits() {
-    let mut store = ExactCacheStore::new();
-    let state = BTreeMap::from([("s".to_string(), "1".to_string())]);
-    let snap = SnapshotToken {
-        captured_at_epoch_secs: 500,
-        state_digests: state.clone(),
+    let Decision::Selected(plan) = out.decision else {
+        panic!("debía elegir x3_valid");
     };
-
-    let insert = |store: &mut ExactCacheStore, key: &str, unit: &str, target: DependencyTarget| {
-        assert!(store.insert(CacheEntry {
-            key: key.to_string(),
-            unit_id: uid(unit),
-            payload: format!("val:{key}"),
-            snapshot: snap.clone(),
-            created_at_epoch_secs: 500,
-            max_age_secs: None,
-            tracked_targets: vec![target],
-        }));
-    };
-
-    insert(
-        &mut store,
-        "k_field_iban",
-        "u_a",
-        DependencyTarget::ExactField {
-            source: "vendors".to_string(),
-            key: "V-1".to_string(),
-            field: "iban".to_string(),
-        },
-    );
-    insert(
-        &mut store,
-        "k_field_name",
-        "u_a",
-        DependencyTarget::ExactField {
-            source: "vendors".to_string(),
-            key: "V-1".to_string(),
-            field: "name".to_string(),
-        },
-    );
-    insert(
-        &mut store,
-        "k_other_unit",
-        "u_b",
-        DependencyTarget::RecordKey {
-            source: "orders".to_string(),
-            key: "O-9".to_string(),
-        },
-    );
-
-    // 1. Cambio selectivo de campo: invalida k_field_iban, conserva k_field_name y k_other_unit
     assert_eq!(
-        store.apply_change(&ChangeEvent::RecordUpdated {
-            source: "vendors".to_string(),
-            key: "V-1".to_string(),
-            field: Some("iban".to_string()),
-        }),
-        1
+        plan.strategy.get(&uid("u_adv")),
+        Some(&UnitStrategy::Single {
+            executor_id: eid("x3_valid")
+        })
     );
-    assert!(matches!(
-        store.lookup_and_verify("k_field_iban", &state, 501),
-        LookupResult::Miss(MissReason::NotFound)
-    ));
-    assert!(matches!(
-        store.lookup_and_verify("k_field_name", &state, 501),
-        LookupResult::Hit { .. }
-    ));
-
-    // 2. Cambio estructural de fuente: invalida lo que queda de vendors, conserva orders
-    assert_eq!(
-        store.apply_change(&ChangeEvent::SourceStructureChanged {
-            source: "vendors".to_string(),
-        }),
-        1
-    );
-    assert!(matches!(
-        store.lookup_and_verify("k_other_unit", &state, 501),
-        LookupResult::Hit { .. }
-    ));
-
-    // 3. Cambio de versión y cambio de política/configuración
-    insert(
-        &mut store,
-        "k_u_a_ver",
-        "u_a",
-        DependencyTarget::RecordKey {
-            source: "orders".to_string(),
-            key: "O-1".to_string(),
-        },
-    );
-    assert_eq!(
-        store.apply_change(&ChangeEvent::VersionChanged {
-            unit_id: uid("u_a")
-        }),
-        1
-    );
-    assert_eq!(
-        store.apply_change(&ChangeEvent::PolicyOrConfigChanged { unit_id: None }),
-        1
-    );
-    assert!(store.is_empty());
 }

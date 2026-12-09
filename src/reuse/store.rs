@@ -1,13 +1,16 @@
 //! Almacén de caché exacta con índice de dependencias inversas e invalidación conservadora (C3.01.2).
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, VecDeque};
 
 use serde::{Deserialize, Serialize};
 
-use crate::registry::UnitId;
+use crate::registry::{ExecutionUnit, UnitId};
 
-use super::contract::SnapshotToken;
-use super::types::DependencyTarget;
+use super::contract::{
+    ReuseRejection, SnapshotToken, ValidityContract, ValidityKeyInput, can_safely_reuse,
+    canonical_validity_key,
+};
+use super::types::{ContextClass, DependencyTarget};
 
 /// Nodo indexable en el grafo de dependencias inversas (`RevDep`).
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
@@ -135,6 +138,8 @@ pub enum MissReason {
     NotFound,
     /// La entrada superó su `max_age_secs`.
     Expired,
+    /// El reloj retrocedió (`now < created_at`): tratamiento conservador *fail-closed*.
+    ClockSkew,
     /// Falta una huella crítica en el estado actual (tratamiento *fail-closed*).
     MissingStateDigest(String),
     /// Una huella del estado actual difiere de la instantánea de la entrada.
@@ -142,6 +147,49 @@ pub enum MissReason {
         /// Dependencia con discrepancia.
         dep_id: String,
     },
+}
+
+/// Motivo de rechazo al intentar incorporar una entrada al almacén de producción.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum InsertRejection {
+    /// La unidad o el contrato no admiten reutilización segura.
+    ContractViolation(Vec<ReuseRejection>),
+    /// El resultado no ha superado el verificador de la habilidad/unidad.
+    UnverifiedResult,
+    /// Los permisos de `key_input` no coinciden con el ámbito autorizado.
+    PermissionScopeMismatch,
+    /// Faltan huellas obligatorias en la instantánea (`SnapshotToken` incompleto o vacío).
+    IncompleteSnapshot {
+        /// Dependencia o clave faltante en `snapshot.state_digests`.
+        missing_dep: String,
+    },
+    /// Una dependencia rastreada es `Opaque`.
+    OpaqueTarget,
+    /// `key_input.unit_id` no coincide con `unit.id`.
+    UnitMismatch,
+}
+
+/// Petición verificada para almacenar una entrada en [`ExactCacheStore`].
+#[derive(Debug, Clone)]
+pub struct VerifiedInsertRequest<'a> {
+    /// Unidad de ejecución propietaria.
+    pub unit: &'a ExecutionUnit,
+    /// Contrato de validez completo.
+    pub contract: &'a ValidityContract,
+    /// Entrada canónica de siete dimensiones (la clave SHA-256 se calcula internamente).
+    pub key_input: &'a ValidityKeyInput,
+    /// Permisos autorizados esperados (`key_input.permissions` debe coincidir exactamente).
+    pub authorized_permissions: &'a BTreeMap<String, String>,
+    /// Debe ser `true` (el resultado ha superado el verificador contractual).
+    pub verified_by_contract: bool,
+    /// Resultado serializado verificado.
+    pub payload: String,
+    /// Instantánea completa de huellas de todas las dependencias obligatorias.
+    pub snapshot: SnapshotToken,
+    /// Instante de creación (segundos Unix).
+    pub created_at_epoch_secs: u64,
+    /// Objetivos de dependencia para indexación inversa.
+    pub tracked_targets: Vec<DependencyTarget>,
 }
 
 /// Resultado de consultar y verificar una entrada en [`ExactCacheStore`].
@@ -173,11 +221,14 @@ pub struct StoreMetrics {
     pub toctou_abstentions: u64,
 }
 
-/// Almacén en memoria de caché exacta con índice inverso y protección TOCTOU.
+/// Almacén en memoria de caché exacta con índice inverso, invalidación transitiva y guarda TOCTOU.
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ExactCacheStore {
     entries: BTreeMap<String, CacheEntry>,
     rev_deps: BTreeMap<RevDepNode, BTreeSet<String>>,
+    /// Mapa de propagación aguas abajo (`upstream -> {downstreams}`) para invalidación transitiva.
+    #[serde(default)]
+    downstream_units: BTreeMap<UnitId, BTreeSet<UnitId>>,
     metrics: StoreMetrics,
 }
 
@@ -186,6 +237,16 @@ impl ExactCacheStore {
     #[must_use]
     pub fn new() -> Self {
         Self::default()
+    }
+
+    /// Registra las dependencias aguas arriba de una unidad para habilitar invalidación transitiva.
+    pub fn register_unit_dag(&mut self, unit: &ExecutionUnit) {
+        for upstream in &unit.depends_on {
+            self.downstream_units
+                .entry(upstream.clone())
+                .or_default()
+                .insert(unit.id.clone());
+        }
     }
 
     /// Devuelve las métricas acumuladas.
@@ -206,21 +267,70 @@ impl ExactCacheStore {
         self.entries.is_empty()
     }
 
-    /// Inserta una entrada validada y registra todas sus dependencias en el índice inverso.
+    /// Verifica el contrato completo, calcula la clave canónica e inserta la entrada en el almacén.
     ///
-    /// Si algún objetivo es [`DependencyTarget::Opaque`], rechaza almacenar la entrada
-    /// conservadoramente devolviendo `false`.
-    pub fn insert(&mut self, entry: CacheEntry) -> bool {
-        if entry
+    /// Corrección C3.01 §3.1: nunca admite entradas sin verificar, instantáneas incompletas o
+    /// permisos distintos del ámbito autorizado.
+    ///
+    /// # Errors
+    /// Devuelve [`InsertRejection`] si falla cualquier comprobación del contrato o la instantánea.
+    pub fn insert_verified(
+        &mut self,
+        req: VerifiedInsertRequest<'_>,
+    ) -> Result<String, InsertRejection> {
+        if !req.verified_by_contract {
+            return Err(InsertRejection::UnverifiedResult);
+        }
+        if req.key_input.unit_id != req.unit.id {
+            return Err(InsertRejection::UnitMismatch);
+        }
+        if &req.key_input.permissions != req.authorized_permissions {
+            return Err(InsertRejection::PermissionScopeMismatch);
+        }
+        if let Err(errs) = can_safely_reuse(req.unit, req.contract) {
+            return Err(InsertRejection::ContractViolation(errs));
+        }
+        for dep in &req.unit.info_dependencies {
+            if dep.class == ContextClass::Mandatory
+                && !req.snapshot.state_digests.contains_key(&dep.dep_id)
+            {
+                return Err(InsertRejection::IncompleteSnapshot {
+                    missing_dep: dep.dep_id.clone(),
+                });
+            }
+        }
+        for key_dep in &req.contract.key_deps {
+            if !req.snapshot.state_digests.contains_key(key_dep) {
+                return Err(InsertRejection::IncompleteSnapshot {
+                    missing_dep: key_dep.clone(),
+                });
+            }
+        }
+        if req
             .tracked_targets
             .iter()
             .any(|t| matches!(t, DependencyTarget::Opaque))
         {
-            return false;
+            return Err(InsertRejection::OpaqueTarget);
         }
 
+        self.register_unit_dag(req.unit);
+        let key = canonical_validity_key(req.key_input);
+        let entry = CacheEntry {
+            key: key.clone(),
+            unit_id: req.unit.id.clone(),
+            payload: req.payload,
+            snapshot: req.snapshot,
+            created_at_epoch_secs: req.created_at_epoch_secs,
+            max_age_secs: req.contract.max_age_secs,
+            tracked_targets: req.tracked_targets,
+        };
+        self.insert_internal(entry);
+        Ok(key)
+    }
+
+    fn insert_internal(&mut self, entry: CacheEntry) {
         let key = entry.key.clone();
-        // Limpiar posible entrada previa con la misma clave antes de reindexar.
         self.remove_entry(&key);
 
         let mut nodes = vec![RevDepNode::UnitAll {
@@ -294,13 +404,12 @@ impl ExactCacheStore {
             self.rev_deps.entry(node).or_default().insert(key.clone());
         }
         self.entries.insert(key, entry);
-        true
     }
 
     /// Consulta y verifica una entrada frente al estado externo actual y la vigencia temporal.
     ///
-    /// Política *fail-closed*: ante expiración, huella ausente o discrepancia, elimina la entrada
-    /// y devuelve [`LookupResult::Miss`].
+    /// Política *fail-closed*: ante reloj inconsistente (`now < created_at`), expiración, huella
+    /// ausente o discrepancia, elimina la entrada y devuelve [`LookupResult::Miss`].
     pub fn lookup_and_verify(
         &mut self,
         key: &str,
@@ -310,8 +419,10 @@ impl ExactCacheStore {
         self.metrics.lookups += 1;
 
         let check = if let Some(entry) = self.entries.get(key) {
-            if let Some(max_age) = entry.max_age_secs {
-                if now_epoch_secs.saturating_sub(entry.created_at_epoch_secs) > max_age {
+            if now_epoch_secs < entry.created_at_epoch_secs {
+                Err(MissReason::ClockSkew)
+            } else if let Some(max_age) = entry.max_age_secs {
+                if now_epoch_secs - entry.created_at_epoch_secs > max_age {
                     Err(MissReason::Expired)
                 } else {
                     verify_snapshot(&entry.snapshot, current_state)
@@ -362,11 +473,41 @@ impl ExactCacheStore {
         }
     }
 
-    /// Aplica un evento de cambio e invalida conservadoramente todas las entradas afectadas.
+    /// Aplica un evento de cambio e invalida conservadoramente las entradas afectadas y
+    /// todas las unidades dependientes aguas abajo en el DAG (invalidación transitiva).
     ///
-    /// Devuelve el número de entradas eliminadas.
+    /// Devuelve el número total de entradas eliminadas.
     pub fn apply_change(&mut self, event: &ChangeEvent) -> usize {
-        let keys_to_remove = self.affected_keys(event);
+        let mut keys_to_remove = self.affected_keys(event);
+        // Propagación transitiva: cualquier unidad con entradas invalidadas invalida a sus descendientes.
+        let mut queue: VecDeque<UnitId> = keys_to_remove
+            .iter()
+            .filter_map(|k| self.entries.get(k).map(|e| e.unit_id.clone()))
+            .collect();
+        if let ChangeEvent::VersionChanged { unit_id } = event {
+            queue.push_back(unit_id.clone());
+        } else if let ChangeEvent::PolicyOrConfigChanged { unit_id: Some(uid) } = event {
+            queue.push_back(uid.clone());
+        }
+
+        let mut visited = BTreeSet::new();
+        while let Some(uid) = queue.pop_front() {
+            if !visited.insert(uid.clone()) {
+                continue;
+            }
+            if let Some(children) = self.downstream_units.get(&uid) {
+                for child in children {
+                    self.collect_keys(
+                        &RevDepNode::UnitAll {
+                            unit_id: child.clone(),
+                        },
+                        &mut keys_to_remove,
+                    );
+                    queue.push_back(child.clone());
+                }
+            }
+        }
+
         let count = keys_to_remove.len();
         for key in keys_to_remove {
             if self.remove_entry(&key) {

@@ -91,17 +91,21 @@ Reorganizada el 2026-12-07 para empezar por trazas reales antes de seguir diseñ
 | **C2.01-R1** | **Validación correctiva de la guía v1.1** ([prerregistro](docs/research/C2.01-R1-preregistration.md), [guía v1.1](docs/research/C2.01-R1-annotation-guide.md), [resultados](docs/research/C2.01-R1-execution-units.md)) | **Aprobado (GO)**: 15 trazas nuevas disjuntas × 2 pasadas, 0 USD. **5/5 puertas pasan**: F1 `core` 0,808, κ `nature` 1,000, `effects_agreement` **96,28 %** (`core` 95,08 %, `support` 96,85 %), 2 tareas mixtas, 6 pares con alternativa más barata |
 | **C2.02** | **Capability Registry y Strategy Optimizer genérico** ([prerregistro](docs/research/C2.02-preregistration.md), [validación](docs/research/C2.02-optimizer-validation.md), [resultados .05](docs/research/C2.02.05-profiling-results.md), [holdout .06](docs/research/C2.02.06-holdout-evaluation.md)) | **Aprobado y cerrado definitivamente (2026-12-09)**: viabilidad algorítmica demostrada dentro del modelo evaluado; validación empírica inicial favorable (sin afirmar calibración estadística universal); utilidad frente a B1 demostrada en coste recurrente de API (−100 %) y parcial en latencia E2E (−35,4 % por `pypdf`, oportunidad `pdftotext` registrada sin ejecutar); diferenciación frente a B2 parcial (adaptación a restricciones/volumen/red/abstención); rentabilidad económica total pendiente. Gasto total C2.02: **0,8991 USD** (reserva de 1,50 USD intacta). `organize-messy-files` congelada |
 | **C3.00** | **Arquitectura de Context Compiler y Reuse Engine** ([documento](docs/research/C3.00-context-reuse-architecture.md)) | **Aprobado con 6 correcciones (2026-12-09, 0 USD)**: completitud explícita de dependencias, búsquedas negativas/conjuntos, protección TOCTOU, calidad condicionada a *hits*/*misses*, redundancia estructural vs. empírica y dependencia temporal de $h$ |
-| **C3.01** | **Selección de tarea e implementación genérica en Rust** ([informe](docs/research/C3.01-task-and-reuse-engine.md)) | **Completado (0 USD, detenido antes de C3.02)**: `invoice-fraud-detection` descartada (100 % determinista); **`enterprise-information-search`** seleccionada (`C3-S1`–`C3-S6`); módulos `src/reuse/` e integración en `registry/` + `optimizer/` con 92/92 tests y `clippy` pedantic limpio |
+| **C3.01** | **Selección de tarea e implementación genérica en Rust** ([informe](docs/research/C3.01-task-and-reuse-engine.md)) | **Aprobado como prototipo (0 USD)**: `enterprise-information-search` seleccionada; corregidos en Rust 7 puntos antes de C3.02 (`insert_verified`, invalidación transitiva en DAG, reloj/TTL, `stale_risk` no anulado por `Enforced`, `NetworkReusePolicy`, validación estructural de `ContextPlan` y pruebas adversariales) |
+| **C3.02** | **Prerregistro experimental en `enterprise-information-search`** ([prerregistro](docs/research/C3.02-preregistration.md)) | **Pendiente de aprobación (0 USD)**: inspección del corpus (30 productos, 25,18 MB, nombres en clave internos); banco ampliado `dev`/`holdout` (15/15 productos) separando consultas independientes de secuencias con mutaciones; `B2-equal` y presupuesto estimado (**1,64 USD** / tope **2,90 USD**). Detenido antes de consumir API |
 
-**Hoja de ruta posterior a E1** (propuesta, sujeta a los resultados de cada etapa):
+**Hoja de ruta posterior a E1** (actualizada 2026-12-09 para priorizar integración y automatización hacia producto):
 
 | Etapa | Tema | Contenido |
 | :--- | :--- | :--- |
 | C1 | Compilación determinista | Viabilidad demostrada; diferenciación débil. Cerrado |
-| C2 | Optimización neurosimbólica | Selección y composición de ejecutores |
-| C3 | Especialización y reutilización | Caché, modelos pequeños, reducción de contexto |
-| C4 | Optimización adaptativa | Aprendizaje, deriva, desoptimización |
-| C5 | Universalización | Integración con distintos agentes, habilidades y proveedores |
+| C2 | Optimización neurosimbólica | Selección y composición de ejecutores. Cerrado |
+| C3 | Contexto y reutilización | Terminar Context Compiler y Reuse Engine |
+| C4 | Integración en runtime funcional | Integrar los componentes existentes extremo a extremo |
+| C5 | Descubrimiento automático | Identificar unidades, dependencias y contratos automáticamente |
+| C6 | Optimización continua | Aprendizaje, deriva y desoptimización automática |
+| C7 | Integración con agentes reales | Uso transparente junto a agentes habituales |
+| C8 | Evaluación externa y comercial | Validación externa y comercial |
 
 **Experimentos de E1.04:**
 
@@ -1155,3 +1159,18 @@ Añade las entradas nuevas al final, con fecha (AAAA-MM-DD), qué se hizo y por 
     `cargo clippy --all-targets --locked -- -D warnings` (pedantic) y **92/92 tests en verde** (incluyendo 7 suites
     nuevas de mutaciones y referencia económica independiente).
   - **Detenido antes de C3.02 y sin consumo de API.**
+- **2026-12-09 — Endurecimiento de `skillc::reuse` y prerregistro C3.02 (0 USD)**
+  (`src/reuse/{types,contract,store,tests}.rs`, `src/optimizer/solver.rs`, `experiments/c3/inspect_*.py`,
+  `docs/research/C3.02-preregistration.md`).
+  - **C3.01 aprobado como prototipo arquitectónico; GO para preparar C3.02 sin API.**
+  - **7 correcciones en Rust:** `ExactCacheStore::insert_verified` (clave calculada internamente, instantánea completa,
+    resultado verificado y permisos), invalidación transitiva en DAG (`register_unit_dag` + BFS), rechazo `ClockSkew`
+    cuando `now < created_at`, `stale_risk` empírico respetado incluso con `Enforced`, `NetworkReusePolicy` para
+    decisiones neuronales puras sobre instantáneas, `ContextPlan::validate_against_unit` (protege `Mandatory`/`Unknown`
+    y vincula `Derivable`), y pruebas adversariales.
+  - **Inspección de `enterprise-information-search` (0 USD):** 30 productos (25,18 MB, media 880 KB/prod), nombres
+    en clave internos (`0/30` grep directo en documentos), verificador original de solo 3 preguntas; prerregistrado
+    banco `dev`/`holdout` (15/15 productos) separando consultas independientes de secuencias de mutaciones, comparadores
+    (`B1`, `B2-plain`, `B2-equal`, ablaciones) y estimación presupuestaria (**1,64 USD** est. / **2,90 USD** tope).
+  - **Hoja de ruta reordenada (C3→C8):** priorizar integración en runtime funcional (C4) y descubrimiento automático
+    de unidades/dependencias/contratos (C5) tras cerrar C3. **Detenido antes de consumir API.**

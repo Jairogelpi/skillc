@@ -1,8 +1,10 @@
 //! Tipos de dependencias de información y planes de contexto (C3.01.2).
 
+use std::collections::{BTreeMap, BTreeSet};
+
 use serde::{Deserialize, Serialize};
 
-use crate::registry::{RegistryError, UnitId};
+use crate::registry::{ExecutionUnit, RegistryError, UnitId};
 
 /// Estado de completitud del conjunto de dependencias de información de una unidad.
 ///
@@ -205,6 +207,9 @@ pub struct ContextPlan {
     pub included_deps: Vec<String>,
     /// Dependencias `Derivable` sustituidas por hechos deterministas `X1`.
     pub derived_deps: Vec<String>,
+    /// Fuentes base de las que deriva cada dependencia en `derived_deps` (`dep_id -> [fuentes]`).
+    #[serde(default)]
+    pub derivation_sources: BTreeMap<String, Vec<String>>,
     /// Dependencias `Redundant` excluidas del contexto.
     pub excluded_deps: Vec<String>,
     /// Evidencia que respalda las exclusiones declaradas.
@@ -249,6 +254,65 @@ impl ContextPlan {
                     context: format!("{context}.redundancy_evidence.justification"),
                     reason: "la justificación estructural no puede estar vacía".to_string(),
                 });
+            }
+        }
+        Ok(())
+    }
+
+    /// Comprueba respecto a una [`ExecutionUnit`] que todas las dependencias `Mandatory` y
+    /// `Unknown` se conservan en `included_deps` y que cada `derived_dep` está vinculada a sus fuentes.
+    ///
+    /// # Errors
+    /// Devuelve una descripción del primer incumplimiento estructural detectado.
+    pub fn validate_against_unit(&self, unit: &ExecutionUnit) -> Result<(), String> {
+        let included: BTreeSet<&str> = self.included_deps.iter().map(String::as_str).collect();
+        let excluded: BTreeSet<&str> = self.excluded_deps.iter().map(String::as_str).collect();
+        let unit_dep_ids: BTreeSet<&str> = unit
+            .info_dependencies
+            .iter()
+            .map(|d| d.dep_id.as_str())
+            .collect();
+
+        for dep in &unit.info_dependencies {
+            match dep.class {
+                ContextClass::Mandatory | ContextClass::Unknown => {
+                    if excluded.contains(dep.dep_id.as_str()) {
+                        return Err(format!(
+                            "el plan '{}' excluye la dependencia {:?} '{}'",
+                            self.id, dep.class, dep.dep_id
+                        ));
+                    }
+                    if !included.contains(dep.dep_id.as_str()) {
+                        return Err(format!(
+                            "el plan '{}' omite la dependencia {:?} '{}'",
+                            self.id, dep.class, dep.dep_id
+                        ));
+                    }
+                }
+                ContextClass::Optional | ContextClass::Derivable | ContextClass::Redundant => {}
+            }
+        }
+
+        for d_id in &self.derived_deps {
+            let Some(sources) = self.derivation_sources.get(d_id) else {
+                return Err(format!(
+                    "la dependencia derivable '{d_id}' en '{}' no declara sus fuentes en derivation_sources",
+                    self.id
+                ));
+            };
+            if sources.is_empty() {
+                return Err(format!(
+                    "la dependencia derivable '{d_id}' en '{}' tiene lista vacía de fuentes",
+                    self.id
+                ));
+            }
+            for src in sources {
+                if !unit_dep_ids.contains(src.as_str()) {
+                    return Err(format!(
+                        "la fuente '{src}' de '{d_id}' en '{}' no existe en la unidad",
+                        self.id
+                    ));
+                }
             }
         }
         Ok(())

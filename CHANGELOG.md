@@ -186,6 +186,13 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
   - integración en `skillc::registry` (`#[serde(default)]` seguro para C1/C2) y `skillc::optimizer` (`ReuseSpec` con
     $Q = h\,Q_{\text{hit}} + (1 - h)\,Q_{\text{miss}}$, `ReuseCostModel` completo, `UnitStrategy::Cached`);
   - informe `docs/research/C3.01-task-and-reuse-engine.md` y 92/92 tests en verde.
+- C3.02, endurecimiento del motor de reutilización y prerregistro experimental (0 USD de API):
+  - `ExactCacheStore::insert_verified` (vinculación completa al contrato, instantánea completa y permisos),
+    invalidación transitiva en DAG (`register_unit_dag` + BFS), rechazo de `ClockSkew` en TTL, respeto de
+    `stale_risk` empírico bajo `Enforced`, `NetworkReusePolicy::PureSnapshotInference` y
+    `ContextPlan::validate_against_unit` con pruebas adversariales;
+  - scripts de inspección `experiments/c3/inspect_{corpus,queries,queries_detail,uniformity}.py` y prerregistro
+    `docs/research/C3.02-preregistration.md` (banco `dev`/`holdout`, `B2-equal` y presupuesto pendiente de aprobar).
 
 ### Changed
 
