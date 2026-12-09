@@ -121,6 +121,12 @@ pub struct CacheEntry {
     pub unit_id: UnitId,
     /// Resultado serializado verificado.
     pub payload: String,
+    /// Resumen SHA-256 del `payload` en el momento de verificación contractual (C4.01-R1 F).
+    #[serde(default)]
+    pub payload_sha256: String,
+    /// Verificador autorizado del runtime que emitió el testigo contractual (C4.01-R1 F).
+    #[serde(default)]
+    pub verifier_id: String,
     /// Instantánea de huellas en el momento de creación.
     pub snapshot: SnapshotToken,
     /// Instante de creación (segundos Unix).
@@ -129,6 +135,17 @@ pub struct CacheEntry {
     pub max_age_secs: Option<u64>,
     /// Dependencias registradas para invalidación inversa.
     pub tracked_targets: Vec<DependencyTarget>,
+}
+
+/// Informe de saneamiento al restaurar un [`ExactCacheStore`] desde persistencia (C4.01-R1 F).
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct RestoreReport {
+    /// Entradas válidas conservadas tras verificar integridad y verificador vigente.
+    pub retained_entries: usize,
+    /// Entradas descartadas por payload manipulado, verificador revocado o instantánea vacía.
+    pub dropped_entries: usize,
+    /// Nodos del índice inverso reconstruidos desde las entradas válidas.
+    pub rebuilt_rev_dep_nodes: usize,
 }
 
 /// Motivo de fallo o rechazo en consulta de caché.
@@ -147,6 +164,10 @@ pub enum MissReason {
         /// Dependencia con discrepancia.
         dep_id: String,
     },
+    /// El `payload` almacenado no coincide con su `payload_sha256` verificado (*fail-closed*).
+    IntegrityViolation(String),
+    /// El verificador que avaló la entrada ya no está autorizado por la política vigente.
+    VerifierRevoked(String),
 }
 
 /// Función pura de verificación contractual registrada en el runtime.
@@ -446,6 +467,8 @@ impl ExactCacheStore {
             key: key.clone(),
             unit_id: req.unit.id.clone(),
             payload: req.payload,
+            payload_sha256: actual_digest,
+            verifier_id: req.verification_receipt.verifier_id().to_string(),
             snapshot: req.snapshot,
             created_at_epoch_secs: req.created_at_epoch_secs,
             max_age_secs: req.contract.max_age_secs,
@@ -532,10 +555,51 @@ impl ExactCacheStore {
         self.entries.insert(key, entry);
     }
 
+    /// Sanea el almacén tras restaurarlo desde disco (C4.01-R1 F):
+    /// - sustituye `authorized_verifiers` por los de la política vigente (nunca confía en disco);
+    /// - descarta entradas cuyo `payload_sha256` no coincida, cuyo verificador esté revocado o
+    ///   cuya instantánea esté vacía;
+    /// - reconstruye por completo `rev_deps` desde las entradas válidas restantes.
+    pub fn sanitize_after_restore(
+        &mut self,
+        policy_authorized_verifiers: &BTreeSet<String>,
+    ) -> RestoreReport {
+        self.authorized_verifiers
+            .clone_from(policy_authorized_verifiers);
+        let old_entries = std::mem::take(&mut self.entries);
+        self.rev_deps.clear();
+
+        let mut retained_entries = 0usize;
+        let mut dropped_entries = 0usize;
+
+        for (key, entry) in old_entries {
+            let verifier_ok = !entry.verifier_id.is_empty()
+                && self.authorized_verifiers.contains(&entry.verifier_id);
+            let digest_ok = !entry.payload_sha256.is_empty()
+                && crate::compiler::sha256::hex(entry.payload.as_bytes()) == entry.payload_sha256;
+            let snapshot_ok = !entry.snapshot.state_digests.is_empty();
+            let key_ok = entry.key == key;
+
+            if verifier_ok && digest_ok && snapshot_ok && key_ok {
+                self.insert_internal(entry);
+                retained_entries += 1;
+            } else {
+                dropped_entries += 1;
+            }
+        }
+
+        RestoreReport {
+            retained_entries,
+            dropped_entries,
+            rebuilt_rev_dep_nodes: self.rev_deps.len(),
+        }
+    }
+
     /// Consulta y verifica una entrada frente al estado externo actual y la vigencia temporal.
     ///
     /// Política *fail-closed*: ante reloj inconsistente (`now < created_at`), expiración, huella
-    /// ausente o discrepancia, elimina la entrada y devuelve [`LookupResult::Miss`].
+    /// ausente, discrepancia, payload manipulado o verificador revocado, elimina la entrada y
+    /// devuelve [`LookupResult::Miss`].
     pub fn lookup_and_verify(
         &mut self,
         key: &str,
@@ -545,7 +609,15 @@ impl ExactCacheStore {
         self.metrics.lookups += 1;
 
         let check = if let Some(entry) = self.entries.get(key) {
-            if now_epoch_secs < entry.created_at_epoch_secs {
+            if entry.verifier_id.is_empty()
+                || !self.authorized_verifiers.contains(&entry.verifier_id)
+            {
+                Err(MissReason::VerifierRevoked(entry.verifier_id.clone()))
+            } else if entry.payload_sha256.is_empty()
+                || crate::compiler::sha256::hex(entry.payload.as_bytes()) != entry.payload_sha256
+            {
+                Err(MissReason::IntegrityViolation(key.to_string()))
+            } else if now_epoch_secs < entry.created_at_epoch_secs {
                 Err(MissReason::ClockSkew)
             } else if let Some(max_age) = entry.max_age_secs {
                 if now_epoch_secs - entry.created_at_epoch_secs > max_age {

@@ -16,7 +16,7 @@ pub use contract::{
 };
 pub use store::{
     CacheEntry, ChangeEvent, ContractVerificationReceipt, ContractVerifierFn, ExactCacheStore,
-    InsertRejection, LookupResult, MissReason, RevDepNode, RuntimeVerifierRegistry,
+    InsertRejection, LookupResult, MissReason, RestoreReport, RevDepNode, RuntimeVerifierRegistry,
     VerifiedInsertRequest,
 };
 pub use types::{
